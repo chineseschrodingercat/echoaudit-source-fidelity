@@ -1,0 +1,172 @@
+sig_id	library	broad_parent	fine_target	n_raw	n_pur	raw_within_parent_FE	pur_within_parent_FE	raw_fine_ranks_1	pur_fine_ranks_1
+Bagaev::B_cells	Bagaev_29_Fges	B	B_cell	13	11	6.5	6.05	True	True
+Bagaev::CAF	Bagaev_29_Fges	stroma	CAF_Fibro	19	6	6.94	2.89	True	True
+Bagaev::Endothelium	Bagaev_29_Fges	stroma	Endothelial	10	6	15.17	31.27	True	True
+Bagaev::Macrophages	Bagaev_29_Fges	myeloid	Macrophage	8	6	8.09	9.07	True	True
+Bagaev::NK_cells	Bagaev_29_Fges	T_NK	NK	17	13	0.25	0.34	False	False
+Bagaev::Th1_signature	Bagaev_29_Fges	T_NK	CD4_T	7	6	1.39	1.36	True	True
+Bagaev::Treg	Bagaev_29_Fges	T_NK	CD4_T	7	4	11.36	29.49	True	True
+Bindea2013::B_cells	Bindea_2013_26	B	B_cell	33	10	0.05	0.04	False	False
+Bindea2013::CD8_T_cells	Bindea_2013_26	T_NK	CD8_T	37	4	1.47	6.45	True	True
+Bindea2013::Macrophages	Bindea_2013_26	myeloid	Macrophage	33	8	4.37	10.66	True	True
+Bindea2013::Mast_cells	Bindea_2013_26	myeloid	Mast	30	7	46.85	123.29	True	True
+Bindea2013::NK_CD56dim_cells	Bindea_2013_26	T_NK	NK	15	5	0.19	0.23	False	False
+Bindea2013::NK_cells	Bindea_2013_26	T_NK	NK	35	4	1.71	0.0	True	False
+Bindea2013::Th1_cells	Bindea_2013_26	T_NK	CD4_T	27	4	0.98	2.31	False	True
+Bindea2013::immature_Dendritic_cells	Bindea_2013_26	myeloid	DC	31	8	0.36	0.21	False	False
+Charoentong2017::Activated B cell	Charoentong_2017_28	B	B_cell	26	10	0.05	0.05	False	False
+Charoentong2017::Activated CD8 T cell	Charoentong_2017_28	T_NK	CD8_T	26	12	2.51	3.72	True	True
+Charoentong2017::Effector memeory CD8 T cell	Charoentong_2017_28	T_NK	CD8_T	25	4	1.19	4.04	True	True
+ChengCell2021::C03_cDC2_IL1B	Cheng_Cell2021_Myeloid15	myeloid	DC	100	7	1.2	0.2	True	False
+ChengCell2021::C04_cDC2_FCN1	Cheng_Cell2021_Myeloid15	myeloid	DC	100	4	0.76	0.12	False	False
+ChengCell2021::C06_cDC2_CXCL9	Cheng_Cell2021_Myeloid15	myeloid	DC	100	9	1.98	1.2	True	False
+Clinical_ICB_IOBR::CAF_Peng_et_al	Clinical_ICB_IOBR	stroma	CAF_Fibro	50	7	7.69	10.68	True	True
+Clinical_ICB_IOBR::TAM_Peng_et_al	Clinical_ICB_IOBR	myeloid	Macrophage	50	8	2.04	4.63	True	True
+Danaher2017::B_cells	Danaher_2017_14	B	B_cell	9	5	11.16	9.51	True	True
+Danaher2017::CD8_T_cells	Danaher_2017_14	T_NK	CD8_T	2	2	10.57	10.57	True	True
+Danaher2017::Cytotoxic_cells	Danaher_2017_14	T_NK	CD8_T	10	9	6.91	5.83	True	True
+Danaher2017::Mast_cells	Danaher_2017_14	myeloid	Mast	5	4	129.34	119.07	True	True
+Danaher2017::NK_CD56dim_cells	Danaher_2017_14	T_NK	NK	4	4	0.01	0.01	False	False
+Danaher2017::NK_cells	Danaher_2017_14	T_NK	NK	3	3	0.02	0.02	False	False
+EcoTyper::B cells S01	EcoTyper_69_States	B	B_cell	97	14	9.56	14.17	True	True
+EcoTyper::CD4 T cells S01	EcoTyper_69_States	T_NK	CD4_T	19	10	1.34	1.48	False	False
+EcoTyper::CD4 T cells S02	EcoTyper_69_States	T_NK	CD4_T	49	25	2.02	1.64	True	True
+EcoTyper::CD8 T cells S01	EcoTyper_69_States	T_NK	CD8_T	56	26	2.08	1.92	True	True
+EcoTyper::CD8 T cells S03	EcoTyper_69_States	T_NK	CD8_T	21	11	5.78	6.21	True	True
+EcoTyper::Dendritic cells S02	EcoTyper_69_States	myeloid	DC	21	4	0.67	0.21	False	False
+EcoTyper::Dendritic cells S06	EcoTyper_69_States	myeloid	DC	12	6	2.99	2.56	True	True
+EcoTyper::Endothelial cells S01	EcoTyper_69_States	stroma	Endothelial	389	70	0.45	0.83	False	False
+EcoTyper::Endothelial cells S02	EcoTyper_69_States	stroma	Endothelial	50	8	0.48	0.4	False	False
+EcoTyper::Fibroblasts S02	EcoTyper_69_States	stroma	CAF_Fibro	199	59	0.45	0.39	False	False
+EcoTyper::Fibroblasts S03	EcoTyper_69_States	stroma	CAF_Fibro	119	44	7.43	5.44	True	True
+EcoTyper::Fibroblasts S06	EcoTyper_69_States	stroma	CAF_Fibro	90	4	0.75	0.17	False	False
+EcoTyper::Mast cells S01	EcoTyper_69_States	myeloid	Mast	112	6	3.42	11.19	True	True
+EcoTyper::Mast cells S04	EcoTyper_69_States	myeloid	Mast	37	10	4.09	13.12	True	True
+EcoTyper::Monocytes/Macrophages S01	EcoTyper_69_States	myeloid	Macrophage	93	6	0.86	1.11	False	False
+EcoTyper::Monocytes/Macrophages S02	EcoTyper_69_States	myeloid	Macrophage	39	13	2.62	2.59	True	True
+EcoTyper::Monocytes/Macrophages S03	EcoTyper_69_States	myeloid	Macrophage	65	19	2.04	6.19	True	True
+EcoTyper::Monocytes/Macrophages S04	EcoTyper_69_States	myeloid	Macrophage	65	22	3.81	11.91	True	True
+EcoTyper::Monocytes/Macrophages S05	EcoTyper_69_States	myeloid	Macrophage	69	5	1.65	8.36	True	True
+EcoTyper::NK cells S01	EcoTyper_69_States	T_NK	NK	20	12	0.53	0.52	False	False
+EcoTyper::Plasma cells S01	EcoTyper_69_States	B	Plasma	56	9	5.85	11.53	True	True
+EcoTyperLymphoma::Endothelial.cells S01	EcoTyper_Lymphoma_44	stroma	Endothelial	556	6	0.99	0.13	False	False
+EcoTyperLymphoma::Endothelial.cells S02	EcoTyper_Lymphoma_44	stroma	Endothelial	176	15	1.07	0.99	False	False
+EcoTyperLymphoma::Endothelial.cells S03	EcoTyper_Lymphoma_44	stroma	Endothelial	236	25	0.67	1.08	False	False
+EcoTyperLymphoma::Fibroblasts S02	EcoTyper_Lymphoma_44	stroma	CAF_Fibro	201	5	0.99	1.96	False	True
+EcoTyperLymphoma::Fibroblasts S03	EcoTyper_Lymphoma_44	stroma	CAF_Fibro	272	33	0.59	0.42	False	False
+EcoTyperLymphoma::Fibroblasts S04	EcoTyper_Lymphoma_44	stroma	CAF_Fibro	267	46	3.65	3.22	True	True
+EcoTyperLymphoma::Mast.cells S02	EcoTyper_Lymphoma_44	myeloid	Mast	40	4	62.8	128.51	True	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S03	EcoTyper_Lymphoma_44	myeloid	Macrophage	474	31	2.17	5.79	True	True
+EcoTyperLymphoma::NK.cells S01	EcoTyper_Lymphoma_44	T_NK	NK	337	4	1.13	1.23	True	True
+EcoTyperLymphoma::NK.cells S02	EcoTyper_Lymphoma_44	T_NK	NK	272	15	0.83	0.18	False	False
+EcoTyperLymphoma::T.cells.CD4 S02	EcoTyper_Lymphoma_44	T_NK	CD4_T	173	15	1.04	1.22	False	True
+EcoTyperLymphoma::T.cells.CD4 S03	EcoTyper_Lymphoma_44	T_NK	CD4_T	148	21	1.79	1.9	True	True
+EcoTyperLymphoma::T.cells.CD8 S02	EcoTyper_Lymphoma_44	T_NK	CD8_T	88	5	1.25	1.3	True	True
+EcoTyperLymphoma::T.cells.CD8 S04	EcoTyper_Lymphoma_44	T_NK	CD8_T	405	47	1.53	2.84	True	True
+EcoTyperLymphoma::Tregs S04	EcoTyper_Lymphoma_44	T_NK	CD4_T	149	18	1.26	1.28	True	False
+EcoTyperSarcoma::B.cells S01	EcoTyper_Sarcoma_23	B	B_cell	260	19	4.06	3.27	True	True
+EcoTyperSarcoma::CD8.T.cells S01	EcoTyper_Sarcoma_23	T_NK	CD8_T	382	84	1.82	2.25	True	True
+EcoTyperSarcoma::Dendritic.cells S02	EcoTyper_Sarcoma_23	myeloid	DC	173	6	0.85	1.13	False	True
+EcoTyperSarcoma::Endothelial.cells S01	EcoTyper_Sarcoma_23	stroma	Endothelial	271	5	1.0	0.82	False	False
+EcoTyperSarcoma::Endothelial.cells S02	EcoTyper_Sarcoma_23	stroma	Endothelial	516	59	1.89	2.88	True	True
+EcoTyperSarcoma::Fibroblasts S01	EcoTyper_Sarcoma_23	stroma	CAF_Fibro	291	47	1.04	0.88	False	False
+EcoTyperSarcoma::Fibroblasts S02	EcoTyper_Sarcoma_23	stroma	CAF_Fibro	306	53	1.03	1.44	False	True
+EcoTyperSarcoma::Mast.cells S01	EcoTyper_Sarcoma_23	myeloid	Mast	73	9	13.3	98.29	True	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S02	EcoTyper_Sarcoma_23	myeloid	Macrophage	126	4	1.4	6.63	True	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S03	EcoTyper_Sarcoma_23	myeloid	Macrophage	340	45	1.7	5.24	True	True
+GoveiaCC2020::Congruent_tip_EC	Goveia_CC2020_EC10	stroma	Endothelial	296	10	1.32	5.36	True	True
+GoveiaCC2020::EC_artery	Goveia_CC2020_EC10	stroma	Endothelial	50	10	1.69	4.51	True	True
+GoveiaCC2020::EC_capillary_type_I	Goveia_CC2020_EC10	stroma	Endothelial	50	9	1.58	13.17	True	True
+GoveiaCC2020::EC_immature	Goveia_CC2020_EC10	stroma	Endothelial	50	8	1.14	2.66	False	True
+GoveiaCC2020::EC_postcapillary_vein	Goveia_CC2020_EC10	stroma	Endothelial	50	11	0.94	5.4	False	True
+GoveiaCC2020::EC_tip_cell	Goveia_CC2020_EC10	stroma	Endothelial	50	4	1.24	2.2	True	True
+KiefferCD2020::CAF_S1	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	100	37	7.06	5.3	True	True
+KiefferCD2020::IFNγ_iCAF	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	22	8	1.49	1.33	True	True
+KiefferCD2020::IL_iCAF	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	35	8	1.15	1.31	False	False
+KiefferCD2020::TGFβ_myCAF	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	28	9	8.68	4.46	True	True
+KiefferCD2020::detox_iCAF	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	26	15	2.54	3.05	True	True
+KiefferCD2020::ecm_myCAF	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	40	16	6.51	2.48	True	True
+KiefferCD2020::wound_myCAF	Kieffer_CD2020_CAF7	stroma	CAF_Fibro	34	16	8.48	7.96	True	True
+KotlovLME::B_cells	Kotlov_LymphomaMap_27	B	B_cell	13	10	6.5	5.99	True	True
+KotlovLME::CAF	Kotlov_LymphomaMap_27	stroma	CAF_Fibro	34	5	5.11	3.22	True	True
+KotlovLME::Lymphatic_endothelium	Kotlov_LymphomaMap_27	stroma	Endothelial	13	7	2.74	4.73	True	True
+KotlovLME::Macrophages	Kotlov_LymphomaMap_27	myeloid	Macrophage	7	4	4.57	11.85	True	True
+KotlovLME::NK_cells	Kotlov_LymphomaMap_27	T_NK	NK	17	13	0.25	0.34	False	False
+KotlovLME::Th1_signature	Kotlov_LymphomaMap_27	T_NK	CD4_T	5	4	1.24	1.19	False	False
+KotlovLME::Treg	Kotlov_LymphomaMap_27	T_NK	CD4_T	7	4	11.36	29.49	True	True
+MaPCTAM::IFN-TAMs	Ma_PCTAM_7	myeloid	Macrophage	33	10	2.35	4.39	True	True
+MaPCTAM::LA-TAMs	Ma_PCTAM_7	myeloid	Macrophage	46	14	6.7	12.54	True	True
+MaPCTAM::RTM-TAMs	Ma_PCTAM_7	myeloid	Macrophage	58	17	1.94	7.25	True	True
+MaPCTAM::Reg-TAMs	Ma_PCTAM_7	myeloid	Macrophage	21	6	1.4	5.98	False	True
+PublishedBench::CD8 exhaustion	Published_Clinical_Benchmarks	T_NK	CD8_T	10	6	1.14	1.28	False	False
+PublishedBench::TLS / B-cell	Published_Clinical_Benchmarks	B	B_cell	9	7	3.97	3.28	True	True
+Rooney_2015::B_cells_Rooney_et_al	Rooney_2015	B	B_cell	10	4	8.93	7.24	True	True
+Rooney_2015::CD8_Rooney_et_al	Rooney_2015	T_NK	CD8_T	5	5	8.57	8.57	True	True
+Rooney_2015::Macrophages_Rooney_et_al	Rooney_2015	myeloid	Macrophage	10	4	7.26	11.74	True	True
+Rooney_2015::NK_cells_Rooney_et_al	Rooney_2015	T_NK	NK	2	2	0.06	0.06	False	False
+SalcherS5::B cell	Salcher_TableS5_Controls	B	B_cell	26	14	37.99	48.53	True	True
+SalcherS5::Endothelial cell	Salcher_TableS5_Controls	stroma	Endothelial	103	56	17.13	23.01	True	True
+SalcherS5::Macrophage	Salcher_TableS5_Controls	myeloid	Macrophage	39	19	12.0	5.3	True	True
+SalcherS5::Mast cell	Salcher_TableS5_Controls	myeloid	Mast	28	7	100.25	123.29	True	True
+SalcherS5::Monocyte	Salcher_TableS5_Controls	myeloid	Macrophage	16	5	2.78	2.96	True	True
+SalcherS5::Plasma cell	Salcher_TableS5_Controls	B	Plasma	193	49	20.93	26.26	True	True
+SalcherS5::T cell CD4	Salcher_TableS5_Controls	T_NK	CD4_T	12	4	3.25	1.61	True	False
+SalcherS5::T cell CD8	Salcher_TableS5_Controls	T_NK	CD8_T	15	9	4.19	4.33	True	True
+YangCell2024::c01_Bn_TCL1A	Yang_Cell2024_B20	B	B_cell	50	5	10.06	17.54	True	True
+YangCell2024::c04_classical-Bm_TXNIP	Yang_Cell2024_B20	B	B_cell	50	4	9.47	52.61	True	True
+YangCell2024::c10_Bm_TCL1A	Yang_Cell2024_B20	B	B_cell	50	4	9.54	162.33	True	True
+YangCell2024::c20_early-PC_RGS13	Yang_Cell2024_B20	B	Plasma	50	4	2.46	0.96	True	False
+ZhengSci2021::CD4+ CAPG+ Tm	Zheng_Science2021_T40	T_NK	CD4_T	29	5	1.13	0.8	False	False
+ZhengSci2021::CD4+ CAPG+CREM- Tm	Zheng_Science2021_T40	T_NK	CD4_T	31	10	1.01	0.24	False	False
+ZhengSci2021::CD4+ CCL5+ Tm	Zheng_Science2021_T40	T_NK	CD4_T	31	8	1.0	0.28	False	False
+ZhengSci2021::CD4+ GZMK+ Tem	Zheng_Science2021_T40	T_NK	CD4_T	30	13	0.64	0.21	False	False
+ZhengSci2021::CD4+ IFNG+ Tfh or Th1	Zheng_Science2021_T40	T_NK	CD4_T	30	10	0.75	0.67	False	False
+ZhengSci2021::CD4+ IL21+ Tfh	Zheng_Science2021_T40	T_NK	CD4_T	26	5	2.14	2.1	True	True
+ZhengSci2021::CD4+ IL26+ Th17	Zheng_Science2021_T40	T_NK	CD4_T	31	8	1.57	1.03	True	False
+ZhengSci2021::CD4+ ISG+ Treg	Zheng_Science2021_T40	T_NK	CD4_T	31	4	1.47	3.0	True	True
+ZhengSci2021::CD4+ TNF+ T	Zheng_Science2021_T40	T_NK	CD4_T	24	6	0.93	0.55	False	False
+ZhengSci2021::CD4+ TNFRSF9+ Treg	Zheng_Science2021_T40	T_NK	CD4_T	31	10	1.69	3.31	True	True
+ZhengSci2021::CD4+ Temra	Zheng_Science2021_T40	T_NK	CD4_T	31	16	0.24	0.11	False	False
+ZhengSci2021::CD8+ GZMK+ Tem	Zheng_Science2021_T40	T_NK	CD8_T	22	8	2.81	5.47	True	True
+ZhengSci2021::CD8+ GZMK+ Tex	Zheng_Science2021_T40	T_NK	CD8_T	29	12	2.65	3.4	True	True
+ZhengSci2021::CD8+ GZMK+ early Tem	Zheng_Science2021_T40	T_NK	CD8_T	18	9	1.89	3.49	True	True
+ZhengSci2021::CD8+ KIR+EOMES+ NK-like	Zheng_Science2021_T40	T_NK	CD8_T	25	13	2.06	7.55	True	True
+ZhengSci2021::CD8+ KIR+TXK+ NK-like	Zheng_Science2021_T40	T_NK	CD8_T	23	11	2.42	5.12	True	True
+ZhengSci2021::CD8+ OXPHOS- Tex	Zheng_Science2021_T40	T_NK	CD8_T	17	7	1.47	1.74	True	True
+ZhengSci2021::CD8+ TCF7+ Tex	Zheng_Science2021_T40	T_NK	CD8_T	24	6	0.8	1.27	False	False
+ZhengSci2021::CD8+ Tc17	Zheng_Science2021_T40	T_NK	CD8_T	30	7	0.65	1.21	False	True
+ZhengSci2021::CD8+ Temra	Zheng_Science2021_T40	T_NK	CD8_T	24	10	4.55	12.32	True	True
+ZhengSci2021::CD8+ ZNF683+CXCR6+ Trm	Zheng_Science2021_T40	T_NK	CD8_T	25	8	1.27	7.97	True	True
+ZhengSci2021::CD8+ ZNF683+CXCR6- Tm	Zheng_Science2021_T40	T_NK	CD8_T	17	4	1.76	9.32	True	True
+ZhengSci2021::CD8+ terminal Tex	Zheng_Science2021_T40	T_NK	CD8_T	31	15	1.53	1.95	True	True
+xCell::B-cells	xCell_2017_64	B	B_cell	71	12	7.8	7.87	True	True
+xCell::CD4+ T-cells	xCell_2017_64	T_NK	CD4_T	60	21	1.56	1.77	True	True
+xCell::CD4+ Tcm	xCell_2017_64	T_NK	CD4_T	111	18	1.44	2.1	True	True
+xCell::CD4+ Tem	xCell_2017_64	T_NK	CD4_T	62	17	1.47	1.76	True	True
+xCell::CD4+ memory T-cells	xCell_2017_64	T_NK	CD4_T	142	13	1.29	1.32	True	False
+xCell::CD4+ naive T-cells	xCell_2017_64	T_NK	CD4_T	65	13	1.68	1.7	True	True
+xCell::CD8+ T-cells	xCell_2017_64	T_NK	CD8_T	89	12	1.47	4.23	True	True
+xCell::CD8+ Tcm	xCell_2017_64	T_NK	CD8_T	54	21	1.88	3.17	True	True
+xCell::CD8+ Tem	xCell_2017_64	T_NK	CD8_T	162	39	1.93	3.05	True	True
+xCell::Class-switched memory B-cells	xCell_2017_64	B	B_cell	29	6	7.62	12.54	True	True
+xCell::DC	xCell_2017_64	myeloid	DC	28	17	0.99	0.57	False	False
+xCell::Endothelial cells	xCell_2017_64	stroma	Endothelial	81	29	3.51	15.1	True	True
+xCell::Fibroblasts	xCell_2017_64	stroma	CAF_Fibro	187	28	1.06	1.43	True	False
+xCell::Macrophages	xCell_2017_64	myeloid	Macrophage	199	29	1.99	4.81	True	True
+xCell::Macrophages M1	xCell_2017_64	myeloid	Macrophage	87	23	3.12	5.56	True	True
+xCell::Macrophages M2	xCell_2017_64	myeloid	Macrophage	59	8	1.56	8.71	True	True
+xCell::Mast cells	xCell_2017_64	myeloid	Mast	99	8	4.02	104.98	True	True
+xCell::Memory B-cells	xCell_2017_64	B	B_cell	94	10	8.68	7.61	True	True
+xCell::Monocytes	xCell_2017_64	myeloid	Macrophage	190	18	1.53	7.69	True	True
+xCell::NK cells	xCell_2017_64	T_NK	NK	62	19	0.54	0.32	False	False
+xCell::Pericytes	xCell_2017_64	stroma	SmoothMuscle	74	4	0.92	2.51	False	True
+xCell::Plasma cells	xCell_2017_64	B	Plasma	81	4	1.26	0.43	True	False
+xCell::Smooth muscle	xCell_2017_64	stroma	SmoothMuscle	125	13	1.18	2.13	True	True
+xCell::Tregs	xCell_2017_64	T_NK	CD4_T	24	9	2.14	5.36	True	True
+xCell::aDC	xCell_2017_64	myeloid	DC	96	14	1.54	0.62	True	False
+xCell::cDC	xCell_2017_64	myeloid	DC	22	9	1.53	1.38	True	False
+xCell::iDC	xCell_2017_64	myeloid	DC	11	4	0.7	0.15	False	False
+xCell::ly Endothelial cells	xCell_2017_64	stroma	Endothelial	21	14	18.61	27.62	True	True
+xCell::mv Endothelial cells	xCell_2017_64	stroma	Endothelial	183	28	2.37	22.08	True	True
+xCell::naive B-cells	xCell_2017_64	B	B_cell	67	10	9.46	11.56	True	True
+xCell::pDC	xCell_2017_64	myeloid	DC	18	5	2.55	4.71	True	True

@@ -1,0 +1,9 @@
+# Optional local path overrides for reproduction scripts.
+# Copy this file to `config.yaml` (ignored by git) or set the equivalent
+# environment variables (`ECHOAUDIT_ROOT`, `ECHOAUDIT_RSCRIPT`).
+#
+# By default, scripts resolve paths relative to the repository root and
+# discover `Rscript` from PATH.
+
+# root: /path/to/echoaudit-workspace
+# rscript: /usr/bin/Rscript

@@ -1,0 +1,13 @@
+Cohort	TIDE_score	mean	sd	q10	q90	rho_cancer_Proliferation	rho_cancer_EMT_VIM_FN1	rho_cancer_Epithelial_EPCAM
+DepMap_1329_SolidCancer	MDSC	0.004	0.072	-0.084	0.094	0.484	0.507	-0.312
+DepMap_1329_SolidCancer	CAF	0.003	0.161	-0.177	0.241	-0.175	0.92	-0.614
+DepMap_1329_SolidCancer	TAM M2	-0.002	0.05	-0.068	0.064	0.376	-0.285	-0.171
+DepMap_1329_SolidCancer	Exclusion	0.032	1.289	-1.59	1.863	0.141	0.856	-0.67
+DepMap_1329_SolidCancer	Dysfunction	0.005	0.524	-0.633	0.676	-0.359	-0.111	0.416
+DepMap_1329_SolidCancer	TIDE	0.041	1.286	-1.575	1.863	0.136	0.857	-0.673
+DepMap_899_PureCarcinoma	MDSC	0.003	0.066	-0.081	0.087	0.518	0.562	-0.352
+DepMap_899_PureCarcinoma	CAF	0.002	0.129	-0.148	0.177	-0.136	0.88	-0.534
+DepMap_899_PureCarcinoma	TAM M2	-0.002	0.048	-0.068	0.06	0.39	-0.315	-0.129
+DepMap_899_PureCarcinoma	Exclusion	0.018	1.107	-1.369	1.527	0.252	0.801	-0.605
+DepMap_899_PureCarcinoma	Dysfunction	0.009	0.522	-0.61	0.715	-0.463	-0.04	0.27
+DepMap_899_PureCarcinoma	TIDE	0.027	1.104	-1.351	1.527	0.253	0.792	-0.598

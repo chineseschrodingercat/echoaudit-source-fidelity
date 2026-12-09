@@ -1,0 +1,23 @@
+Cohort	SpatialEcotype	n_celltypes_in_W	med_within_SE_crossCT_H_rho	max_within_SE_crossCT_H_rho	strongest_pair
+DepMap_1329_SolidCancer	SE01	9	0.438	0.691	DC <-> Plasma
+DepMap_1329_SolidCancer	SE02	8	0.129	0.541	Endothelial <-> Macrophage
+DepMap_1329_SolidCancer	SE03	9	0.326	0.573	DC <-> Plasma
+DepMap_1329_SolidCancer	SE04	7	0.228	0.459	CD4T <-> Plasma
+DepMap_1329_SolidCancer	SE05	9	0.272	0.623	Endothelial <-> Fibroblast
+DepMap_1329_SolidCancer	SE06	8	0.382	0.694	Endothelial <-> Fibroblast
+DepMap_1329_SolidCancer	SE07	9	0.505	0.765	CD4T <-> CD8T
+DepMap_1329_SolidCancer	SE08	9	0.552	0.847	CD4T <-> CD8T
+DepMap_1329_SolidCancer	SE09	7	0.253	0.518	CD8T <-> DC
+DepMap_1329_SolidCancer	SE10	9	0.456	0.68	Endothelial <-> Fibroblast
+DepMap_1329_SolidCancer	SE11	7	0.437	0.61	Endothelial <-> Fibroblast
+DepMap_899_PureCarcinoma	SE01	9	0.432	0.69	DC <-> Plasma
+DepMap_899_PureCarcinoma	SE02	8	0.151	0.549	Endothelial <-> Macrophage
+DepMap_899_PureCarcinoma	SE03	9	0.323	0.587	Endothelial <-> Fibroblast
+DepMap_899_PureCarcinoma	SE04	7	0.202	0.457	CD4T <-> Plasma
+DepMap_899_PureCarcinoma	SE05	9	0.269	0.614	Endothelial <-> Fibroblast
+DepMap_899_PureCarcinoma	SE06	8	0.376	0.645	Endothelial <-> Fibroblast
+DepMap_899_PureCarcinoma	SE07	9	0.515	0.751	CD4T <-> CD8T
+DepMap_899_PureCarcinoma	SE08	9	0.558	0.841	CD4T <-> CD8T
+DepMap_899_PureCarcinoma	SE09	7	0.229	0.464	CD8T <-> DC
+DepMap_899_PureCarcinoma	SE10	9	0.437	0.66	CD4T <-> CD8T
+DepMap_899_PureCarcinoma	SE11	7	0.406	0.568	Endothelial <-> Fibroblast

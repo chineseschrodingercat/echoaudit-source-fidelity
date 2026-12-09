@@ -1,0 +1,461 @@
+sig_id	parent	orig_fail	dom46_umi	dom_eq4_umi	dom_eq7_umi
+Bagaev::Effector_cells	T_NK	False	False	False	False
+Bagaev::NK_cells	T_NK	False	False	False	False
+Bagaev::T_cells	T_NK	False	False	False	False
+Bagaev::B_cells	B	False	False	False	False
+Bagaev::M1_signatures	myeloid	False	False	False	False
+Bagaev::Th1_signature	T_NK	False	False	False	False
+Bagaev::Treg	T_NK	False	False	False	False
+Bagaev::Neutrophil_signature	Neutrophil	False	False	False	False
+Bagaev::MDSC	myeloid	False	False	False	False
+Bagaev::Macrophages	myeloid	False	False	False	False
+Bagaev::Th2_signature	T_NK	False	True	True	True
+Bagaev::CAF	stroma	False	False	False	False
+Bagaev::Matrix	stroma	False	False	False	False
+Bagaev::Endothelium	stroma	False	False	False	False
+EcoTyper::B cells S01	B	True	True	True	True
+EcoTyper::B cells S02	B	True	True	True	True
+EcoTyper::B cells S03	B	True	True	True	True
+EcoTyper::B cells S04	B	True	True	True	True
+EcoTyper::B cells S05	B	True	True	True	True
+EcoTyper::CD4 T cells S01	T_NK	False	True	True	True
+EcoTyper::CD4 T cells S02	T_NK	False	False	False	False
+EcoTyper::CD4 T cells S03	T_NK	True	True	True	True
+EcoTyper::CD4 T cells S04	T_NK	True	True	True	True
+EcoTyper::CD4 T cells S05	T_NK	True	True	True	True
+EcoTyper::CD4 T cells S06	T_NK	True	True	True	True
+EcoTyper::CD4 T cells S07	T_NK	True	True	True	True
+EcoTyper::CD8 T cells S01	T_NK	False	False	False	False
+EcoTyper::CD8 T cells S02	T_NK	True	True	True	True
+EcoTyper::CD8 T cells S03	T_NK	False	False	False	False
+EcoTyper::Dendritic cells S01	myeloid	True	True	True	True
+EcoTyper::Dendritic cells S02	myeloid	False	False	False	False
+EcoTyper::Dendritic cells S03	myeloid	True	True	True	True
+EcoTyper::Dendritic cells S04	myeloid	True	True	False	False
+EcoTyper::Dendritic cells S05	myeloid	True	True	True	True
+EcoTyper::Dendritic cells S06	myeloid	False	False	False	False
+EcoTyper::Dendritic cells S07	myeloid	True	False	False	False
+EcoTyper::Dendritic cells S08	myeloid	True	True	True	True
+EcoTyper::Endothelial cells S01	stroma	True	True	True	True
+EcoTyper::Endothelial cells S02	stroma	True	True	True	True
+EcoTyper::Endothelial cells S04	stroma	True	True	True	True
+EcoTyper::Endothelial cells S05	stroma	True	True	True	True
+EcoTyper::Epithelial cells S01	epithelial	False	False	False	False
+EcoTyper::Epithelial cells S02	epithelial	False	False	False	False
+EcoTyper::Epithelial cells S03	epithelial	False	False	False	False
+EcoTyper::Epithelial cells S04	epithelial	True	False	True	False
+EcoTyper::Epithelial cells S05	epithelial	False	False	False	False
+EcoTyper::Epithelial cells S06	epithelial	False	False	False	False
+EcoTyper::Fibroblasts S01	stroma	True	True	True	True
+EcoTyper::Fibroblasts S02	stroma	False	True	True	True
+EcoTyper::Fibroblasts S03	stroma	False	False	False	False
+EcoTyper::Fibroblasts S04	stroma	True	True	True	True
+EcoTyper::Fibroblasts S05	stroma	True	True	True	True
+EcoTyper::Fibroblasts S06	stroma	True	True	True	True
+EcoTyper::Fibroblasts S08	stroma	True	True	True	True
+EcoTyper::Mast cells S01	myeloid	True	True	True	True
+EcoTyper::Mast cells S02	myeloid	True	True	True	True
+EcoTyper::Mast cells S03	myeloid	True	True	True	True
+EcoTyper::Mast cells S04	myeloid	False	True	True	False
+EcoTyper::Mast cells S05	myeloid	True	True	True	True
+EcoTyper::Mast cells S06	myeloid	False	False	False	False
+EcoTyper::Monocytes/Macrophages S01	myeloid	False	False	False	False
+EcoTyper::Monocytes/Macrophages S02	myeloid	False	False	False	False
+EcoTyper::Monocytes/Macrophages S03	myeloid	False	False	False	False
+EcoTyper::Monocytes/Macrophages S04	myeloid	False	False	False	False
+EcoTyper::Monocytes/Macrophages S05	myeloid	True	True	True	True
+EcoTyper::Monocytes/Macrophages S06	myeloid	True	True	True	True
+EcoTyper::Monocytes/Macrophages S07	myeloid	True	True	True	True
+EcoTyper::Monocytes/Macrophages S08	myeloid	True	True	True	True
+EcoTyper::Monocytes/Macrophages S09	myeloid	True	True	True	True
+EcoTyper::Neutrophils S01	Neutrophil	True	True	True	True
+EcoTyper::Neutrophils S02	Neutrophil	True	True	True	True
+EcoTyper::Neutrophils S03	Neutrophil	True	True	True	True
+EcoTyper::NK cells S01	T_NK	False	True	True	True
+EcoTyper::NK cells S02	T_NK	True	True	True	True
+EcoTyper::NK cells S03	T_NK	True	True	True	True
+EcoTyper::NK cells S04	T_NK	True	True	True	True
+EcoTyper::NK cells S05	T_NK	True	True	True	True
+EcoTyper::Plasma cells S01	B	False	False	False	False
+EcoTyper::Plasma cells S02	B	True	True	True	True
+EcoTyper::Plasma cells S03	B	True	True	True	True
+EcoTyper::Plasma cells S04	B	True	True	True	True
+EcoTyper::Plasma cells S05	B	True	True	True	True
+EcoTyper::Plasma cells S06	B	True	True	True	True
+Salcher::TRN_38 (Table S4)	Neutrophil	True	True	True	True
+Salcher::TAN_18 (Table S4)	Neutrophil	True	True	True	True
+Salcher::NAN_20 (Table S4)	Neutrophil	True	True	True	True
+SalcherS5::B cell	B	False	True	True	True
+SalcherS5::Endothelial cell	stroma	False	False	False	False
+SalcherS5::Macrophage	myeloid	False	False	False	False
+SalcherS5::Mast cell	myeloid	True	True	True	True
+SalcherS5::Monocyte	myeloid	False	False	False	False
+SalcherS5::Neutrophils	Neutrophil	True	True	True	True
+SalcherS5::Plasma cell	B	True	False	False	False
+SalcherS5::Stromal	stroma	False	False	False	False
+SalcherS5::T cell CD4	T_NK	False	False	False	False
+SalcherS5::T cell CD8	T_NK	False	False	False	False
+SalcherS5::T cell regulatory	T_NK	False	True	True	False
+SalcherS5::Tumor cells	epithelial	False	False	False	False
+WuCell2024::S100A12+_top20	Neutrophil	True	True	True	True
+WuCell2024::S100A12+_top50	Neutrophil	True	True	True	True
+WuCell2024::HLA-DR+CD74+_top20	Neutrophil	True	True	True	True
+WuCell2024::HLA-DR+CD74+_top50	Neutrophil	True	True	True	True
+WuCell2024::VEGFA+SPP1+_top20	Neutrophil	True	True	True	True
+WuCell2024::VEGFA+SPP1+_top50	Neutrophil	True	True	True	True
+WuCell2024::TXNIP+_top20	Neutrophil	True	True	True	True
+WuCell2024::TXNIP+_top50	Neutrophil	True	True	True	True
+WuCell2024::CXCL8+IL1B+_top20	Neutrophil	True	True	True	True
+WuCell2024::CXCL8+IL1B+_top50	Neutrophil	True	True	True	True
+WuCell2024::CXCR2+_top20	Neutrophil	True	True	True	True
+WuCell2024::CXCR2+_top50	Neutrophil	True	True	True	True
+WuCell2024::IFIT1+ISG15+_top20	Neutrophil	True	True	True	True
+WuCell2024::IFIT1+ISG15+_top50	Neutrophil	True	True	True	True
+WuCell2024::MMP9+_top20	Neutrophil	True	True	True	True
+WuCell2024::MMP9+_top50	Neutrophil	True	True	True	True
+WuCell2024::NFKBIZ+HIF1A+_top20	Neutrophil	True	True	True	True
+WuCell2024::NFKBIZ+HIF1A+_top50	Neutrophil	True	True	True	True
+WuCell2024::ARG1+_top20	Neutrophil	True	True	True	True
+WuCell2024::ARG1+_top50	Neutrophil	True	True	True	True
+VegliaJEM2021::Human_PMN_MDSC	Neutrophil	True	True	True	True
+Gungabeesoon2023::Immunosuppression	Neutrophil	True	True	True	True
+Gungabeesoon2023::ECM remodeling	Neutrophil	True	True	True	True
+Gungabeesoon2023::Tumor proliferation	Neutrophil	True	True	True	True
+Gungabeesoon2023::Myeloid cell recruitment	Neutrophil	True	True	True	True
+Gungabeesoon2023::Angiogenesis	Neutrophil	True	True	True	True
+Gungabeesoon2023::Neutrophil degranulation	Neutrophil	True	True	True	True
+Gungabeesoon2023::Neutrophil cytotoxicity	Neutrophil	True	True	True	True
+Gungabeesoon2023::Interferon signaling	Neutrophil	True	True	True	True
+Gungabeesoon2023::aCD40_N2_top25	Neutrophil	True	True	True	True
+Gungabeesoon2023::aCD40_N3_top25	Neutrophil	True	True	True	True
+Gungabeesoon2023::aCD40_N5_top25	Neutrophil	True	True	True	True
+PublishedBench::NeutIFN-15	Neutrophil	True	True	True	True
+PublishedBench::Neutrophil abundance	Neutrophil	True	True	True	True
+PublishedBench::IFN-gamma-6	myeloid	False	False	False	False
+PublishedBench::ISG.RS	epithelial	False	False	False	False
+PublishedBench::IMmotion150 Angio	stroma	False	True	True	True
+PublishedBench::IMmotion150 Teff	T_NK	False	False	False	False
+PublishedBench::IMmotion150 Myeloid	myeloid	False	False	False	False
+PublishedBench::Ayers 18-gene GEP	T_NK	False	True	True	True
+PublishedBench::CD8 exhaustion	T_NK	False	False	False	False
+PublishedBench::TLS / B-cell	B	False	False	False	False
+PublishedBench::Pan-F-TBRS (CAF)	stroma	False	True	True	True
+EcoTyperLymphoma::B.cells S01	B	True	True	True	True
+EcoTyperLymphoma::B.cells S02	B	True	True	True	True
+EcoTyperLymphoma::B.cells S03	B	True	True	True	True
+EcoTyperLymphoma::B.cells S04	B	True	True	True	True
+EcoTyperLymphoma::B.cells S05	B	True	True	True	True
+EcoTyperLymphoma::Dendritic.cells S01	myeloid	True	True	True	True
+EcoTyperLymphoma::Dendritic.cells S02	myeloid	True	True	True	True
+EcoTyperLymphoma::Dendritic.cells S03	myeloid	True	True	True	True
+EcoTyperLymphoma::Dendritic.cells S04	myeloid	True	True	True	True
+EcoTyperLymphoma::Endothelial.cells S01	stroma	True	True	True	True
+EcoTyperLymphoma::Endothelial.cells S02	stroma	True	True	True	True
+EcoTyperLymphoma::Endothelial.cells S03	stroma	True	True	True	True
+EcoTyperLymphoma::Fibroblasts S01	stroma	True	True	True	True
+EcoTyperLymphoma::Fibroblasts S02	stroma	True	True	True	True
+EcoTyperLymphoma::Fibroblasts S03	stroma	True	True	True	True
+EcoTyperLymphoma::Fibroblasts S04	stroma	True	True	True	True
+EcoTyperLymphoma::Mast.cells S01	myeloid	True	True	True	True
+EcoTyperLymphoma::Mast.cells S02	myeloid	True	True	True	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S01	myeloid	True	True	True	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S02	myeloid	True	True	True	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S03	myeloid	False	True	False	True
+EcoTyperLymphoma::Neutrophils S01	Neutrophil	True	True	True	True
+EcoTyperLymphoma::Neutrophils S02	Neutrophil	True	True	True	True
+EcoTyperLymphoma::NK.cells S01	T_NK	True	True	True	True
+EcoTyperLymphoma::NK.cells S02	T_NK	True	True	True	True
+EcoTyperLymphoma::Plasma.cells S01	B	True	True	True	True
+EcoTyperLymphoma::Plasma.cells S02	B	True	True	True	True
+EcoTyperLymphoma::Plasma.cells S03	B	True	True	True	True
+EcoTyperLymphoma::T.cells.CD4 S01	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD4 S02	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD4 S03	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD4 S04	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD8 S01	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD8 S02	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD8 S03	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.CD8 S04	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.follicular.helper S01	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.follicular.helper S02	T_NK	True	True	True	True
+EcoTyperLymphoma::T.cells.follicular.helper S03	T_NK	True	True	True	True
+EcoTyperLymphoma::Tregs S01	T_NK	True	True	True	True
+EcoTyperLymphoma::Tregs S02	T_NK	True	True	True	True
+EcoTyperLymphoma::Tregs S03	T_NK	True	True	True	True
+EcoTyperLymphoma::Tregs S04	T_NK	True	True	True	True
+EcoTyperLymphoma::Tregs S05	T_NK	True	True	True	True
+EcoTyperSarcoma::Epithelial.cells S01	epithelial	False	False	False	False
+EcoTyperSarcoma::Epithelial.cells S02	epithelial	False	False	False	False
+EcoTyperSarcoma::Epithelial.cells S03	epithelial	False	False	False	False
+EcoTyperSarcoma::Epithelial.cells S04	epithelial	False	False	False	False
+EcoTyperSarcoma::Fibroblasts S01	stroma	True	True	True	True
+EcoTyperSarcoma::Fibroblasts S02	stroma	True	True	True	True
+EcoTyperSarcoma::Endothelial.cells S01	stroma	True	True	True	True
+EcoTyperSarcoma::Endothelial.cells S02	stroma	True	True	True	True
+EcoTyperSarcoma::B.cells S01	B	True	True	True	True
+EcoTyperSarcoma::B.cells S02	B	True	True	True	True
+EcoTyperSarcoma::B.cells S03	B	True	True	True	True
+EcoTyperSarcoma::CD8.T.cells S01	T_NK	True	True	True	True
+EcoTyperSarcoma::CD8.T.cells S02	T_NK	True	True	True	True
+EcoTyperSarcoma::CD8.T.cells S03	T_NK	True	True	True	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S01	myeloid	True	True	True	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S02	myeloid	True	True	True	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S03	myeloid	False	False	False	False
+EcoTyperSarcoma::Dendritic.cells S01	myeloid	True	True	True	True
+EcoTyperSarcoma::Dendritic.cells S02	myeloid	True	True	True	True
+EcoTyperSarcoma::Mast.cells S01	myeloid	True	True	True	True
+EcoTyperSarcoma::Mast.cells S02	myeloid	True	True	True	True
+EcoTyperSarcoma::PMNs S01	Neutrophil	True	True	True	True
+EcoTyperSarcoma::PMNs S02	Neutrophil	True	True	True	True
+KotlovLME::Lymphatic_endothelium	stroma	False	True	True	True
+KotlovLME::CAF	stroma	False	False	False	False
+KotlovLME::Fibroblastic_reticular_cells	stroma	False	False	True	True
+KotlovLME::Matrix	stroma	False	False	False	False
+KotlovLME::Follicular_dendritic_cells	stroma	True	True	True	True
+KotlovLME::Macrophages	myeloid	False	False	False	False
+KotlovLME::M1_signature	myeloid	False	False	False	False
+KotlovLME::Follicular_B_helper_T_cells	T_NK	False	False	True	True
+KotlovLME::Treg	T_NK	False	False	False	False
+KotlovLME::T_cells	T_NK	False	False	False	False
+KotlovLME::NK_cells	T_NK	False	False	False	False
+KotlovLME::B_cells	B	False	True	True	True
+KotlovLME::Th2_signature	T_NK	False	False	False	False
+KotlovLME::Th1_signature	T_NK	False	False	False	False
+KotlovLME::Eosinophil_signature	myeloid	False	False	False	False
+KotlovLME::Neutrophil_signature	Neutrophil	False	False	False	False
+SwarbrickNG2021::Basal_SC	epithelial	False	False	False	False
+SwarbrickNG2021::Her2E_SC	epithelial	False	False	False	False
+SwarbrickNG2021::LumA_SC	epithelial	False	False	False	False
+SwarbrickNG2021::LumB_SC	epithelial	False	False	False	False
+ZhengSci2021::CD8+ Tn	T_NK	True	True	True	True
+ZhengSci2021::CD8+ IL7R+ Tm	T_NK	False	True	True	True
+ZhengSci2021::CD8+ ZNF683+CXCR6- Tm	T_NK	False	True	True	True
+ZhengSci2021::CD8+ GZMK+ early Tem	T_NK	False	True	True	True
+ZhengSci2021::CD8+ GZMK+ Tem	T_NK	False	True	True	True
+ZhengSci2021::CD8+ Temra	T_NK	False	True	True	True
+ZhengSci2021::CD8+ KIR+EOMES+ NK-like	T_NK	False	True	True	True
+ZhengSci2021::CD8+ KIR+TXK+ NK-like	T_NK	False	True	True	True
+ZhengSci2021::CD8+ ZNF683+CXCR6+ Trm	T_NK	False	True	True	True
+ZhengSci2021::CD8+ GZMK+ Tex	T_NK	False	True	True	True
+ZhengSci2021::CD8+ terminal Tex	T_NK	False	True	True	True
+ZhengSci2021::CD8+ OXPHOS- Tex	T_NK	False	True	True	True
+ZhengSci2021::CD8+ TCF7+ Tex	T_NK	False	True	True	True
+ZhengSci2021::ISG+ CD8+ T	T_NK	True	True	True	True
+ZhengSci2021::CD8+ Tc17	T_NK	False	True	True	True
+ZhengSci2021::CD8+ NME1+ T	T_NK	True	True	True	True
+ZhengSci2021::CD4+ Tn	T_NK	True	True	True	True
+ZhengSci2021::CD4+ CXCR5+ pre-Tfh	T_NK	True	True	True	True
+ZhengSci2021::CD4+ ADSL+ Tn	T_NK	True	True	True	True
+ZhengSci2021::CD4+ IL7R- Tn	T_NK	True	True	True	True
+ZhengSci2021::CD4+ TNF+ T	T_NK	False	True	True	True
+ZhengSci2021::CD4+ AREG+ Tm	T_NK	True	True	True	True
+ZhengSci2021::CD4+ TIMP1+ Tm	T_NK	True	True	True	True
+ZhengSci2021::CD4+ CREM+ Tm	T_NK	True	True	True	True
+ZhengSci2021::CD4+ CCL5+ Tm	T_NK	False	True	True	True
+ZhengSci2021::CD4+ CAPG+ Tm	T_NK	False	True	True	True
+ZhengSci2021::CD4+ CAPG+CREM- Tm	T_NK	False	True	True	True
+ZhengSci2021::CD4+ GZMK+ Tem	T_NK	False	True	True	True
+ZhengSci2021::CD4+ Temra	T_NK	False	True	True	True
+ZhengSci2021::CD4+ CCR6+ Th17	T_NK	False	True	True	True
+ZhengSci2021::CD4+ IL26+ Th17	T_NK	False	True	True	True
+ZhengSci2021::CD4+ IL21+ Tfh	T_NK	True	True	True	True
+ZhengSci2021::CD4+ IFNG+ Tfh or Th1	T_NK	False	True	True	True
+ZhengSci2021::CD4+ TNFRSF9- Treg	T_NK	False	True	True	True
+ZhengSci2021::CD4+ S1PR1+ Treg	T_NK	False	True	True	True
+ZhengSci2021::CD4+ TNFRSF9+ Treg	T_NK	False	True	True	True
+ZhengSci2021::CD4+ ISG+ Treg	T_NK	True	True	True	True
+ZhengSci2021::CD4+ ISG+ Th	T_NK	True	True	True	True
+ZhengSci2021::CD4+ NME1+CCR4- T	T_NK	True	True	True	True
+ZhengSci2021::CD4+ NME1+CCR4+ T	T_NK	True	True	True	True
+YangCell2024::c01_Bn_TCL1A	B	True	True	True	True
+YangCell2024::c02_Bn_NR4A2	B	True	True	True	True
+YangCell2024::c03_Bn_IFN-response	B	True	True	True	True
+YangCell2024::c04_classical-Bm_TXNIP	B	True	True	True	True
+YangCell2024::c05_classical-Bm_GPR183	B	True	True	True	True
+YangCell2024::c06_Bm_stress-response	B	True	True	True	True
+YangCell2024::c07_Bm_IFN-response	B	True	True	True	True
+YangCell2024::c08_ABC_FCRL4	B	True	True	True	True
+YangCell2024::c09_ABC_FGR	B	True	True	True	True
+YangCell2024::c10_Bm_TCL1A	B	True	True	True	True
+YangCell2024::c11_pre-GC	B	True	True	True	True
+YangCell2024::c12_Bgc_LZ-like	B	True	True	True	True
+YangCell2024::c13_Bgc_DZ-like	B	True	True	True	True
+YangCell2024::c14_Bm_activated-cycling	B	True	True	True	True
+YangCell2024::c15_cycling_ASC	B	True	True	True	True
+YangCell2024::c16_PC_IGHG	B	True	True	True	True
+YangCell2024::c17_PC_IGHA	B	True	True	True	True
+YangCell2024::c18_early-PC_MS4A1low	B	True	True	True	True
+YangCell2024::c19_early-PC_LTB	B	True	True	True	True
+YangCell2024::c20_early-PC_RGS13	B	True	True	True	True
+TangCell2023::CD56dimCD16hi-c1-IL32_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c2-CX3CR1_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c3-ZNF90_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c4-NFKBIA_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c5-MKI67_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c6-DNAJB1_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c7-NR4A3_top50	T_NK	True	True	True	True
+TangCell2023::CD56dimCD16hi-c8-KLRC2_top50	T_NK	True	True	True	True
+TangCell2023::CD56brightCD16lo-c1-GZMH_top50	T_NK	True	True	True	True
+TangCell2023::CD56brightCD16lo-c2-IL7R-RGS1lo_top50	T_NK	True	True	True	True
+TangCell2023::CD56brightCD16lo-c3-CCL3_top50	T_NK	True	True	True	True
+TangCell2023::CD56brightCD16lo-c4-IL7R_top50	T_NK	True	True	True	True
+TangCell2023::CD56brightCD16lo-c5-CREM_top50	T_NK	True	True	True	True
+TangCell2023::CD56brightCD16hi_top50	T_NK	True	True	True	True
+ChengCell2021::Activated DC	myeloid	True	True	True	True
+ChengCell2021::Migratory DC	myeloid	True	True	True	True
+ChengCell2021::cDC1.specific	myeloid	True	True	True	True
+ChengCell2021::cDC2.specific	myeloid	True	True	True	True
+ChengCell2021::shared	myeloid	True	True	True	True
+ChengCell2021::C01_cDC2_CXCR4hi	myeloid	True	True	True	True
+ChengCell2021::C02_cDC2_CD1A	myeloid	True	True	True	True
+ChengCell2021::C03_cDC2_IL1B	myeloid	False	True	False	True
+ChengCell2021::C04_cDC2_FCN1	myeloid	False	True	True	True
+ChengCell2021::C05_cDC2_ISG15	myeloid	True	True	True	True
+ChengCell2021::C06_cDC2_CXCL9	myeloid	False	True	False	True
+ChengCell2021::M1	myeloid	False	False	False	False
+ChengCell2021::M2	myeloid	False	False	False	False
+ChengCell2021::Phagocytosis	myeloid	False	False	False	False
+MaPCTAM::IFN-TAMs	myeloid	False	False	False	False
+MaPCTAM::Reg-TAMs	myeloid	False	False	False	False
+MaPCTAM::Inflam-TAMs	myeloid	False	False	False	False
+MaPCTAM::Angio-TAMs	myeloid	False	True	False	False
+MaPCTAM::LA-TAMs	myeloid	False	True	False	False
+MaPCTAM::RTM-TAMs	myeloid	False	False	False	False
+MaPCTAM::Prolif-TAMs	myeloid	True	True	True	True
+GoveiaCC2020::EC_artery	stroma	True	True	True	True
+GoveiaCC2020::EC_postcapillary_vein	stroma	False	True	True	True
+GoveiaCC2020::EC_activated_pcv	stroma	True	True	True	True
+GoveiaCC2020::EC_immature	stroma	True	True	True	True
+GoveiaCC2020::EC_tip_cell	stroma	False	True	True	True
+GoveiaCC2020::EC_activated_capillary	stroma	True	True	True	True
+GoveiaCC2020::EC_capillary_type_I	stroma	True	True	True	True
+GoveiaCC2020::EC_capillary_type_II	stroma	True	True	True	True
+GoveiaCC2020::EC_scavenging_capillary	stroma	True	True	True	True
+GoveiaCC2020::Congruent_tip_EC	stroma	True	True	True	True
+KiefferCD2020::CAF_S1	stroma	False	False	False	True
+KiefferCD2020::ecm_myCAF	stroma	False	False	False	False
+KiefferCD2020::detox_iCAF	stroma	False	False	False	False
+KiefferCD2020::IL_iCAF	stroma	False	True	True	True
+KiefferCD2020::TGFβ_myCAF	stroma	False	False	False	False
+KiefferCD2020::wound_myCAF	stroma	False	False	False	False
+KiefferCD2020::IFNγ_iCAF	stroma	False	True	True	True
+Charoentong2017::Activated B cell	B	False	False	False	False
+Charoentong2017::Activated CD4 T cell	T_NK	False	False	False	True
+Charoentong2017::Activated CD8 T cell	T_NK	False	False	False	False
+Charoentong2017::Central memory CD4 T cell	T_NK	True	True	True	True
+Charoentong2017::Central memory CD8 T cell	T_NK	True	True	True	True
+Charoentong2017::Effector memeory CD4 T cell	T_NK	True	True	True	True
+Charoentong2017::Effector memeory CD8 T cell	T_NK	True	True	True	True
+Charoentong2017::Gamma delta T cell	T_NK	True	True	True	True
+Charoentong2017::Immature  B cell	B	True	True	True	True
+Charoentong2017::Memory B cell	B	True	True	True	True
+Charoentong2017::Regulatory T cell	T_NK	True	True	True	True
+Charoentong2017::T follicular helper cell	T_NK	True	True	True	True
+Charoentong2017::Type 1 T helper cell	T_NK	True	True	True	True
+Charoentong2017::Type 17 T helper cell	T_NK	True	True	True	True
+Charoentong2017::Type 2 T helper cell	T_NK	True	True	True	True
+Charoentong2017::Activated dendritic cell	myeloid	False	False	False	False
+Charoentong2017::CD56bright natural killer cell	T_NK	True	True	True	True
+Charoentong2017::CD56dim natural killer cell	T_NK	True	True	True	True
+Charoentong2017::Eosinophil	myeloid	True	True	True	True
+Charoentong2017::Immature dendritic cell	myeloid	True	True	True	True
+Charoentong2017::Macrophage	myeloid	False	True	True	True
+Charoentong2017::Mast cell	myeloid	False	False	False	False
+Charoentong2017::MDSC	myeloid	False	False	False	False
+Charoentong2017::Monocyte	myeloid	True	True	True	True
+Charoentong2017::Natural killer cell	T_NK	True	True	True	True
+Charoentong2017::Natural killer T cell	T_NK	True	True	True	True
+Charoentong2017::Neutrophil	Neutrophil	True	True	True	True
+Charoentong2017::Plasmacytoid dendritic cell	myeloid	True	True	True	True
+Bindea2013::activated_Dendritic_cells	myeloid	False	True	True	False
+Bindea2013::B_cells	B	False	False	False	False
+Bindea2013::CD8_T_cells	T_NK	True	True	True	True
+Bindea2013::Citotoxic_cells	T_NK	False	False	False	False
+Bindea2013::Dendritic_cells	myeloid	False	True	False	False
+Bindea2013::Eosinophils	myeloid	True	True	True	True
+Bindea2013::immature_Dendritic_cells	myeloid	False	True	False	False
+Bindea2013::Macrophages	myeloid	False	True	False	False
+Bindea2013::Mast_cells	myeloid	True	True	True	True
+Bindea2013::Neutrophils	Neutrophil	True	True	True	True
+Bindea2013::NK_CD56bright_cells	T_NK	True	True	True	True
+Bindea2013::NK_CD56dim_cells	T_NK	False	False	False	False
+Bindea2013::NK_cells	T_NK	True	True	True	True
+Bindea2013::T_cells	T_NK	False	False	False	False
+Bindea2013::T_helper_cells	T_NK	True	True	True	True
+Bindea2013::T_central_memory_cells	T_NK	True	True	True	True
+Bindea2013::T_effector_memory_cells	T_NK	True	True	True	True
+Bindea2013::T_follicular_helper_cells	T_NK	True	True	True	True
+Bindea2013::T_gamma_delta_cells	T_NK	False	True	False	True
+Bindea2013::Th1_cells	T_NK	True	True	True	True
+Bindea2013::Th17_cells	T_NK	True	True	True	True
+Bindea2013::Th2_cells	T_NK	True	True	True	True
+xCell::Adipocytes	stroma	True	True	True	True
+xCell::B-cells	B	True	True	True	True
+xCell::Basophils	myeloid	True	True	True	True
+xCell::CD4+ T-cells	T_NK	False	True	True	True
+xCell::CD4+ Tcm	T_NK	True	True	True	True
+xCell::CD4+ Tem	T_NK	False	True	True	True
+xCell::CD4+ memory T-cells	T_NK	True	True	True	True
+xCell::CD4+ naive T-cells	T_NK	True	True	True	True
+xCell::CD8+ T-cells	T_NK	True	True	True	True
+xCell::CD8+ Tcm	T_NK	False	True	True	True
+xCell::CD8+ Tem	T_NK	True	True	True	True
+xCell::CD8+ naive T-cells	T_NK	True	True	True	True
+xCell::Class-switched memory B-cells	B	True	True	True	True
+xCell::DC	myeloid	False	False	False	False
+xCell::Endothelial cells	stroma	True	True	True	True
+xCell::Eosinophils	myeloid	True	True	True	True
+xCell::Epithelial cells	epithelial	False	False	False	False
+xCell::Fibroblasts	stroma	True	True	True	True
+xCell::Keratinocytes	epithelial	False	False	False	False
+xCell::MSC	stroma	True	True	True	True
+xCell::Macrophages	myeloid	True	True	False	True
+xCell::Macrophages M1	myeloid	False	True	False	False
+xCell::Macrophages M2	myeloid	True	True	True	True
+xCell::Mast cells	myeloid	True	True	True	True
+xCell::Memory B-cells	B	True	True	True	True
+xCell::Mesangial cells	stroma	False	False	True	True
+xCell::Monocytes	myeloid	False	True	True	True
+xCell::NK cells	T_NK	True	True	True	True
+xCell::NKT	T_NK	True	True	True	True
+xCell::Neutrophils	Neutrophil	True	True	True	True
+xCell::Pericytes	stroma	True	True	True	True
+xCell::Plasma cells	B	True	True	True	True
+xCell::Preadipocytes	stroma	True	True	True	True
+xCell::Smooth muscle	stroma	True	True	True	True
+xCell::Tgd cells	T_NK	True	True	True	True
+xCell::Th1 cells	T_NK	True	True	True	True
+xCell::Th2 cells	T_NK	True	True	True	True
+xCell::Tregs	T_NK	True	True	True	True
+xCell::aDC	myeloid	False	True	True	True
+xCell::cDC	myeloid	False	True	True	True
+xCell::iDC	myeloid	False	False	False	False
+xCell::ly Endothelial cells	stroma	False	False	False	False
+xCell::mv Endothelial cells	stroma	True	True	True	True
+xCell::naive B-cells	B	True	True	True	True
+xCell::pDC	myeloid	False	True	True	True
+xCell::pro B-cells	B	True	True	True	True
+Danaher2017::B_cells	B	False	False	False	False
+Danaher2017::CD8_T_cells	T_NK	False	False	False	False
+Danaher2017::Cytotoxic_cells	T_NK	False	False	False	False
+Danaher2017::DC	myeloid	False	False	False	False
+Danaher2017::Exhausted_CD8	T_NK	False	False	False	False
+Danaher2017::Macrophages	myeloid	False	False	False	False
+Danaher2017::Mast_cells	myeloid	False	False	False	False
+Danaher2017::NK_CD56dim_cells	T_NK	False	False	False	False
+Danaher2017::NK_cells	T_NK	False	False	False	False
+Danaher2017::Neutrophils	Neutrophil	True	True	True	True
+Danaher2017::T_cells	T_NK	False	False	False	False
+Rooney_2015::B_cells_Rooney_et_al	B	False	False	True	True
+Rooney_2015::CD8_Rooney_et_al	T_NK	False	False	False	False
+Rooney_2015::Cytolytic_Activity_Rooney_et_al	T_NK	False	False	False	False
+Rooney_2015::Macrophages_Rooney_et_al	myeloid	False	False	False	False
+Rooney_2015::NK_cells_Rooney_et_al	T_NK	False	False	False	False
+Rooney_2015::Neutrophils_Rooney_et_al	Neutrophil	True	True	True	True
+Rooney_2015::Treg_Rooney_et_al	T_NK	False	False	False	False
+Rooney_2015::pDCs_Rooney_et_al	myeloid	False	False	False	False
+Clinical_ICB_IOBR::CAF_Peng_et_al	stroma	False	False	False	False
+Clinical_ICB_IOBR::MDSC_Peng_et_al	myeloid	True	True	True	True
+Clinical_ICB_IOBR::TAM_Peng_et_al	myeloid	True	True	True	True
+Clinical_ICB_IOBR::MDSC_Wang_et_al	myeloid	False	False	False	False
+SalcherS5::NK cell	T_NK	False	False	False	False

@@ -1,0 +1,528 @@
+sig_id	IMv_rho_CAF	IMv_rho_Endothelium	IMv_rho_Macrophages	IMv_rho_T_cells	IMv_rho_B_cells	IMv_rho_Proliferation_rate	IMv_rho_Neutrophil_signature
+Bagaev::MHCI	0.201	0.118	0.611	0.694	0.531	0.104	0.292
+Bagaev::MHCII	0.436	0.359	0.808	0.794	0.643	-0.142	0.362
+Bagaev::Coactivation_molecules	0.514	0.368	0.822	0.882	0.726	-0.116	0.471
+Bagaev::Effector_cells	0.332	0.259	0.735	0.924	0.727	0.025	0.357
+Bagaev::T_cell_traffic	0.371	0.213	0.783	0.822	0.62	0.01	0.357
+Bagaev::NK_cells	0.302	0.239	0.708	0.885	0.719	0.039	0.377
+Bagaev::T_cells	0.388	0.421	0.7	1.0	0.82	-0.101	0.432
+Bagaev::B_cells	0.371	0.417	0.538	0.82	1.0	-0.1	0.386
+Bagaev::M1_signatures	0.336	0.347	0.646	0.708	0.6	-0.061	0.522
+Bagaev::Th1_signature	0.322	0.293	0.706	0.93	0.744	-0.028	0.399
+Bagaev::Antitumor_cytokines	0.183	0.005	0.616	0.569	0.428	0.114	0.303
+Bagaev::Checkpoint_inhibition	0.418	0.266	0.82	0.905	0.724	0.011	0.393
+Bagaev::Treg	0.405	0.406	0.629	0.847	0.7	-0.088	0.446
+Bagaev::T_reg_traffic	0.359	0.406	0.535	0.754	0.636	-0.097	0.476
+Bagaev::Neutrophil_signature	0.441	0.436	0.431	0.432	0.386	-0.173	1.0
+Bagaev::Granulocyte_traffic	0.445	0.272	0.462	0.381	0.271	-0.081	0.788
+Bagaev::MDSC	0.544	0.36	0.84	0.733	0.581	-0.141	0.543
+Bagaev::MDSC_traffic	0.617	0.459	0.794	0.652	0.555	-0.221	0.678
+Bagaev::Macrophages	0.629	0.369	1.0	0.7	0.538	-0.169	0.431
+Bagaev::Macrophage_DC_traffic	0.562	0.392	0.864	0.729	0.614	-0.119	0.453
+Bagaev::Th2_signature	0.553	0.449	0.707	0.749	0.634	-0.179	0.514
+Bagaev::Protumor_cytokines	0.681	0.404	0.651	0.449	0.376	-0.269	0.467
+Bagaev::CAF	1.0	0.538	0.629	0.388	0.371	-0.404	0.441
+Bagaev::Matrix	0.861	0.347	0.618	0.299	0.24	-0.352	0.369
+Bagaev::Matrix_remodeling	0.78	0.303	0.584	0.301	0.232	-0.205	0.453
+Bagaev::Angiogenesis	0.57	0.724	0.39	0.256	0.199	-0.307	0.54
+Bagaev::Endothelium	0.538	1.0	0.369	0.421	0.417	-0.412	0.436
+Bagaev::Proliferation_rate	-0.404	-0.412	-0.169	-0.101	-0.1	1.0	-0.173
+Bagaev::EMT_signature	0.859	0.482	0.653	0.462	0.393	-0.387	0.437
+EcoTyper::B cells S01	0.473	0.501	0.728	0.943	0.914	-0.157	0.48
+EcoTyper::B cells S02	0.333	0.492	0.365	0.528	0.595	-0.134	0.295
+EcoTyper::B cells S03	0.6	0.699	0.594	0.689	0.68	-0.346	0.537
+EcoTyper::B cells S04	-0.158	0.17	-0.048	0.284	0.339	0.049	0.049
+EcoTyper::B cells S05	0.497	0.478	0.795	0.935	0.861	-0.18	0.454
+EcoTyper::CD4 T cells S01	0.438	0.315	0.834	0.926	0.742	-0.059	0.429
+EcoTyper::CD4 T cells S02	0.446	0.464	0.735	0.982	0.85	-0.158	0.47
+EcoTyper::CD4 T cells S03	0.208	0.426	0.273	0.344	0.384	-0.156	0.19
+EcoTyper::CD4 T cells S04	0.555	0.742	0.598	0.666	0.604	-0.412	0.488
+EcoTyper::CD4 T cells S05	0.142	0.368	0.19	0.32	0.373	-0.02	0.205
+EcoTyper::CD4 T cells S06	-0.557	-0.256	-0.475	-0.145	-0.079	0.377	-0.215
+EcoTyper::CD4 T cells S07	-0.109	0.108	0.018	0.163	0.202	0.006	0.131
+EcoTyper::CD8 T cells S01	0.406	0.412	0.738	0.982	0.85	-0.111	0.415
+EcoTyper::CD8 T cells S02	0.554	0.33	0.96	0.758	0.576	-0.099	0.406
+EcoTyper::CD8 T cells S03	0.304	0.163	0.748	0.859	0.661	0.105	0.338
+EcoTyper::Dendritic cells S01	0.501	0.481	0.79	0.949	0.837	-0.163	0.504
+EcoTyper::Dendritic cells S02	0.641	0.49	0.91	0.762	0.625	-0.236	0.589
+EcoTyper::Dendritic cells S03	0.379	0.212	0.789	0.861	0.663	0.04	0.403
+EcoTyper::Dendritic cells S04	0.416	0.521	0.283	0.358	0.391	-0.323	0.288
+EcoTyper::Dendritic cells S05	0.676	0.817	0.484	0.526	0.486	-0.51	0.477
+EcoTyper::Dendritic cells S06	0.404	0.476	0.379	0.578	0.522	-0.392	0.465
+EcoTyper::Dendritic cells S07	0.288	0.002	0.383	0.269	0.162	0.074	0.533
+EcoTyper::Dendritic cells S08	0.877	0.354	0.63	0.386	0.299	-0.345	0.441
+EcoTyper::Endothelial cells S01	0.766	0.718	0.559	0.554	0.559	-0.46	0.489
+EcoTyper::Endothelial cells S02	0.912	0.562	0.668	0.459	0.417	-0.37	0.463
+EcoTyper::Endothelial cells S04	-0.294	0.11	-0.224	0.033	0.144	0.103	0.025
+EcoTyper::Endothelial cells S05	0.437	0.476	0.493	0.401	0.434	-0.211	0.343
+EcoTyper::Epithelial cells S01	-0.159	-0.284	-0.239	-0.214	-0.229	0.023	0.011
+EcoTyper::Epithelial cells S02	0.731	0.742	0.553	0.562	0.548	-0.516	0.469
+EcoTyper::Epithelial cells S03	0.87	0.466	0.656	0.395	0.336	-0.393	0.44
+EcoTyper::Epithelial cells S04	0.38	0.271	0.806	0.815	0.657	0.041	0.465
+EcoTyper::Epithelial cells S05	-0.189	0.228	-0.222	-0.052	0.014	-0.14	0.056
+EcoTyper::Epithelial cells S06	-0.053	0.112	-0.115	0.006	0.163	0.298	0.148
+EcoTyper::Fibroblasts S01	0.594	0.576	0.414	0.414	0.49	-0.229	0.392
+EcoTyper::Fibroblasts S02	0.829	0.727	0.558	0.541	0.551	-0.496	0.464
+EcoTyper::Fibroblasts S03	0.968	0.475	0.65	0.382	0.35	-0.392	0.374
+EcoTyper::Fibroblasts S04	-0.535	-0.092	-0.426	-0.023	-0.019	0.12	-0.173
+EcoTyper::Fibroblasts S05	-0.441	0.026	-0.38	-0.146	-0.04	0.119	-0.206
+EcoTyper::Fibroblasts S06	0.04	0.154	0.061	0.139	0.236	0.23	0.163
+EcoTyper::Fibroblasts S08	0.117	-0.134	0.231	0.061	0.016	0.235	0.247
+EcoTyper::Mast cells S01	0.714	0.699	0.497	0.552	0.561	-0.452	0.468
+EcoTyper::Mast cells S02	0.078	0.291	0.197	0.313	0.349	-0.065	0.26
+EcoTyper::Mast cells S03	-0.167	0.191	-0.183	0.102	0.186	-0.016	0.144
+EcoTyper::Mast cells S04	0.605	0.607	0.765	0.872	0.785	-0.312	0.588
+EcoTyper::Mast cells S05	0.917	0.551	0.587	0.408	0.393	-0.437	0.388
+EcoTyper::Mast cells S06	0.635	0.435	0.815	0.622	0.5	-0.177	0.67
+EcoTyper::Monocytes/Macrophages S01	0.55	0.494	0.859	0.922	0.798	-0.207	0.507
+EcoTyper::Monocytes/Macrophages S02	0.584	0.45	0.913	0.706	0.573	-0.225	0.474
+EcoTyper::Monocytes/Macrophages S03	0.522	0.323	0.95	0.807	0.631	-0.083	0.429
+EcoTyper::Monocytes/Macrophages S04	0.649	0.391	0.937	0.666	0.522	-0.184	0.562
+EcoTyper::Monocytes/Macrophages S05	0.77	0.82	0.644	0.592	0.556	-0.485	0.517
+EcoTyper::Monocytes/Macrophages S06	0.95	0.471	0.663	0.369	0.327	-0.363	0.399
+EcoTyper::Monocytes/Macrophages S07	0.024	-0.057	0.332	0.25	0.211	0.367	0.274
+EcoTyper::Monocytes/Macrophages S08	-0.538	-0.258	-0.421	-0.178	-0.122	0.513	-0.169
+EcoTyper::Monocytes/Macrophages S09	-0.091	0.114	-0.019	0.094	0.153	0.018	0.026
+EcoTyper::Neutrophils S01	0.075	0.127	0.332	0.543	0.511	0.012	0.298
+EcoTyper::Neutrophils S02	0.64	0.756	0.514	0.567	0.534	-0.369	0.622
+EcoTyper::Neutrophils S03	0.698	0.488	0.895	0.774	0.634	-0.223	0.598
+EcoTyper::NK cells S01	0.402	0.292	0.811	0.871	0.697	-0.005	0.402
+EcoTyper::NK cells S02	0.54	0.582	0.711	0.69	0.61	-0.271	0.601
+EcoTyper::NK cells S03	0.897	0.569	0.766	0.572	0.516	-0.426	0.464
+EcoTyper::NK cells S04	-0.014	0.042	0.196	0.127	0.156	0.103	0.095
+EcoTyper::NK cells S05	0.103	0.278	0.282	0.323	0.35	0.008	0.262
+EcoTyper::Plasma cells S01	0.48	0.45	0.729	0.909	0.929	-0.158	0.469
+EcoTyper::Plasma cells S02	0.511	0.396	0.893	0.863	0.702	-0.103	0.514
+EcoTyper::Plasma cells S03	0.332	0.35	0.386	0.46	0.521	-0.086	0.26
+EcoTyper::Plasma cells S04	0.009	0.233	0.105	0.131	0.186	-0.108	0.177
+EcoTyper::Plasma cells S05	0.357	0.586	0.338	0.529	0.531	-0.314	0.422
+EcoTyper::Plasma cells S06	-0.325	-0.013	-0.161	0.063	0.133	0.4	-0.073
+Salcher::TRN_38 (Table S4)	0.097	0.268	0.311	0.327	0.299	-0.003	0.548
+Salcher::TAN_18 (Table S4)	0.256	0.152	0.41	0.323	0.261	0.061	0.452
+Salcher::NAN_20 (Table S4)	-0.086	0.235	0.089	0.191	0.192	-0.049	0.377
+SalcherS5::B cell	0.313	0.431	0.39	0.735	0.923	-0.14	0.34
+SalcherS5::Endothelial cell	0.534	0.906	0.337	0.393	0.417	-0.416	0.411
+SalcherS5::Macrophage	0.553	0.318	0.905	0.568	0.449	-0.081	0.379
+SalcherS5::Mast cell	0.635	0.64	0.425	0.507	0.551	-0.362	0.535
+SalcherS5::Monocyte	0.626	0.404	0.782	0.63	0.519	-0.209	0.628
+SalcherS5::NK cell	0.312	0.339	0.482	0.588	0.522	-0.059	0.391
+SalcherS5::Neutrophils	0.101	0.268	0.159	0.213	0.2	-0.086	0.705
+SalcherS5::Plasma cell	0.238	0.291	0.483	0.617	0.765	0.055	0.34
+SalcherS5::Stromal	0.953	0.621	0.583	0.444	0.436	-0.473	0.433
+SalcherS5::T cell CD4	0.169	0.393	0.401	0.715	0.655	-0.032	0.357
+SalcherS5::T cell CD8	0.269	0.194	0.701	0.864	0.67	0.043	0.281
+SalcherS5::T cell regulatory	0.407	0.383	0.687	0.924	0.792	-0.074	0.461
+SalcherS5::Tumor cells	-0.633	-0.439	-0.541	-0.441	-0.344	0.576	-0.249
+WuCell2024::S100A12+_top20	0.105	0.227	0.246	0.236	0.129	0.08	0.368
+WuCell2024::S100A12+_top50	0.169	0.319	0.501	0.558	0.461	0.067	0.507
+WuCell2024::HLA-DR+CD74+_top20	0.389	0.321	0.74	0.738	0.625	-0.033	0.308
+WuCell2024::HLA-DR+CD74+_top50	0.06	0.071	0.431	0.483	0.416	0.358	0.15
+WuCell2024::VEGFA+SPP1+_top20	0.132	-0.012	0.423	0.13	0.025	0.118	0.266
+WuCell2024::VEGFA+SPP1+_top50	0.124	-0.024	0.465	0.225	0.127	0.239	0.31
+WuCell2024::TXNIP+_top20	0.487	0.498	0.669	0.746	0.589	-0.276	0.707
+WuCell2024::TXNIP+_top50	0.44	0.493	0.673	0.776	0.632	-0.241	0.649
+WuCell2024::CXCL8+IL1B+_top20	0.261	0.145	0.594	0.616	0.451	0.11	0.522
+WuCell2024::CXCL8+IL1B+_top50	0.357	0.275	0.604	0.581	0.449	0.016	0.606
+WuCell2024::CXCR2+_top20	0.286	0.473	0.533	0.735	0.68	-0.15	0.353
+WuCell2024::CXCR2+_top50	0.121	0.397	0.409	0.687	0.639	-0.103	0.374
+WuCell2024::IFIT1+ISG15+_top20	0.189	0.044	0.527	0.527	0.402	0.152	0.279
+WuCell2024::IFIT1+ISG15+_top50	0.221	0.052	0.63	0.651	0.499	0.144	0.316
+WuCell2024::MMP9+_top20	0.39	0.387	0.593	0.617	0.565	-0.116	0.579
+WuCell2024::MMP9+_top50	0.403	0.454	0.671	0.729	0.647	-0.145	0.554
+WuCell2024::NFKBIZ+HIF1A+_top20	-0.085	0.065	0.234	0.339	0.346	0.174	0.235
+WuCell2024::NFKBIZ+HIF1A+_top50	-0.128	0.141	0.227	0.405	0.422	0.192	0.246
+WuCell2024::ARG1+_top20	0.27	0.257	0.379	0.263	0.192	-0.063	0.409
+WuCell2024::ARG1+_top50	0.442	0.581	0.599	0.631	0.516	-0.307	0.601
+VegliaJEM2021::Human_PMN_MDSC	0.513	0.28	0.771	0.58	0.437	-0.093	0.716
+Gungabeesoon2023::Immunosuppression	0.504	0.257	0.884	0.711	0.549	-0.098	0.437
+Gungabeesoon2023::ECM remodeling	0.383	0.31	0.761	0.643	0.488	-0.021	0.401
+Gungabeesoon2023::Tumor proliferation	0.162	0.126	0.318	0.229	0.182	-0.127	0.283
+Gungabeesoon2023::Myeloid cell recruitment	0.419	0.2	0.622	0.429	0.246	-0.037	0.364
+Gungabeesoon2023::Angiogenesis	0.204	0.133	0.467	0.427	0.356	0.103	0.448
+Gungabeesoon2023::Neutrophil degranulation	0.456	0.352	0.84	0.751	0.61	-0.18	0.527
+Gungabeesoon2023::Neutrophil cytotoxicity	0.336	0.319	0.758	0.733	0.632	-0.018	0.509
+Gungabeesoon2023::Interferon signaling	0.236	0.057	0.626	0.592	0.472	0.213	0.309
+Gungabeesoon2023::aCD40_N2_top25	0.22	0.086	0.632	0.669	0.52	0.155	0.319
+Gungabeesoon2023::aCD40_N3_top25	0.546	0.353	0.748	0.637	0.484	-0.188	0.559
+Gungabeesoon2023::aCD40_N5_top25	0.368	0.304	0.535	0.406	0.321	-0.066	0.313
+PublishedBench::NeutIFN-15	0.204	0.015	0.583	0.567	0.431	0.196	0.292
+PublishedBench::Neutrophil abundance	0.2	0.36	0.23	0.284	0.273	-0.167	0.748
+PublishedBench::IFN-gamma-6	0.244	0.083	0.69	0.776	0.578	0.147	0.262
+PublishedBench::ISG.RS	0.204	0.027	0.562	0.542	0.406	0.182	0.331
+PublishedBench::IMmotion150 Angio	0.192	0.619	-0.012	-0.048	-0.056	-0.271	0.217
+PublishedBench::IMmotion150 Teff	0.339	0.201	0.756	0.879	0.669	0.075	0.357
+PublishedBench::IMmotion150 Myeloid	0.463	0.229	0.491	0.363	0.259	-0.141	0.626
+PublishedBench::Ayers 18-gene GEP	0.379	0.244	0.797	0.878	0.697	0.045	0.358
+PublishedBench::CD8 exhaustion	0.492	0.372	0.801	0.93	0.764	-0.092	0.42
+PublishedBench::TLS / B-cell	0.345	0.417	0.499	0.808	0.984	-0.127	0.368
+PublishedBench::Pan-F-TBRS (CAF)	0.896	0.524	0.557	0.35	0.343	-0.399	0.362
+EcoTyperLymphoma::B.cells S01	0.304	0.531	0.321	0.511	0.603	-0.167	0.356
+EcoTyperLymphoma::B.cells S02	0.567	0.624	0.62	0.71	0.65	-0.344	0.468
+EcoTyperLymphoma::B.cells S03	0.262	0.47	0.484	0.695	0.697	-0.239	0.318
+EcoTyperLymphoma::B.cells S04	0.173	0.425	0.36	0.58	0.629	-0.025	0.39
+EcoTyperLymphoma::B.cells S05	0.374	0.517	0.426	0.604	0.667	-0.162	0.421
+EcoTyperLymphoma::Dendritic.cells S01	-0.176	-0.092	0.12	0.193	0.16	0.533	0.12
+EcoTyperLymphoma::Dendritic.cells S02	-0.197	0.024	0.045	0.182	0.178	0.353	0.249
+EcoTyperLymphoma::Dendritic.cells S03	-0.029	-0.021	0.318	0.494	0.407	0.475	0.261
+EcoTyperLymphoma::Dendritic.cells S04	-0.266	0.002	-0.063	0.219	0.218	0.306	0.115
+EcoTyperLymphoma::Endothelial.cells S01	-0.239	-0.015	-0.381	-0.208	-0.144	-0.049	0.027
+EcoTyperLymphoma::Endothelial.cells S02	0.621	0.677	0.44	0.504	0.497	-0.462	0.508
+EcoTyperLymphoma::Endothelial.cells S03	0.416	0.695	0.305	0.507	0.575	-0.467	0.363
+EcoTyperLymphoma::Fibroblasts S01	0.512	0.452	0.866	0.794	0.66	-0.154	0.502
+EcoTyperLymphoma::Fibroblasts S02	0.235	0.427	0.296	0.453	0.526	-0.004	0.34
+EcoTyperLymphoma::Fibroblasts S03	0.644	0.703	0.371	0.406	0.446	-0.458	0.434
+EcoTyperLymphoma::Fibroblasts S04	0.944	0.515	0.684	0.413	0.378	-0.398	0.474
+EcoTyperLymphoma::Mast.cells S01	0.485	0.478	0.449	0.492	0.436	-0.074	0.515
+EcoTyperLymphoma::Mast.cells S02	0.204	0.148	0.009	0.082	0.104	-0.18	0.355
+EcoTyperLymphoma::Monocytes.and.Macrophages S01	-0.612	-0.326	-0.334	-0.052	-0.022	0.636	-0.178
+EcoTyperLymphoma::Monocytes.and.Macrophages S02	0.685	0.54	0.579	0.451	0.429	-0.241	0.479
+EcoTyperLymphoma::Monocytes.and.Macrophages S03	0.502	0.482	0.865	0.798	0.653	-0.179	0.531
+EcoTyperLymphoma::Neutrophils S01	0.552	0.396	0.909	0.733	0.565	-0.143	0.612
+EcoTyperLymphoma::Neutrophils S02	0.67	0.598	0.555	0.426	0.373	-0.322	0.71
+EcoTyperLymphoma::NK.cells S01	-0.072	0.25	0.074	0.237	0.326	0.06	0.117
+EcoTyperLymphoma::NK.cells S02	0.364	0.494	0.653	0.716	0.654	-0.069	0.485
+EcoTyperLymphoma::Plasma.cells S01	-0.338	0.013	-0.294	-0.037	0.049	0.289	0.071
+EcoTyperLymphoma::Plasma.cells S02	-0.184	-0.109	0.016	0.03	0.149	0.557	0.057
+EcoTyperLymphoma::Plasma.cells S03	0.121	0.339	0.022	0.235	0.346	0.072	0.282
+EcoTyperLymphoma::T.cells.CD4 S01	-0.422	-0.225	-0.183	-0.018	-0.005	0.619	-0.056
+EcoTyperLymphoma::T.cells.CD4 S02	0.441	0.391	0.829	0.898	0.711	-0.11	0.505
+EcoTyperLymphoma::T.cells.CD4 S03	0.342	0.507	0.509	0.845	0.765	-0.221	0.443
+EcoTyperLymphoma::T.cells.CD4 S04	0.334	0.336	0.287	0.41	0.338	-0.171	0.332
+EcoTyperLymphoma::T.cells.CD8 S01	-0.221	0.069	0.013	0.146	0.193	0.371	0.033
+EcoTyperLymphoma::T.cells.CD8 S02	0.041	0.381	0.253	0.566	0.542	-0.122	0.232
+EcoTyperLymphoma::T.cells.CD8 S03	0.692	0.572	0.462	0.367	0.372	-0.337	0.404
+EcoTyperLymphoma::T.cells.CD8 S04	0.459	0.389	0.876	0.875	0.688	-0.082	0.478
+EcoTyperLymphoma::T.cells.follicular.helper S01	0.202	0.449	0.19	0.41	0.441	-0.112	0.291
+EcoTyperLymphoma::T.cells.follicular.helper S02	0.067	0.385	0.26	0.526	0.558	-0.146	0.229
+EcoTyperLymphoma::T.cells.follicular.helper S03	0.277	0.509	0.504	0.837	0.782	-0.15	0.376
+EcoTyperLymphoma::Tregs S01	0.079	0.336	0.075	0.206	0.304	-0.061	0.211
+EcoTyperLymphoma::Tregs S02	-0.092	0.162	0.072	0.163	0.263	0.293	0.12
+EcoTyperLymphoma::Tregs S03	0.014	0.312	0.181	0.324	0.392	-0.113	0.103
+EcoTyperLymphoma::Tregs S04	0.416	0.498	0.725	0.816	0.731	-0.137	0.497
+EcoTyperLymphoma::Tregs S05	0.774	0.696	0.503	0.423	0.447	-0.488	0.447
+EcoTyperSarcoma::Epithelial.cells S01	-0.218	0.128	-0.201	0.046	0.184	0.113	0.046
+EcoTyperSarcoma::Epithelial.cells S02	-0.365	0.031	-0.175	-0.021	0.103	0.248	-0.105
+EcoTyperSarcoma::Epithelial.cells S03	-0.38	0.09	-0.299	-0.034	0.084	0.26	-0.075
+EcoTyperSarcoma::Epithelial.cells S04	-0.535	-0.275	-0.315	-0.146	-0.073	0.656	-0.145
+EcoTyperSarcoma::Fibroblasts S01	0.84	0.714	0.64	0.572	0.55	-0.452	0.518
+EcoTyperSarcoma::Fibroblasts S02	0.89	0.647	0.566	0.463	0.473	-0.444	0.442
+EcoTyperSarcoma::Endothelial.cells S01	-0.35	0.167	-0.302	0.042	0.172	0.125	-0.062
+EcoTyperSarcoma::Endothelial.cells S02	0.357	0.799	0.316	0.517	0.54	-0.417	0.37
+EcoTyperSarcoma::B.cells S01	0.385	0.47	0.678	0.934	0.913	-0.134	0.452
+EcoTyperSarcoma::B.cells S02	0.367	0.491	0.661	0.843	0.804	-0.131	0.421
+EcoTyperSarcoma::B.cells S03	0.277	0.417	0.652	0.8	0.801	-0.058	0.423
+EcoTyperSarcoma::CD8.T.cells S01	0.383	0.352	0.795	0.946	0.785	-0.063	0.442
+EcoTyperSarcoma::CD8.T.cells S02	0.219	0.207	0.657	0.673	0.574	0.129	0.323
+EcoTyperSarcoma::CD8.T.cells S03	0.175	0.22	0.653	0.785	0.663	0.103	0.344
+EcoTyperSarcoma::Monocytes.and.Macrophages S01	-0.08	-0.104	0.077	-0.067	-0.064	0.402	0.101
+EcoTyperSarcoma::Monocytes.and.Macrophages S02	-0.138	-0.005	0.169	0.112	0.144	0.372	0.056
+EcoTyperSarcoma::Monocytes.and.Macrophages S03	0.495	0.45	0.903	0.785	0.655	-0.157	0.49
+EcoTyperSarcoma::Dendritic.cells S01	0.072	0.123	0.323	0.45	0.35	0.126	0.333
+EcoTyperSarcoma::Dendritic.cells S02	0.306	0.497	0.313	0.472	0.525	-0.291	0.38
+EcoTyperSarcoma::Mast.cells S01	0.654	0.684	0.62	0.692	0.694	-0.351	0.601
+EcoTyperSarcoma::Mast.cells S02	-0.295	0.036	-0.21	-0.064	0.049	0.109	-0.023
+EcoTyperSarcoma::PMNs S01	0.411	0.225	0.585	0.413	0.315	-0.046	0.608
+EcoTyperSarcoma::PMNs S02	0.592	0.222	0.746	0.411	0.328	-0.095	0.469
+SpatialEcoTyper2026::SE1_consensus	0.195	0.405	0.201	0.366	0.333	-0.251	0.288
+SpatialEcoTyper2026::SE2_consensus	0.129	-0.044	0.379	0.138	0.095	0.372	0.189
+SpatialEcoTyper2026::SE3_consensus	0.583	0.599	0.662	0.667	0.573	-0.375	0.459
+SpatialEcoTyper2026::SE4_consensus	0.678	0.657	0.468	0.461	0.438	-0.36	0.397
+SpatialEcoTyper2026::SE5_consensus	0.774	0.468	0.797	0.517	0.436	-0.313	0.395
+SpatialEcoTyper2026::SE6_consensus	-0.294	-0.056	-0.168	-0.039	0.008	0.034	-0.087
+SpatialEcoTyper2026::SE7_consensus	0.331	0.247	0.76	0.839	0.665	0.004	0.377
+SpatialEcoTyper2026::SE8_consensus	-0.16	-0.259	0.185	0.106	0.05	0.603	0.06
+SpatialEcoTyper2026::SE9_consensus	0.401	0.487	0.536	0.367	0.354	-0.034	0.295
+KotlovLME::Lymphatic_endothelium	0.692	0.815	0.484	0.507	0.538	-0.468	0.451
+KotlovLME::Angiogenesis	0.57	0.724	0.39	0.256	0.199	-0.307	0.54
+KotlovLME::CAF	0.962	0.484	0.657	0.377	0.336	-0.395	0.428
+KotlovLME::Fibroblastic_reticular_cells	0.907	0.579	0.656	0.482	0.415	-0.415	0.509
+KotlovLME::Matrix	0.875	0.38	0.59	0.221	0.198	-0.314	0.309
+KotlovLME::Matrix_remodeling	0.851	0.407	0.68	0.391	0.352	-0.27	0.378
+KotlovLME::Granulocyte_traffic	0.448	0.317	0.429	0.371	0.282	-0.116	0.801
+KotlovLME::Protumor_cytokines	0.49	0.234	0.756	0.607	0.468	-0.007	0.516
+KotlovLME::Follicular_dendritic_cells	0.725	0.5	0.602	0.508	0.494	-0.401	0.476
+KotlovLME::Macrophages	0.687	0.432	0.95	0.644	0.49	-0.255	0.455
+KotlovLME::M1_signature	0.339	0.253	0.687	0.62	0.513	-0.028	0.527
+KotlovLME::T_cell_traffic	0.337	0.228	0.725	0.842	0.65	-0.014	0.333
+KotlovLME::MHCII	0.441	0.353	0.812	0.775	0.627	-0.136	0.355
+KotlovLME::MHCI	0.198	0.107	0.599	0.646	0.481	0.121	0.28
+KotlovLME::Follicular_B_helper_T_cells	0.503	0.446	0.769	0.925	0.798	-0.202	0.463
+KotlovLME::Treg	0.405	0.406	0.629	0.847	0.7	-0.088	0.446
+KotlovLME::T_cells	0.385	0.411	0.702	0.998	0.816	-0.097	0.428
+KotlovLME::Checkpoint_inhibition	0.418	0.266	0.82	0.905	0.724	0.011	0.393
+KotlovLME::NK_cells	0.302	0.239	0.708	0.885	0.719	0.039	0.377
+KotlovLME::B_cells_traffic	0.334	0.288	0.637	0.83	0.791	-0.086	0.473
+KotlovLME::B_cells	0.346	0.422	0.522	0.814	0.993	-0.096	0.374
+KotlovLME::Proliferation_rate	-0.404	-0.412	-0.169	-0.101	-0.1	1.0	-0.173
+KotlovLME::Th2_signature	0.447	0.484	0.526	0.668	0.594	-0.185	0.437
+KotlovLME::Th1_signature	0.263	0.315	0.653	0.927	0.746	-0.021	0.356
+KotlovLME::Eosinophil_signature	0.514	0.477	0.681	0.614	0.576	-0.213	0.497
+KotlovLME::Antitumor_cytokines	0.062	-0.047	0.472	0.516	0.402	0.108	0.239
+KotlovLME::Neutrophil_signature	0.441	0.436	0.431	0.432	0.386	-0.173	1.0
+MeradLCAM::LCAM-hi_genes	0.454	0.224	0.794	0.762	0.719	0.038	0.379
+MeradLCAM::LCAM-lo_genes	0.646	0.669	0.705	0.745	0.674	-0.431	0.606
+SwarbrickNG2021::Basal_SC	0.052	-0.02	0.241	0.204	0.229	0.407	0.221
+SwarbrickNG2021::Her2E_SC	-0.284	-0.035	-0.167	-0.065	0.016	0.376	0.037
+SwarbrickNG2021::LumA_SC	-0.067	0.086	0.034	0.075	0.122	0.111	0.102
+SwarbrickNG2021::LumB_SC	0.122	0.41	0.069	0.17	0.222	-0.009	0.204
+ZhengSci2021::CD8+ Tn	0.46	0.542	0.623	0.849	0.782	-0.226	0.435
+ZhengSci2021::CD8+ IL7R+ Tm	0.529	0.478	0.662	0.738	0.619	-0.227	0.481
+ZhengSci2021::CD8+ ZNF683+CXCR6- Tm	0.389	0.326	0.799	0.848	0.685	-0.001	0.378
+ZhengSci2021::CD8+ GZMK+ early Tem	0.464	0.46	0.723	0.954	0.788	-0.192	0.42
+ZhengSci2021::CD8+ GZMK+ Tem	0.433	0.32	0.827	0.898	0.714	-0.038	0.373
+ZhengSci2021::CD8+ Temra	0.483	0.411	0.805	0.893	0.701	-0.151	0.543
+ZhengSci2021::CD8+ KIR+EOMES+ NK-like	0.368	0.389	0.723	0.928	0.746	-0.097	0.453
+ZhengSci2021::CD8+ KIR+TXK+ NK-like	0.348	0.282	0.716	0.853	0.681	-0.012	0.411
+ZhengSci2021::CD8+ ZNF683+CXCR6+ Trm	0.494	0.44	0.804	0.861	0.677	-0.119	0.383
+ZhengSci2021::CD8+ GZMK+ Tex	0.497	0.343	0.849	0.914	0.727	-0.086	0.422
+ZhengSci2021::CD8+ terminal Tex	0.537	0.349	0.853	0.881	0.698	-0.089	0.454
+ZhengSci2021::CD8+ OXPHOS- Tex	0.574	0.376	0.841	0.846	0.665	-0.138	0.475
+ZhengSci2021::CD8+ TCF7+ Tex	0.577	0.572	0.712	0.885	0.811	-0.289	0.478
+ZhengSci2021::ISG+ CD8+ T	0.205	0.055	0.592	0.595	0.457	0.159	0.296
+ZhengSci2021::CD8+ Tc17	0.437	0.424	0.728	0.88	0.74	-0.198	0.554
+ZhengSci2021::CD8+ NME1+ T	-0.264	-0.31	0.128	0.138	0.084	0.813	-0.043
+ZhengSci2021::CD4+ Tn	0.447	0.598	0.547	0.828	0.753	-0.297	0.41
+ZhengSci2021::CD4+ CXCR5+ pre-Tfh	0.474	0.561	0.649	0.838	0.747	-0.26	0.466
+ZhengSci2021::CD4+ ADSL+ Tn	0.481	0.64	0.612	0.836	0.789	-0.235	0.46
+ZhengSci2021::CD4+ IL7R- Tn	-0.202	0.12	-0.108	0.113	0.169	-0.034	-0.053
+ZhengSci2021::CD4+ TNF+ T	0.471	0.397	0.85	0.885	0.71	-0.097	0.426
+ZhengSci2021::CD4+ AREG+ Tm	0.454	0.569	0.536	0.78	0.692	-0.298	0.421
+ZhengSci2021::CD4+ TIMP1+ Tm	0.583	0.507	0.759	0.745	0.618	-0.229	0.383
+ZhengSci2021::CD4+ CREM+ Tm	0.547	0.448	0.758	0.796	0.617	-0.227	0.539
+ZhengSci2021::CD4+ CCL5+ Tm	0.528	0.457	0.798	0.893	0.705	-0.237	0.496
+ZhengSci2021::CD4+ CAPG+ Tm	0.479	0.418	0.804	0.81	0.648	-0.098	0.401
+ZhengSci2021::CD4+ CAPG+CREM- Tm	0.453	0.386	0.825	0.893	0.697	-0.125	0.421
+ZhengSci2021::CD4+ GZMK+ Tem	0.484	0.384	0.84	0.924	0.747	-0.099	0.431
+ZhengSci2021::CD4+ Temra	0.468	0.368	0.821	0.912	0.728	-0.097	0.461
+ZhengSci2021::CD4+ CCR6+ Th17	0.562	0.476	0.821	0.882	0.734	-0.255	0.51
+ZhengSci2021::CD4+ IL26+ Th17	0.328	0.444	0.646	0.84	0.713	-0.191	0.488
+ZhengSci2021::CD4+ IL21+ Tfh	0.649	0.542	0.774	0.84	0.753	-0.297	0.473
+ZhengSci2021::CD4+ IFNG+ Tfh or Th1	0.465	0.318	0.858	0.877	0.689	-0.036	0.432
+ZhengSci2021::CD4+ TNFRSF9- Treg	0.286	0.485	0.464	0.798	0.757	-0.133	0.414
+ZhengSci2021::CD4+ S1PR1+ Treg	0.486	0.573	0.695	0.892	0.801	-0.227	0.474
+ZhengSci2021::CD4+ TNFRSF9+ Treg	0.445	0.386	0.76	0.904	0.728	-0.115	0.521
+ZhengSci2021::CD4+ ISG+ Treg	0.32	0.196	0.738	0.788	0.617	0.048	0.435
+ZhengSci2021::CD4+ ISG+ Th	0.234	0.059	0.614	0.595	0.458	0.114	0.309
+ZhengSci2021::CD4+ NME1+CCR4- T	-0.018	-0.092	0.34	0.244	0.21	0.45	0.132
+ZhengSci2021::CD4+ NME1+CCR4+ T	0.421	0.386	0.731	0.766	0.661	-0.025	0.419
+YangCell2024::c01_Bn_TCL1A	0.523	0.536	0.732	0.851	0.854	-0.207	0.481
+YangCell2024::c02_Bn_NR4A2	0.436	0.494	0.638	0.77	0.712	-0.198	0.494
+YangCell2024::c03_Bn_IFN-response	0.246	0.153	0.642	0.739	0.604	0.069	0.357
+YangCell2024::c04_classical-Bm_TXNIP	0.12	0.288	0.318	0.51	0.532	-0.097	0.164
+YangCell2024::c05_classical-Bm_GPR183	0.493	0.528	0.598	0.744	0.673	-0.222	0.505
+YangCell2024::c06_Bm_stress-response	0.169	0.269	0.25	0.389	0.328	0.062	0.365
+YangCell2024::c07_Bm_IFN-response	0.211	0.08	0.608	0.681	0.538	0.122	0.332
+YangCell2024::c08_ABC_FCRL4	0.523	0.445	0.83	0.82	0.699	-0.112	0.48
+YangCell2024::c09_ABC_FGR	0.533	0.519	0.801	0.885	0.831	-0.212	0.485
+YangCell2024::c10_Bm_TCL1A	0.449	0.42	0.709	0.801	0.74	-0.118	0.508
+YangCell2024::c11_pre-GC	-0.389	-0.34	-0.131	-0.071	-0.057	0.64	-0.131
+YangCell2024::c12_Bgc_LZ-like	0.042	0.224	0.319	0.515	0.578	0.313	0.251
+YangCell2024::c13_Bgc_DZ-like	-0.364	-0.405	-0.095	-0.056	-0.066	0.947	-0.156
+YangCell2024::c14_Bm_activated-cycling	-0.336	-0.388	-0.038	-0.063	-0.09	0.868	-0.121
+YangCell2024::c15_cycling_ASC	-0.133	-0.268	0.12	0.052	0.069	0.729	-0.002
+YangCell2024::c16_PC_IGHG	0.184	0.136	0.327	0.362	0.474	0.147	0.24
+YangCell2024::c17_PC_IGHA	0.355	0.29	0.473	0.446	0.508	0.102	0.319
+YangCell2024::c18_early-PC_MS4A1low	0.137	0.086	0.338	0.346	0.431	0.322	0.202
+YangCell2024::c19_early-PC_LTB	0.227	0.175	0.416	0.436	0.499	0.178	0.263
+YangCell2024::c20_early-PC_RGS13	0.187	0.163	0.403	0.455	0.567	0.215	0.266
+TangCell2023::CD56dimCD16hi-c1-IL32_top50	0.153	0.368	0.504	0.69	0.665	0.179	0.39
+TangCell2023::CD56dimCD16hi-c2-CX3CR1_top50	0.316	0.358	0.608	0.72	0.612	-0.091	0.403
+TangCell2023::CD56dimCD16hi-c3-ZNF90_top50	-0.026	0.069	0.319	0.506	0.451	0.395	0.274
+TangCell2023::CD56dimCD16hi-c4-NFKBIA_top50	0.608	0.37	0.861	0.699	0.53	-0.187	0.49
+TangCell2023::CD56dimCD16hi-c5-MKI67_top50	-0.371	-0.452	-0.11	-0.081	-0.106	0.969	-0.165
+TangCell2023::CD56dimCD16hi-c6-DNAJB1_top50	0.219	0.109	0.139	0.096	0.091	0.132	0.282
+TangCell2023::CD56dimCD16hi-c7-NR4A3_top50	0.405	0.361	0.346	0.43	0.389	-0.186	0.481
+TangCell2023::CD56dimCD16hi-c8-KLRC2_top50	0.462	0.375	0.822	0.909	0.754	-0.089	0.418
+TangCell2023::CD56brightCD16lo-c1-GZMH_top50	0.537	0.556	0.657	0.821	0.762	-0.174	0.491
+TangCell2023::CD56brightCD16lo-c2-IL7R-RGS1lo_top50	0.566	0.61	0.705	0.827	0.749	-0.265	0.511
+TangCell2023::CD56brightCD16lo-c3-CCL3_top50	0.232	0.428	0.487	0.597	0.562	-0.04	0.324
+TangCell2023::CD56brightCD16lo-c4-IL7R_top50	0.621	0.658	0.654	0.77	0.724	-0.361	0.557
+TangCell2023::CD56brightCD16lo-c5-CREM_top50	0.152	0.06	0.271	0.313	0.28	0.437	0.376
+TangCell2023::CD56brightCD16hi_top50	-0.15	-0.041	0.151	0.172	0.162	0.466	0.051
+ChengCell2021::Activated DC	0.223	0.427	0.474	0.761	0.701	-0.055	0.436
+ChengCell2021::Migratory DC	0.231	0.291	0.407	0.605	0.591	-0.022	0.324
+ChengCell2021::cDC1.specific	0.414	0.477	0.695	0.814	0.705	-0.087	0.493
+ChengCell2021::cDC2.specific	0.333	0.449	0.648	0.839	0.769	-0.005	0.41
+ChengCell2021::shared	0.385	0.48	0.659	0.869	0.767	-0.121	0.494
+ChengCell2021::C01_cDC2_CXCR4hi	-0.125	0.152	0.031	0.187	0.227	-0.086	0.062
+ChengCell2021::C02_cDC2_CD1A	0.043	0.088	0.416	0.397	0.321	0.277	0.214
+ChengCell2021::C03_cDC2_IL1B	0.534	0.442	0.765	0.737	0.601	-0.21	0.587
+ChengCell2021::C04_cDC2_FCN1	0.566	0.331	0.814	0.549	0.442	-0.141	0.508
+ChengCell2021::C05_cDC2_ISG15	0.258	0.163	0.678	0.739	0.582	0.06	0.355
+ChengCell2021::C06_cDC2_CXCL9	0.342	0.217	0.789	0.81	0.628	0.062	0.376
+ChengCell2021::M1	0.321	0.204	0.729	0.816	0.649	0.023	0.413
+ChengCell2021::M2	0.732	0.456	0.854	0.623	0.515	-0.288	0.515
+ChengCell2021::Angiogenesis	0.645	0.327	0.542	0.347	0.296	-0.12	0.377
+ChengCell2021::Phagocytosis	0.603	0.425	0.909	0.673	0.521	-0.192	0.425
+MaPCTAM::IFN-TAMs	0.38	0.152	0.809	0.735	0.555	0.067	0.399
+MaPCTAM::Reg-TAMs	0.533	0.396	0.887	0.807	0.628	-0.152	0.445
+MaPCTAM::Inflam-TAMs	0.483	0.268	0.69	0.623	0.478	-0.096	0.634
+MaPCTAM::Angio-TAMs	0.619	0.303	0.692	0.483	0.365	-0.167	0.547
+MaPCTAM::LA-TAMs	0.666	0.406	0.946	0.656	0.497	-0.184	0.437
+MaPCTAM::RTM-TAMs	0.605	0.43	0.939	0.763	0.594	-0.206	0.462
+MaPCTAM::Prolif-TAMs	-0.369	-0.391	-0.127	-0.112	-0.114	0.937	-0.191
+GoveiaCC2020::EC_artery	0.758	0.735	0.642	0.626	0.602	-0.402	0.532
+GoveiaCC2020::EC_postcapillary_vein	0.792	0.689	0.726	0.663	0.614	-0.463	0.555
+GoveiaCC2020::EC_activated_pcv	-0.247	-0.014	-0.17	-0.062	0.007	-0.005	-0.12
+GoveiaCC2020::EC_immature	0.488	0.797	0.191	0.227	0.25	-0.442	0.311
+GoveiaCC2020::EC_tip_cell	0.755	0.598	0.504	0.255	0.229	-0.267	0.398
+GoveiaCC2020::EC_activated_capillary	0.516	0.548	0.533	0.601	0.521	-0.318	0.445
+GoveiaCC2020::EC_capillary_type_I	0.545	0.74	0.467	0.588	0.525	-0.443	0.454
+GoveiaCC2020::EC_capillary_type_II	0.391	0.539	0.455	0.549	0.517	-0.242	0.446
+GoveiaCC2020::EC_scavenging_capillary	0.505	0.341	0.926	0.697	0.534	-0.105	0.434
+GoveiaCC2020::Congruent_tip_EC	0.305	0.581	0.216	0.256	0.332	-0.184	0.251
+KiefferCD2020::CAF_S1	0.937	0.557	0.647	0.485	0.477	-0.459	0.424
+KiefferCD2020::ecm_myCAF	0.959	0.462	0.606	0.37	0.362	-0.407	0.333
+KiefferCD2020::detox_iCAF	0.767	0.687	0.535	0.543	0.568	-0.49	0.441
+KiefferCD2020::IL_iCAF	0.731	0.735	0.628	0.638	0.619	-0.442	0.52
+KiefferCD2020::TGFβ_myCAF	0.92	0.546	0.548	0.348	0.343	-0.451	0.337
+KiefferCD2020::wound_myCAF	0.937	0.502	0.579	0.391	0.397	-0.437	0.335
+KiefferCD2020::IFNγ_iCAF	0.74	0.593	0.832	0.802	0.712	-0.309	0.469
+Charoentong2017::Activated B cell	0.447	0.467	0.67	0.881	0.956	-0.156	0.441
+Charoentong2017::Activated CD4 T cell	-0.003	-0.001	0.436	0.654	0.535	0.534	0.256
+Charoentong2017::Activated CD8 T cell	0.139	0.227	0.565	0.871	0.727	0.21	0.302
+Charoentong2017::Central memory CD4 T cell	0.437	0.473	0.625	0.64	0.535	-0.18	0.405
+Charoentong2017::Central memory CD8 T cell	0.366	0.325	0.579	0.509	0.449	0.069	0.463
+Charoentong2017::Effector memeory CD4 T cell	0.299	0.438	0.46	0.595	0.561	-0.011	0.375
+Charoentong2017::Effector memeory CD8 T cell	0.443	0.421	0.792	0.914	0.762	-0.201	0.458
+Charoentong2017::Gamma delta T cell	0.281	0.389	0.617	0.573	0.473	0.058	0.372
+Charoentong2017::Immature  B cell	0.423	0.441	0.714	0.897	0.91	-0.139	0.461
+Charoentong2017::Memory B cell	0.385	0.478	0.515	0.661	0.669	-0.052	0.387
+Charoentong2017::Regulatory T cell	0.652	0.418	0.935	0.725	0.568	-0.203	0.498
+Charoentong2017::T follicular helper cell	0.527	0.461	0.859	0.841	0.721	-0.135	0.457
+Charoentong2017::Type 1 T helper cell	0.567	0.538	0.814	0.875	0.763	-0.214	0.532
+Charoentong2017::Type 17 T helper cell	0.158	0.301	0.386	0.53	0.438	-0.05	0.461
+Charoentong2017::Type 2 T helper cell	0.244	0.359	0.352	0.582	0.488	0.204	0.408
+Charoentong2017::Activated dendritic cell	0.259	0.313	0.718	0.687	0.555	0.02	0.523
+Charoentong2017::CD56bright natural killer cell	-0.261	0.067	-0.166	0.081	0.133	0.2	0.11
+Charoentong2017::CD56dim natural killer cell	-0.141	0.131	0.111	0.247	0.275	0.076	0.079
+Charoentong2017::Eosinophil	0.414	0.54	0.514	0.697	0.643	-0.279	0.565
+Charoentong2017::Immature dendritic cell	0.041	0.274	0.16	0.266	0.274	0.001	0.356
+Charoentong2017::Macrophage	0.674	0.566	0.875	0.74	0.64	-0.284	0.571
+Charoentong2017::Mast cell	0.659	0.648	0.739	0.732	0.668	-0.283	0.579
+Charoentong2017::MDSC	0.554	0.407	0.922	0.822	0.682	-0.157	0.504
+Charoentong2017::Monocyte	0.156	0.48	0.405	0.493	0.506	-0.093	0.345
+Charoentong2017::Natural killer cell	0.586	0.546	0.793	0.787	0.705	-0.18	0.457
+Charoentong2017::Natural killer T cell	0.515	0.406	0.828	0.827	0.671	-0.057	0.523
+Charoentong2017::Neutrophil	0.385	0.275	0.578	0.489	0.377	-0.059	0.8
+Charoentong2017::Plasmacytoid dendritic cell	0.398	0.509	0.644	0.633	0.583	-0.084	0.558
+Bindea2013::activated_Dendritic_cells	0.096	0.116	0.504	0.647	0.543	0.204	0.317
+Bindea2013::B_cells	0.369	0.42	0.575	0.795	0.919	-0.077	0.393
+Bindea2013::CD8_T_cells	0.098	0.434	0.283	0.631	0.616	-0.101	0.246
+Bindea2013::Citotoxic_cells	0.366	0.383	0.68	0.925	0.746	-0.112	0.416
+Bindea2013::Dendritic_cells	0.536	0.642	0.597	0.633	0.542	-0.315	0.545
+Bindea2013::Eosinophils	0.28	0.481	0.329	0.548	0.586	-0.127	0.402
+Bindea2013::immature_Dendritic_cells	0.417	0.562	0.497	0.564	0.515	-0.249	0.411
+Bindea2013::Macrophages	0.746	0.353	0.9	0.559	0.426	-0.199	0.43
+Bindea2013::Mast_cells	0.631	0.683	0.4	0.475	0.525	-0.411	0.522
+Bindea2013::Neutrophils	0.587	0.478	0.717	0.585	0.501	-0.193	0.78
+Bindea2013::NK_CD56bright_cells	-0.347	0.072	-0.326	-0.122	-0.057	0.029	-0.11
+Bindea2013::NK_CD56dim_cells	0.431	0.321	0.674	0.724	0.625	0.014	0.401
+Bindea2013::NK_cells	0.394	0.454	0.382	0.496	0.493	-0.108	0.293
+Bindea2013::T_cells	0.365	0.435	0.67	0.976	0.81	-0.119	0.419
+Bindea2013::T_helper_cells	-0.345	-0.054	-0.094	0.34	0.278	0.33	0.007
+Bindea2013::T_central_memory_cells	-0.073	0.277	0.118	0.543	0.488	-0.161	0.179
+Bindea2013::T_effector_memory_cells	0.338	0.507	0.499	0.643	0.635	-0.148	0.39
+Bindea2013::T_follicular_helper_cells	0.126	0.359	0.339	0.67	0.669	0.056	0.279
+Bindea2013::T_gamma_delta_cells	0.43	0.377	0.561	0.643	0.547	-0.128	0.473
+Bindea2013::Th1_cells	0.573	0.39	0.781	0.768	0.625	-0.117	0.559
+Bindea2013::Th17_cells	-0.145	0.155	0.13	0.204	0.141	-0.122	0.171
+Bindea2013::Th2_cells	-0.057	-0.122	0.131	0.266	0.228	0.654	0.109
+Bindea2013::Angiogenesis	0.657	0.943	0.44	0.474	0.47	-0.479	0.445
+Bindea2013::Antigen_presentation_machinery	0.181	0.102	0.589	0.658	0.495	0.112	0.281
+xCell::Adipocytes	0.376	0.53	0.319	0.33	0.387	-0.266	0.266
+xCell::Astrocytes	0.956	0.561	0.645	0.435	0.421	-0.409	0.428
+xCell::B-cells	0.198	0.356	0.501	0.797	0.861	0.05	0.364
+xCell::Basophils	0.051	0.287	0.307	0.487	0.477	0.162	0.41
+xCell::CD4+ T-cells	0.227	0.422	0.507	0.902	0.794	-0.045	0.379
+xCell::CD4+ Tcm	-0.06	0.278	0.181	0.579	0.593	0.053	0.175
+xCell::CD4+ Tem	0.329	0.456	0.627	0.937	0.839	-0.067	0.439
+xCell::CD4+ memory T-cells	-0.479	-0.188	-0.216	0.13	0.131	0.514	-0.106
+xCell::CD4+ naive T-cells	0.168	0.424	0.442	0.825	0.746	-0.075	0.313
+xCell::CD8+ T-cells	-0.159	0.231	0.1	0.564	0.537	0.115	0.143
+xCell::CD8+ Tcm	0.213	0.354	0.553	0.916	0.778	-0.014	0.344
+xCell::CD8+ Tem	0.015	0.285	0.387	0.724	0.653	0.053	0.226
+xCell::CD8+ naive T-cells	-0.453	-0.039	-0.157	0.226	0.27	0.408	-0.06
+xCell::CLP	-0.567	-0.357	-0.355	-0.143	-0.094	0.593	-0.191
+xCell::CMP	0.14	0.374	0.236	0.489	0.506	0.066	0.324
+xCell::Chondrocytes	0.712	0.549	0.342	0.265	0.333	-0.405	0.271
+xCell::Class-switched memory B-cells	0.125	0.37	0.4	0.779	0.845	-0.006	0.333
+xCell::DC	0.568	0.478	0.873	0.844	0.719	-0.184	0.49
+xCell::Endothelial cells	0.578	0.846	0.491	0.452	0.439	-0.224	0.485
+xCell::Eosinophils	0.403	0.59	0.514	0.632	0.668	-0.229	0.478
+xCell::Epithelial cells	-0.388	-0.223	-0.398	-0.329	-0.296	0.108	-0.184
+xCell::Erythrocytes	-0.325	-0.302	-0.061	-0.005	-0.028	0.906	-0.019
+xCell::Fibroblasts	0.493	0.565	0.272	0.377	0.445	-0.248	0.296
+xCell::GMP	-0.389	-0.099	-0.185	0.127	0.154	0.572	0.017
+xCell::HSC	0.567	0.8	0.407	0.51	0.526	-0.422	0.461
+xCell::Hepatocytes	0.44	0.574	0.466	0.49	0.512	-0.357	0.41
+xCell::Keratinocytes	-0.249	-0.308	-0.297	-0.253	-0.273	0.061	-0.043
+xCell::MEP	-0.163	-0.022	-0.061	0.061	0.148	0.596	0.081
+xCell::MPP	0.121	0.321	0.51	0.797	0.759	0.187	0.397
+xCell::MSC	-0.116	0.041	-0.097	-0.091	0.005	0.28	-0.084
+xCell::Macrophages	0.091	0.148	0.523	0.426	0.335	0.261	0.252
+xCell::Macrophages M1	0.482	0.351	0.886	0.641	0.537	0.019	0.4
+xCell::Macrophages M2	0.278	0.371	0.683	0.542	0.468	-0.004	0.307
+xCell::Mast cells	0.082	0.404	0.27	0.593	0.63	-0.025	0.308
+xCell::Megakaryocytes	0.336	0.668	0.266	0.421	0.461	-0.258	0.489
+xCell::Melanocytes	0.438	0.424	0.711	0.777	0.675	-0.119	0.507
+xCell::Memory B-cells	0.338	0.438	0.533	0.776	0.863	-0.068	0.409
+xCell::Mesangial cells	0.812	0.616	0.584	0.472	0.453	-0.435	0.449
+xCell::Monocytes	0.395	0.455	0.788	0.784	0.671	-0.084	0.552
+xCell::Myocytes	0.054	0.378	-0.018	0.17	0.207	-0.093	0.22
+xCell::NK cells	-0.082	0.145	0.349	0.732	0.616	0.27	0.204
+xCell::NKT	0.549	0.487	0.668	0.676	0.603	-0.297	0.455
+xCell::Neurons	0.332	0.495	0.199	0.377	0.462	-0.153	0.297
+xCell::Neutrophils	0.082	0.336	0.368	0.519	0.462	0.04	0.678
+xCell::Osteoblast	-0.147	0.093	-0.234	-0.154	-0.034	0.216	-0.12
+xCell::Pericytes	-0.183	0.067	-0.145	-0.078	0.058	0.256	-0.071
+xCell::Plasma cells	-0.157	0.076	0.122	0.393	0.539	0.318	0.107
+xCell::Platelets	-0.161	0.114	0.01	0.249	0.281	0.296	0.186
+xCell::Preadipocytes	0.524	0.462	0.417	0.307	0.359	-0.037	0.355
+xCell::Sebocytes	-0.162	-0.291	-0.2	-0.153	-0.176	0.151	0.07
+xCell::Skeletal muscle	0.339	0.514	0.233	0.366	0.464	-0.155	0.282
+xCell::Smooth muscle	0.156	0.249	-0.103	0.007	0.075	-0.053	0.045
+xCell::Tgd cells	-0.185	-0.061	0.291	0.551	0.463	0.652	0.15
+xCell::Th1 cells	-0.298	-0.265	0.118	0.185	0.14	0.696	-0.033
+xCell::Th2 cells	0.144	0.003	0.368	0.43	0.341	0.507	0.265
+xCell::Tregs	0.211	0.333	0.473	0.809	0.701	-0.025	0.377
+xCell::aDC	0.239	0.264	0.74	0.792	0.667	0.171	0.407
+xCell::cDC	0.481	0.452	0.715	0.823	0.706	-0.174	0.518
+xCell::iDC	0.539	0.56	0.696	0.721	0.649	-0.183	0.55
+xCell::ly Endothelial cells	0.567	0.929	0.385	0.439	0.447	-0.416	0.438
+xCell::mv Endothelial cells	-0.074	0.4	0.005	0.151	0.246	0.178	0.121
+xCell::naive B-cells	0.19	0.338	0.402	0.711	0.837	0.03	0.344
+xCell::pDC	0.405	0.529	0.651	0.841	0.758	-0.157	0.46
+xCell::pro B-cells	0.071	0.343	0.297	0.474	0.56	0.166	0.307
+Danaher2017::B_cells	0.348	0.401	0.536	0.822	0.979	-0.088	0.377
+Danaher2017::CD8_T_cells	0.245	0.188	0.619	0.812	0.621	0.057	0.279
+Danaher2017::Cytotoxic_cells	0.349	0.283	0.726	0.911	0.711	-0.003	0.383
+Danaher2017::DC	0.651	0.48	0.781	0.614	0.505	-0.203	0.527
+Danaher2017::Exhausted_CD8	0.303	0.255	0.634	0.767	0.62	0.008	0.282
+Danaher2017::Macrophages	0.584	0.354	0.974	0.687	0.516	-0.169	0.385
+Danaher2017::Mast_cells	0.57	0.584	0.362	0.496	0.521	-0.318	0.526
+Danaher2017::NK_CD56dim_cells	0.393	0.315	0.717	0.828	0.703	-0.066	0.374
+Danaher2017::NK_cells	0.022	0.1	0.356	0.551	0.459	0.167	0.198
+Danaher2017::Neutrophils	0.438	0.323	0.609	0.471	0.395	-0.09	0.756
+Danaher2017::T_cells	0.359	0.386	0.681	0.99	0.809	-0.09	0.397
+Rooney_2015::B_cells_Rooney_et_al	0.362	0.434	0.547	0.858	0.953	-0.137	0.391
+Rooney_2015::CD8_Rooney_et_al	0.336	0.227	0.738	0.891	0.683	0.04	0.358
+Rooney_2015::Cytolytic_Activity_Rooney_et_al	0.378	0.247	0.759	0.874	0.649	0.003	0.373
+Rooney_2015::Macrophages_Rooney_et_al	0.508	0.241	0.828	0.499	0.344	-0.151	0.343
+Rooney_2015::NK_cells_Rooney_et_al	0.119	0.184	0.403	0.623	0.473	-0.055	0.286
+Rooney_2015::Neutrophils_Rooney_et_al	0.449	0.57	0.589	0.694	0.629	-0.27	0.675
+Rooney_2015::Treg_Rooney_et_al	0.454	0.362	0.689	0.856	0.709	-0.124	0.527
+Rooney_2015::pDCs_Rooney_et_al	0.444	0.418	0.758	0.884	0.78	-0.118	0.486
+Clinical_ICB_IOBR::CAF_Peng_et_al	0.984	0.506	0.671	0.429	0.394	-0.406	0.448
+Clinical_ICB_IOBR::MDSC_Peng_et_al	0.345	0.062	0.344	0.211	0.192	0.226	0.323
+Clinical_ICB_IOBR::TAM_Peng_et_al	0.527	0.719	0.515	0.65	0.612	-0.388	0.504
+Clinical_ICB_IOBR::MDSC_Wang_et_al	0.564	0.446	0.888	0.827	0.666	-0.192	0.615
+Clinical_ICB_IOBR::TLS_Nature	0.412	0.62	0.605	0.817	0.808	-0.24	0.441
+Clinical_ICB_IOBR::EMT1	0.641	0.589	0.48	0.438	0.453	-0.233	0.344
+Clinical_ICB_IOBR::EMT2	0.921	0.443	0.621	0.392	0.36	-0.377	0.407
+Clinical_ICB_IOBR::EMT3	0.825	0.565	0.64	0.553	0.494	-0.374	0.505
+TIDE::MDSC	-0.485	-0.522	-0.686	-0.687	-0.582	0.582	-0.386
+TIDE::CAF	0.935	0.421	0.512	0.191	0.178	-0.453	0.332
+TIDE::TAM M2	-0.425	-0.083	-0.756	-0.598	-0.433	0.043	-0.414
+TIDE::Dysfunction	0.618	0.57	0.708	0.709	0.651	-0.479	0.445
+TIDE::Exclusion	0.456	0.101	-0.172	-0.418	-0.307	-0.086	-0.055

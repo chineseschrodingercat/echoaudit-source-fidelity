@@ -1,0 +1,45 @@
+sig_id	xCell_CT	named_parent	was_cross_lineage_dominated	rho_RawXCell_vs_FixedTruth	rho_SpillCompXCell_vs_FixedTruth	rho_EchoPurge_vs_FixedTruth	rho_RawXCell_vs_ParentFrac	rho_SpillCompXCell_vs_ParentFrac	rho_EchoPurge_vs_ParentFrac	abs_rho_RawXCell_Epi	abs_rho_SpillCompXCell_Epi	abs_rho_EchoPurge_Epi
+xCell::aDC	aDC	myeloid	False	0.4947	0.5878	0.6368	0.8321	0.7467	0.719	0.5486	0.4819	0.3405
+xCell::Adipocytes	Adipocytes	stroma	True	0.6011	0.4876		0.6142	0.6545		0.2255	0.2295	
+xCell::B-cells	B-cells	B	True	0.7194	0.7409	0.7138	0.8641	0.899	0.9418	0.7165	0.6117	0.5065
+xCell::Basophils	Basophils	myeloid	True	0.6659	0.0017		0.4245	-0.4129		0.2351	0.4849	
+xCell::CD4+ memory T-cells	CD4+ memory T-cells	T_NK	True	0.3667	0.3597	0.5597	0.7838	0.7069	0.9881	0.5013	0.4036	0.7452
+xCell::CD4+ naive T-cells	CD4+ naive T-cells	T_NK	True	0.3701	0.2518	0.5857	0.9357	0.8495	0.9738	0.6643	0.6482	0.6452
+xCell::CD4+ T-cells	CD4+ T-cells	T_NK	False	0.4714	0.4169	0.5725	0.9611	0.9625	0.9506	0.6158	0.5451	0.5976
+xCell::CD4+ Tcm	CD4+ Tcm	T_NK	True	0.668	0.6243	0.6028	0.863	0.4648	0.968	0.5595	0.1726	0.6452
+xCell::CD4+ Tem	CD4+ Tem	T_NK	False	0.6854	-0.1625	0.4076	0.9332	0.1277	0.9732	0.5783	0.2438	0.6452
+xCell::CD8+ naive T-cells	CD8+ naive T-cells	T_NK	True	0.5389	0.5534		0.7937	0.7942		0.5965	0.5919	
+xCell::CD8+ T-cells	CD8+ T-cells	T_NK	True	0.3938	0.3845	0.519	0.8569	0.8463	0.961	0.628	0.6095	0.4766
+xCell::CD8+ Tcm	CD8+ Tcm	T_NK	False	0.5412	0.495	0.4894	0.9522	0.9207	0.9738	0.5603	0.4784	0.6452
+xCell::CD8+ Tem	CD8+ Tem	T_NK	True	0.4859	0.5168	0.5595	0.9167	0.7997	0.9528	0.5903	0.4556	0.4768
+xCell::cDC	cDC	myeloid	False	0.4585	0.4561	0.4464	0.8242	0.6989	0.81	0.6662	0.6489	0.6061
+xCell::Class-switched memory B-cells	Class-switched memory B-cells	B	True	0.694	0.6648	0.8124	0.8154	0.7771	0.9321	0.7134	0.6382	0.4721
+xCell::DC	DC	myeloid	False	0.7912	0.7981	0.5751	0.8451	0.8403	0.8512	0.5938	0.6055	0.4572
+xCell::Endothelial cells	Endothelial cells	stroma	True	0.2673	0.2487	0.4591	0.7404	0.7831	0.8091	0.3549	0.341	0.2405
+xCell::Eosinophils	Eosinophils	myeloid	True	0.6363	0.6759		0.6028	0.5359		0.2999	0.2703	
+xCell::Fibroblasts	Fibroblasts	stroma	True	0.6328	0.5045	0.592	0.7675	0.7323	0.8149	0.294	0.3977	0.2214
+xCell::iDC	iDC	myeloid	False	0.7455	0.5619		0.7273	0.3931		0.5882	0.3333	
+xCell::ly Endothelial cells	ly Endothelial cells	stroma	False	0.3536	0.475	0.5364	0.6315	0.5609	0.7818	0.3397	0.2941	0.1741
+xCell::Macrophages	Macrophages	myeloid	True	0.6892	0.6777	0.8019	0.7856	0.7702	0.8343	0.4321	0.4113	0.5595
+xCell::Macrophages M1	Macrophages M1	myeloid	False	0.8366	0.8325	0.7937	0.8213	0.7895	0.8388	0.4752	0.4212	0.5262
+xCell::Macrophages M2	Macrophages M2	myeloid	True	0.6745	0.6454	0.8563	0.7885	0.7446	0.8196	0.4185	0.3299	0.4881
+xCell::Mast cells	Mast cells	myeloid	True	0.7145	0.7263	0.7	0.7042	0.6942	0.4201	0.5087	0.487	0.2367
+xCell::Memory B-cells	Memory B-cells	B	True	0.8399	0.7749	0.7248	0.8322	0.8057	0.9321	0.6565	0.4671	0.4887
+xCell::Mesangial cells	Mesangial cells	stroma	False	0.6848	0.7526	0.8516	0.5839	0.4781	0.8467	0.2451	0.2115	0.3368
+xCell::Monocytes	Monocytes	myeloid	False	0.4739	0.4307	0.6952	0.8637	0.8935	0.8905	0.5776	0.632	0.6571
+xCell::MSC	MSC	stroma	True	0.8258	0.5509		0.5991	0.276		0.0885	0.188	
+xCell::mv Endothelial cells	mv Endothelial cells	stroma	True	0.2833	0.2219	0.4056	0.6929	0.7046	0.8136	0.3774	0.3567	0.2173
+xCell::naive B-cells	naive B-cells	B	True	0.7665	0.834	0.773	0.8731	0.8805	0.8771	0.6138	0.4203	0.6669
+xCell::Neutrophils	Neutrophils	Neutrophil	True	0.5369	0.7172	0.1054	0.6783	0.7236	0.7952	0.3089	0.0384	0.5409
+xCell::NK cells	NK cells	T_NK	True	0.4427	0.4238	0.4818	0.9182	0.9276	0.9286	0.5388	0.453	0.4863
+xCell::NKT	NKT	T_NK	True	0.4958	0.3858		0.3621	0.257		0.238	0.1251	
+xCell::pDC	pDC	myeloid	False	0.6014	0.6167	0.4864	0.6789	0.669	0.6864	0.5811	0.5597	0.6531
+xCell::Pericytes	Pericytes	stroma	True	0.7372	0.6938	0.295	0.6422	0.6141	0.7964	0.1461	0.1665	0.1536
+xCell::Plasma cells	Plasma cells	B	True	0.6829	0.7156	0.4793	0.6201	0.5858	0.9	0.2786	0.2181	0.4049
+xCell::Preadipocytes	Preadipocytes	stroma	True	0.6926	0.753	0.3564	0.581	0.4453	0.8639	0.2064	0.1127	0.454
+xCell::pro B-cells	pro B-cells	B	True	0.557	0.5389		0.217	0.1874		0.4876	0.4579	
+xCell::Smooth muscle	Smooth muscle	stroma	True	0.4333	0.1152	0.4677	0.7802	0.3138	0.8364	0.0909	0.313	0.1119
+xCell::Tgd cells	Tgd cells	T_NK	True	0.5245	0.5444	0.4799	0.7788	0.8333	0.9621	0.4471	0.4081	0.5318
+xCell::Th1 cells	Th1 cells	T_NK	True	0.6701	0.7298		0.6142	0.5481		0.3641	0.3486	
+xCell::Th2 cells	Th2 cells	T_NK	True	0.5887	0.4238		0.4011	0.0654		0.2711	0.1459	
+xCell::Tregs	Tregs	T_NK	True	0.6084	0.7734	0.5379	0.7963	0.5391	0.874	0.4222	0.1229	0.5278

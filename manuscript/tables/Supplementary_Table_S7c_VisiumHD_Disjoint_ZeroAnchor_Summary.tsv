@@ -1,0 +1,9 @@
+Group	Sig1	Sig2	P1_rho_disj	P2_rho_disj	P5_rho_disj	Med_rho_All	Med_rho_ZeroSing	Med_rho_DisjZeroAnc	Tot_N_DisjEmpty	Med_Pct_DisjEmpty	Med_Exp_Indep_pct
+CE1_Phantom	EcoTyper::Dendritic cells S08	EcoTyper::Mast cells S05	0.371	0.272	0.437	0.554	0.557	0.371	4479	12.1	1.5
+CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	EcoTyper::NK cells S03	0.638	0.239	0.661	0.751	0.727	0.638	3628	9.4	4.4
+CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	EcoTyper::Neutrophils S03	0.48	0.451	0.448	0.657	0.652	0.451	3508	6.4	4.6
+CE1_Phantom	EcoTyper::NK cells S03	EcoTyper::Neutrophils S03	0.467	0.589	0.531	0.657	0.655	0.531	8247	17.9	14.5
+CE7_Phantom	EcoTyper::CD4 T cells S06	EcoTyper::Plasma cells S06	0.623	0.604		0.465	0.482	0.614	509	0.3	0.1
+CE8_Phantom	EcoTyper::Endothelial cells S04	EcoTyper::B cells S04	0.504			0.5	0.559	0.504	125	0.2	0.0
+PosCtrl_Clean	Bagaev::Neutrophil_signature	Bagaev::CAF	-0.006	0.01	0.107	-0.004	0.142	0.01	799	1.7	1.6
+PosCtrl_Clean	Bagaev::T_cells	Bagaev::B_cells	0.141			0.481	0.347	0.141	509	0.3	0.1

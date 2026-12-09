@@ -1,0 +1,25 @@
+Patient	Group	Sig1	Parent1	Sig2	Parent2	N_Tiles_Total	rho_AllTiles	N_ZeroSinglet	Pct_ZeroSinglet	Exp_Indep_ZeroSinglet_pct	rho_ZeroSinglet	N_DisjointZeroAnchor	Pct_DisjointZeroAnchor	Exp_Indep_DisjointZeroAnchor_pct	rho_DisjointZeroAnchor
+P1CRC	CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	myeloid	EcoTyper::NK cells S03	T_NK	10454	0.7425	7564	72.4	67.9	0.7267	1967	18.8	11.0	0.6384
+P1CRC	CE1_Phantom	EcoTyper::NK cells S03	T_NK	EcoTyper::Neutrophils S03	Neutrophil	10454	0.6541	8785	84.0	83.3	0.623	4295	41.1	34.4	0.4667
+P1CRC	CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	myeloid	EcoTyper::Neutrophils S03	Neutrophil	10454	0.6574	7710	73.8	71.6	0.5961	2150	20.6	15.3	0.4805
+P1CRC	CE1_Phantom	EcoTyper::Dendritic cells S08	myeloid	EcoTyper::Mast cells S05	myeloid	10454	0.5542	7988	76.4	58.4	0.5198	2315	22.1	4.9	0.371
+P1CRC	CE8_Phantom	EcoTyper::Endothelial cells S04	stroma	EcoTyper::B cells S04	B	10454	0.521	4199	40.2	37.2	0.6634	107	1.0	0.3	0.5044
+P1CRC	CE7_Phantom	EcoTyper::CD4 T cells S06	T_NK	EcoTyper::Plasma cells S06	B	10454	0.5005	8688	83.1	78.4	0.5427	479	4.6	2.8	0.6228
+P1CRC	PosCtrl_Clean	Bagaev::T_cells	T_NK	Bagaev::B_cells	B	10454	0.5435	8688	83.1	78.4	0.3474	479	4.6	2.8	0.1411
+P1CRC	PosCtrl_Clean	Bagaev::Neutrophil_signature	Neutrophil	Bagaev::CAF	stroma	10454	0.0805	4343	41.5	39.5	-0.0043	525	5.0	3.6	-0.0063
+P2CRC	CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	myeloid	EcoTyper::NK cells S03	T_NK	11207	0.7509	8319	74.2	71.9	0.6855	1054	9.4	4.4	0.2388
+P2CRC	CE1_Phantom	EcoTyper::NK cells S03	T_NK	EcoTyper::Neutrophils S03	Neutrophil	11207	0.7236	9711	86.7	86.5	0.7353	1958	17.5	13.8	0.5893
+P2CRC	CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	myeloid	EcoTyper::Neutrophils S03	Neutrophil	11207	0.6973	7974	71.2	70.4	0.7013	713	6.4	4.6	0.451
+P2CRC	CE1_Phantom	EcoTyper::Dendritic cells S08	myeloid	EcoTyper::Mast cells S05	myeloid	11207	0.6846	8574	76.5	58.5	0.6501	1351	12.1	1.5	0.272
+P2CRC	CE8_Phantom	EcoTyper::Endothelial cells S04	stroma	EcoTyper::B cells S04	B	11207	0.4998	5320	47.5	44.6	0.5441	18	0.2	0.0	
+P2CRC	CE7_Phantom	EcoTyper::CD4 T cells S06	T_NK	EcoTyper::Plasma cells S06	B	11207	0.4647	9557	85.3	84.1	0.4574	30	0.3	0.1	0.6043
+P2CRC	PosCtrl_Clean	Bagaev::T_cells	T_NK	Bagaev::B_cells	B	11207	0.3975	9557	85.3	84.1	0.3162	30	0.3	0.1	
+P2CRC	PosCtrl_Clean	Bagaev::Neutrophil_signature	Neutrophil	Bagaev::CAF	stroma	11207	-0.0036	5113	45.6	45.9	0.185	189	1.7	1.6	0.0099
+P5CRC	CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	myeloid	EcoTyper::NK cells S03	T_NK	11147	0.7967	7954	71.4	68.4	0.7747	607	5.4	2.6	0.6614
+P5CRC	CE1_Phantom	EcoTyper::NK cells S03	T_NK	EcoTyper::Neutrophils S03	Neutrophil	11147	0.6568	9692	86.9	86.7	0.6554	1994	17.9	14.5	0.531
+P5CRC	CE1_Phantom	EcoTyper::Monocytes/Macrophages S06	myeloid	EcoTyper::Neutrophils S03	Neutrophil	11147	0.6574	7917	71.0	70.9	0.6519	645	5.8	2.9	0.4484
+P5CRC	CE1_Phantom	EcoTyper::Dendritic cells S08	myeloid	EcoTyper::Mast cells S05	myeloid	11147	0.5515	8333	74.8	55.9	0.5572	813	7.3	0.5	0.4373
+P5CRC	CE8_Phantom	EcoTyper::Endothelial cells S04	stroma	EcoTyper::B cells S04	B	11147	0.4304	3662	32.9	29.8	0.559	0	0.0	0.0	
+P5CRC	CE7_Phantom	EcoTyper::CD4 T cells S06	T_NK	EcoTyper::Plasma cells S06	B	11147	0.4436	8708	78.1	75.7	0.4824	0	0.0	0.0	
+P5CRC	PosCtrl_Clean	Bagaev::T_cells	T_NK	Bagaev::B_cells	B	11147	0.4808	8708	78.1	75.7	0.3707	0	0.0	0.0	
+P5CRC	PosCtrl_Clean	Bagaev::Neutrophil_signature	Neutrophil	Bagaev::CAF	stroma	11147	-0.0254	3805	34.1	34.1	0.1418	85	0.8	0.5	0.107

@@ -1,0 +1,7 @@
+Algorithm	Metric	Pearson_r	MAE	R_Reference_Source
+EcoTyper_NMFpredict	H_matrix_all_entries	1.0	0.0	Brunet KL multiplicative update & posneg/scale algebra of lib/ecotyper.R in base R 4.6.2 (CRAN NMF not installed)
+EcoTyper_averge_FC_marker_genes	state_marker_mean_FC	1.0	0.0	Verbatim sourced pipeline__lib__ecotyper.R :: averge_FC_marker_genes in R 4.6.2
+BayesPrism_Stage1_Gibbs_1000_500_2	Stage1_theta_proportions_N8_K6	0.999987	0.000612	Verbatim sourced BayesPrism/R/run_gibbs.R :: sample.Z.theta_n (1000/500/2) in R 4.6.2
+BayesPrism_Stage2_CohortMAP_psi_env	Cohort_shared_psi_env_same_Zgt_sigma2	1.0	2.31e-08	Verbatim sourced BayesPrism/R/optim_functions_MAP.R + Rcgminu.R (MAP sigma=2) in R 4.6.2
+BayesPrism_Stage2_EndToEnd_Cohort	Cohort_shared_psi_env_end_to_end	0.999997	2.3e-05	End-to-end Stage 1 + MAP psi_env + Stage 2 in R 4.6.2 vs Python
+BayesPrism_Stage2_Final_theta_f	Updated_theta_f_proportions_N8_K6	0.999989	0.000593	Verbatim sourced BayesPrism/R/run_gibbs.R :: sample.theta_n + update_reference.R in R 4.6.2

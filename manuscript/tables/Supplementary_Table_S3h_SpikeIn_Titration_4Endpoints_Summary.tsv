@@ -1,0 +1,29 @@
+SpikeIn_pct	Mode	Testable_n	Pass_n	Pass_of_63_pct	Pass_of_Testable21_pct	Med_FixedTruth_rho_Testable
+0.0	deconv_gated_echopurge	21	10	15.9	47.6	
+0.0	echopurge_floor	21	14	22.2	66.7	
+0.0	floor_only	63	39	61.9	61.9	
+0.0	orig	63	50	79.4	79.4	
+0.5	deconv_gated_echopurge	21	13	20.6	61.9	0.382
+0.5	echopurge_floor	21	17	27.0	81.0	0.382
+0.5	floor_only	63	38	60.3	60.3	0.391
+0.5	orig	63	50	79.4	79.4	0.401
+1.0	deconv_gated_echopurge	21	12	19.0	57.1	0.476
+1.0	echopurge_floor	21	15	23.8	71.4	0.476
+1.0	floor_only	63	37	58.7	58.7	0.416
+1.0	orig	63	49	77.8	77.8	0.432
+2.0	deconv_gated_echopurge	21	13	20.6	61.9	0.498
+2.0	echopurge_floor	21	13	20.6	61.9	0.498
+2.0	floor_only	63	35	55.6	55.6	0.455
+2.0	orig	63	48	76.2	76.2	0.451
+5.0	deconv_gated_echopurge	21	12	19.0	57.1	0.597
+5.0	echopurge_floor	21	12	19.0	57.1	0.597
+5.0	floor_only	63	35	55.6	55.6	0.508
+5.0	orig	63	45	71.4	71.4	0.504
+10.0	deconv_gated_echopurge	21	8	12.7	38.1	0.623
+10.0	echopurge_floor	21	8	12.7	38.1	0.623
+10.0	floor_only	63	36	57.1	57.1	0.536
+10.0	orig	63	47	74.6	74.6	0.534
+20.0	deconv_gated_echopurge	21	6	9.5	28.6	0.642
+20.0	echopurge_floor	21	6	9.5	28.6	0.642
+20.0	floor_only	63	37	58.7	58.7	0.566
+20.0	orig	63	45	71.4	71.4	0.564

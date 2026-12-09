@@ -1,0 +1,123 @@
+Panel	RefState	Gene	NamedCT	SourceCT	VHD_Named_pctPos	VHD_Source_pctPos	VHD_Named_CPM	VHD_Source_CPM	VHD_Source_over_Named_FC	BladderSC_Named_pctPos	BladderSC_Source_pctPos	BladderSC_Named_CPM	BladderSC_Source_CPM	BladderSC_Source_over_Named_FC	PelkaCRC_Named_CPM	PelkaCRC_Source_CPM	ZilionisNSCLC_Named_CPM	ZilionisNSCLC_Source_CPM
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	AEBP1	Macrophage	Fibroblast	3.6	38.48	143.8	2481.0	17.2	0.4	53.51	0.7	320.2	396.3	0.7	122.5	2.1	509.5
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	CDH11	Macrophage	Fibroblast	1.28	13.69	50.7	650.1	12.8	0.27	31.5	0.5	120.6	205.7	0.1	238.4	1.2	230.9
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	FNDC1	Macrophage	Fibroblast	0.24	6.11	9.4	278.5	29.4	0.02	5.96	0.0	24.6	171.4	0.0	103.0	0.9	175.7
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	MMP14	Macrophage	Fibroblast	8.2	15.19	354.2	738.1	2.1	34.04	41.13	151.5	226.4	1.5	102.1	114.2	271.7	704.6
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	COL6A1	Macrophage	Fibroblast	8.06	34.99	349.9	2134.9	6.1	2.69	73.57	9.8	1665.2	168.5	13.8	780.5	25.6	3061.7
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	BGN	Macrophage	Fibroblast	2.46	20.0	97.3	1005.6	10.3	1.19	64.08	2.3	1176.8	499.2	0.1	305.1	1.3	959.6
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	FBLN2	Macrophage	Fibroblast	0.75	9.54	29.5	437.0	14.7	0.17	20.36	0.3	83.5	204.0	0.0	88.1	0.8	160.2
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	FKBP10	Macrophage	Fibroblast	0.87	5.14	34.1	222.3	6.5	0.47	40.23	1.2	254.9	203.8	0.1	49.0	6.6	173.6
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	P3H1	Macrophage	Fibroblast	0.73	1.76	29.3	73.8	2.5	4.8	21.71	9.6	85.0	8.8	4.1	18.2	31.6	76.4
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	COL1A1	Macrophage	Fibroblast	19.58	83.21	998.0	24297.9	24.3	4.55	90.93	8.8	6576.0	738.2	5.7	10572.7	14.7	22233.3
+CE1_Mac_S06_vs_Fibro	Monocytes.and.Macrophages_S06	LUM	Macrophage	Fibroblast	8.49	53.78	358.3	4176.8	11.7	0.59	59.88	1.1	1425.5	1226.6	0.1	1054.3	2.1	3869.6
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	AXL	DC	Fibroblast	2.54	7.72	126.9	340.5	2.7	9.69	26.62	33.4	77.7	2.3	80.5	127.3	103.9	75.2
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	GPR1	DC	Fibroblast	0.0	0.17	0.0	7.1	72.3	0.0	0.34	0.0	0.7	7.7				
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	INHBA	DC	Fibroblast	0.85	11.3	39.0	556.6	14.2	7.61	22.72	107.8	167.3	1.6	470.5	311.4	345.2	406.6
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	LUM	DC	Fibroblast	6.24	53.78	302.5	4176.8	13.8	0.35	59.88	0.8	1425.5	1658.7	0.1	1054.3	2.1	3869.6
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	MMP13	DC	Fibroblast	0.0	0.1	0.0	5.1	52.5	0.35	0.56	1.5	6.2	3.9				
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	PDPN	DC	Fibroblast	1.27	11.02	58.6	513.6	8.8	0.0	13.65	0.0	59.4	594.6	66.9	103.2	9.3	75.2
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	RUNX2	DC	Fibroblast	1.59	1.06	73.2	44.9	0.6	9.0	10.09	25.8	44.1	1.7	28.2	40.6	11.1	34.2
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	POSTN	DC	Fibroblast	0.32	11.32	19.5	594.7	30.3	0.69	39.67	1.5	827.2	511.0	0.3	1162.3	1.4	1395.9
+CE1_DC_S08_vs_Fibro	Dendritic.cells_S08	FAP	DC	Fibroblast	0.32	5.71	14.6	249.4	16.9	0.35	17.7	0.8	72.3	84.2	0.3	124.7	0.9	143.9
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	CCL11	Mast	Fibroblast	0.88	3.41	55.4	162.8	2.9	0.0	6.3	0.0	188.6	1887.4	0.0	94.8	0.3	72.0
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	CHRD	Mast	Fibroblast	0.11	0.63	6.9	26.2	3.7	0.0	3.37	0.0	6.4	64.9				
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	NTM	Mast	Fibroblast	0.55	1.43	34.6	60.7	1.8	2.02	22.23	8.2	80.7	9.8	0.4	67.0	1.2	53.3
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	OMD	Mast	Fibroblast	0.55	1.35	41.6	57.2	1.4	0.0	1.35	0.0	3.1	32.0	0.0	71.7	0.4	26.4
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	PRND	Mast	Fibroblast	0.0	0.03	0.0	1.3	14.3	0.0	0.0	0.0	0.0	1.0				
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	TGFB3	Mast	Fibroblast	0.77	1.8	48.5	75.8	1.6	0.0	15.3	0.0	47.1	472.1	0.0	78.6	0.4	32.9
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	TMEM119	Mast	Fibroblast	0.44	3.83	27.7	164.5	5.9	0.0	6.15	0.0	20.9	210.3	0.9	26.5	5.0	169.1
+CE1_Mast_S05_vs_Fibro	Mast.cells_S05	TNN	Mast	Fibroblast	0.0	0.06	0.0	2.6	26.9	0.0	0.52	0.0	1.1	11.8				
+CE1_NK_S03_vs_Fibro	NK.cells_S03	C1R	NK	Fibroblast	14.29	38.26	671.1	2314.7	3.4	0.53	49.53	3.2	251.1	76.4	0.2	524.4	4.0	835.2
+CE1_NK_S03_vs_Fibro	NK.cells_S03	C1S	NK	Fibroblast	25.0	43.31	1342.3	2656.0	2.0	0.53	50.28	2.5	261.6	98.8	0.4	727.7	6.0	1287.3
+CE1_NK_S03_vs_Fibro	NK.cells_S03	EFEMP1	NK	Fibroblast	3.57	13.63	134.2	668.8	5.0	0.0	10.16	0.0	43.8	439.1	0.0	264.0	0.8	127.7
+CE1_NK_S03_vs_Fibro	NK.cells_S03	SERPING1	NK	Fibroblast	10.71	13.18	402.7	606.0	1.5	1.2	52.94	7.0	325.8	45.8	0.3	390.0	3.4	1547.1
+CE1_NK_S03_vs_Fibro	NK.cells_S03	HAS1	NK	Fibroblast	0.0	0.15	0.0	6.7	68.5	0.0	2.62	0.0	10.4	104.6	0.0	37.4	0.5	17.5
+CE1_NK_S03_vs_Fibro	NK.cells_S03	PRG4	NK	Fibroblast	0.0	0.15	0.0	8.4	85.2	0.13	0.3	0.6	0.9	1.3	1.7	86.2	1.2	14.6
+CE1_NK_S03_vs_Fibro	NK.cells_S03	NNMT	NK	Fibroblast	3.57	15.54	134.2	742.4	5.5	0.27	57.37	1.3	540.4	393.1	0.0	163.6	1.3	339.9
+CE1_NK_S03_vs_Fibro	NK.cells_S03	COL1A2	NK	Fibroblast	35.71	80.5	2013.4	14779.5	7.3	3.19	93.44	15.3	5249.6	340.9	2.1	6403.0	5.3	8563.0
+CE1_NK_S03_vs_Fibro	NK.cells_S03	DCN	NK	Fibroblast	21.43	49.76	805.4	3521.3	4.4	0.4	64.23	1.9	1248.7	620.6	0.2	1913.9	5.3	3439.4
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	CLDN5	DC	Endothelial	0.11	16.78	4.9	827.2	166.1	0.69	57.96	4.6	351.5	75.5	0.0	10.7	1.0	283.0
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	CAV1	DC	Endothelial	0.74	11.37	34.2	526.0	15.4	3.81	60.39	9.1	491.7	53.4	0.3	1061.6	1.9	577.0
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	AQP1	DC	Endothelial	0.95	40.88	43.9	3048.5	69.3	1.38	62.99	3.8	744.7	191.1	0.1	357.4	1.8	665.6
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	S1PR1	DC	Endothelial	1.38	14.83	63.4	681.5	10.7	5.88	54.81	23.5	273.2	11.6	1.2	205.9	6.0	177.3
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	GNG11	DC	Endothelial	0.11	3.96	4.9	163.3	32.8	3.81	81.38	10.6	860.7	80.2	0.0	224.2	0.6	56.5
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	DLC1	DC	Endothelial	0.42	4.05	19.5	166.9	8.5	1.04	53.67	2.3	244.4	102.8	2.4	364.9	7.6	200.0
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	FMO2	DC	Endothelial	0.11	0.27	4.9	11.1	2.2	0.0	0.04	0.0	0.1	2.5	0.0	9.4	0.2	102.9
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	NDNF	DC	Endothelial	0.0	0.13	0.0	5.2	52.8	0.0	0.31	0.0	0.7	7.6	0.0	3.3	0.7	47.2
+CE6_DC_S05_vs_Endo	Dendritic.cells_S05	PECAM1	DC	Endothelial	7.72	50.53	361.1	3477.3	9.6	7.27	87.66	22.8	755.8	33.0	261.6	1130.8	192.6	638.0
+CE6_PMN_S02_vs_Endo	PMNs_S02	CLDN5	Neutrophil	Endothelial	0.63	16.78	37.9	827.2	21.8	0.67	57.96	5.2	351.5	66.0	0.0	10.7	1.8	283.0
+CE6_PMN_S02_vs_Endo	PMNs_S02	AQP1	Neutrophil	Endothelial	1.61	40.88	110.3	3048.5	27.6	0.67	62.99	5.2	744.7	139.8	0.1	357.4	1.2	665.6
+CE6_PMN_S02_vs_Endo	PMNs_S02	CAV1	Neutrophil	Endothelial	1.17	11.37	70.3	526.0	7.5	1.33	60.39	15.7	491.7	31.2	0.0	1061.6	1.8	577.0
+CE6_PMN_S02_vs_Endo	PMNs_S02	RAMP2	Neutrophil	Endothelial	0.56	9.89	32.4	432.8	13.3	0.67	74.18	5.2	607.4	114.0	0.1	546.9	0.0	104.9
+CE6_PMN_S02_vs_Endo	PMNs_S02	CALCRL	Neutrophil	Endothelial	1.2	20.93	76.8	1061.4	13.8	1.33	75.4	10.5	568.9	53.9	0.4	590.4	3.6	185.4
+CE6_PMN_S02_vs_Endo	PMNs_S02	HBA1	Neutrophil	Endothelial						6.67	2.44	758.1	26.3	0.0	0.1	0.4	4.9	2.8
+CE6_PMN_S02_vs_Endo	PMNs_S02	HBA2	Neutrophil	Endothelial	4.35	2.87	1290.4	359.9	0.3	8.0	3.77	1406.4	51.7	0.0	0.2	1.0	24.9	9.4
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	C1QA	CD8_T	Macrophage	3.23	33.81	169.6	1938.1	11.4	0.82	55.62	2.4	1016.1	399.7	0.0	477.3	12.9	2098.9
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	C1QB	CD8_T	Macrophage	2.63	30.49	144.6	1763.0	12.2	1.19	50.09	3.6	1036.2	278.3	0.0	983.3	7.0	1704.5
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	C1QC	CD8_T	Macrophage	4.27	39.58	236.4	2531.4	10.7	0.48	46.21	1.7	725.0	395.5	0.0	1662.6	2.2	515.3
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	FCGR1A	CD8_T	Macrophage	0.05	0.41	2.8	16.1	5.6	0.08	28.78	0.2	101.0	300.7	0.0	52.7	0.3	12.0
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	FCER1G	CD8_T	Macrophage	2.57	21.06	139.0	1063.1	7.6	2.19	87.12	11.4	1699.4	147.5	24.3	2246.6	43.3	1133.4
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	CD86	CD8_T	Macrophage	0.49	4.05	25.0	164.0	6.5	1.16	43.16	4.4	184.4	40.9	4.3	557.7	2.7	184.2
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	LAIR1	CD8_T	Macrophage	0.66	7.71	33.4	320.3	9.6	2.74	38.47	8.7	134.5	15.3	22.6	177.7	48.2	291.1
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	LILRB1	CD8_T	Macrophage	0.6	2.58	30.6	104.9	3.4	3.64	34.17	13.1	133.3	10.1	10.1	294.8	9.9	41.9
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	CD8A	CD8_T	Macrophage	16.03	1.04	895.4	42.7	0.0	87.65	0.57	683.0	2.0	0.0	502.6	1.3	265.3	2.3
+CE3_CD8T_S02_vs_Mac	CD8.T.cells_S02	GZMB	CD8_T	Macrophage	14.11	2.05	964.9	104.9	0.1	58.22	0.82	1003.4	3.3	0.0	224.6	46.4	235.1	85.7
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	ASCL1	Plasma	Neuroendocrine	0.05	0.24	1.0	6.6	6.3	0.13	4.98	1.0	186.2	173.0				
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	DLL3	Plasma	Neuroendocrine	0.0	0.0	0.0	0.0	1.0	0.13	3.84	0.3	37.5	88.3				
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	INSM2	Plasma	Neuroendocrine	0.01	0.0	0.2	0.0	0.4	0.0	1.12	0.0	4.2	43.4				
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	SYT6	Plasma	Neuroendocrine	0.02	0.0	0.3	0.0	0.2	0.0	0.04	0.0	0.1	1.7				
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	NPTX1	Plasma	Neuroendocrine	0.05	0.0	1.0	0.0	0.1	0.13	0.49	0.3	1.2	3.1				
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	SCN3A	Plasma	Neuroendocrine	0.3	0.73	5.4	19.7	3.6	1.04	1.71	2.9	5.1	1.7	23.3	0.1	2.8	5.5
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	KCNH7	Plasma	Neuroendocrine	0.04	0.0	0.6	0.0	0.1	0.0	0.68	0.0	1.3	14.1				
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	SLC18A1	Plasma	Neuroendocrine	0.02	15.25	0.3	531.7	1273.6	0.0	0.17	0.0	0.5	5.8	0.0	5.6	0.7	0.9
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	PENK	Plasma	Neuroendocrine	0.02	0.0	0.3	0.0	0.2	0.0	0.58	0.0	2.1	22.5	0.0	0.0	0.4	1.3
+CE5_PC_S03_vs_NeuroEndo	PCs_S03	MZB1	Plasma	Neuroendocrine	37.95	0.48	969.5	13.1	0.0	57.03	0.06	967.6	0.1	0.0	353.0	0.1	606.2	5.1
+CE7_PC_S06_vs_Epi	PCs_S06	METTL1	Plasma	Epithelial	0.8	2.92	14.3	44.0	3.1	2.08	3.89	5.5	7.6	1.4	0.4	8.5	4.5	9.5
+CE7_PC_S06_vs_Epi	PCs_S06	OS9	Plasma	Epithelial	17.79	15.07	355.0	247.0	0.7	19.66	27.31	67.4	77.7	1.2	348.2	136.0	129.5	168.5
+CE7_PC_S06_vs_Epi	PCs_S06	TSPAN31	Plasma	Epithelial	2.09	3.41	37.2	51.0	1.4	6.64	13.84	18.9	30.1	1.6	47.2	25.8	41.6	45.8
+CE7_PC_S06_vs_Epi	PCs_S06	CDK4	Plasma	Epithelial	1.76	9.36	31.6	151.6	4.8	6.25	17.11	17.9	58.3	3.2	23.7	50.8	38.9	114.2
+CE7_PC_S06_vs_Epi	PCs_S06	YEATS4	Plasma	Epithelial	0.57	3.03	10.2	45.7	4.5	4.3	9.9	12.4	22.0	1.8	4.8	12.0	21.3	29.2
+CE7_PC_S06_vs_Epi	PCs_S06	MARCH9	Plasma	Epithelial	1.83	3.56	31.9	53.7	1.7	4.04	5.24	11.1	10.2	0.9				
+CE7_PC_S06_vs_Epi	PCs_S06	MCCC1	Plasma	Epithelial	1.43	6.79	25.6	105.3	4.1	2.73	12.34	7.8	27.6	3.5	11.6	23.7	9.5	44.4
+CE7_PC_S06_vs_Epi	PCs_S06	BRMS1L	Plasma	Epithelial	1.14	1.77	20.5	26.2	1.3	2.08	3.42	5.5	6.6	1.2	16.7	10.4	7.3	17.9
+CE7_PC_S06_vs_Epi	PCs_S06	KATNBL1	Plasma	Epithelial	0.45	1.6	7.8	23.6	3.0	9.24	19.51	27.7	50.3	1.8	37.2	30.9	31.5	59.4
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	EPCAM	Fibroblast	Epithelial	3.17	68.37	137.8	2503.4	18.1	0.82	30.04	2.8	140.6	49.2	25.1	1165.4	2.0	369.2
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	KRT8	Fibroblast	Epithelial	2.44	59.61	105.4	1837.4	17.4	9.75	83.05	23.4	615.3	26.2	15.5	444.2	18.7	982.4
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	KRT18	Fibroblast	Epithelial						17.02	67.17	69.2	453.3	6.5	13.4	221.3	8.9	438.1
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	KRT19	Fibroblast	Epithelial	0.19	7.8	7.9	124.0	15.5	3.34	93.52	15.1	1705.3	112.4	10.2	201.8	8.1	1884.7
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	CDH1	Fibroblast	Epithelial	0.36	17.0	14.8	288.8	19.5	0.67	35.33	1.2	147.1	112.3	5.7	200.6	2.4	486.8
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	CLDN4	Fibroblast	Epithelial	0.6	30.01	25.3	617.0	24.3	1.61	58.18	5.6	658.2	115.8	11.0	556.6	0.0	360.0
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	CLDN7	Fibroblast	Epithelial	0.54	22.98	22.5	414.3	18.3	2.47	45.55	5.7	191.5	32.9	4.3	166.6	2.8	308.3
+CE8_Fibro_S05_vs_Epi	Fibroblasts_S05	ESRP1	Fibroblast	Epithelial	0.36	17.46	14.7	294.6	19.9	0.45	22.67	0.8	62.7	69.2	2.9	103.5	0.8	84.4
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	HLA-DRA	Neutrophil	Macrophage						14.0	92.9	972.4	5868.8	6.0	142.1	10103.3	376.9	10406.1
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	HLA-DRB1	Neutrophil	Macrophage						10.0	89.22	826.1	3720.2	4.5	38.9	5892.8	114.9	7546.4
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	HLA-DPA1	Neutrophil	Macrophage						6.0	83.49	444.4	2175.5	4.9	4.3	3854.9	41.3	3064.6
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	HLA-DPB1	Neutrophil	Macrophage						4.67	79.65	318.9	1628.6	5.1	2.5	1815.0	35.9	2413.2
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	CD74	Neutrophil	Macrophage	22.23	78.21	1971.9	9428.2	4.8	22.67	94.96	1756.7	8296.2	4.7	240.2	17921.3	515.5	11586.8
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	HLA-DQA1	Neutrophil	Macrophage						2.67	64.89	271.9	1152.4	4.2	18.6	2746.1	22.5	911.0
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	CSF3R	Neutrophil	Macrophage	19.73	2.85	1432.1	116.7	0.1	89.33	29.27	1411.6	91.5	0.1	3764.5	164.7	1760.6	113.2
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	FCGR3B	Neutrophil	Macrophage	5.09	0.55	314.8	21.6	0.1	84.67	1.68	1286.1	3.3	0.0	1524.5	5.9	803.7	23.8
+Wu2024_HLADR_CD74_Neut_vs_MacEpi	WuCell2024::HLA-DR+CD74+_top20	CXCR2	Neutrophil	Macrophage	3.35	0.11	207.7	4.3	0.0	42.0	0.54	512.4	1.2	0.0	686.5	3.8	1245.0	22.1
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	VEGFA	Neutrophil	Epithelial	7.85	18.89	538.7	367.4	0.7	16.0	56.72	271.9	333.0	1.2	450.8	295.9	535.0	385.7
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	SPP1	Neutrophil	Epithelial	1.8	0.64	219.6	15.5	0.1	10.0	5.87	188.2	30.6	0.2	40.2	0.2	71.7	47.2
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	LDHA	Neutrophil	Epithelial						16.67	47.19	324.1	388.9	1.2	392.3	510.4	204.3	521.9
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	ENO1	Neutrophil	Epithelial	2.83	11.75	168.7	197.5	1.2	12.67	51.69	298.0	507.5	1.7	191.6	231.7	496.1	1060.4
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	HILPDA	Neutrophil	Epithelial	0.87	3.91	51.9	60.3	1.2	8.0	36.53	1082.2	310.2	0.3	88.6	33.5	32.2	108.5
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	BNIP3	Neutrophil	Epithelial						2.0	22.7	15.7	127.3	8.1	1.2	16.3	11.6	242.4
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	CSF3R	Neutrophil	Epithelial	19.73	0.23	1432.1	3.4	0.0	89.33	2.05	1411.6	3.9	0.0	3764.5	0.7	1760.6	45.2
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	FCGR3B	Neutrophil	Epithelial	5.09	0.09	314.8	1.3	0.0	84.67	0.47	1286.1	0.9	0.0	1524.5	0.3	803.7	1.6
+Wu2024_VEGFA_SPP1_Neut_vs_EpiMac	WuCell2024::VEGFA+SPP1+_top20	CXCR2	Neutrophil	Epithelial	3.35	0.05	207.7	0.8	0.0	42.0	0.6	512.4	1.2	0.0	686.5	0.1	1245.0	15.6
+CTRL_Clean_States	POSITIVE_CONTROLS	COL1A1	Fibroblast	Macrophage	83.21	19.58	24297.9	998.0	0.0	90.93	4.55	6576.0	8.8	0.0	10572.7	5.7	22233.3	14.7
+CTRL_Clean_States	POSITIVE_CONTROLS	COL1A2	Fibroblast	Macrophage	80.5	15.37	14779.5	705.7	0.0	93.44	5.41	5249.6	11.3	0.0	6403.0	1.8	8563.0	4.4
+CTRL_Clean_States	POSITIVE_CONTROLS	FAP	Fibroblast	Macrophage	5.71	0.4	249.4	15.4	0.1	17.7	0.3	72.3	0.6	0.0	124.7	0.3	143.9	0.9
+CTRL_Clean_States	POSITIVE_CONTROLS	POSTN	Fibroblast	Macrophage	11.32	1.05	594.7	42.0	0.1	39.67	0.72	827.2	1.3	0.0	1162.3	0.3	1395.9	1.4
+CTRL_Clean_States	POSITIVE_CONTROLS	C1QA	Fibroblast	Macrophage	4.33	33.81	192.6	1938.1	10.1	1.91	55.62	3.6	1016.1	277.1	0.5	477.3	7.3	2098.9
+CTRL_Clean_States	POSITIVE_CONTROLS	CD68	Fibroblast	Macrophage	4.66	31.52	203.5	1796.2	8.8	9.22	83.24	25.8	1036.3	40.1	1.0	154.2	3.7	297.2
+CTRL_Clean_States	POSITIVE_CONTROLS	CD8A	Fibroblast	Macrophage	0.42	1.04	17.8	42.7	2.4	0.11	0.57	0.2	2.0	7.1	0.9	1.3	2.8	2.3
+CTRL_Clean_States	POSITIVE_CONTROLS	CD3D	Fibroblast	Macrophage	0.99	3.4	41.6	147.0	3.5	0.3	0.89	0.8	3.9	4.4	1.4	1.2	5.7	6.7
+CTRL_Clean_States	POSITIVE_CONTROLS	MS4A1	Fibroblast	Macrophage	0.24	0.84	10.3	35.8	3.5	0.07	0.22	0.1	0.5	2.5	0.7	4.3	3.7	2.9
+CTRL_Clean_States	POSITIVE_CONTROLS	MZB1	Fibroblast	Macrophage	1.03	1.41	45.1	57.2	1.3	0.04	0.1	0.1	0.2	1.9	0.2	1.5	3.3	6.6
+CTRL_Clean_States	POSITIVE_CONTROLS	CLDN5	Fibroblast	Macrophage	0.47	0.29	20.3	11.5	0.6	0.56	0.32	1.5	0.7	0.5	10.7	0.0	283.0	1.0
+CTRL_Clean_States	POSITIVE_CONTROLS	VWF	Fibroblast	Macrophage	1.49	0.94	67.8	38.9	0.6	3.15	1.38	6.2	4.6	0.7	373.0	0.4	853.5	3.2
+CTRL_Clean_States	POSITIVE_CONTROLS	CSF3R	Fibroblast	Macrophage	0.42	2.85	17.5	116.7	6.6	0.86	29.27	1.5	91.5	55.6	6.6	164.7	9.4	113.2
+CTRL_Clean_States	POSITIVE_CONTROLS	FCGR3B	Fibroblast	Macrophage	0.14	0.55	5.8	21.6	3.7	0.26	1.68	0.5	3.3	5.9	2.1	5.9	1.6	23.8

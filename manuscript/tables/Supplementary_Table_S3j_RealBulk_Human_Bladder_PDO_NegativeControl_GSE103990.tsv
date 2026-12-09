@@ -1,0 +1,4 @@
+Cohort	N_Samples	BP_Med_Epi	Official_NonEpi	Official_MedZ	Official_Epi	Testable_Pur	Ungated_Pass	Gated_Pass
+PDO_Passaged_n28	28	0.959	27/63 (42.9%)	1.28	6/6	21	0/21	0/21 (0.0%)
+PDO_All_n34	34	0.961	29/63 (46.0%)	1.05	5/6	21	1/21	0/21 (0.0%)
+Parental_Tumors_n8	8	0.871	20/63 (31.7%)	0.0	3/6	21	2/21	1/21 (4.8%)

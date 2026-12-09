@@ -1,0 +1,21 @@
+Cancer	n_tumors	TIDE_score	rho_Neutrophil	rho_myeloid	rho_epithelial	rho_T_NK	rho_B	rho_stroma
+CRC	11	TIDE::MDSC	-0.782	-0.9	0.936	-0.909	-0.709	-0.455
+CRC	11	TIDE::TAM M2	-0.873	-0.855	0.8	-0.755	-0.473	-0.436
+CRC	11	TIDE::CAF	0.264	0.482	-0.191	-0.036	0.073	0.3
+CRC	11	TIDE::Dysfunction	0.673	0.764	-0.836	0.827	0.691	0.409
+CRC	11	TIDE::Exclusion	-0.664	-0.736	0.845	-0.836	-0.673	-0.282
+NSCLC	5	TIDE::MDSC	-0.2	-0.4	0.4	0.1	0.3	0.6
+NSCLC	5	TIDE::TAM M2	-0.1	-0.3	0.3	0.0	0.6	0.8
+NSCLC	5	TIDE::CAF	0.5	0.8	0.7	-0.8	0.1	0.3
+NSCLC	5	TIDE::Dysfunction	-0.5	-0.8	-0.7	0.8	-0.1	-0.3
+NSCLC	5	TIDE::Exclusion	0.6	0.2	0.8	-0.7	0.5	0.8
+Melanoma	22	TIDE::MDSC	-0.256	-0.64	0.619	-0.778	-0.384	0.095
+Melanoma	22	TIDE::TAM M2	-0.418	-0.633	0.383	-0.468	0.079	0.047
+Melanoma	22	TIDE::CAF	0.002	0.04	-0.008	-0.691	-0.846	0.772
+Melanoma	22	TIDE::Dysfunction	0.347	0.666	-0.811	0.778	0.427	0.102
+Melanoma	22	TIDE::Exclusion	-0.255	-0.362	0.279	-0.876	-0.673	0.551
+Bladder	8	TIDE::MDSC	-0.262	-0.762	0.405	-0.667	-0.524	0.548
+Bladder	8	TIDE::TAM M2	-0.643	-0.905	0.548	-0.833	-0.714	0.31
+Bladder	8	TIDE::CAF	0.024	-0.5	0.119	-0.619	-0.5	0.833
+Bladder	8	TIDE::Dysfunction	0.5	0.69	-0.643	0.905	0.881	-0.405
+Bladder	8	TIDE::Exclusion	-0.095	-0.619	0.143	-0.595	-0.429	0.667

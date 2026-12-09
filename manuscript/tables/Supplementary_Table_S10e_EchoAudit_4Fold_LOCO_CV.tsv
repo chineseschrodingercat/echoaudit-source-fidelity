@@ -1,0 +1,5 @@
+HeldOut_Cancer	N_Test_Tumors	N_Retained_Clean	N_Rescued_Purified	N_Surviving	Pct_Surviving	N_Phantom	Pct_Phantom	GradeA_Retention_N	GradeA_Retention_Pct	Raw_Med_Shapley_pct	Pur_Med_Shapley_pct	Med_Paired_Gain_pp	Raw_Med_R	Pur_Med_R	Raw_Med_ParentRank1_pct	Pur_Med_ParentRank1_pct
+CRC	11	22	184	206	46.6	236	53.4	64/80	80.0	31.5	79.7	42.7	6.63	298.57	50.0	100.0
+NSCLC	5	23	205	228	51.6	214	48.4	65/80	81.2	37.6	68.0	27.0	2.8	29.85	80.0	100.0
+Melanoma	22	24	196	220	49.8	222	50.2	64/80	80.0	25.7	55.1	25.8	3.15	34.59	45.5	86.4
+Bladder	8	23	210	233	52.7	209	47.3	65/80	81.2	21.3	36.3	13.1	3.07	27.92	42.9	87.5
