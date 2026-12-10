@@ -1,0 +1,79 @@
+source	entity	n_genes	pct_in_solid36_MP	top_fisher_MP	top_fisher_k	top_fisher_q	dm899_top_MP	dm899_max_rho	dm899_r2_cv36
+SE_consensus	SE1	60	65.0	MP5 Stress	23	1.4219625128774813e-45	MP5 Stress	0.864	0.893
+SE_consensus	SE2	187	40.1	MP6 Hypoxia	12	3.452345809917569e-13	MP16 MES (glioma)	0.719	0.907
+SE_consensus	SE3	20	45.0	MP18 Interferon/MHC-II (II)	3	0.0005847299805131832	MP10 Protein maturation	0.76	0.785
+SE_consensus	SE4	218	22.9	MP14 EMT-III	10	3.349614848196257e-09	MP41 Unassigned	0.67	0.917
+SE_consensus	SE5	29	27.6	MP12 EMT-I	2	0.0857415430784419	MP39 Metal-response	0.708	0.81
+SE_consensus	SE6	52	23.1	MP5 Stress	4	0.0003087645146804577	MP11 Translation initiation	0.511	0.793
+SE_consensus	SE7	20	75.0	MP17 Interferon/MHC-II (I)	13	2.4319183205879533e-29	MP17 Interferon/MHC-II (I)	0.92	0.895
+SE_consensus	SE8	86	51.2	MP17 Interferon/MHC-II (I)	10	2.6921047227720475e-13	MP8 Proteasomal degradation	0.693	0.938
+SE_consensus	SE9	130	23.8	MP10 Protein maturation	6	2.3072008891441774e-05	MP41 Unassigned	0.715	0.92
+SpatialEcoTyper2026_W_state	B__SE02	7	28.6	MP17 Interferon/MHC-II (I)	1	0.21285066885298243	MP41 Unassigned	0.53	0.62
+SpatialEcoTyper2026_W_state	B__SE07	11	45.5	MP5 Stress	5	1.4453663344065308e-09	MP5 Stress	0.78	0.754
+SpatialEcoTyper2026_W_state	B__SE10	7	71.4	MP17 Interferon/MHC-II (I)	3	1.8367464215785843e-05	MP17 Interferon/MHC-II (I)	0.761	0.788
+SpatialEcoTyper2026_W_state	CD4T__SE01	11	27.3	MP5 Stress	2	0.010209753945155447	MP5 Stress	0.567	0.507
+SpatialEcoTyper2026_W_state	CD4T__SE03	22	13.6	MP10 Protein maturation	1	0.5022130315155697	MP16 MES (glioma)	0.607	0.445
+SpatialEcoTyper2026_W_state	CD4T__SE04	6	33.3	MP17 Interferon/MHC-II (I)	2	0.0016430934041491401	MP18 Interferon/MHC-II (II)	0.5	0.383
+SpatialEcoTyper2026_W_state	CD4T__SE05	7	28.6	MP7 Stress (in vitro)	1	0.15963800163973682	MP7 Stress (in vitro)	0.34	0.108
+SpatialEcoTyper2026_W_state	CD4T__SE06	8	12.5	MP10 Protein maturation	1	0.35705926627673945	MP5 Stress	0.527	0.571
+SpatialEcoTyper2026_W_state	CD4T__SE08	13	38.5	MP17 Interferon/MHC-II (I)	3	0.00014851235590545813	MP17 Interferon/MHC-II (I)	0.854	0.784
+SpatialEcoTyper2026_W_state	CD4T__SE10	9	22.2	MP3 Cell Cycle HMG-rich	1	0.16378969599677823	MP41 Unassigned	0.519	0.482
+SpatialEcoTyper2026_W_state	CD4T__SE11	5	0.0	MP1 Cell Cycle - G2/M	0	1.0	MP41 Unassigned	0.504	0.261
+SpatialEcoTyper2026_W_state	CD8T__SE01	15	13.3	MP15 EMT IV	1	0.31650119689742284	MP41 Unassigned	0.552	0.426
+SpatialEcoTyper2026_W_state	CD8T__SE03	11	0.0	MP1 Cell Cycle - G2/M	0	1.0	MP16 MES (glioma)	0.48	0.262
+SpatialEcoTyper2026_W_state	CD8T__SE04	6	33.3	MP10 Protein maturation	1	0.17896674242520816	MP41 Unassigned	0.435	0.455
+SpatialEcoTyper2026_W_state	CD8T__SE06	7	28.6	MP2 Cell Cycle - G1/S	1	0.3128090230319533	MP17 Interferon/MHC-II (I)	0.422	0.394
+SpatialEcoTyper2026_W_state	CD8T__SE07	7	28.6	MP5 Stress	2	0.00478794230195676	MP5 Stress	0.586	0.463
+SpatialEcoTyper2026_W_state	CD8T__SE08	10	30.0	MP17 Interferon/MHC-II (I)	2	0.00979575214013938	MP17 Interferon/MHC-II (I)	0.817	0.807
+SpatialEcoTyper2026_W_state	CD8T__SE10	16	50.0	MP2 Cell Cycle - G1/S	2	0.006740211128134291	MP2 Cell Cycle - G1/S	0.747	0.854
+SpatialEcoTyper2026_W_state	DC__SE01	13	61.5	MP5 Stress	6	1.228611998675923e-11	MP5 Stress	0.792	0.711
+SpatialEcoTyper2026_W_state	DC__SE02	6	50.0	MP39 Metal-response	1	0.10738004545512489	MP22 Secreted I	0.482	0.541
+SpatialEcoTyper2026_W_state	DC__SE03	18	22.2	MP17 Interferon/MHC-II (I)	3	0.0004200179172029428	MP16 MES (glioma)	0.527	0.734
+SpatialEcoTyper2026_W_state	DC__SE04	15	13.3	MP17 Interferon/MHC-II (I)	2	0.022675008516764208	MP17 Interferon/MHC-II (I)	0.611	0.564
+SpatialEcoTyper2026_W_state	DC__SE05	8	37.5	MP17 Interferon/MHC-II (I)	2	0.0061146406369009835	MP18 Interferon/MHC-II (II)	0.568	0.518
+SpatialEcoTyper2026_W_state	DC__SE06	10	30.0	MP11 Translation initiation	1	0.18176166768652796	MP5 Stress	0.521	0.603
+SpatialEcoTyper2026_W_state	DC__SE07	8	62.5	MP22 Secreted I	2	0.00318675430234749	MP22 Secreted I	0.664	0.504
+SpatialEcoTyper2026_W_state	DC__SE08	19	36.8	MP17 Interferon/MHC-II (I)	3	0.0004978950768171622	MP17 Interferon/MHC-II (I)	0.776	0.752
+SpatialEcoTyper2026_W_state	DC__SE09	10	10.0	MP10 Protein maturation	1	0.43606111007532405	MP16 MES (glioma)	0.583	0.566
+SpatialEcoTyper2026_W_state	DC__SE11	10	0.0	MP1 Cell Cycle - G2/M	0	1.0	MP41 Unassigned	0.575	0.524
+SpatialEcoTyper2026_W_state	Endothelial__SE01	8	75.0	MP18 Interferon/MHC-II (II)	2	0.00318675430234749	MP5 Stress	0.578	0.587
+SpatialEcoTyper2026_W_state	Endothelial__SE03	13	15.4	MP17 Interferon/MHC-II (I)	2	0.01689815426064294	MP16 MES (glioma)	0.66	0.737
+SpatialEcoTyper2026_W_state	Endothelial__SE04	36	27.8	MP12 EMT-I	5	1.0109890264843012e-06	MP16 MES (glioma)	0.834	0.805
+SpatialEcoTyper2026_W_state	Endothelial__SE05	9	11.1	MP7 Stress (in vitro)	1	0.636558635028156	MP5 Stress	0.545	0.528
+SpatialEcoTyper2026_W_state	Endothelial__SE06	10	10.0	MP17 Interferon/MHC-II (I)	1	0.4452347959052231	MP41 Unassigned	0.61	0.596
+SpatialEcoTyper2026_W_state	Endothelial__SE07	6	100.0	MP22 Secreted I	3	5.599286757893847e-06	MP16 MES (glioma)	0.705	0.731
+SpatialEcoTyper2026_W_state	Endothelial__SE08	22	40.9	MP17 Interferon/MHC-II (I)	6	4.6108321753817995e-10	MP17 Interferon/MHC-II (I)	0.833	0.8
+SpatialEcoTyper2026_W_state	Endothelial__SE10	10	60.0	MP7 Stress (in vitro)	1	0.09088083384326398	MP9 Unfolded protein response	0.467	0.685
+SpatialEcoTyper2026_W_state	Endothelial__SE11	7	14.3	MP12 EMT-I	1	0.6256180460639066	MP25 Astrocytes	0.618	0.559
+SpatialEcoTyper2026_W_state	Fibroblast__SE01	14	78.6	MP5 Stress	7	5.507096053553496e-14	MP5 Stress	0.725	0.724
+SpatialEcoTyper2026_W_state	Fibroblast__SE03	15	20.0	MP10 Protein maturation	1	0.4425267507587227	MP41 Unassigned	0.591	0.758
+SpatialEcoTyper2026_W_state	Fibroblast__SE04	24	25.0	MP12 EMT-I	2	0.05875347316052143	MP16 MES (glioma)	0.679	0.74
+SpatialEcoTyper2026_W_state	Fibroblast__SE05	5	40.0	MP12 EMT-I	2	0.0021942959326054245	MP12 EMT-I	0.658	0.599
+SpatialEcoTyper2026_W_state	Fibroblast__SE07	6	50.0	MP7 Stress (in vitro)	1	0.13700357077341566	MP13 EMT-II	0.643	0.695
+SpatialEcoTyper2026_W_state	Fibroblast__SE08	16	56.2	MP17 Interferon/MHC-II (I)	5	1.2159895769638555e-08	MP17 Interferon/MHC-II (I)	0.801	0.786
+SpatialEcoTyper2026_W_state	Fibroblast__SE10	33	27.3	MP7 Stress (in vitro)	2	0.023077897062091637	MP41 Unassigned	0.619	0.853
+SpatialEcoTyper2026_W_state	Fibroblast__SE11	7	0.0	MP1 Cell Cycle - G2/M	0	1.0	MP16 MES (glioma)	0.614	0.681
+SpatialEcoTyper2026_W_state	Macrophage__SE01	11	72.7	MP5 Stress	4	4.395068311384189e-07	MP5 Stress	0.688	0.639
+SpatialEcoTyper2026_W_state	Macrophage__SE02	13	30.8	MP10 Protein maturation	1	0.1500860049230194	MP13 EMT-II	0.663	0.595
+SpatialEcoTyper2026_W_state	Macrophage__SE03	7	28.6	MP13 EMT-II	1	0.3128090230319533	MP16 MES (glioma)	0.778	0.7
+SpatialEcoTyper2026_W_state	Macrophage__SE04	9	55.6	MP17 Interferon/MHC-II (I)	4	1.547248607299945e-07	MP18 Interferon/MHC-II (II)	0.592	0.58
+SpatialEcoTyper2026_W_state	Macrophage__SE05	11	18.2	MP17 Interferon/MHC-II (I)	2	0.011953478797310017	MP15 EMT IV	0.64	0.527
+SpatialEcoTyper2026_W_state	Macrophage__SE06	10	0.0	MP1 Cell Cycle - G2/M	0	1.0	MP41 Unassigned	0.622	0.585
+SpatialEcoTyper2026_W_state	Macrophage__SE07	15	53.3	MP5 Stress	4	1.8043599463339152e-06	MP22 Secreted I	0.786	0.761
+SpatialEcoTyper2026_W_state	Macrophage__SE08	19	42.1	MP17 Interferon/MHC-II (I)	4	4.673065927107177e-06	MP17 Interferon/MHC-II (I)	0.774	0.738
+SpatialEcoTyper2026_W_state	Macrophage__SE09	5	20.0	MP38 Glutathione	1	0.22398227693220163	MP15 EMT IV	0.625	0.566
+SpatialEcoTyper2026_W_state	Macrophage__SE10	19	26.3	MP7 Stress (in vitro)	2	0.016853734910742886	MP41 Unassigned	0.574	0.748
+SpatialEcoTyper2026_W_state	Macrophage__SE11	11	9.1	MP7 Stress (in vitro)	1	0.3328144493834841	MP5 Stress	0.563	0.646
+SpatialEcoTyper2026_W_state	NK__SE01	11	18.2	MP15 EMT IV	1	0.24961083703761308	MP41 Unassigned	0.602	0.591
+SpatialEcoTyper2026_W_state	NK__SE03	33	12.1	MP17 Interferon/MHC-II (I)	2	0.11079849706239218	MP41 Unassigned	0.606	0.705
+SpatialEcoTyper2026_W_state	NK__SE05	9	22.2	MP7 Stress (in vitro)	1	0.4012011039217075	MP41 Unassigned	0.563	0.535
+SpatialEcoTyper2026_W_state	NK__SE07	8	0.0	MP1 Cell Cycle - G2/M	0	1.0	MP32 Skin-pigmentation	0.168	0.017
+SpatialEcoTyper2026_W_state	NK__SE08	9	66.7	MP17 Interferon/MHC-II (I)	4	1.547248607299945e-07	MP17 Interferon/MHC-II (I)	0.799	0.769
+SpatialEcoTyper2026_W_state	NK__SE10	10	10.0	MP13 EMT-II	1	0.30293611281087995	MP16 MES (glioma)	0.599	0.583
+SpatialEcoTyper2026_W_state	Plasma__SE01	7	85.7	MP5 Stress	5	6.620303726088202e-11	MP5 Stress	0.803	0.795
+SpatialEcoTyper2026_W_state	Plasma__SE02	7	28.6	MP6 Hypoxia	1	0.21285066885298243	MP6 Hypoxia	0.557	0.637
+SpatialEcoTyper2026_W_state	Plasma__SE03	11	18.2	MP9 Unfolded protein response	1	0.48916060155587987	MP9 Unfolded protein response	0.524	0.456
+SpatialEcoTyper2026_W_state	Plasma__SE05	6	50.0	MP17 Interferon/MHC-II (I)	2	0.0016430934041491401	MP22 Secreted I	0.559	0.621
+SpatialEcoTyper2026_W_state	Plasma__SE07	6	66.7	MP22 Secreted I	2	0.001712774004889194	MP5 Stress	0.486	0.242
+SpatialEcoTyper2026_W_state	Plasma__SE08	8	50.0	MP17 Interferon/MHC-II (I)	4	8.61162051780654e-08	MP17 Interferon/MHC-II (I)	0.745	0.614
+SpatialEcoTyper2026_W_state	Plasma__SE09	6	33.3	MP10 Protein maturation	2	0.003149700448836674	MP41 Unassigned	0.693	0.753

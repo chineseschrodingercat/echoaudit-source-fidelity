@@ -1,0 +1,461 @@
+sig_id	library	library_group	named_parent	EchoAudit_Grade	cluster_AvgLink_J10	cluster_ConnComp_J10	cluster_ConnComp_J20	block_LibParent	in_disjoint_J05
+Bagaev::Effector_cells	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	288	0	0	14	False
+Bagaev::NK_cells	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	289	0	0	14	False
+Bagaev::T_cells	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	240	0	1	14	False
+Bagaev::B_cells	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	B	GRADE_A_BULK_READY	227	1	2	12	False
+Bagaev::M1_signatures	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	myeloid	GRADE_A_BULK_READY	212	0	3	16	True
+Bagaev::Th1_signature	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	267	0	4	14	False
+Bagaev::Treg	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	243	0	5	14	False
+Bagaev::Neutrophil_signature	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	Neutrophil	GRADE_B_CAUTION_CONDITIONED	111	2	6	13	True
+Bagaev::MDSC	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	myeloid	GRADE_A_BULK_READY	54	0	7	16	False
+Bagaev::Macrophages	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	myeloid	GRADE_A_BULK_READY	206	0	8	16	False
+Bagaev::Th2_signature	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	242	0	9	14	False
+Bagaev::CAF	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	stroma	GRADE_B_CAUTION_CONDITIONED	92	0	10	17	False
+Bagaev::Matrix	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	stroma	GRADE_B_CAUTION_CONDITIONED	91	0	11	17	False
+Bagaev::Endothelium	Bagaev_29_Fges	Group2_NonStanford_PosCtrl	stroma	GRADE_A_BULK_READY	74	3	12	17	False
+EcoTyper::B cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	225	1	13	6	False
+EcoTyper::B cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	8	4	14	6	True
+EcoTyper::B cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	175	5	15	6	True
+EcoTyper::B cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	16	6	16	6	True
+EcoTyper::B cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	272	7	17	6	True
+EcoTyper::CD4 T cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_A_BULK_READY	186	0	18	8	False
+EcoTyper::CD4 T cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_A_BULK_READY	224	0	19	8	False
+EcoTyper::CD4 T cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	1	8	20	8	True
+EcoTyper::CD4 T cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	76	9	21	8	True
+EcoTyper::CD4 T cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	6	10	22	8	True
+EcoTyper::CD4 T cells S06	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	17	11	23	8	False
+EcoTyper::CD4 T cells S07	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	103	12	24	8	True
+EcoTyper::CD8 T cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_A_BULK_READY	224	0	25	8	False
+EcoTyper::CD8 T cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	184	13	26	8	False
+EcoTyper::CD8 T cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_A_BULK_READY	282	0	0	8	False
+EcoTyper::Dendritic cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	222	0	27	10	False
+EcoTyper::Dendritic cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	200	0	28	10	False
+EcoTyper::Dendritic cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	282	0	29	10	False
+EcoTyper::Dendritic cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	5	14	30	10	True
+EcoTyper::Dendritic cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	64	15	31	10	True
+EcoTyper::Dendritic cells S06	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	180	16	32	10	False
+EcoTyper::Dendritic cells S07	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	56	0	33	10	True
+EcoTyper::Dendritic cells S08	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	84	17	34	10	True
+EcoTyper::Endothelial cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	68	15	35	11	False
+EcoTyper::Endothelial cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	87	18	36	11	True
+EcoTyper::Endothelial cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	18	19	37	11	True
+EcoTyper::Endothelial cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	3	20	38	11	True
+EcoTyper::Epithelial cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	44	21	39	9	False
+EcoTyper::Epithelial cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	epithelial	GRADE_B_CAUTION_CONDITIONED	65	22	40	9	True
+EcoTyper::Epithelial cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	epithelial	GRADE_B_CAUTION_CONDITIONED	77	23	41	9	True
+EcoTyper::Epithelial cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	epithelial	GRADE_C_CROSS_LINEAGE_DOMINATED	245	0	42	9	False
+EcoTyper::Epithelial cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	41	24	43	9	True
+EcoTyper::Epithelial cells S06	EcoTyper_69_States	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	163	25	44	9	True
+EcoTyper::Fibroblasts S01	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	4	26	45	11	False
+EcoTyper::Fibroblasts S02	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_A_BULK_READY	68	15	46	11	False
+EcoTyper::Fibroblasts S03	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_A_BULK_READY	89	0	47	11	False
+EcoTyper::Fibroblasts S04	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	15	27	48	11	True
+EcoTyper::Fibroblasts S05	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	12	28	49	11	False
+EcoTyper::Fibroblasts S06	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	10	29	50	11	True
+EcoTyper::Fibroblasts S08	EcoTyper_69_States	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	20	30	51	11	False
+EcoTyper::Mast cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	63	15	52	10	False
+EcoTyper::Mast cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	96	31	53	10	False
+EcoTyper::Mast cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	19	32	54	10	True
+EcoTyper::Mast cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_B_CAUTION_CONDITIONED	128	33	55	10	True
+EcoTyper::Mast cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	86	34	56	10	True
+EcoTyper::Mast cells S06	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	200	0	57	10	False
+EcoTyper::Monocytes/Macrophages S01	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	222	0	58	10	False
+EcoTyper::Monocytes/Macrophages S02	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	173	35	59	10	False
+EcoTyper::Monocytes/Macrophages S03	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	184	13	60	10	False
+EcoTyper::Monocytes/Macrophages S04	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_A_BULK_READY	201	0	61	10	False
+EcoTyper::Monocytes/Macrophages S05	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	64	15	62	10	False
+EcoTyper::Monocytes/Macrophages S06	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	85	36	63	10	False
+EcoTyper::Monocytes/Macrophages S07	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	21	37	64	10	True
+EcoTyper::Monocytes/Macrophages S08	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	14	38	65	10	False
+EcoTyper::Monocytes/Macrophages S09	EcoTyper_69_States	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	13	39	66	10	True
+EcoTyper::Neutrophils S01	EcoTyper_69_States	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	97	40	67	7	True
+EcoTyper::Neutrophils S02	EcoTyper_69_States	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	63	15	68	7	False
+EcoTyper::Neutrophils S03	EcoTyper_69_States	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	202	41	69	7	True
+EcoTyper::NK cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_A_BULK_READY	274	0	70	8	False
+EcoTyper::NK cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	174	42	71	8	True
+EcoTyper::NK cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	82	43	72	8	True
+EcoTyper::NK cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	293	44	73	8	True
+EcoTyper::NK cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	11	45	74	8	True
+EcoTyper::Plasma cells S01	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_B_CAUTION_CONDITIONED	223	0	75	6	True
+EcoTyper::Plasma cells S02	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	185	46	76	6	False
+EcoTyper::Plasma cells S03	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	9	47	77	6	True
+EcoTyper::Plasma cells S04	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	2	48	78	6	True
+EcoTyper::Plasma cells S05	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	7	49	79	6	True
+EcoTyper::Plasma cells S06	EcoTyper_69_States	Group1_EcoTyperQuartet	B	GRADE_D_SCNA_DOSAGE_ARTIFACT	14	38	80	6	True
+Salcher::TRN_38 (Table S4)	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	115	50	81	25	True
+Salcher::TAN_18 (Table S4)	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	115	50	81	25	False
+Salcher::NAN_20 (Table S4)	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	115	50	81	25	False
+SalcherS5::B cell	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	B	GRADE_A_BULK_READY	227	1	2	18	False
+SalcherS5::Endothelial cell	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	stroma	GRADE_A_BULK_READY	73	51	82	23	False
+SalcherS5::Macrophage	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	myeloid	GRADE_A_BULK_READY	188	52	83	22	True
+SalcherS5::Mast cell	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	126	33	84	22	False
+SalcherS5::Monocyte	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	myeloid	GRADE_A_BULK_READY	171	53	85	22	False
+SalcherS5::Neutrophils	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	111	2	86	19	False
+SalcherS5::Plasma cell	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	153	0	87	18	False
+SalcherS5::Stromal	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	stroma	GRADE_A_BULK_READY	89	0	88	23	False
+SalcherS5::T cell CD4	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	T_NK	GRADE_A_BULK_READY	268	0	89	20	False
+SalcherS5::T cell CD8	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	T_NK	GRADE_A_BULK_READY	285	0	90	20	False
+SalcherS5::T cell regulatory	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	T_NK	GRADE_A_BULK_READY	243	0	91	20	False
+SalcherS5::Tumor cells	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	epithelial	GRADE_A_BULK_READY	45	54	92	21	True
+WuCell2024::S100A12+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	116	55	93	25	False
+WuCell2024::S100A12+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	116	55	93	25	False
+WuCell2024::HLA-DR+CD74+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	256	0	91	25	False
+WuCell2024::HLA-DR+CD74+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	256	0	91	25	False
+WuCell2024::VEGFA+SPP1+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	209	56	94	25	False
+WuCell2024::VEGFA+SPP1+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	209	56	94	25	False
+WuCell2024::TXNIP+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	109	2	95	25	False
+WuCell2024::TXNIP+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	109	2	95	25	False
+WuCell2024::CXCL8+IL1B+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	53	57	96	25	True
+WuCell2024::CXCL8+IL1B+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	53	57	96	25	False
+WuCell2024::CXCR2+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	108	2	97	25	False
+WuCell2024::CXCR2+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	108	2	97	25	True
+WuCell2024::IFIT1+ISG15+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	25	False
+WuCell2024::IFIT1+ISG15+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	25	False
+WuCell2024::MMP9+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	116	55	98	25	False
+WuCell2024::MMP9+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	116	55	98	25	True
+WuCell2024::NFKBIZ+HIF1A+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	209	56	99	25	False
+WuCell2024::NFKBIZ+HIF1A+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	209	56	99	25	True
+WuCell2024::ARG1+_top20	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	205	58	100	25	False
+WuCell2024::ARG1+_top50	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	205	58	100	25	True
+VegliaJEM2021::Human_PMN_MDSC	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	201	0	101	25	False
+Gungabeesoon2023::Immunosuppression	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	214	0	102	25	True
+Gungabeesoon2023::ECM remodeling	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	178	59	103	25	True
+Gungabeesoon2023::Tumor proliferation	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	212	0	104	25	False
+Gungabeesoon2023::Myeloid cell recruitment	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	210	56	105	25	False
+Gungabeesoon2023::Angiogenesis	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	210	56	106	25	False
+Gungabeesoon2023::Neutrophil degranulation	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	169	60	107	25	True
+Gungabeesoon2023::Neutrophil cytotoxicity	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	220	61	108	25	True
+Gungabeesoon2023::Interferon signaling	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	25	False
+Gungabeesoon2023::aCD40_N2_top25	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	109	25	False
+Gungabeesoon2023::aCD40_N3_top25	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	55	0	110	25	True
+Gungabeesoon2023::aCD40_N5_top25	PanCancer_Neutrophil_Atlases	Group3_CNS_Atlases	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	160	62	111	25	True
+PublishedBench::NeutIFN-15	Published_Clinical_Benchmarks	Core_Anchors	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	1	False
+PublishedBench::Neutrophil abundance	Published_Clinical_Benchmarks	Core_Anchors	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	111	2	112	1	False
+PublishedBench::IFN-gamma-6	Published_Clinical_Benchmarks	Core_Anchors	myeloid	GRADE_B_CAUTION_CONDITIONED	282	0	113	4	True
+PublishedBench::ISG.RS	Published_Clinical_Benchmarks	Core_Anchors	epithelial	GRADE_B_CAUTION_CONDITIONED	246	0	91	3	False
+PublishedBench::IMmotion150 Angio	Published_Clinical_Benchmarks	Core_Anchors	stroma	GRADE_A_BULK_READY	211	63	114	5	True
+PublishedBench::IMmotion150 Teff	Published_Clinical_Benchmarks	Core_Anchors	T_NK	GRADE_A_BULK_READY	288	0	0	2	False
+PublishedBench::IMmotion150 Myeloid	Published_Clinical_Benchmarks	Core_Anchors	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0	115	4	False
+PublishedBench::Ayers 18-gene GEP	Published_Clinical_Benchmarks	Core_Anchors	T_NK	GRADE_B_CAUTION_CONDITIONED	282	0	0	2	False
+PublishedBench::CD8 exhaustion	Published_Clinical_Benchmarks	Core_Anchors	T_NK	GRADE_A_BULK_READY	283	0	91	2	False
+PublishedBench::TLS / B-cell	Published_Clinical_Benchmarks	Core_Anchors	B	GRADE_A_BULK_READY	227	1	2	0	False
+PublishedBench::Pan-F-TBRS (CAF)	Published_Clinical_Benchmarks	Core_Anchors	stroma	GRADE_B_CAUTION_CONDITIONED	81	64	116	5	True
+EcoTyperLymphoma::B.cells S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	27	65	117	6	True
+EcoTyperLymphoma::B.cells S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	198	66	118	6	True
+EcoTyperLymphoma::B.cells S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	37	67	119	6	True
+EcoTyperLymphoma::B.cells S04	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	135	68	120	6	True
+EcoTyperLymphoma::B.cells S05	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	229	69	121	6	True
+EcoTyperLymphoma::Dendritic.cells S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	143	70	122	10	False
+EcoTyperLymphoma::Dendritic.cells S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	98	71	123	10	True
+EcoTyperLymphoma::Dendritic.cells S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	136	72	124	10	True
+EcoTyperLymphoma::Dendritic.cells S04	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	133	73	125	10	True
+EcoTyperLymphoma::Endothelial.cells S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	44	21	126	11	False
+EcoTyperLymphoma::Endothelial.cells S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	60	74	127	11	False
+EcoTyperLymphoma::Endothelial.cells S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	71	75	128	11	True
+EcoTyperLymphoma::Fibroblasts S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	197	76	129	11	True
+EcoTyperLymphoma::Fibroblasts S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	28	77	130	11	False
+EcoTyperLymphoma::Fibroblasts S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	69	78	131	11	True
+EcoTyperLymphoma::Fibroblasts S04	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	89	0	132	11	False
+EcoTyperLymphoma::Mast.cells S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	166	79	133	10	True
+EcoTyperLymphoma::Mast.cells S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	129	80	134	10	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	137	81	135	10	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	61	82	136	10	True
+EcoTyperLymphoma::Monocytes.and.Macrophages S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	myeloid	GRADE_B_CAUTION_CONDITIONED	195	83	137	10	False
+EcoTyperLymphoma::Neutrophils S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	193	0	138	7	False
+EcoTyperLymphoma::Neutrophils S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	99	84	139	7	True
+EcoTyperLymphoma::NK.cells S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	36	85	140	8	True
+EcoTyperLymphoma::NK.cells S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	196	86	141	8	True
+EcoTyperLymphoma::Plasma.cells S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	138	87	142	6	True
+EcoTyperLymphoma::Plasma.cells S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	154	88	143	6	True
+EcoTyperLymphoma::Plasma.cells S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	29	89	144	6	True
+EcoTyperLymphoma::T.cells.CD4 S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	144	90	145	8	True
+EcoTyperLymphoma::T.cells.CD4 S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	194	1	146	8	True
+EcoTyperLymphoma::T.cells.CD4 S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	234	91	147	8	True
+EcoTyperLymphoma::T.cells.CD4 S04	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	100	92	148	8	True
+EcoTyperLymphoma::T.cells.CD8 S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	145	93	149	8	True
+EcoTyperLymphoma::T.cells.CD8 S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	24	94	150	8	True
+EcoTyperLymphoma::T.cells.CD8 S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	62	95	151	8	True
+EcoTyperLymphoma::T.cells.CD8 S04	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	192	1	152	8	False
+EcoTyperLymphoma::T.cells.follicular.helper S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	31	96	153	8	True
+EcoTyperLymphoma::T.cells.follicular.helper S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	34	97	154	8	False
+EcoTyperLymphoma::T.cells.follicular.helper S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	234	91	155	8	False
+EcoTyperLymphoma::Tregs S01	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	50	98	156	8	True
+EcoTyperLymphoma::Tregs S02	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	30	99	157	8	True
+EcoTyperLymphoma::Tregs S03	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	35	100	158	8	True
+EcoTyperLymphoma::Tregs S04	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	235	101	159	8	True
+EcoTyperLymphoma::Tregs S05	EcoTyper_Lymphoma_44	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	83	102	160	8	True
+EcoTyperSarcoma::Epithelial.cells S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	38	103	161	9	True
+EcoTyperSarcoma::Epithelial.cells S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	32	104	162	9	True
+EcoTyperSarcoma::Epithelial.cells S03	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	48	105	163	9	True
+EcoTyperSarcoma::Epithelial.cells S04	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	epithelial	GRADE_A_BULK_READY	47	106	164	9	True
+EcoTyperSarcoma::Fibroblasts S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	66	107	165	11	False
+EcoTyperSarcoma::Fibroblasts S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	90	0	166	11	False
+EcoTyperSarcoma::Endothelial.cells S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	39	108	167	11	True
+EcoTyperSarcoma::Endothelial.cells S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	70	109	168	11	True
+EcoTyperSarcoma::B.cells S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	B	GRADE_C_CROSS_LINEAGE_DOMINATED	225	1	169	6	False
+EcoTyperSarcoma::B.cells S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	117	110	170	6	True
+EcoTyperSarcoma::B.cells S03	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	104	111	171	6	True
+EcoTyperSarcoma::CD8.T.cells S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	192	1	172	8	False
+EcoTyperSarcoma::CD8.T.cells S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	105	112	173	8	True
+EcoTyperSarcoma::CD8.T.cells S03	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	248	113	174	8	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	158	114	175	10	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	33	115	176	10	True
+EcoTyperSarcoma::Monocytes.and.Macrophages S03	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_B_CAUTION_CONDITIONED	190	116	177	10	True
+EcoTyperSarcoma::Dendritic.cells S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	117	178	10	True
+EcoTyperSarcoma::Dendritic.cells S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	40	118	179	10	True
+EcoTyperSarcoma::Mast.cells S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	126	33	180	10	False
+EcoTyperSarcoma::Mast.cells S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	294	119	181	10	True
+EcoTyperSarcoma::PMNs S01	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	114	120	182	7	True
+EcoTyperSarcoma::PMNs S02	EcoTyper_Sarcoma_23	Group1_EcoTyperQuartet	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	176	121	183	7	True
+KotlovLME::Lymphatic_endothelium	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	stroma	GRADE_A_BULK_READY	58	122	184	17	True
+KotlovLME::CAF	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	stroma	GRADE_B_CAUTION_CONDITIONED	92	0	10	17	False
+KotlovLME::Fibroblastic_reticular_cells	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	stroma	GRADE_B_CAUTION_CONDITIONED	57	123	185	17	False
+KotlovLME::Matrix	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	stroma	GRADE_B_CAUTION_CONDITIONED	91	0	11	17	True
+KotlovLME::Follicular_dendritic_cells	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	57	123	186	17	True
+KotlovLME::Macrophages	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	myeloid	GRADE_A_BULK_READY	206	0	8	16	False
+KotlovLME::M1_signature	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	myeloid	GRADE_A_BULK_READY	212	0	3	16	False
+KotlovLME::Follicular_B_helper_T_cells	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	267	0	187	14	False
+KotlovLME::Treg	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	243	0	5	14	False
+KotlovLME::T_cells	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	240	0	1	14	False
+KotlovLME::NK_cells	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	289	0	0	14	False
+KotlovLME::B_cells	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	B	GRADE_A_BULK_READY	227	1	2	12	False
+KotlovLME::Th2_signature	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	242	0	9	14	False
+KotlovLME::Th1_signature	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	T_NK	GRADE_A_BULK_READY	267	0	4	14	False
+KotlovLME::Eosinophil_signature	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	myeloid	GRADE_A_BULK_READY	124	124	188	16	False
+KotlovLME::Neutrophil_signature	Kotlov_LymphomaMap_27	Group2_NonStanford_PosCtrl	Neutrophil	GRADE_B_CAUTION_CONDITIONED	111	2	6	13	False
+SwarbrickNG2021::Basal_SC	Swarbrick_scSubtype_4	Group2_NonStanford_PosCtrl	epithelial	GRADE_A_BULK_READY	46	125	189	15	True
+SwarbrickNG2021::Her2E_SC	Swarbrick_scSubtype_4	Group2_NonStanford_PosCtrl	epithelial	GRADE_A_BULK_READY	42	126	190	15	True
+SwarbrickNG2021::LumA_SC	Swarbrick_scSubtype_4	Group2_NonStanford_PosCtrl	epithelial	GRADE_A_BULK_READY	156	127	191	15	True
+SwarbrickNG2021::LumB_SC	Swarbrick_scSubtype_4	Group2_NonStanford_PosCtrl	epithelial	GRADE_A_BULK_READY	161	128	192	15	True
+ZhengSci2021::CD8+ Tn	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	271	0	91	26	False
+ZhengSci2021::CD8+ IL7R+ Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	261	0	91	26	False
+ZhengSci2021::CD8+ ZNF683+CXCR6- Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	False
+ZhengSci2021::CD8+ GZMK+ early Tem	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	284	0	91	26	False
+ZhengSci2021::CD8+ GZMK+ Tem	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	284	0	91	26	False
+ZhengSci2021::CD8+ Temra	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	289	0	0	26	False
+ZhengSci2021::CD8+ KIR+EOMES+ NK-like	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	273	0	193	26	True
+ZhengSci2021::CD8+ KIR+TXK+ NK-like	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	273	0	193	26	False
+ZhengSci2021::CD8+ ZNF683+CXCR6+ Trm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	False
+ZhengSci2021::CD8+ GZMK+ Tex	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	283	0	91	26	False
+ZhengSci2021::CD8+ terminal Tex	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	283	0	91	26	False
+ZhengSci2021::CD8+ OXPHOS- Tex	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	283	0	91	26	False
+ZhengSci2021::CD8+ TCF7+ Tex	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	270	0	194	26	False
+ZhengSci2021::ISG+ CD8+ T	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	26	False
+ZhengSci2021::CD8+ Tc17	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	280	0	91	26	False
+ZhengSci2021::CD8+ NME1+ T	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	147	0	195	26	False
+ZhengSci2021::CD4+ Tn	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	271	0	91	26	False
+ZhengSci2021::CD4+ CXCR5+ pre-Tfh	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	270	0	196	26	False
+ZhengSci2021::CD4+ ADSL+ Tn	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	271	0	91	26	False
+ZhengSci2021::CD4+ IL7R- Tn	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	271	0	197	26	True
+ZhengSci2021::CD4+ TNF+ T	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	False
+ZhengSci2021::CD4+ AREG+ Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	271	0	91	26	False
+ZhengSci2021::CD4+ TIMP1+ Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	281	0	91	26	False
+ZhengSci2021::CD4+ CREM+ Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	261	0	91	26	False
+ZhengSci2021::CD4+ CCL5+ Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	False
+ZhengSci2021::CD4+ CAPG+ Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	False
+ZhengSci2021::CD4+ CAPG+CREM- Tm	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	False
+ZhengSci2021::CD4+ GZMK+ Tem	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_A_BULK_READY	284	0	91	26	False
+ZhengSci2021::CD4+ Temra	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_A_BULK_READY	289	0	0	26	False
+ZhengSci2021::CD4+ CCR6+ Th17	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	281	0	91	26	True
+ZhengSci2021::CD4+ IL26+ Th17	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	280	0	91	26	False
+ZhengSci2021::CD4+ IL21+ Tfh	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	270	0	194	26	True
+ZhengSci2021::CD4+ IFNG+ Tfh or Th1	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	283	0	91	26	False
+ZhengSci2021::CD4+ TNFRSF9- Treg	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	243	0	198	26	False
+ZhengSci2021::CD4+ S1PR1+ Treg	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	243	0	199	26	False
+ZhengSci2021::CD4+ TNFRSF9+ Treg	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_B_CAUTION_CONDITIONED	243	0	91	26	False
+ZhengSci2021::CD4+ ISG+ Treg	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	243	0	91	26	False
+ZhengSci2021::CD4+ ISG+ Th	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	26	False
+ZhengSci2021::CD4+ NME1+CCR4- T	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	147	0	195	26	False
+ZhengSci2021::CD4+ NME1+CCR4+ T	Zheng_Science2021_T40	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	147	0	195	26	False
+YangCell2024::c01_Bn_TCL1A	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	228	129	200	24	True
+YangCell2024::c02_Bn_NR4A2	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	262	0	201	24	False
+YangCell2024::c03_Bn_IFN-response	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	24	False
+YangCell2024::c04_classical-Bm_TXNIP	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	255	130	202	24	False
+YangCell2024::c05_classical-Bm_GPR183	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	262	0	201	24	False
+YangCell2024::c06_Bm_stress-response	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	264	0	203	24	False
+YangCell2024::c07_Bm_IFN-response	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	24	False
+YangCell2024::c08_ABC_FCRL4	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	253	0	204	24	False
+YangCell2024::c09_ABC_FGR	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	254	131	205	24	False
+YangCell2024::c10_Bm_TCL1A	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	262	0	201	24	False
+YangCell2024::c11_pre-GC	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_D_SCNA_DOSAGE_ARTIFACT	149	0	206	24	True
+YangCell2024::c12_Bgc_LZ-like	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	146	0	207	24	True
+YangCell2024::c13_Bgc_DZ-like	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	146	0	207	24	False
+YangCell2024::c14_Bm_activated-cycling	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	146	0	207	24	False
+YangCell2024::c15_cycling_ASC	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	152	0	208	24	False
+YangCell2024::c16_PC_IGHG	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	152	0	208	24	False
+YangCell2024::c17_PC_IGHA	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	152	0	208	24	True
+YangCell2024::c18_early-PC_MS4A1low	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	152	0	208	24	False
+YangCell2024::c19_early-PC_LTB	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	152	0	208	24	False
+YangCell2024::c20_early-PC_RGS13	Yang_Cell2024_B20	Group3_CNS_Atlases	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	152	0	208	24	False
+TangCell2023::CD56dimCD16hi-c1-IL32_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	260	132	209	26	True
+TangCell2023::CD56dimCD16hi-c2-CX3CR1_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	247	0	210	26	True
+TangCell2023::CD56dimCD16hi-c3-ZNF90_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	266	133	211	26	True
+TangCell2023::CD56dimCD16hi-c4-NFKBIA_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	199	0	212	26	False
+TangCell2023::CD56dimCD16hi-c5-MKI67_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	151	0	213	26	False
+TangCell2023::CD56dimCD16hi-c6-DNAJB1_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	264	0	214	26	False
+TangCell2023::CD56dimCD16hi-c7-NR4A3_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	263	0	215	26	False
+TangCell2023::CD56dimCD16hi-c8-KLRC2_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	256	0	216	26	True
+TangCell2023::CD56brightCD16lo-c1-GZMH_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	258	134	217	26	False
+TangCell2023::CD56brightCD16lo-c2-IL7R-RGS1lo_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	269	135	218	26	True
+TangCell2023::CD56brightCD16lo-c3-CCL3_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	259	136	219	26	True
+TangCell2023::CD56brightCD16lo-c4-IL7R_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	269	135	220	26	False
+TangCell2023::CD56brightCD16lo-c5-CREM_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	263	0	215	26	True
+TangCell2023::CD56brightCD16hi_top50	Tang_Cell2023_NK14	Group3_CNS_Atlases	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	157	137	221	26	True
+ChengCell2021::Activated DC	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	164	138	222	27	False
+ChengCell2021::Migratory DC	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	165	139	223	27	True
+ChengCell2021::cDC1.specific	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	230	140	224	27	True
+ChengCell2021::cDC2.specific	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	159	141	225	27	True
+ChengCell2021::shared	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	164	138	222	27	True
+ChengCell2021::C01_cDC2_CXCR4hi	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	252	142	226	27	False
+ChengCell2021::C02_cDC2_CD1A	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	148	0	227	27	False
+ChengCell2021::C03_cDC2_IL1B	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	264	0	228	27	False
+ChengCell2021::C04_cDC2_FCN1	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	204	0	229	27	True
+ChengCell2021::C05_cDC2_ISG15	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	246	0	91	27	False
+ChengCell2021::C06_cDC2_CXCL9	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	245	0	230	27	False
+ChengCell2021::M1	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_A_BULK_READY	282	0	231	27	False
+ChengCell2021::M2	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	182	143	232	27	True
+ChengCell2021::Phagocytosis	Cheng_Cell2021_Myeloid15	Group3_CNS_Atlases	myeloid	GRADE_A_BULK_READY	206	0	8	27	True
+MaPCTAM::IFN-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	246	0	91	27	False
+MaPCTAM::Reg-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	257	0	233	27	False
+MaPCTAM::Inflam-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	203	0	234	27	False
+MaPCTAM::Angio-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	203	0	235	27	False
+MaPCTAM::LA-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	199	0	236	27	False
+MaPCTAM::RTM-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_B_CAUTION_CONDITIONED	199	0	237	27	False
+MaPCTAM::Prolif-TAMs	Ma_PCTAM_7	Group3_CNS_Atlases	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	146	0	238	27	True
+GoveiaCC2020::EC_artery	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	59	144	239	28	True
+GoveiaCC2020::EC_postcapillary_vein	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_B_CAUTION_CONDITIONED	67	145	240	28	True
+GoveiaCC2020::EC_activated_pcv	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	252	142	226	28	True
+GoveiaCC2020::EC_immature	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	75	146	241	28	True
+GoveiaCC2020::EC_tip_cell	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_B_CAUTION_CONDITIONED	79	147	242	28	False
+GoveiaCC2020::EC_activated_capillary	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	265	148	243	28	True
+GoveiaCC2020::EC_capillary_type_I	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	110	149	244	28	True
+GoveiaCC2020::EC_capillary_type_II	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	94	150	245	28	True
+GoveiaCC2020::EC_scavenging_capillary	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	199	0	246	28	False
+GoveiaCC2020::Congruent_tip_EC	Goveia_CC2020_EC10	Group3_CNS_Atlases	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	80	151	247	28	True
+KiefferCD2020::CAF_S1	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_A_BULK_READY	88	0	248	28	True
+KiefferCD2020::ecm_myCAF	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_A_BULK_READY	88	0	249	28	False
+KiefferCD2020::detox_iCAF	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_A_BULK_READY	51	0	250	28	False
+KiefferCD2020::IL_iCAF	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_B_CAUTION_CONDITIONED	51	0	251	28	True
+KiefferCD2020::TGFβ_myCAF	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_A_BULK_READY	88	0	252	28	False
+KiefferCD2020::wound_myCAF	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_A_BULK_READY	88	0	249	28	False
+KiefferCD2020::IFNγ_iCAF	Kieffer_CD2020_CAF7	Group3_CNS_Atlases	stroma	GRADE_A_BULK_READY	52	0	253	28	False
+Charoentong2017::Activated B cell	Charoentong_2017_28	Group4_ClassicBulk	B	GRADE_B_CAUTION_CONDITIONED	227	1	2	33	False
+Charoentong2017::Activated CD4 T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	241	152	254	35	True
+Charoentong2017::Activated CD8 T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	290	0	255	35	False
+Charoentong2017::Central memory CD4 T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	170	153	256	35	True
+Charoentong2017::Central memory CD8 T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	101	154	257	35	True
+Charoentong2017::Effector memeory CD4 T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	119	155	258	35	False
+Charoentong2017::Effector memeory CD8 T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	249	156	259	35	True
+Charoentong2017::Gamma delta T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	183	157	260	35	True
+Charoentong2017::Immature  B cell	Charoentong_2017_28	Group4_ClassicBulk	B	GRADE_C_CROSS_LINEAGE_DOMINATED	221	1	261	33	False
+Charoentong2017::Memory B cell	Charoentong_2017_28	Group4_ClassicBulk	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	134	158	262	33	True
+Charoentong2017::Regulatory T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	106	159	263	35	True
+Charoentong2017::T follicular helper cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	22	160	264	35	True
+Charoentong2017::Type 1 T helper cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	231	161	265	35	True
+Charoentong2017::Type 17 T helper cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	25	162	266	35	True
+Charoentong2017::Type 2 T helper cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	150	163	267	35	True
+Charoentong2017::Activated dendritic cell	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	177	164	268	37	True
+Charoentong2017::CD56bright natural killer cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	162	165	269	35	True
+Charoentong2017::CD56dim natural killer cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	277	0	270	35	True
+Charoentong2017::Eosinophil	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	123	166	271	37	True
+Charoentong2017::Immature dendritic cell	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	118	167	272	37	True
+Charoentong2017::Macrophage	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	168	168	273	37	True
+Charoentong2017::Mast cell	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	125	169	274	37	True
+Charoentong2017::MDSC	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	213	170	275	37	True
+Charoentong2017::Monocyte	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	172	171	276	37	True
+Charoentong2017::Natural killer cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	130	172	277	35	True
+Charoentong2017::Natural killer T cell	Charoentong_2017_28	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	275	173	278	35	True
+Charoentong2017::Neutrophil	Charoentong_2017_28	Group4_ClassicBulk	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	111	2	112	34	False
+Charoentong2017::Plasmacytoid dendritic cell	Charoentong_2017_28	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	217	174	279	37	True
+Bindea2013::activated_Dendritic_cells	Bindea_2013_26	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	167	175	280	37	True
+Bindea2013::B_cells	Bindea_2013_26	Group4_ClassicBulk	B	GRADE_B_CAUTION_CONDITIONED	227	1	2	33	True
+Bindea2013::CD8_T_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	250	176	281	35	False
+Bindea2013::Citotoxic_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_A_BULK_READY	289	0	0	35	False
+Bindea2013::Dendritic_cells	Bindea_2013_26	Group4_ClassicBulk	myeloid	GRADE_A_BULK_READY	179	16	32	37	False
+Bindea2013::Eosinophils	Bindea_2013_26	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	121	177	282	37	False
+Bindea2013::immature_Dendritic_cells	Bindea_2013_26	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	180	16	283	37	True
+Bindea2013::Macrophages	Bindea_2013_26	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	207	0	284	37	False
+Bindea2013::Mast_cells	Bindea_2013_26	Group4_ClassicBulk	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	126	33	84	37	False
+Bindea2013::Neutrophils	Bindea_2013_26	Group4_ClassicBulk	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	112	2	112	34	True
+Bindea2013::NK_CD56bright_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	131	178	285	35	True
+Bindea2013::NK_CD56dim_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	274	0	286	35	False
+Bindea2013::NK_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	130	172	287	35	False
+Bindea2013::T_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_A_BULK_READY	240	0	1	35	False
+Bindea2013::T_helper_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	232	179	288	35	True
+Bindea2013::T_central_memory_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	120	180	289	35	True
+Bindea2013::T_effector_memory_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	233	181	290	35	True
+Bindea2013::T_follicular_helper_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	23	182	291	35	True
+Bindea2013::T_gamma_delta_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	251	183	292	35	True
+Bindea2013::Th1_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	244	184	293	35	True
+Bindea2013::Th17_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	26	185	294	35	False
+Bindea2013::Th2_cells	Bindea_2013_26	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	150	163	267	35	False
+xCell::Adipocytes	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	95	186	295	38	True
+xCell::B-cells	xCell_2017_64	Group4_ClassicBulk	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	226	1	296	33	False
+xCell::Basophils	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	218	187	297	37	True
+xCell::CD4+ T-cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	236	0	298	35	False
+xCell::CD4+ Tcm	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	238	0	299	35	False
+xCell::CD4+ Tem	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	238	0	299	35	False
+xCell::CD4+ memory T-cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	239	188	300	35	True
+xCell::CD4+ naive T-cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	236	0	298	35	False
+xCell::CD8+ T-cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	236	0	301	35	True
+xCell::CD8+ Tcm	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_B_CAUTION_CONDITIONED	237	0	302	35	False
+xCell::CD8+ Tem	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	286	0	303	35	False
+xCell::CD8+ naive T-cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	291	189	304	35	True
+xCell::Class-switched memory B-cells	xCell_2017_64	Group4_ClassicBulk	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	227	1	305	33	False
+xCell::DC	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_A_BULK_READY	179	16	32	37	False
+xCell::Endothelial cells	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	72	51	306	38	False
+xCell::Eosinophils	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	122	190	307	37	True
+xCell::Epithelial cells	xCell_2017_64	Group4_ClassicBulk	epithelial	GRADE_A_BULK_READY	43	21	308	36	True
+xCell::Fibroblasts	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	139	191	309	38	True
+xCell::Keratinocytes	xCell_2017_64	Group4_ClassicBulk	epithelial	GRADE_A_BULK_READY	43	21	308	36	False
+xCell::MSC	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	142	192	310	38	True
+xCell::Macrophages	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	187	193	311	37	False
+xCell::Macrophages M1	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	187	193	311	37	False
+xCell::Macrophages M2	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	187	193	312	37	True
+xCell::Mast cells	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	127	33	313	37	True
+xCell::Memory B-cells	xCell_2017_64	Group4_ClassicBulk	B	GRADE_C_CROSS_LINEAGE_DOMINATED	226	1	314	33	False
+xCell::Mesangial cells	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_B_CAUTION_CONDITIONED	93	194	315	38	True
+xCell::Monocytes	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	191	195	316	37	False
+xCell::NK cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	286	0	317	35	False
+xCell::NKT	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	102	196	318	35	True
+xCell::Neutrophils	xCell_2017_64	Group4_ClassicBulk	Neutrophil	GRADE_C_CANCER_AUTONOMOUS_LEAK	113	2	319	34	False
+xCell::Pericytes	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	141	197	320	38	True
+xCell::Plasma cells	xCell_2017_64	Group4_ClassicBulk	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	155	198	321	33	True
+xCell::Preadipocytes	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	140	199	322	38	True
+xCell::Smooth muscle	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	139	191	323	38	False
+xCell::Tgd cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	287	200	324	35	True
+xCell::Th1 cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	278	201	325	35	False
+xCell::Th2 cells	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	242	0	9	35	True
+xCell::Tregs	xCell_2017_64	Group4_ClassicBulk	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	243	0	326	35	True
+xCell::aDC	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	189	16	327	37	True
+xCell::cDC	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	180	16	32	37	False
+xCell::iDC	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_A_BULK_READY	179	16	32	37	False
+xCell::ly Endothelial cells	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_A_BULK_READY	72	51	306	38	False
+xCell::mv Endothelial cells	xCell_2017_64	Group4_ClassicBulk	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	72	51	306	38	True
+xCell::naive B-cells	xCell_2017_64	Group4_ClassicBulk	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	226	1	296	33	False
+xCell::pDC	xCell_2017_64	Group4_ClassicBulk	myeloid	GRADE_A_BULK_READY	215	202	328	37	True
+xCell::pro B-cells	xCell_2017_64	Group4_ClassicBulk	B	GRADE_C_CROSS_LINEAGE_DOMINATED	219	203	329	33	True
+Danaher2017::B_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	B	GRADE_A_BULK_READY	227	1	2	29	False
+Danaher2017::CD8_T_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	T_NK	GRADE_A_BULK_READY	288	0	0	31	False
+Danaher2017::Cytotoxic_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	T_NK	GRADE_A_BULK_READY	289	0	0	31	False
+Danaher2017::DC	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	myeloid	GRADE_A_BULK_READY	179	16	32	32	False
+Danaher2017::Exhausted_CD8	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	T_NK	GRADE_A_BULK_READY	279	0	330	31	True
+Danaher2017::Macrophages	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	myeloid	GRADE_A_BULK_READY	206	0	8	32	False
+Danaher2017::Mast_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	myeloid	GRADE_B_CAUTION_CONDITIONED	126	33	331	32	False
+Danaher2017::NK_CD56dim_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	T_NK	GRADE_A_BULK_READY	274	0	286	31	False
+Danaher2017::NK_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	T_NK	GRADE_A_BULK_READY	132	204	332	31	False
+Danaher2017::Neutrophils	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	112	2	112	30	False
+Danaher2017::T_cells	Danaher_2017_14	Group4_ClassicBulk_PosCtrl	T_NK	GRADE_A_BULK_READY	240	0	1	31	True
+Rooney_2015::B_cells_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	B	GRADE_B_CAUTION_CONDITIONED	227	1	2	33	False
+Rooney_2015::CD8_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	T_NK	GRADE_A_BULK_READY	288	0	0	35	False
+Rooney_2015::Cytolytic_Activity_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	T_NK	GRADE_A_BULK_READY	288	0	0	35	True
+Rooney_2015::Macrophages_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	208	205	333	37	False
+Rooney_2015::NK_cells_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	T_NK	GRADE_A_BULK_READY	292	206	334	35	True
+Rooney_2015::Neutrophils_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	Neutrophil	GRADE_C_CROSS_LINEAGE_DOMINATED	107	207	335	34	True
+Rooney_2015::Treg_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	T_NK	GRADE_A_BULK_READY	242	0	9	35	False
+Rooney_2015::pDCs_Rooney_et_al	Rooney_2015	Group4_ClassicBulk	myeloid	GRADE_A_BULK_READY	216	208	336	37	False
+Clinical_ICB_IOBR::CAF_Peng_et_al	Clinical_ICB_IOBR	Group4_ClassicBulk	stroma	GRADE_B_CAUTION_CONDITIONED	92	0	337	38	False
+Clinical_ICB_IOBR::MDSC_Peng_et_al	Clinical_ICB_IOBR	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	78	209	338	37	True
+Clinical_ICB_IOBR::TAM_Peng_et_al	Clinical_ICB_IOBR	Group4_ClassicBulk	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	181	16	339	37	False
+Clinical_ICB_IOBR::MDSC_Wang_et_al	Clinical_ICB_IOBR	Group4_ClassicBulk	myeloid	GRADE_B_CAUTION_CONDITIONED	213	170	340	37	False
+SalcherS5::NK cell	Salcher_TableS5_Controls	Group3_CNS_Atlases_PosCtrl	T_NK	GRADE_A_BULK_READY	276	0	341	20	True

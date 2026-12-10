@@ -1,6 +1,6 @@
-"""Consolidate all 65 audited supplementary TSV tables into 10 thematic multi-sheet
-Nature Methods Excel workbooks (manuscript/Supplementary_Data_1..10.xlsx), while
-preserving all machine-readable TSVs in manuscript/tables/ for code reproducibility.
+"""Consolidate all 80 audited supplementary TSV tables into 11 thematic multi-sheet
+Nature Methods Excel workbooks (manuscript/supplementary_data/Supplementary_Data_1..11.xlsx),
+while preserving all machine-readable TSVs in manuscript/tables/ for code reproducibility.
 """
 from pathlib import Path
 import shutil
@@ -11,17 +11,48 @@ from openpyxl.styles import Font, PatternFill, Alignment
 ROOT = Path(__file__).resolve().parents[2]
 TAB = ROOT / "manuscript" / "tables"
 V5 = ROOT / "results" / "v5_final"
+V6 = ROOT / "results" / "v6_final"
 OUT_DIR = ROOT / "manuscript" / "supplementary_data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-# First ensure the two new v5 equal-cancer-weight robustness tables are copied into manuscript/tables/
-V5_COPIES = [
+# Ensure v5 and v6 tables are synced into manuscript/tables/
+EXTRA_COPIES = [
     (V5 / "v5_exact_shapley_equal4cancer_robustness.tsv",
      TAB / "Supplementary_Table_S6b_EqualWeight_4Cancer_ExactShapley_Robustness.tsv"),
     (V5 / "v5_equal_cancer_weight_robustness.tsv",
      TAB / "Supplementary_Table_S6c_EqualWeight_7Cancer_100Tumors_Robustness.tsv"),
+    (V6 / "e3_5seed_stability.tsv",
+     TAB / "Supplementary_Table_S4f_Causal_SCNA_Official_EcoTyper_NMF_5Seed.tsv"),
+    (V6 / "e3_scna_ecotyper_nmf_closed_loop_states.tsv",
+     TAB / "Supplementary_Table_S4g_Causal_SCNA_Official_EcoTyper_NMF_States.tsv"),
+    (V6 / "e1_460strict_gavish_mp41_decomposition.tsv",
+     TAB / "Supplementary_Table_S4h_Gavish2023_41MPs_460Strict_Decomposition.tsv"),
+    (V6 / "e1_spatial_ecotyper2026_mp41_decomposition.tsv",
+     TAB / "Supplementary_Table_S4i_SpatialEcoTyper2026_Gavish41MPs.tsv"),
+    (V6 / "e4_gene_overlap_aware_6contrasts.tsv",
+     TAB / "Supplementary_Table_S6d_GeneOverlapAware_Robustness_6Contrasts.tsv"),
+    (V6 / "e4_460strict_overlap_clusters.tsv",
+     TAB / "Supplementary_Table_S6e_460Strict_GeneOverlap_Clusters.tsv"),
+    (V6 / "heldout_lit_provenance.tsv",
+     TAB / "Supplementary_Table_S12a_HeldOut_13Papers_140Sigs_Provenance.tsv"),
+    (V6 / "e2_heldout_140sigs_grade_card.tsv",
+     TAB / "Supplementary_Table_S12b_HeldOut_140Sigs_Frozen_GradeCard.tsv"),
+    (V6 / "e2_landmark_spotlights.tsv",
+     TAB / "Supplementary_Table_S12c_HeldOut_Landmark_Spotlights.tsv"),
+    (V6 / "e2_unseen54_zeroshot.tsv",
+     TAB / "Supplementary_Table_S12d_HeldOut_Unseen54_ZeroShot.tsv"),
+    (V6 / "e2_wu24_realbulk_zeroshot.tsv",
+     TAB / "Supplementary_Table_S12e_HeldOut_Wu24_RealBulk_ZeroShot.tsv"),
+    (V6 / "e2_cptac7_proteomics_zeroshot.tsv",
+     TAB / "Supplementary_Table_S12f_HeldOut_CPTAC7_Proteomics_ZeroShot.tsv"),
+    (V6 / "e2_xenium5k_4organs_zeroshot.tsv",
+     TAB / "Supplementary_Table_S12g_HeldOut_Xenium5K_4Organs_ZeroShot.tsv"),
+    (V6 / "e2_icb6_zeroshot.tsv",
+     TAB / "Supplementary_Table_S12h_HeldOut_ICB6_ZeroShot.tsv"),
+    (V6 / "heldout_lit_genes.tsv",
+     TAB / "Supplementary_Table_S12i_HeldOut_140Sigs_Verbatim_Genes.tsv"),
 ]
-for src, dst in V5_COPIES:
+for src, dst in EXTRA_COPIES:
     if src.exists():
         shutil.copy2(src, dst)
 
@@ -56,24 +87,30 @@ WORKBOOKS = [
     ),
     (
         "Supplementary_Data_3_SCNA_Cytobands_and_Causal_NNLS.xlsx",
-        "DepMap cis RNA-DNA copy-number correlations, focal cytoband screens across EcoTyper releases, and causal sliding-window NNLS SCNA intervention.",
+        "DepMap cis RNA-DNA copy-number correlations, focal cytoband screens, causal sliding-window NNLS + official EcoTyper NMF/ecotype 5-seed closed loop, and Gavish Nature 2023 41-MP mechanistic decomposition.",
         [
             ("S4a_Carcinoma69_CN", "Supplementary_Table_S4a_Carcinoma69_DepMap_DNACN_Causality.tsv"),
             ("S4b_CE7_Cytobands", "Supplementary_Table_S4b_CE7_Amplicon_Enrichment.tsv"),
             ("S4c_Sarcoma_Cytobands", "Supplementary_Table_S4c_Sarcoma_Cytoband_Enrichment.tsv"),
             ("S4d_Lymphoma_Cytobands", "Supplementary_Table_S4d_Lymphoma_Cytoband_Enrichment.tsv"),
             ("S4e_Causal_NNLS_Sim", "Supplementary_Table_S4e_Causal_SCNA_Amplicon_Intervention_HiRes_Sim.tsv"),
+            ("S4f_Causal_EcoTyper_5Seed", "Supplementary_Table_S4f_Causal_SCNA_Official_EcoTyper_NMF_5Seed.tsv"),
+            ("S4g_Causal_EcoTyper_States", "Supplementary_Table_S4g_Causal_SCNA_Official_EcoTyper_NMF_States.tsv"),
+            ("S4h_Gavish41MP_460Strict", "Supplementary_Table_S4h_Gavish2023_41MPs_460Strict_Decomposition.tsv"),
+            ("S4i_Gavish41MP_Spatial26", "Supplementary_Table_S4i_SpatialEcoTyper2026_Gavish41MPs.tsv"),
         ],
     ),
     (
         "Supplementary_Data_4_PanAtlas_522_GradeCard_and_Robustness.xlsx",
-        "Within-lineage expression fidelity, complete 522-signature EchoAudit Grade Card, and equal-cancer-weight (4-cancer & 7-cancer 100-tumor) robustness.",
+        "Within-lineage expression fidelity, complete 522-signature EchoAudit Grade Card, equal-cancer-weight (4-cancer & 7-cancer 100-tumor) robustness, and gene-overlap-aware statistical inference (B=2,000).",
         [
             ("S5a_WithinLin_69", "Supplementary_Table_S5a_WithinLineage_All69States.tsv"),
             ("S5b_GeneLevel_Lin", "Supplementary_Table_S5b_Flagship_GeneLevel_WithinLineage.tsv"),
             ("S6_GradeCard_522", "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"),
             ("S6b_EqWt_4Can_Shapley", "Supplementary_Table_S6b_EqualWeight_4Cancer_ExactShapley_Robustness.tsv"),
             ("S6c_EqWt_7Can_100Tum", "Supplementary_Table_S6c_EqualWeight_7Cancer_100Tumors_Robustness.tsv"),
+            ("S6d_Overlap_6Contrasts", "Supplementary_Table_S6d_GeneOverlapAware_Robustness_6Contrasts.tsv"),
+            ("S6e_Overlap_460Clusters", "Supplementary_Table_S6e_460Strict_GeneOverlap_Clusters.tsv"),
         ],
     ),
     (
@@ -149,6 +186,21 @@ WORKBOOKS = [
             ("S11d_BP_Fine12_Prop", "Supplementary_Table_S11d_Fine12_Bladder_LOPO_BayesPrism_Proportions.tsv"),
             ("S11e_BP_Fine12_Stat", "Supplementary_Table_S11e_Fine12_Bladder_LOPO_BayesPrism_Z1_StateFidelity.tsv"),
             ("S11f_R462_Parity", "Supplementary_Table_S11f_EndToEnd_R462_vs_Python_Parity.tsv"),
+        ],
+    ),
+    (
+        "Supplementary_Data_11_HeldOut_2020_2026_13Papers_StressTest.xlsx",
+        "Zero-leakage prospective stress test of frozen echoaudit v1.3.0 (gamma=2.0, zero retraining) across 13 unseen 2020-2026 landmark papers (140 verbatim signatures) spanning 54 unseen scRNA tumors, Wu 24 real bulk, 7 CPTAC proteomics cohorts, 4-organ Xenium 5K, and 6 ICB trials.",
+        [
+            ("S12a_HeldOut_Provenance", "Supplementary_Table_S12a_HeldOut_13Papers_140Sigs_Provenance.tsv"),
+            ("S12b_HeldOut_GradeCard", "Supplementary_Table_S12b_HeldOut_140Sigs_Frozen_GradeCard.tsv"),
+            ("S12c_HeldOut_Spotlights", "Supplementary_Table_S12c_HeldOut_Landmark_Spotlights.tsv"),
+            ("S12d_HeldOut_Unseen54", "Supplementary_Table_S12d_HeldOut_Unseen54_ZeroShot.tsv"),
+            ("S12e_HeldOut_Wu24Bulk", "Supplementary_Table_S12e_HeldOut_Wu24_RealBulk_ZeroShot.tsv"),
+            ("S12f_HeldOut_CPTAC7", "Supplementary_Table_S12f_HeldOut_CPTAC7_Proteomics_ZeroShot.tsv"),
+            ("S12g_HeldOut_Xenium5K", "Supplementary_Table_S12g_HeldOut_Xenium5K_4Organs_ZeroShot.tsv"),
+            ("S12h_HeldOut_ICB6", "Supplementary_Table_S12h_HeldOut_ICB6_ZeroShot.tsv"),
+            ("S12i_HeldOut_140Genes", "Supplementary_Table_S12i_HeldOut_140Sigs_Verbatim_Genes.tsv"),
         ],
     ),
 ]

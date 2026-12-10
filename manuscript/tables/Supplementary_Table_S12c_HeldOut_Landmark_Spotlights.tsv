@@ -1,0 +1,33 @@
+sig_id	proj	par	grade	parShap	topLin	dmTe	mpTop	mpPct	cptacRaw	cptacP2	xenRaw	xenP2	imvAUC	imvOSZ	icbMetaZ	icbMetaZ_P2	icbMetaOS	icbMetaOS_P2
+ChuNatMed2023::CD4/CD8_c4_Tstr	Bulk_Spat	T_NK	Grade_C	17.11	epithelial	5.491	MP5 Stress	63.6	0.172	0.789	8.1	69.0	0.551	-0.82	0.03	1.63	-0.08	1.63
+ChuNatMed2023::CD8_c5_Tisg	Bulk_Spat	T_NK	Grade_C	18.3	epithelial	2.442	MP17 Interferon/MHC-	45.8	0.404	0.781	27.8	83.2	0.568	1.55	1.39	1.87	1.64	1.86
+ChuNatMed2023::CD8_c1_Tex	Bulk_Spat	T_NK	Grade_A	41.23	T_NK	0.706	MP39 Metal-response	8.3	0.784	0.807	58.9	81.4	0.553	2.25	2.0	2.5	2.46	2.5
+DominguezCD2020::LRRC15_TGFb_CAF_11g	Bulk_Proj	stroma	Grade_A	56.68	stroma	1.155	MP15 EMT IV	9.1	0.603	0.609	79.4	80.3	0.479	-0.45	-1.63	-1.72	0.07	-0.04
+CabritaNat2020::TLS_9gene_EDTable4	Bulk_Proj	EXEMPT_TLS	EXEMPT		T_NK	0.724	MP28 Oligo normal	22.2					0.49	0.96	0.36	-0.17	0.87	0.79
+NalioRamosCell2022::Folr2_macrophages	Bulk_Proj	myeloid	Grade_A	42.71	myeloid	1.316	MP30 PDAC-classical	33.3	0.166	0.434	30.0	40.5	0.458	0.22	-0.37	-0.04	0.12	0.56
+NalioRamosCell2022::Trem2_macrophages	Bulk_Proj	myeloid	Grade_A	55.34	myeloid	0.83	MP10 Protein maturat	50.0	0.43	0.477			0.489	-0.63	1.79	1.83	1.12	1.14
+NgSci2024::Neutrophil_T1	Bulk_Spat	Neutrophil	Grade_C	10.02	myeloid	2.993	MP22 Secreted I	7.7	0.292	0.3	0.1	0.1	0.516	1.02	1.42	-0.05	1.25	1.45
+NgSci2024::Neutrophil_T2	Bulk_Spat	Neutrophil	Grade_C	19.26	myeloid	3.427	MP17 Interferon/MHC-	50.0	0.435	0.65	0.4	3.5	0.514	-0.09	0.21	0.91	0.62	1.1
+NgSci2024::Neutrophil_T3	Bulk_Spat	Neutrophil	Grade_C	9.37	myeloid	4.143	MP6 Hypoxia	45.0	0.51	0.532	0.1	0.4	0.501	-0.34	0.5	-1.19	0.09	-0.93
+XueNat2022::Neu_08_CD74	Bulk_Proj	Neutrophil	Grade_C	25.24	myeloid	3.408	MP22 Secreted I	44.0	0.568	0.715	0.3	0.7	0.475	-0.43	0.46	0.63	0.78	1.09
+XueNat2022::Neu_10_SPP1	Bulk_Proj	Neutrophil	Grade_C	18.01	myeloid	4.075	MP6 Hypoxia	54.0	0.534	0.667	0.2	0.4	0.474	-0.75	0.25	0.21	0.56	0.87
+XueNat2022::Neu_11_CCL4	Bulk_Proj	Neutrophil	Grade_C	21.67	myeloid	2.84	MP22 Secreted I	48.0	0.578	0.616	0.2	0.3	0.472	-0.36	0.39	0.84	0.84	1.4
+ZhangCell2020::S3B_hM12_TAM-C1QC_top30	Bulk_Proj	myeloid	Grade_B	42.54	myeloid	1.952	MP18 Interferon/MHC-	23.3	0.598	0.633	57.3	67.8	0.495	0.81	0.99	1.26	1.39	1.38
+ZhangCell2020::S3B_hM13_TAM-SPP1_top30	Bulk_Proj	myeloid	Grade_B	30.84	myeloid	3.011	MP6 Hypoxia	56.7	0.611	0.656	13.9	34.0	0.42	-2.06	-0.85	-0.34	0.34	1.08
+CaronniNat2023::MNPfilt_IL1B+_TAMs	Bulk_Spat	myeloid	Grade_A	39.8	myeloid	1.255	MP22 Secreted I	18.8	0.587	0.61	31.8	36.4	0.459	-0.72	0.29	0.07	1.18	1.11
+CaronniNat2023::scRaw_IL1B+_TAMs	Bulk_Spat	myeloid	Grade_B	28.56	myeloid	1.399	MP22 Secreted I	10.0	0.545	0.571	29.4	45.1	0.468	-0.2	-0.12	0.36	0.82	0.99
+CaronniNat2023::scRaw_HSP+_TAMs	Bulk_Spat	myeloid	Grade_C	15.1	epithelial	4.587	MP5 Stress	40.0	0.257	0.245	7.5	13.3	0.555	-1.22	0.38	-0.45	-0.5	-0.18
+CaronniNat2023::scRaw_Proliferating_TAMs	Bulk_Spat	myeloid	Grade_C	9.5	epithelial	5.613	MP1 Cell Cycle - G2/	83.3	0.062	0.221	11.8	68.6	0.67	2.06	2.75	-1.45	0.72	0.24
+BillSci2023::S5_Mac_CXCL9_pos_top30	Bulk_Proj	myeloid	Grade_B	26.94	myeloid	2.427	MP17 Interferon/MHC-	20.0	0.543	0.534	19.1	24.2	0.551	2.02	2.04	2.5	1.89	2.03
+BillSci2023::S5_Mac_SPP1_neg_top30	Bulk_Proj	myeloid	Grade_C	19.61	epithelial	4.832	MP6 Hypoxia	50.0	0.371	0.532	11.8	42.1	0.452	-2.43	-0.4	0.72	-0.55	0.85
+BillSci2023::S2_BulkDom_Macrophages	Bulk_Proj	myeloid	Grade_B	44.05	myeloid	1.665	MP25 Astrocytes	11.7	0.672	0.69	48.3	63.3	0.521	0.76	1.92	1.68	1.73	1.86
+MaSci2024::B03.HSP+B	Bulk_Spat	B	Grade_D	6.41	epithelial	6.358	MP5 Stress	45.0	-0.019	-0.007	5.2	5.2	0.597	-0.46	1.43	0.6	0.27	0.12
+MaSci2024::B13.Cycling GCB	Bulk_Spat	B	Grade_C	4.07	epithelial	6.924	MP3 Cell Cycle HMG-r	55.0	0.014	0.356	4.5	20.6	0.659	1.91	2.84	1.14	0.91	1.12
+MaSci2024::B15.MZB1+ASC	Bulk_Spat	B	Grade_B	23.34	B	5.41	MP9 Unfolded protein	32.5	0.53	0.656	24.0	68.8	0.58	2.02	0.55	0.05	1.62	0.75
+TangCC2025::B-_and_T-cell_proliferation	Bulk_Spat	T_NK	Grade_C	10.49	epithelial	6.323	MP2 Cell Cycle - G1/	73.9	0.076	0.093	6.3	7.8	0.679	2.6	3.04	2.48	0.99	0.51
+TangCC2025::TLS_signature	Bulk_Spat	EXEMPT_TLS	EXEMPT		T_NK	1.654	MP15 EMT IV	10.0					0.502	1.25	0.88	1.13	1.15	1.04
+SimkinNG2026::MP_Fibroblast	Bulk_Spat	stroma	Grade_B	55.09	stroma	2.039	MP12 EMT-I	58.0	0.487	0.486	73.6	81.3	0.441	-0.99	-2.05	-1.88	-0.04	-0.08
+SimkinNG2026::MP_T_cell	Bulk_Spat	T_NK	Grade_A	32.51	T_NK	1.098	MP18 Interferon/MHC-	8.0	0.692	0.71	49.7	71.8	0.505	1.35	0.94	1.27	1.4	1.64
+SimkinNG2026::MP_B_cell	Bulk_Spat	B	Grade_B	20.65	B	2.81	MP9 Unfolded protein	34.0	0.652	0.668	33.9	66.7	0.508	1.66	0.33	0.27	0.94	0.8
+MulderImm2021::MoMac_c03_TREM2_Mac	Pure_scRN	myeloid	Grade_B	34.26	myeloid	4.125	MP32 Skin-pigmentati	36.7	0.583	0.629	63.2	76.1	0.538	0.57	1.67	2.18	1.72	1.9
+MulderImm2021::MoMac_c06_IL4I1_Mac	Pure_scRN	myeloid	Grade_B	27.71	myeloid	3.007	MP17 Interferon/MHC-	50.0	0.456	0.495	17.6	23.7	0.576	2.56	2.68	2.93	2.33	2.75

@@ -42,6 +42,8 @@ ED_FIG_MAP = {
     6: FIG_DIR / "ExtendedData_Fig6_CausalSCNA_PDO_and_PosteriorWeighting.png",
     7: FIG_DIR / "ExtendedData_Fig7_PanCancer_Proteomics_and_Xenium5K.png",
     8: FIG_DIR / "ExtendedData_Fig8_Unseen54_RealBulk_and_Hierarchical_Fine12.png",
+    9: FIG_DIR / "ExtendedData_Fig9_Gavish2023_41MPs_Decomposition_and_Stripping.png",
+    10: FIG_DIR / "ExtendedData_Fig10_HeldOut_2020_2026_StressTest_and_OverlapCI.png",
 }
 
 CODE_PAT = re.compile(

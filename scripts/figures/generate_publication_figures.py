@@ -27,6 +27,7 @@ AUD = ROOT / "results" / "echoaudit_benchmark"
 V2 = ROOT / "results" / "v2_remediation"
 V4 = ROOT / "results" / "v4_breadth"
 V5 = ROOT / "results" / "v5_final"
+V6 = ROOT / "results" / "v6_final"
 
 MM = 1 / 25.4
 W_MM = 180.0
@@ -397,15 +398,15 @@ def ce7_bands():
 
 
 def fig2():
-    fig = new_fig(146)
+    fig = new_fig(152)
 
     # ---------------- a: Within-lineage expression fidelity
     v4 = pd.read_table(VER / "v4_all69_ecotyper_within_lineage_expression.tsv")
     v4 = v4[~v4["ID"].isin(["Endothelial.cells_S03", "Fibroblasts_S07"])].copy()
     bx = v4["BladderSC_named_to_top_ratio"].to_numpy(float)
     vy = v4["VHD_named_to_top_ratio"].to_numpy(float)
-    ax = axmm(fig, 14, 90, 46, 44)
-    letter(fig, 2, 140.5, "a"); title(fig, 6.2, 140.5, "Within-lineage expression fidelity in two cohorts")
+    ax = axmm(fig, 14, 96, 46, 44)
+    letter(fig, 2, 146.5, "a"); title(fig, 6.2, 146.5, "Within-lineage expression fidelity in two cohorts")
     ec = v4["Ecotype"]
     grp = [("CE9 / CE10 (immune)", ec.isin(["CE9", "CE10"]), C["teal"], "o", 14, 6),
            ("CE1 (stroma-dominated)", ec == "CE1", C["orange"], "s", 14, 5),
@@ -437,8 +438,8 @@ def fig2():
     assert len(s4) == 69
     ce7 = {"CD4.T.cells_S06", "Monocytes.and.Macrophages_S08", "PCs_S06", "Fibroblasts_S04"}
     cols = [C["purple"] if s in ce7 else (C["orange"] if e == "CE1" else C["grey_l"]) for s, e in zip(s4["ID"], s4["Ecotype"])]
-    ax = axmm(fig, 110, 90, 67, 44)
-    letter(fig, 97, 140.5, "b"); title(fig, 101.2, 140.5, "Copy-number-associated states across 1,301 cancer lines")
+    ax = axmm(fig, 110, 96, 67, 44)
+    letter(fig, 97, 146.5, "b"); title(fig, 101.2, 146.5, "Copy-number-associated states across 1,301 cancer lines")
     ax.bar(np.arange(69), s4["med_gene_cis_RNA_CN_rho"], width=0.78, color=cols, lw=0)
     ax.axhline(0, color=C["ink"], lw=0.5)
     ax.axhline(0.35, color=C["purple"], lw=0.6, ls=(0, (3, 2)))
@@ -452,39 +453,78 @@ def fig2():
     ax.legend([Patch(fc=C["purple"]), Patch(fc=C["orange"]), Patch(fc=C["grey_l"])],
               ["CE7", "CE1", "Other"], loc="upper right", bbox_to_anchor=(1.0, 0.6), handlelength=0.9)
 
-    # ---------------- c: Causal SCNA amplicon intervention in sliding-window NNLS imputation (N = 160; promoted to Main Fig. 2c!)
+    # ---------------- c: Causal SCNA amplicon intervention -> downstream official EcoTyper KL-NMF + ecotype closed loop
     scna = pd.read_table(V2 / "v18_scna_causal_intervention_hires.tsv")
-    ax = axmm(fig, 14, 13, 66, 52)
-    letter(fig, 2, 76.5, "c"); title(fig, 6.2, 76.5, "Causal SCNA amplicon leak (sliding-window NNLS)")
+    e3_5 = pd.read_table(V6 / "e3_5seed_stability.tsv")
+    letter(fig, 2, 81.5, "c"); title(fig, 6.2, 81.5, "Causal SCNA leak → official EcoTyper NMF ecotype (5 seeds)")
+
+    # c-left: sliding-window NNLS cis-CN leakage curves
+    ax1 = axmm(fig, 13, 14, 37, 50)
     sds = [0.00, 0.03, 0.06, 0.10]
     x_s = np.arange(len(sds))
     scna_lines = [
-        ("Amplicon_Shared_Epi+Imm", "Imputed_Epi_cisCN_rho", "Imputed epithelial", C["mid"], "--", "s"),
-        ("Amplicon_Shared_Epi+Imm", "Imputed_TNK_cisCN_rho", "Imputed T/NK (true = 0)", C["purple"], "-", "o"),
-        ("Amplicon_Shared_Epi+Imm", "Imputed_Myeloid_cisCN_rho", "Imputed myeloid (true = 0)", C["verm"], "-", "^"),
-        ("Amplicon_GradeA_T_Excl", "Imputed_TNK_cisCN_rho", "Grade A T-excl. (3.5× amp)", C["teal"], "-", "D"),
-        ("Control_NoAmplicon", "Imputed_TNK_cisCN_rho", "No-amplicon control", C["grey"], ":", "v"),
+        ("Amplicon_Shared_Epi+Imm", "Imputed_Epi_cisCN_rho", "Epithelial", C["mid"], "--", "s"),
+        ("Amplicon_Shared_Epi+Imm", "Imputed_TNK_cisCN_rho", "T/NK (true=0)", C["purple"], "-", "o"),
+        ("Amplicon_Shared_Epi+Imm", "Imputed_Myeloid_cisCN_rho", "Myeloid (true=0)", C["verm"], "-", "^"),
+        ("Amplicon_GradeA_T_Excl", "Imputed_TNK_cisCN_rho", "Grade A T-excl.", C["teal"], "-", "D"),
+        ("Control_NoAmplicon", "Imputed_TNK_cisCN_rho", "No-amp ctrl", C["grey"], ":", "v"),
     ]
     for gc, col_s, lbl, colr, ls, mk_s in scna_lines:
         sub_c = scna[scna["Gene_Class"] == gc].set_index("FracNoise_SD")
         ys = [float(sub_c.loc[s, col_s]) for s in sds]
-        ax.plot(x_s, ys, color=colr, ls=ls, marker=mk_s, ms=3.8, lw=1.2, label=lbl)
-    ax.axhline(0, color=C["ink"], lw=0.45)
-    ax.text(0.03, 0.34, "Induced T/NK–Myeloid ρ:\n0.28 → 0.74 (oracle) → 0.91", transform=ax.transAxes,
-            fontsize=5.2, color=C["purple"], va="center", ha="left", linespacing=1.2)
-    ax.set_xticks(x_s); ax.set_xticklabels(["0.00\n(oracle)", "0.03", "0.06", "0.10"], fontsize=5.5)
-    ax.set_ylim(-0.02, 0.48); ax.set_yticks([0, 0.2, 0.4])
-    ax.set_xlabel("Cell-fraction estimation noise (SD)")
-    ax.set_ylabel("Imputed cis DNA-CN Spearman ρ")
-    ax.legend(loc="lower left", bbox_to_anchor=(-0.04, 1.01), ncol=2, fontsize=5.0,
-              handlelength=1.1, columnspacing=0.6, borderaxespad=0.05)
+        ax1.plot(x_s, ys, color=colr, ls=ls, marker=mk_s, ms=3.3, lw=1.1, label=lbl)
+    ax1.axhline(0, color=C["ink"], lw=0.45)
+    ax1.text(0.03, 0.36, "T/NK–Mye ρ:\n0.28→0.74→0.91", transform=ax1.transAxes,
+             fontsize=4.6, color=C["purple"], va="center", ha="left", linespacing=1.15)
+    ax1.set_xticks(x_s); ax1.set_xticklabels(["0.00\n(oracle)", "0.03", "0.06", "0.10"], fontsize=5.0)
+    ax1.set_ylim(-0.02, 0.48); ax1.set_yticks([0, 0.2, 0.4])
+    ax1.set_xlabel("Fraction noise (SD)", fontsize=FS_A)
+    ax1.set_ylabel("Imputed cis DNA-CN ρ", fontsize=FS_A)
+    ax1.legend(loc="lower left", bbox_to_anchor=(-0.08, 1.01), ncol=2, fontsize=4.5,
+               handlelength=0.95, columnspacing=0.45, borderaxespad=0.05)
+
+    # c-right: Downstream official EcoTyper KL-NMF + 30-bootstrap recovery (Z>1.65) + Jaccard phantom CE7 ecotypes (5 seeds)
+    ax2 = axmm(fig, 60, 14, 34, 50)
+    arms_e3 = [
+        ("CAUSAL_AMPLICON", "Causal\namplicon", C["purple"]),
+        ("NO_AMPLICON_NULL", "No-amp\nnull", C["grey"]),
+        ("GRADE_A_AMPLICON_CTRL", "Grade A\namp ctrl", C["sky"]),
+        ("ECHOAUDIT_PURIFIED_CAUSAL", "EchoAudit\npurified", C["teal"]),
+    ]
+    xe3 = np.arange(len(arms_e3)); we3 = 0.25
+    for i, (ak, _, acol) in enumerate(arms_e3):
+        s00 = e3_5[(e3_5["Arm"] == ak) & (e3_5["Noise_SD"] == 0.0)]
+        s06 = e3_5[(e3_5["Arm"] == ak) & (e3_5["Noise_SD"] == 0.06)]
+        v_d00 = 100.0 * float((s00["PhantomCE7_Ecotypes_Disc"] > 0).mean())
+        v_d06 = 100.0 * float((s06["PhantomCE7_Ecotypes_Disc"] > 0).mean())
+        v_v06 = 100.0 * float((s06["PhantomCE7_Ecotypes_Val"] > 0).mean())
+        ax2.bar(i - we3, v_d00, we3 * 0.88, facecolor="white", edgecolor=acol, lw=0.85, zorder=2)
+        ax2.bar(i, v_d06, we3 * 0.88, color=acol, lw=0, zorder=3)
+        ax2.bar(i + we3, v_v06, we3 * 0.88, color=acol, alpha=0.45, hatch="///", edgecolor=acol, lw=0.5, zorder=2)
+        if i == 0:
+            ax2.text(i - we3 / 2, v_d00 + 2.5, "5/5 each", ha="center", va="bottom", fontsize=4.3, color=acol, fontweight="bold")
+            ax2.text(i + we3 + 0.04, v_v06 + 2.5, "4/5", ha="center", va="bottom", fontsize=4.3, color=acol)
+        else:
+            ax2.text(i, 3.0, "0/5", ha="center", va="bottom", fontsize=4.5, color=C["ink"] if i < 3 else C["teal"], fontweight="bold")
+    ax2.text(0.98, 0.86, "Causal Jaccard 0.63–0.66\n" + r"(P $\leq$ 3×10$^{-12}$); Val 2/5 (SD0)" + "\n& 4/5 (SD.06)\nPurif. native: 6/8 → 8/8",
+             transform=ax2.transAxes, ha="right", va="top", fontsize=4.3, color=C["ink"], linespacing=1.18,
+             bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
+    ax2.set_xticks(xe3); ax2.set_xticklabels([a[1] for a in arms_e3], fontsize=4.7)
+    ax2.tick_params(axis="x", length=0)
+    ax2.set_ylim(0, 118); ax2.set_yticks([0, 50, 100])
+    ax2.set_ylabel("Seeds forming phantom CE7 (%)", fontsize=FS_A)
+    ax2.legend([Patch(fc="white", ec=C["purple"], lw=0.8), Patch(fc=C["purple"]),
+                Patch(fc=C["purple_l"], hatch="///", ec=C["purple"], lw=0.5)],
+               ["Disc (SD=0)", "Disc (SD=.06)", "Val (SD=.06)"],
+               loc="lower left", bbox_to_anchor=(-0.06, 1.01), ncol=3, fontsize=4.3,
+               handlelength=0.75, columnspacing=0.35, borderaxespad=0.05)
 
     # ---------------- d: Molecular-majority boundary
     gd = pd.read_table(V2 / "per_tumor_molecular_share_reconciliation.tsv")
     st = gd[gd["strict_cell_type"].astype(bool) & gd["med_parent_f"].notna() & gd["med_parent_R"].notna()].copy()
     st = st[(st["med_parent_f"] > 0) & (st["med_parent_R"] > 0)]
-    ax = axmm(fig, 104, 13, 46, 56)
-    letter(fig, 94, 76.5, "d"); title(fig, 98.2, 76.5, f"Molecular-majority boundary ({len(st)} strict signatures)")
+    ax = axmm(fig, 111, 14, 41, 56)
+    letter(fig, 100, 81.5, "d"); title(fig, 104.2, 81.5, f"Molecular-majority boundary ({len(st)} strict signatures)")
     f = np.logspace(np.log10(1.5e-3), np.log10(0.7), 300)
     rs = (1 - f) / f
     ax.fill_between(f, rs, 1e4, color=C["teal_bg"], lw=0, zorder=0)
@@ -503,10 +543,10 @@ def fig2():
     hs.append(Line2D([], [], color=C["ink"], ls=(0, (4, 2)), lw=0.9)); ls_.append("(1 − f) / f boundary")
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(1.8e-3, 0.6); ax.set_ylim(0.05, 2000)
-    ax.text(2.3e-3, 1500, "Parent molecular majority\n98.3% disc. · 100% unseen (318/318)", fontsize=5.3, color=C["teal"], va="top", ha="left")
+    ax.text(2.3e-3, 1500, "Parent molecular majority\n98.3% disc. · 100% unseen (318/318)", fontsize=5.0, color=C["teal"], va="top", ha="left")
     ax.set_xlabel("Median parent transcript fraction, f")
     ax.set_ylabel("Median parent specificity ratio, R")
-    ax.legend(hs, ls_, loc="upper left", bbox_to_anchor=(1.03, 1.0), borderaxespad=0, handletextpad=0.3)
+    ax.legend(hs, ls_, loc="upper left", bbox_to_anchor=(1.03, 1.0), borderaxespad=0, handletextpad=0.3, fontsize=5.3)
     return fig
 
 
@@ -612,8 +652,8 @@ def fig3():
     ax.legend([Patch(fc="white", ec=C["mid"], hatch="////", lw=0.75),
                Patch(fc=C["mid"], lw=0),
                Line2D([], [], marker="v", ls="none", color=C["ink"], ms=3.5)],
-              ["Hatched: CRC Visium HD 8 µm (3 slides)", "Solid: 4-organ Xenium 5K single cells (1.25M)", "Unconditional lower bound"],
-              loc="upper right", bbox_to_anchor=(1.0, 1.01), borderaxespad=0, fontsize=4.7, handlelength=1.0)
+              ["Hatched: CRC Visium HD 8 µm (3 slides)", "Solid: 4-organ Xenium 5K (1.25M; 31.2% singlets)", "Unconditional lower bound"],
+              loc="upper right", bbox_to_anchor=(1.0, 1.01), borderaxespad=0, fontsize=4.6, handlelength=1.0)
 
     cp = pd.read_table(V2 / "v14_visium_hd_disjoint_anchor_coloc_per_patient.tsv")
     cs = pd.read_table(V2 / "v14_visium_hd_disjoint_anchor_coloc_summary.tsv")
@@ -1752,6 +1792,289 @@ def ed8():
     return fig
 
 
+def ed9():
+    """Extended Data Fig. 9: Gavish Nature 2023 41 Cancer MPs mechanistic decomposition,
+    Spatial EcoTyper 2026 MP mapping, and held-out 453 carcinoma line stripping.
+    """
+    fig = new_fig(130)
+    e1 = pd.read_table(V6 / "e1_460strict_gavish_mp41_decomposition.tsv")
+    hits = pd.read_table(V6 / "e1_460strict_significant_mp_hits_q05.tsv")
+    sp26 = pd.read_table(V6 / "e1_spatial_ecotyper2026_mp41_decomposition.tsv")
+    s10j = pd.read_table(ROOT / "manuscript" / "tables" / "Supplementary_Table_S10j_ZeroThreshold_PosteriorWeighting_LOCO_460Sigs.tsv")
+    ne = e1[e1["is_non_epi"].astype(bool)].copy()
+    ew_map = s10j[s10j["Method"] == "Prob_q90Env_g2"].groupby("sig_id")["MeanPostW"].mean()
+    ne["ew_loco"] = ne["sig_id"].map(ew_map)
+
+    # ---------------- a: DepMap 899 CV-R2 explained by Gavish 36 solid MPs across Grades A-D
+    ax = axmm(fig, 13, 76, 68, 41)
+    letter(fig, 2, 123.5, "a"); title(fig, 6.2, 123.5, "Malignant MP variance explained in DepMap (n = 899 lines)")
+    g_spec = [
+        ("GRADE_A_BULK_READY", "A\nbulk-ready", C["teal"]),
+        ("GRADE_B_CAUTION_CONDITIONED", "B\ncaution", C["sky"]),
+        ("GRADE_C_CROSS_LINEAGE_DOMINATED", "C\ncross-lin.", C["orange"]),
+        ("GRADE_C_CANCER_AUTONOMOUS_LEAK", "C\ncancer-aut.", C["verm"]),
+        ("GRADE_D_SCNA_DOSAGE_ARTIFACT", "D\ncopy num.", C["purple"]),
+    ]
+    rng = np.random.default_rng(42)
+    for i, (gk, _, colr) in enumerate(g_spec):
+        sub = ne[ne["grade_full"] == gk]
+        vals = sub["dm899_r2_cv36"].dropna().to_numpy()
+        med = float(np.median(vals))
+        q25, q75 = np.percentile(vals, [25, 75])
+        fish_pct = 100.0 * float((sub["n_sig_solid36_MPs_q05"] > 0).mean())
+        jit = rng.uniform(-0.18, 0.18, size=len(vals))
+        ax.scatter(i + jit, vals, s=6.5, color=colr, alpha=0.35, lw=0, zorder=2)
+        ax.bar(i, med, 0.48, facecolor="none", edgecolor=colr, lw=1.0, zorder=3)
+        ax.plot([i, i], [q25, q75], color=C["ink"], lw=1.1, zorder=4)
+        ax.scatter([i], [med], s=18, color=colr, edgecolors="white", lw=0.4, zorder=5)
+        ax.text(i, 1.03, f"{med:.2f}\n({fish_pct:.0f}%)", ha="center", va="bottom", fontsize=4.5,
+                color=colr, fontweight="bold", linespacing=1.05)
+    ax.text(0.98, 0.04, "C/D vs A/B: R² 0.753 vs 0.358\n" + r"Mann–Whitney P = 6.3 × 10$^{-28}$" + "\n(top: median R² / Fisher q<0.05%)",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=4.4, color=C["ink"], linespacing=1.15,
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=C["edge"], lw=0.45, alpha=0.95), zorder=6)
+    ax.set_xticks(range(5)); ax.set_xticklabels([g[1] for g in g_spec], fontsize=5.1)
+    ax.tick_params(axis="x", length=0)
+    ax.set_xlim(-0.55, 4.55); ax.set_ylim(-0.04, 1.22); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_ylabel("5-fold CV R² on 36 solid Cancer MPs")
+
+    # ---------------- b: Top 10 Gavish solid MPs driving failing Grade C/D non-epi signatures
+    ax = axmm(fig, 118, 76, 59, 41)
+    letter(fig, 88, 123.5, "b"); title(fig, 92.2, 123.5, "Top malignant MPs enriched in Grade C/D signatures (q < 0.05)")
+    cd_ids = set(ne[ne["is_fail_cd"].astype(bool)]["sig_id"])
+    cd_hits = hits[hits["sig_id"].isin(cd_ids)]
+    mp_cnt = cd_hits.groupby(["mp_id", "mp_name", "mp_family"]).size().reset_index(name="n_sigs").sort_values("n_sigs", ascending=False).head(10)
+    fam_col = {
+        "IFN/MHC-II": C["blue"], "EMT/MES": C["orange"], "Stress/Hypoxia": C["verm"],
+        "Secreted": C["pink"], "Cell Cycle": C["purple"],
+    }
+    ymp = np.arange(len(mp_cnt))
+    for i, r in enumerate(mp_cnt.itertuples()):
+        colr = fam_col.get(r.mp_family, C["mid"])
+        ax.barh(i, r.n_sigs, height=0.68, color=colr, lw=0)
+        ax.text(r.n_sigs + 0.6, i, str(int(r.n_sigs)), va="center", ha="left", fontsize=4.8, color=C["ink"])
+    short_mp = [str(r.mp_name).replace("Interferon/MHC-II", "IFN/MHC-II").replace(" (in vitro)", " (in v.)") for r in mp_cnt.itertuples()]
+    ax.set_yticks(ymp); ax.set_yticklabels(short_mp, fontsize=4.9)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(mp_cnt) - 0.45, -0.55); ax.set_xlim(0, 38); ax.set_xticks([0, 10, 20, 30])
+    ax.set_xlabel("Enriched Grade C/D signatures (BH q < 0.05)")
+
+    # ---------------- c: Spatial EcoTyper 2026 SE1-SE9 & W-matrix MP mapping
+    ax = axmm(fig, 21, 14, 62, 44)
+    letter(fig, 2, 65.5, "c"); title(fig, 6.2, 65.5, "Spatial EcoTyper 2026 consensus SE1–SE9 malignant MP overlap")
+    se_c = sp26[sp26["source"] == "SE_consensus"].sort_values("pct_in_solid36_MP", ascending=False).reset_index(drop=True)
+    yse = np.arange(len(se_c))
+    for i, r in enumerate(se_c.itertuples()):
+        colr = C["verm"] if "Stress" in str(r.top_fisher_MP) else (
+            C["blue"] if "Interferon" in str(r.top_fisher_MP) else (
+                C["purple"] if "Hypoxia" in str(r.top_fisher_MP) else C["orange"]))
+        ax.barh(i, r.pct_in_solid36_MP, height=0.64, color=colr, lw=0)
+        mp_short = str(r.top_fisher_MP).split()[0] + " " + str(r.top_fisher_MP).split()[1].replace("Interferon/MHC-II", "IFN")
+        ax.text(r.pct_in_solid36_MP + 1.5, i, f"{r.pct_in_solid36_MP:.0f}% · {mp_short} (ρ={r.dm899_max_rho:.2f})",
+                va="center", ha="left", fontsize=4.4, color=C["ink"])
+    ax.set_yticks(yse); ax.set_yticklabels(se_c["entity"].tolist(), fontsize=5.2, fontweight="bold")
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(se_c) - 0.45, -0.55); ax.set_xlim(0, 142); ax.set_xticks([0, 25, 50, 75])
+    ax.set_xlabel("Genes in Gavish 36 solid Cancer MPs (%)")
+    ax.text(0.99, 0.04, "69 non-epi W states:\n50.7% q<0.05; R²=0.603\n7 SE08 CTs→MP17\n(ρ=0.77–0.85)",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=4.2, color=C["mid"], linespacing=1.15,
+            bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
+
+    # ---------------- d: Held-out 453 DepMap carcinoma stripping (Raw vs Prob2 vs Prob2 E[w]>=0.5 vs Hard Purify)
+    ax = axmm(fig, 102, 14, 75, 44)
+    letter(fig, 88, 65.5, "d"); title(fig, 92.2, 65.5, "Out-of-sample malignant MP stripping (453 held-out carcinoma lines)")
+    ne_cd = ne[ne["is_fail_cd"].astype(bool)]
+    ne_ew = ne[ne["ew_loco"] >= 0.50]
+    ne_hd = ne[ne["survived_hard"].astype(bool)]
+    groups_d = [
+        ("Raw\n(all 442)", float(ne["pct_genes_in_solid36_MP"].median()), float(ne["te453_raw_r2_cv36"].median()), C["verm"]),
+        ("Prob γ=2\n(all 442)", float(ne["te453_prob2_mp_mass_pct"].median()), float(ne["te453_prob2_r2_cv36"].median()), C["blue"]),
+        ("Prob γ=2\nE[w]≥0.5 (275)", float(ne_ew["te453_prob2_mp_mass_pct"].median()), float(ne_ew["te453_prob2_r2_cv36"].median()), C["sky"]),
+        ("Hard purify\n(228 surv.)", float(ne_hd["te453_hard_mp_pct"].median()), float(ne_hd["te453_hard_r2_cv36"].median()), C["teal"]),
+        ("Grade C/D\nRaw → Prob2", float(ne_cd["te453_prob2_mp_mass_pct"].median()), float(ne_cd["te453_prob2_r2_cv36"].median()), C["purple"]),
+    ]
+    xd = np.arange(len(groups_d)); wd = 0.34
+    for i, (_, mp_m, r2_v, colr) in enumerate(groups_d):
+        if i == 4:
+            # Show C/D raw vs C/D Prob2 directly as paired R2 bars for high visual clarity
+            r2_raw_cd = float(ne_cd["te453_raw_r2_cv36"].median())
+            ax.bar(i - wd / 2, r2_raw_cd, wd * 0.9, facecolor="white", edgecolor=C["purple"], lw=0.9)
+            ax.bar(i + wd / 2, r2_v, wd * 0.9, color=C["purple"], lw=0)
+            ax.text(i - wd / 2, r2_raw_cd + 0.02, f"{r2_raw_cd:.2f}", ha="center", va="bottom", fontsize=4.6, color=C["purple"])
+            ax.text(i + wd / 2, r2_v + 0.02, f"{r2_v:.2f}", ha="center", va="bottom", fontsize=4.6, color=C["purple"], fontweight="bold")
+        else:
+            ax.bar(i - wd / 2, mp_m / 100.0, wd * 0.9, facecolor="white", edgecolor=colr, hatch="////", lw=0.75)
+            ax.bar(i + wd / 2, r2_v, wd * 0.9, color=colr, lw=0)
+            ax.text(i - wd / 2, mp_m / 100.0 + 0.02, f"{mp_m:.1f}%", ha="center", va="bottom", fontsize=4.4, color=C["mid"])
+            ax.text(i + wd / 2, r2_v + 0.02, f"{r2_v:.2f}", ha="center", va="bottom", fontsize=4.6, color=colr, fontweight="bold")
+    ax.axvline(3.5, color=C["mid"], lw=0.55, ls=(0, (2, 2)))
+    ax.text(0.50, 0.96, "Mixed rescued: Zheng ISG+ CD8 (0.81→0.09), Tang TaNK (0.72→0.03)\nZero-anchor gated out: Ma Prolif-TAM (E[w]=0.06), Yang stress-B (0.12)",
+            transform=ax.transAxes, ha="center", va="top", fontsize=4.2, color=C["ink"], linespacing=1.18,
+            bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
+    ax.set_xticks(xd); ax.set_xticklabels([g[0] for g in groups_d], fontsize=4.8)
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(0, 1.02); ax.set_yticks([0, 0.25, 0.5, 0.75])
+    ax.set_ylabel("Held-out CV R² (solid) / MP mass frac. (hatched)")
+    ax.legend([Patch(fc="white", ec=C["mid"], hatch="////", lw=0.7), Patch(fc=C["mid"])],
+              ["Solid-MP gene mass (cols 1–4)", "Held-out CV R² (col 5: C/D raw vs Prob2)"],
+              loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=2, fontsize=4.6, handlelength=0.9, columnspacing=0.5)
+    return fig
+
+
+def ed10():
+    """Extended Data Fig. 10: Zero-leakage 13-paper 2020-2026 held-out literature stress test
+    (frozen echoaudit v1.3.0, gamma=2.0) AND E4 gene-overlap-aware 95% CI forest plot.
+    """
+    fig = new_fig(138)
+    cp = pd.read_table(V6 / "e2_cptac7_proteomics_zeroshot.tsv")
+    xe = pd.read_table(V6 / "e2_xenium5k_4organs_zeroshot.tsv")
+    wu = pd.read_table(V6 / "e2_wu24_realbulk_zeroshot.tsv")
+    u54 = pd.read_table(V6 / "e2_unseen54_zeroshot.tsv")
+    sp = pd.read_table(V6 / "e2_landmark_spotlights.tsv").set_index("sig_id")
+    e4 = pd.read_table(V6 / "e4_gene_overlap_aware_6contrasts.tsv").set_index("Contrast")
+
+    # ---------------- a: Zero-shot Grade A->D monotonicity across 4 modalities on 13 unseen 2020-2026 papers
+    ax = axmm(fig, 13, 82, 70, 42)
+    letter(fig, 2, 131.5, "a"); title(fig, 6.2, 131.5, "13 unseen 2020–2026 papers (124 strict): Grade A→D zero-shot")
+    cp_c = cp[~cp["is_cns"]].groupby(["sig_id", "grade"])["protPar_Raw"].median().reset_index()
+    xe_c = xe.groupby(["sig_id", "grade"])["Cond_Raw"].median().reset_index()
+    u54_c = u54.groupby(["sig_id", "grade"])["molShare_Raw"].median().reset_index()
+    mods_a = [
+        ("CPTAC 6\nprot. ρ", cp_c, "protPar_Raw", 1.0),
+        ("Xenium 5K\nshare (÷100)", xe_c, "Cond_Raw", 0.01),
+        ("Wu 24\nreal bulk ρ", wu, "PF_Raw", 1.0),
+        ("Unseen 54\nMolShare", u54_c, "molShare_Raw", 1.0),
+    ]
+    g3 = [("Grade_A", "Grade A", C["teal"]), ("Grade_B", "Grade B", C["sky"]), ("Grade_C", "Grade C", C["orange"])]
+    xa = np.arange(len(mods_a)); wa = 0.25
+    for i, (_, dfm, colv, scale) in enumerate(mods_a):
+        for j, (gk, _, gcol) in enumerate(g3):
+            v = float(dfm.loc[dfm["grade"] == gk, colv].median()) * scale
+            xp = i + (j - 1) * wa
+            ax.bar(xp, v, wa * 0.90, color=gcol, lw=0)
+            lbl_v = f"{v * 100:.0f}%" if i in (1, 3) else f"{v:.2f}"
+            ax.text(xp, v + 0.02, lbl_v, ha="center", va="bottom", fontsize=4.5, color=gcol, fontweight="bold" if j == 0 else "normal")
+    ax.text(0.98, 0.96, "Grade D (n=3): CPTAC 0.19\nUnseen54 >50%→Rk1: 100% (164/164)\nICB 6-trial ρ: A 0.25 > B 0.23 > C 0.04",
+            transform=ax.transAxes, ha="right", va="top", fontsize=4.3, color=C["ink"], linespacing=1.18,
+            bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
+    ax.set_xticks(xa); ax.set_xticklabels([m[0] for m in mods_a], fontsize=5.0)
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(0, 0.94); ax.set_yticks([0, 0.25, 0.50, 0.75])
+    ax.set_ylabel("Median concordance / share (0–1)")
+    ax.legend([Patch(fc=c) for _, _, c in g3], [l for _, l, _ in g3],
+              loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=3, fontsize=4.9, handlelength=0.85, columnspacing=0.6)
+
+    # ---------------- b: Out-of-sample remediation on 13 unseen papers (Raw vs Resid vs Hard vs Prob2)
+    ax = axmm(fig, 100, 82, 77, 42)
+    letter(fig, 89, 131.5, "b"); title(fig, 93.2, 131.5, "Zero-retraining remediation across unseen papers (γ = 2)")
+    cp_cd = cp[~cp["is_cns"] & cp["was_dom"].astype(bool)].groupby("sig_id")[["protPar_Raw", "protPar_Resid", "protPar_Hard", "protPar_Prob2"]].median()
+    cp_a = cp[~cp["is_cns"] & (cp["grade"] == "Grade_A")].groupby("sig_id")[["protPar_Raw", "protPar_Resid", "protPar_Hard", "protPar_Prob2"]].median()
+    cp_gbm = cp[cp["is_cns"]].groupby("sig_id")[["protPar_Raw", "protPar_Resid", "protPar_Hard", "protPar_Prob2"]].median()
+    u54_cd = u54[u54["was_dom"].astype(bool)].groupby("sig_id")[["PF_Raw", "PF_Res", "PF_Hard", "PF_Prob2"]].median()
+    b_specs = [
+        ("CPTAC6\nC/D (36)", [cp_cd["protPar_Raw"].median(), cp_cd["protPar_Resid"].median(), cp_cd["protPar_Hard"].median(), cp_cd["protPar_Prob2"].median()]),
+        ("CPTAC6\nGr. A (38)", [cp_a["protPar_Raw"].median(), cp_a["protPar_Resid"].median(), cp_a["protPar_Hard"].median(), cp_a["protPar_Prob2"].median()]),
+        ("OOD CNS\nGBM (99)", [cp_gbm["protPar_Raw"].median(), cp_gbm["protPar_Resid"].median(), cp_gbm["protPar_Hard"].median(), cp_gbm["protPar_Prob2"].median()]),
+        ("Wu 24\nBulk (106)", [wu["PF_Raw"].median(), wu["PF_Res"].median(), wu["PF_Hard"].median(), wu["PF_Prob2"].median()]),
+        ("Unseen 54\nC/D (36)", [u54_cd["PF_Raw"].median(), u54_cd["PF_Res"].median(), u54_cd["PF_Hard"].median(), u54_cd["PF_Prob2"].median()]),
+    ]
+    xb = np.arange(len(b_specs)); wb = 0.19
+    b_cols = [C["verm"], C["grey"], C["teal"], C["blue"]]
+    for i, (_, vals) in enumerate(b_specs):
+        for m_i, (v, colr) in enumerate(zip(vals, b_cols)):
+            xp = i + (m_i - 1.5) * wb
+            ax.bar(xp, v, wb * 0.90, color=colr, lw=0)
+            if m_i in (0, 3) or (m_i == 1 and v < 0):
+                va = "bottom" if v >= 0 else "top"
+                dy = 0.02 if v >= 0 else -0.02
+                ax.text(xp, v + dy, f"{v:.2f}", ha="center", va=va, fontsize=4.2, color=colr,
+                        fontweight="bold" if m_i == 3 else "normal")
+    ax.axhline(0, color=C["ink"], lw=0.45)
+    ax.set_xticks(xb); ax.set_xticklabels([s[0] for s in b_specs], fontsize=4.8)
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(-0.14, 0.88); ax.set_yticks([0, 0.25, 0.50, 0.75])
+    ax.set_ylabel("Median parent concordance (ρ)")
+    ax.legend([Patch(fc=c) for c in b_cols], ["Raw", "Purity+Prolif resid.", "Hard purify", "EchoAudit-Prob (γ=2)"],
+              loc="lower left", bbox_to_anchor=(-0.02, 1.01), ncol=4, fontsize=4.5, handlelength=0.75, columnspacing=0.4)
+
+    # ---------------- c: Representative unseen signature spotlights (Raw -> Prob2 CPTAC protein rho & Xenium 5K)
+    ax = axmm(fig, 35, 14, 49, 49)
+    letter(fig, 2, 70.5, "c"); title(fig, 6.2, 70.5, "Representative unseen signatures (CPTAC ρ · Xenium %)")
+    spots = [
+        ("ChuNatMed2023::CD4/CD8_c4_Tstr", "Chu '23 TSTR [C]"),
+        ("ChuNatMed2023::CD8_c5_Tisg", "Chu '23 CD8 Tisg [C]"),
+        ("ChuNatMed2023::CD8_c1_Tex", "Chu '23 CD8 Tex [A]"),
+        ("DominguezCD2020::LRRC15_TGFb_CAF_11g", "Dominguez LRRC15+ [A]"),
+        ("CaronniNat2023::MNPfilt_IL1B+_TAMs", "Caronni MNPfilt IL1B [A]"),
+        ("CaronniNat2023::scRaw_Proliferating_TAMs", "Caronni scRaw Prolif [C]"),
+        ("BillSci2023::S5_Mac_SPP1_neg_top30", "Bill '23 SPP1+ [C]"),
+        ("MaSci2024::B13.Cycling GCB", "Ma '24 B13 Cycling [C]"),
+        ("SimkinNG2026::MP_T_cell", "Simkin '26 MP T-cell [A]"),
+    ]
+    ysp = np.arange(len(spots))
+    for i, (sid, lbl) in enumerate(spots):
+        r = sp.loc[sid]
+        cr, cp2 = float(r["cptacRaw"]), float(r["cptacP2"])
+        xr, xp2 = float(r["xenRaw"]), float(r["xenP2"])
+        is_c = "[C]" in lbl
+        col_line = C["blue"] if is_c else C["teal"]
+        ax.plot([cr, cp2], [i, i], color=col_line, lw=1.3, zorder=2)
+        ax.scatter([cr], [i], s=14, facecolors="white", edgecolors=C["verm"] if is_c else C["teal"], lw=0.85, zorder=3)
+        ax.scatter([cp2], [i], s=16, color=col_line, lw=0, zorder=4)
+        x_txt = f"{xr:.0f}→{xp2:.0f}%" if np.isfinite(xr) and np.isfinite(xp2) else "—"
+        ax.text(0.87, i, x_txt, va="center", ha="left", fontsize=4.3, color=col_line if is_c else C["mid"])
+    ax.axvline(0, color=C["ink"], lw=0.45)
+    ax.text(0.87, -0.85, "Xenium", va="center", ha="left", fontsize=4.4, color=C["mid"], fontweight="bold")
+    ax.set_yticks(ysp); ax.set_yticklabels([s[1] for s in spots], fontsize=4.7)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(spots) - 0.45, -1.25); ax.set_xlim(-0.04, 1.15); ax.set_xticks([0, 0.4, 0.8])
+    ax.set_xlabel("CPTAC6 parent protein ρ (open = Raw, filled = Prob γ=2)")
+
+    # ---------------- d: E4 Gene-Overlap-Aware 95% CI Forest Plot (B = 2,000) across 6 core contrasts
+    ax = axmm(fig, 120, 14, 57, 49)
+    letter(fig, 89, 70.5, "d"); title(fig, 93.2, 70.5, "Gene-overlap-aware 95% CIs (B = 2,000; 460 strict)")
+    f_specs = [
+        ("C1_CPTAC6_ProtRho_GradeA_vs_GradeD", "CPTAC6 ρ (A − D)", 1.0),
+        ("C2_Xenium5K_CondShare_GradeA_vs_GradeD", "Xenium5K (A − D, ÷100)", 0.01),
+        ("C3_WuBreast24_RealBulk_GradeA_vs_GradeD", "Wu24 bulk ρ (A − D)", 1.0),
+        ("C6b_Unseen54_MolShare_GradeA_vs_GradeD", "Unseen54 share (A − D)", 1.0),
+        ("C5_TCGA_Model1_Attenuation_Dom_vs_Parent", "TCGA M1 loss (Dom − Par)", 1.0),
+        ("C4b_ICB6_TNK164_OS_Reprod_Prob2_minus_Raw", "ICB6 T/NK OS (Prob2 − Raw)", 1.0),
+        ("C4b_ICB6_TNK88_OS_Reprod_Prob2_minus_Resid", "ICB6 T/NK OS (Prob2 − Res)", 1.0),
+        ("C4_ICB6_GradeA_vs_GradeD (z_raw)", "ICB6 15-pair (A − D; nD=19)", 1.0),
+    ]
+    yf = np.arange(len(f_specs))
+    ax.axvline(0.0, color=C["ink"], lw=0.6, ls=(0, (3, 2)))
+    for i, (ck, lbl, sc) in enumerate(f_specs):
+        r = e4.loc[ck]
+        pt = float(r["point_est"]) * sc
+        disj = float(r["disjoint_J05_est"]) * sc
+        # Plot Naive (grey thin), AvgLink_J10 (blue thick), J20_Block (teal), LibParent (orange)
+        for dy, pref, colr, lw, ms in [
+            (-0.21, "Naive_IID", C["grey"], 0.75, 2.2),
+            (-0.07, "AvgLink_J10", C["blue"], 1.15, 2.8),
+            (+0.07, "J20_Block", C["teal"], 0.95, 2.4),
+            (+0.21, "LibParent_Block", C["orange"], 0.95, 2.4),
+        ]:
+            lo, hi = float(r[f"{pref}_CI_lo"]) * sc, float(r[f"{pref}_CI_hi"]) * sc
+            ax.plot([lo, hi], [i + dy, i + dy], color=colr, lw=lw, solid_capstyle="round")
+            ax.scatter([pt], [i + dy], s=ms * 3.2, color=colr, lw=0, zorder=4)
+        ax.scatter([disj], [i], s=14, marker="D", facecolors="white", edgecolors=C["ink"], lw=0.7, zorder=5)
+        pv = float(r["AvgLink_J10_P"])
+        p_txt = "P≤.001" if pv <= 0.0015 else f"P={pv:.2f}"
+        ax.text(0.68, i, p_txt, va="center", ha="left", fontsize=4.3,
+                color=C["blue"] if pv < 0.05 else C["mid"], fontweight="bold" if pv < 0.05 else "normal")
+    ax.set_yticks(yf); ax.set_yticklabels([f[1] for f in f_specs], fontsize=4.7)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(f_specs) - 0.45, -0.55); ax.set_xlim(-0.20, 0.85); ax.set_xticks([-0.2, 0.0, 0.2, 0.4, 0.6])
+    ax.set_xlabel("Contrast estimate & 95% CI")
+    ax.legend([Line2D([0], [0], color=C["grey"], lw=1.0), Line2D([0], [0], color=C["blue"], lw=1.3),
+               Line2D([0], [0], color=C["teal"], lw=1.0), Line2D([0], [0], color=C["orange"], lw=1.0),
+               Line2D([0], [0], marker="D", ls="none", mfc="white", mec=C["ink"], ms=3.2)],
+              ["Naive", "AvgJ10", "J20", "Lib×Par", "Disj. J<.05"],
+              loc="lower left", bbox_to_anchor=(-0.44, 1.02), ncol=5, fontsize=4.3, handlelength=0.8, columnspacing=0.6)
+    return fig
+
+
 FIGS = {
     "Fig1_Audit_Framework_and_PanAtlas": fig1,
     "Fig2_Three_Mechanisms_and_CopyNumber_Dosage": fig2,
@@ -1767,6 +2090,8 @@ FIGS = {
     "ExtendedData_Fig6_CausalSCNA_PDO_and_PosteriorWeighting": ed6,
     "ExtendedData_Fig7_PanCancer_Proteomics_and_Xenium5K": ed7,
     "ExtendedData_Fig8_Unseen54_RealBulk_and_Hierarchical_Fine12": ed8,
+    "ExtendedData_Fig9_Gavish2023_41MPs_Decomposition_and_Stripping": ed9,
+    "ExtendedData_Fig10_HeldOut_2020_2026_StressTest_and_OverlapCI": ed10,
 }
 
 
