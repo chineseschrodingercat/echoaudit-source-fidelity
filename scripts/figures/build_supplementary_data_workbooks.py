@@ -1,4 +1,4 @@
-"""Consolidate all 80 audited supplementary TSV tables into 11 thematic multi-sheet
+"""Consolidate all 90 audited supplementary TSV tables into 11 thematic multi-sheet
 Nature Methods Excel workbooks (manuscript/supplementary_data/Supplementary_Data_1..11.xlsx),
 while preserving all machine-readable TSVs in manuscript/tables/ for code reproducibility.
 """
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAB = ROOT / "manuscript" / "tables"
 V5 = ROOT / "results" / "v5_final"
 V6 = ROOT / "results" / "v6_final"
+V62 = ROOT / "results" / "v6_2_final"
 OUT_DIR = ROOT / "manuscript" / "supplementary_data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -51,6 +52,26 @@ EXTRA_COPIES = [
      TAB / "Supplementary_Table_S12h_HeldOut_ICB6_ZeroShot.tsv"),
     (V6 / "heldout_lit_genes.tsv",
      TAB / "Supplementary_Table_S12i_HeldOut_140Sigs_Verbatim_Genes.tsv"),
+    (V62 / "loco_3tier_summary.tsv",
+     TAB / "Supplementary_Table_S3l_LOCO_3Tier_Ambient_Decontam_Summary.tsv"),
+    (V62 / "loco_3tier_gates.tsv",
+     TAB / "Supplementary_Table_S3m_LOCO_3Tier_Stage1_Gates.tsv"),
+    (V62 / "bladder_8tumors_singlecell_ambient_decomposition.tsv",
+     TAB / "Supplementary_Table_S3n_Bladder8_SingleCell_Ambient_Decomposition.tsv"),
+    (V62 / "all46_per_tumor_doublet_and_ambient_rho.tsv",
+     TAB / "Supplementary_Table_S3o_All46_Doublet_and_Ambient_Rho.tsv"),
+    (V62 / "xcell2_4axis_source_fidelity_audit.tsv",
+     TAB / "Supplementary_Table_S8d_xCell2_4Axis_SourceFidelity_Audit.tsv"),
+    (V62 / "xcell2_46tumors_parent_and_leakage.tsv",
+     TAB / "Supplementary_Table_S8e_xCell2_46Tumors_Parent_and_Leakage.tsv"),
+    (V62 / "xcell2_depmap_and_pdo_negative_controls.tsv",
+     TAB / "Supplementary_Table_S8f_xCell2_DepMap_and_PDO_NegativeControls.tsv"),
+    (V62 / "xcell2_imvigor210_cd8_ihc.tsv",
+     TAB / "Supplementary_Table_S8g_xCell2_IMvigor210_CD8_IHC.tsv"),
+    (V62 / "xcell2_wu24_real_bulk.tsv",
+     TAB / "Supplementary_Table_S8h_xCell2_Wu24_RealMatchedBulk.tsv"),
+    (V62 / "xcell2_cptac7_proteomics.tsv",
+     TAB / "Supplementary_Table_S8i_xCell2_CPTAC7_Proteomics.tsv"),
 ]
 for src, dst in EXTRA_COPIES:
     if src.exists():
@@ -70,7 +91,7 @@ WORKBOOKS = [
     ),
     (
         "Supplementary_Data_2_Negative_Controls_PDO_PDX_Gating.xlsx",
-        "Microenvironment-free negative controls (DepMap, PDX, bladder PDOs, ablated tumors), block-permutation nulls, spike-ins, and two-stage gated recovery.",
+        "Microenvironment-free negative controls (DepMap, PDX, bladder PDOs, ablated tumors), 3-tier doublet/ambient RNA decontamination audit, block-permutation nulls, spike-ins, and two-stage gated recovery.",
         [
             ("S3a_DepMap_4Releases", "Supplementary_Table_S3a_EcoTyper_Quartet_DepMap_Recovery_States.tsv"),
             ("S3b_Spatial2026_DepMap", "Supplementary_Table_S3b_SpatialEcoTyper2026_DepMap_NMF_Correlations.tsv"),
@@ -83,6 +104,10 @@ WORKBOOKS = [
             ("S3i_LOCO_Ablated", "Supplementary_Table_S3i_StrictLOCO_LineageAblated_Recovery.tsv"),
             ("S3j_Bladder_PDO_Sum", "Supplementary_Table_S3j_RealBulk_Human_Bladder_PDO_NegativeControl_GSE103990.tsv"),
             ("S3k_Bladder_PDO_States", "Supplementary_Table_S3k_RealBulk_Bladder_PDO_PerState_Recovery.tsv"),
+            ("S3l_LOCO_3Tier_Decontam", "Supplementary_Table_S3l_LOCO_3Tier_Ambient_Decontam_Summary.tsv"),
+            ("S3m_LOCO_3Tier_Gates", "Supplementary_Table_S3m_LOCO_3Tier_Stage1_Gates.tsv"),
+            ("S3n_Bladder8_AmbientSC", "Supplementary_Table_S3n_Bladder8_SingleCell_Ambient_Decomposition.tsv"),
+            ("S3o_All46_AmbientRho", "Supplementary_Table_S3o_All46_Doublet_and_Ambient_Rho.tsv"),
         ],
     ),
     (
@@ -127,11 +152,17 @@ WORKBOOKS = [
     ),
     (
         "Supplementary_Data_6_TIDE_and_xCell_Audits.xlsx",
-        "Official TIDE DepMap and within-cancer stratified audits plus full xCell K-matrix spillover-compensated benchmark.",
+        "Official TIDE DepMap and within-cancer stratified audits, xCell 1.0 K-matrix spillover benchmark, and full xCell 2.0 (PanCancer, TMECompendium, BlueprintEncode) multi-modal source-fidelity & algorithm audit.",
         [
             ("S8a_TIDE_DepMap", "Supplementary_Table_S8a_TIDE_Official_DepMap_Audit.tsv"),
             ("S8b_TIDE_WithinCan", "Supplementary_Table_S8b_TIDE_WithinCancer_Stratified_46Tumors.tsv"),
             ("S8c_xCell_Spillover", "Supplementary_Table_S8c_xCell_Spillover_Compensated_Benchmark.tsv"),
+            ("S8d_xCell2_4Axis_Grade", "Supplementary_Table_S8d_xCell2_4Axis_SourceFidelity_Audit.tsv"),
+            ("S8e_xCell2_46Tumors", "Supplementary_Table_S8e_xCell2_46Tumors_Parent_and_Leakage.tsv"),
+            ("S8f_xCell2_DepMap_PDO", "Supplementary_Table_S8f_xCell2_DepMap_and_PDO_NegativeControls.tsv"),
+            ("S8g_xCell2_IMv210_IHC", "Supplementary_Table_S8g_xCell2_IMvigor210_CD8_IHC.tsv"),
+            ("S8h_xCell2_Wu24_Bulk", "Supplementary_Table_S8h_xCell2_Wu24_RealMatchedBulk.tsv"),
+            ("S8i_xCell2_CPTAC7_Prot", "Supplementary_Table_S8i_xCell2_CPTAC7_Proteomics.tsv"),
         ],
     ),
     (

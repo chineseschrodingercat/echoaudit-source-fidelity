@@ -1,0 +1,68 @@
+Ref	CellType	NamedParent	xCell2_Raw_rho	xCell2_Full_rho	xCell2_Full_EpiLeak	EchoAuditProb2_Core_rho
+PanCancer	B cell	B	0.4453	0.4796	-0.3121	0.4915
+PanCancer	plasmablast	B	0.5595	0.5525	-0.2466	0.5834
+PanCancer	CD4-positive, alpha-beta T cell	T_NK	0.5687	0.5548	-0.3987	0.4843
+PanCancer	CD8-positive, alpha-beta T cell	T_NK	0.6774	0.5997	-0.5029	0.5261
+PanCancer	Exhausted CD8+ T cells	T_NK	0.6374	0.5993	-0.4607	0.5043
+PanCancer	effector memory CD4-positive, alpha-beta T cell	T_NK	0.613	0.5887	-0.4266	0.4913
+PanCancer	effector memory CD8-positive, alpha-beta T cell	T_NK	0.6722	0.6975	-0.5783	0.5191
+PanCancer	naive thymus-derived CD4-positive, alpha-beta T cell	T_NK	0.5026	0.4558	-0.3513	0.5
+PanCancer	naive thymus-derived CD8-positive, alpha-beta T cell	T_NK	0.5383	0.432	-0.2468	0.4696
+PanCancer	natural killer cell	T_NK	0.6043	-0.1958	-0.0755	0.4504
+PanCancer	regulatory T cell	T_NK	0.6122	0.6062	-0.4241	0.4817
+PanCancer	Cancer Associated Fibroblasts	stroma	0.1417	0.1417	0.1351	0.1843
+PanCancer	endothelial cell	stroma	0.1922	0.1922	0.0937	0.2391
+PanCancer	fibroblast	stroma	0.307	0.2826	0.0519	0.2
+PanCancer	smooth muscle cell	stroma	0.3061	0.373	-0.017	0.3035
+PanCancer	conventional dendritic cell	myeloid	0.44	0.5217	-0.2928	0.3435
+PanCancer	dendritic cell	myeloid	0.493	0.5391	-0.3359	0.3591
+PanCancer	macrophage	myeloid	0.3783	0.3391	-0.1207	0.3226
+PanCancer	mast cell	myeloid	-0.193	-0.3272	0.0929	0.3974
+PanCancer	monocyte	myeloid	0.4939	0.3481	-0.0664	0.3191
+PanCancer	plasmacytoid dendritic cell, human	myeloid	0.4774	0.5191	-0.4031	0.3748
+TMECompendium	B cell	B	0.5072	0.5072	-0.2972	0.5434
+TMECompendium	Non plasma B cell	B	0.5307	0.5264	-0.3181	0.5455
+TMECompendium	plasma cell	B	0.5939	0.6492	-0.3504	0.5656
+TMECompendium	CD4-positive, alpha-beta T cell	T_NK	0.5591	0.527	-0.3882	0.4922
+TMECompendium	CD8-positive, alpha-beta T cell	T_NK	0.5652	0.5409	-0.5115	0.527
+TMECompendium	CD8+ T cell PD1 high	T_NK	0.5148	0.503	-0.4387	0.5139
+TMECompendium	CD8+ T cell PD1 low	T_NK	0.5487	0.5387	-0.5355	0.5035
+TMECompendium	T cell	T_NK	0.6122	0.6122	-0.4662	0.5035
+TMECompendium	T follicular helper cell	T_NK	0.4504			0.4609
+TMECompendium	T-helper 1 cell	T_NK	0.5278	0.5451	-0.4131	0.493
+TMECompendium	T-helper 2 cell	T_NK	0.4774	0.3791	-0.2397	0.4991
+TMECompendium	T-helper 17 cell	T_NK	0.5043	0.4653	-0.3304	0.5026
+TMECompendium	gamma-delta T cell	T_NK	0.5487	-0.1994	0.079	0.4861
+TMECompendium	helper T cell	T_NK	0.4991	0.4817	-0.3346	0.4861
+TMECompendium	natural killer cell	T_NK	0.4313	-0.2555	0.1104	0.4939
+TMECompendium	regulatory T cell	T_NK	0.5817	0.1372	-0.2231	0.5
+TMECompendium	endothelial cell	stroma	0.1626	0.1626	0.0819	0.2426
+TMECompendium	fibroblast	stroma	0.1017	0.1017	0.129	0.0852
+TMECompendium	alternatively activated macrophage	myeloid	0.2904	0.2739	-0.2288	0.3087
+TMECompendium	inflammatory macrophage	myeloid	0.4791	0.5157	0.0037	0.3652
+TMECompendium	macrophage	myeloid	0.36	0.36	-0.2013	0.3043
+TMECompendium	monocyte	myeloid	0.4617	0.4617	-0.2601	0.26
+TMECompendium	myeloid cell	myeloid	0.4539	0.4539	-0.2505	0.373
+BlueprintEncode	naive B cell	B	0.5403	0.5312	-0.3303	0.5525
+BlueprintEncode	memory B cell	B	0.515	0.1859	-0.0982	0.5551
+BlueprintEncode	class switched memory B cell	B	0.5072			0.5412
+BlueprintEncode	plasma cell	B	0.5281	0.5263	-0.4088	0.6
+BlueprintEncode	CD4-positive, alpha-beta T cell	T_NK	0.5026	0.5017	-0.3512	0.513
+BlueprintEncode	regulatory T cell	T_NK	0.5287	0.4914	-0.3639	0.507
+BlueprintEncode	central memory CD4-positive, alpha-beta T cell	T_NK	0.5174	0.009	0.1338	0.507
+BlueprintEncode	effector memory CD4-positive, alpha-beta T cell	T_NK	0.54			0.4878
+BlueprintEncode	CD8-positive, alpha-beta T cell	T_NK	0.5443	0.6179	-0.5201	0.5052
+BlueprintEncode	central memory CD8-positive, alpha-beta T cell	T_NK	0.5765	0.2651	-0.1087	0.527
+BlueprintEncode	effector memory CD8-positive, alpha-beta T cell	T_NK	0.5713	0.5861	-0.5586	0.4974
+BlueprintEncode	natural killer cell	T_NK	0.5348	0.5105	-0.5012	0.5409
+BlueprintEncode	monocyte	myeloid	0.52	0.5166	-0.1017	0.333
+BlueprintEncode	macrophage	myeloid	0.3574	0.3731	-0.17	0.3704
+BlueprintEncode	inflammatory macrophage	myeloid	0.4774	0.5119	-0.2353	0.3878
+BlueprintEncode	alternatively activated macrophage	myeloid	0.267	0.1791	0.0418	0.3478
+BlueprintEncode	dendritic cell	myeloid	0.607	0.607	-0.3765	0.4174
+BlueprintEncode	eosinophil	myeloid	0.3565	0.4883	-0.1596	0.2235
+BlueprintEncode	endothelial cell	stroma	0.1704	0.1704	0.0536	0.2591
+BlueprintEncode	microvascular endothelial cell	stroma	0.1391	0.1418	0.0331	0.2487
+BlueprintEncode	fibroblast	stroma	0.2209	0.2078	0.0466	0.1365
+BlueprintEncode	pericyte	stroma	0.0296	-0.0574	0.2819	0.0817
+BlueprintEncode	smooth muscle cell	stroma	0.1791	0.16	0.102	0.1757

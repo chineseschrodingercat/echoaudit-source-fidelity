@@ -373,9 +373,9 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
     in_refs = False
     for p in doc.paragraphs:
         t = p.text.strip()
-        if t == "References":
+        if t in ("References", "Supplementary References"):
             in_refs = True
-        elif t in ("Main Figure Legends", "Main Tables", "Extended Data Figure Legends"):
+        elif t in ("Main Figure Legends", "Main Tables", "Extended Data Figure Legends", "Extended Data Tables"):
             in_refs = False
 
         # Center embedded figure paragraphs cleanly
@@ -394,7 +394,7 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
                     r.font.size = Pt(8.6)
 
         # Tighten reference list font to Nature 8.8 pt
-        if in_refs and t and t != "References":
+        if in_refs and t and t not in ("References", "Supplementary References"):
             p.paragraph_format.line_spacing = 1.12
             p.paragraph_format.space_after = Pt(2.5)
             for r in p.runs:

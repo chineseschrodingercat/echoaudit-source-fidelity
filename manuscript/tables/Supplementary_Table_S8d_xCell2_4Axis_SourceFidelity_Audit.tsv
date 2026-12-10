@@ -1,0 +1,147 @@
+Ref	SetType	CellType	NamedParent	N_Genes	Med_Shapley_pct	Top_Shapley_Comp	Top_Comp_Shapley_pct	CrossLineage_Dom	Parent_Lead_Tumors_pct	Med_R	Med_MolShare_pct	DepMap899_Med_log2TPM	Cis_DNACN_Med_rho	EchoAudit_Grade
+PanCancer	Core_25pct	B cell	B	84	16.4	myeloid	26.9	True	41.7	3.19	7.6	0.51	0.116	C_cross
+PanCancer	Union_All	B cell	B	429	11.5	epithelial	19.6	True	19.4	1.18	3.4	2.76	0.239	C_cancer
+PanCancer	Core_25pct	plasmablast	B	101	15.2	epithelial	22.2	True	27.8	2.83	9.2	3.82	0.24	C_cancer
+PanCancer	Union_All	plasmablast	B	458	9.7	epithelial	24.7	True	19.4	1.22	4.0	3.9	0.272	C_cancer
+PanCancer	Core_25pct	CD4-positive, alpha-beta T cell	T_NK	70	43.9	T_NK	43.9	False	75.6	20.2	47.7	0.14	0.094	A
+PanCancer	Union_All	CD4-positive, alpha-beta T cell	T_NK	439	23.6	T_NK	23.6	False	35.6	1.73	7.1	2.72	0.184	B
+PanCancer	Core_25pct	CD8-positive, alpha-beta T cell	T_NK	77	50.8	T_NK	50.8	False	77.8	27.56	48.5	0.1	0.086	A
+PanCancer	Union_All	CD8-positive, alpha-beta T cell	T_NK	436	24.0	T_NK	24.0	False	37.8	2.64	12.9	2.52	0.164	B
+PanCancer	Core_25pct	Exhausted CD8+ T cells	T_NK	69	41.9	T_NK	41.9	False	71.1	11.76	31.0	0.14	0.095	A
+PanCancer	Union_All	Exhausted CD8+ T cells	T_NK	534	20.0	epithelial	22.3	True	28.9	2.6	10.1	3.41	0.216	C_cancer
+PanCancer	Core_25pct	effector memory CD4-positive, alpha-beta T cell	T_NK	76	40.9	T_NK	40.9	False	73.3	12.25	37.3	0.14	0.107	A
+PanCancer	Union_All	effector memory CD4-positive, alpha-beta T cell	T_NK	405	23.8	T_NK	23.8	False	35.6	1.78	7.4	2.64	0.172	B
+PanCancer	Core_25pct	effector memory CD8-positive, alpha-beta T cell	T_NK	70	49.0	T_NK	49.0	False	77.8	23.0	44.9	0.11	0.094	A
+PanCancer	Union_All	effector memory CD8-positive, alpha-beta T cell	T_NK	448	23.2	T_NK	23.2	False	35.6	2.54	12.4	2.72	0.199	B
+PanCancer	Core_25pct	naive thymus-derived CD4-positive, alpha-beta T cell	T_NK	105	27.7	T_NK	27.7	False	53.3	1.38	5.5	3.21	0.227	B
+PanCancer	Union_All	naive thymus-derived CD4-positive, alpha-beta T cell	T_NK	378	23.0	epithelial	23.7	True	31.1	1.41	5.6	3.16	0.207	C_cancer
+PanCancer	Core_25pct	naive thymus-derived CD8-positive, alpha-beta T cell	T_NK	123	25.8	T_NK	25.8	False	48.9	1.35	5.4	3.24	0.219	B
+PanCancer	Union_All	naive thymus-derived CD8-positive, alpha-beta T cell	T_NK	407	22.4	epithelial	24.5	True	31.1	1.45	5.6	2.92	0.212	C_cancer
+PanCancer	Core_25pct	natural killer cell	T_NK	64	33.6	T_NK	33.6	False	57.8	6.66	19.7	0.14	0.087	B
+PanCancer	Union_All	natural killer cell	T_NK	455	20.3	epithelial	22.5	True	26.7	2.58	10.1	2.36	0.173	C_cancer
+PanCancer	Core_25pct	regulatory T cell	T_NK	83	33.4	T_NK	33.4	False	60.0	8.19	28.6	0.4	0.111	B
+PanCancer	Union_All	regulatory T cell	T_NK	463	21.1	epithelial	22.4	True	31.1	2.87	11.3	2.75	0.177	C_cancer
+PanCancer	Core_25pct	Cancer Associated Fibroblasts	stroma	89	52.4	stroma	52.4	False	80.0	19.47	61.8	1.04	0.08	B
+PanCancer	Union_All	Cancer Associated Fibroblasts	stroma	539	27.8	epithelial	31.2	True	35.6	5.24	20.1	2.23	0.129	C_cancer
+PanCancer	Core_25pct	endothelial cell	stroma	100	36.2	stroma	36.2	False	53.3	9.16	32.6	1.05	0.122	B
+PanCancer	Union_All	endothelial cell	stroma	563	23.0	epithelial	33.2	True	28.9	4.15	15.5	2.64	0.157	C_cancer
+PanCancer	Core_25pct	fibroblast	stroma	77	40.6	stroma	40.6	False	68.9	9.65	31.9	1.23	0.092	B
+PanCancer	Union_All	fibroblast	stroma	556	23.0	epithelial	32.2	True	28.9	2.89	10.3	2.25	0.137	C_cancer
+PanCancer	Core_25pct	smooth muscle cell	stroma	100	39.5	stroma	39.5	False	60.0	11.63	37.2	1.62	0.127	B
+PanCancer	Union_All	smooth muscle cell	stroma	510	21.1	epithelial	34.2	True	26.7	3.89	14.6	3.02	0.184	C_cancer
+PanCancer	Core_25pct	conventional dendritic cell	myeloid	103	48.7	myeloid	48.7	False	95.7	15.87	56.6	0.12	0.069	A
+PanCancer	Union_All	conventional dendritic cell	myeloid	463	33.1	myeloid	33.1	False	58.7	4.76	29.1	0.96	0.125	B
+PanCancer	Core_25pct	dendritic cell	myeloid	101	48.6	myeloid	48.6	False	95.7	16.01	55.5	0.11	0.062	A
+PanCancer	Union_All	dendritic cell	myeloid	479	32.1	myeloid	32.1	False	58.7	5.06	30.2	0.93	0.128	B
+PanCancer	Core_25pct	macrophage	myeloid	104	52.2	myeloid	52.2	False	95.7	10.28	46.9	0.16	0.074	A
+PanCancer	Union_All	macrophage	myeloid	505	33.3	myeloid	33.3	False	58.7	5.68	32.4	1.4	0.13	B
+PanCancer	Core_25pct	mast cell	myeloid	80	23.6	epithelial	25.7	True	32.6	3.16	21.4	1.46	0.132	C_cross
+PanCancer	Union_All	mast cell	myeloid	486	19.4	epithelial	28.8	True	26.1	1.46	11.9	2.99	0.182	C_cancer
+PanCancer	Core_25pct	monocyte	myeloid	98	46.5	myeloid	46.5	False	93.5	13.06	57.1	0.15	0.066	A
+PanCancer	Union_All	monocyte	myeloid	446	29.8	myeloid	29.8	False	52.2	4.02	25.2	1.97	0.153	B
+PanCancer	Core_25pct	plasmacytoid dendritic cell, human	myeloid	100	25.9	myeloid	25.9	False	41.3	3.5	23.9	0.71	0.134	B
+PanCancer	Union_All	plasmacytoid dendritic cell, human	myeloid	426	22.3	epithelial	26.9	True	26.1	3.33	24.0	2.49	0.178	C_cancer
+PanCancer	Core_25pct	epithelial cell	epithelial	82	51.3	epithelial	51.3	False	83.7	3.11	66.4	0.97	0.163	A
+PanCancer	Union_All	epithelial cell	epithelial	525	46.2	epithelial	46.2	False	81.4	1.66	54.9	2.74	0.204	A
+PanCancer	Core_25pct	malignant cell	epithelial	59	55.2	epithelial	55.2	False	88.4	4.46	78.8	3.66	0.132	A
+PanCancer	Union_All	malignant cell	epithelial	898	46.0	epithelial	46.0	False	81.4	1.84	55.8	3.24	0.2	A
+TMECompendium	Core_25pct	B cell	B	96	31.0	B	31.0	False	47.2	30.59	58.4	0.2	0.106	B
+TMECompendium	Union_All	B cell	B	362	15.3	epithelial	20.7	True	30.6	9.61	33.7	0.62	0.131	C_cross
+TMECompendium	Core_25pct	Non plasma B cell	B	87	33.8	B	33.8	False	47.2	31.83	60.3	0.21	0.085	B
+TMECompendium	Union_All	Non plasma B cell	B	394	14.0	epithelial	22.2	True	27.8	9.86	35.0	0.78	0.141	C_cross
+TMECompendium	Core_25pct	plasma cell	B	66	32.0	B	32.0	False	41.7	38.11	60.4	0.5	0.123	B
+TMECompendium	Union_All	plasma cell	B	396	15.4	epithelial	23.2	True	27.8	12.79	34.7	1.34	0.149	C_cross
+TMECompendium	Core_25pct	CD4-positive, alpha-beta T cell	T_NK	58	49.7	T_NK	49.7	False	77.8	25.51	51.9	0.08	0.085	A
+TMECompendium	Union_All	CD4-positive, alpha-beta T cell	T_NK	478	23.4	epithelial	26.5	True	31.1	1.62	6.2	1.21	0.156	C_cross
+TMECompendium	Core_25pct	CD8-positive, alpha-beta T cell	T_NK	78	58.9	T_NK	58.9	False	84.4	34.73	60.0	0.03	0.086	A
+TMECompendium	Union_All	CD8-positive, alpha-beta T cell	T_NK	488	26.4	T_NK	26.4	False	37.8	4.51	20.7	0.66	0.122	B
+TMECompendium	Core_25pct	CD8+ T cell PD1 high	T_NK	84	42.5	T_NK	42.5	False	71.1	6.11	18.0	0.05	0.086	B
+TMECompendium	Union_All	CD8+ T cell PD1 high	T_NK	426	24.0	T_NK	24.0	False	35.6	2.7	9.8	1.73	0.154	B
+TMECompendium	Core_25pct	CD8+ T cell PD1 low	T_NK	65	50.6	T_NK	50.6	False	73.3	7.89	23.2	0.04	0.083	B
+TMECompendium	Union_All	CD8+ T cell PD1 low	T_NK	400	24.0	T_NK	24.0	False	37.8	2.41	9.8	1.18	0.138	B
+TMECompendium	Core_25pct	T cell	T_NK	93	53.3	T_NK	53.3	False	77.8	28.89	55.8	0.1	0.092	A
+TMECompendium	Union_All	T cell	T_NK	399	29.3	T_NK	29.3	False	44.4	4.26	21.8	0.4	0.106	B
+TMECompendium	Core_25pct	T follicular helper cell	T_NK	72	26.2	T_NK	26.2	False	40.0	3.7	16.3	3.25	0.277	B
+TMECompendium	Union_All	T follicular helper cell	T_NK	467	17.0	epithelial	29.4	True	24.4	1.9	8.4	4.77	0.389	D
+TMECompendium	Core_25pct	T-helper 1 cell	T_NK	69	39.7	T_NK	39.7	False	57.8	13.56	40.2	0.23	0.093	B
+TMECompendium	Union_All	T-helper 1 cell	T_NK	501	22.8	epithelial	28.5	True	31.1	1.67	7.2	1.33	0.154	C_cross
+TMECompendium	Core_25pct	T-helper 2 cell	T_NK	69	34.0	T_NK	34.0	False	44.4	11.25	28.0	0.3	0.092	B
+TMECompendium	Union_All	T-helper 2 cell	T_NK	542	19.2	epithelial	31.0	True	26.7	2.09	10.2	2.22	0.2	C_cancer
+TMECompendium	Core_25pct	T-helper 17 cell	T_NK	74	37.7	T_NK	37.7	False	53.3	9.93	29.0	0.2	0.093	B
+TMECompendium	Union_All	T-helper 17 cell	T_NK	589	19.3	epithelial	31.1	True	26.7	2.05	8.7	2.07	0.184	C_cancer
+TMECompendium	Core_25pct	gamma-delta T cell	T_NK	54	48.3	T_NK	48.3	False	71.1	14.66	34.0	0.02	0.073	A
+TMECompendium	Union_All	gamma-delta T cell	T_NK	430	22.8	epithelial	26.2	True	31.1	2.59	9.9	2.32	0.153	C_cancer
+TMECompendium	Core_25pct	helper T cell	T_NK	66	38.5	T_NK	38.5	False	68.9	2.43	10.3	0.14	0.094	B
+TMECompendium	Union_All	helper T cell	T_NK	402	23.3	epithelial	25.9	True	31.1	1.45	5.8	1.55	0.157	C_cancer
+TMECompendium	Core_25pct	natural killer cell	T_NK	79	36.0	T_NK	36.0	False	64.4	3.84	20.8	0.03	0.069	B
+TMECompendium	Union_All	natural killer cell	T_NK	380	19.5	epithelial	25.1	True	26.7	2.47	10.8	0.49	0.122	C_cross
+TMECompendium	Core_25pct	regulatory T cell	T_NK	66	39.7	T_NK	39.7	False	66.7	14.09	37.1	0.1	0.077	B
+TMECompendium	Union_All	regulatory T cell	T_NK	500	19.1	epithelial	29.3	True	24.4	2.23	10.0	3.35	0.207	C_cancer
+TMECompendium	Core_25pct	endothelial cell	stroma	99	41.0	stroma	41.0	False	60.0	14.81	31.7	1.45	0.101	B
+TMECompendium	Union_All	endothelial cell	stroma	456	29.7	epithelial	33.6	True	37.8	5.76	21.3	2.22	0.122	C_cancer
+TMECompendium	Core_25pct	fibroblast	stroma	109	51.4	stroma	51.4	False	75.6	14.92	49.9	2.41	0.084	B
+TMECompendium	Union_All	fibroblast	stroma	417	37.4	stroma	37.4	False	48.9	8.31	31.8	1.83	0.113	B
+TMECompendium	Core_25pct	alternatively activated macrophage	myeloid	85	44.0	myeloid	44.0	False	84.8	14.47	52.3	0.51	0.095	A
+TMECompendium	Union_All	alternatively activated macrophage	myeloid	467	31.6	myeloid	31.6	False	56.5	6.17	33.1	1.63	0.129	B
+TMECompendium	Core_25pct	inflammatory macrophage	myeloid	95	43.3	myeloid	43.3	False	89.1	9.07	41.5	0.53	0.053	B
+TMECompendium	Union_All	inflammatory macrophage	myeloid	437	32.2	myeloid	32.2	False	54.3	5.2	29.1	1.11	0.112	B
+TMECompendium	Core_25pct	macrophage	myeloid	93	43.6	myeloid	43.6	False	87.0	9.91	47.4	0.52	0.088	B
+TMECompendium	Union_All	macrophage	myeloid	423	34.3	myeloid	34.3	False	58.7	6.1	31.3	1.38	0.116	B
+TMECompendium	Core_25pct	monocyte	myeloid	119	46.4	myeloid	46.4	False	91.3	10.59	51.2	0.12	0.072	A
+TMECompendium	Union_All	monocyte	myeloid	443	34.9	myeloid	34.9	False	60.9	6.27	31.8	0.5	0.104	B
+TMECompendium	Core_25pct	myeloid cell	myeloid	103	41.4	myeloid	41.4	False	80.4	10.36	44.6	0.7	0.095	A
+TMECompendium	Union_All	myeloid cell	myeloid	407	34.4	myeloid	34.4	False	58.7	5.83	32.9	1.13	0.113	B
+TMECompendium	Core_25pct	neutrophil	Neutrophil	101	18.3	myeloid	31.9	True	37.9	15.96	11.7	0.12	0.058	C_cross
+TMECompendium	Union_All	neutrophil	Neutrophil	395	11.8	myeloid	27.5	True	17.2	7.76	7.2	0.7	0.129	C_cross
+TMECompendium	Core_25pct	malignant cell	epithelial	91	56.5	epithelial	56.5	False	83.7	2.64	75.2	5.15	0.181	A
+TMECompendium	Union_All	malignant cell	epithelial	527	48.0	epithelial	48.0	False	81.4	2.03	64.0	4.47	0.193	A
+BlueprintEncode	Core_25pct	naive B cell	B	120	27.9	B	27.9	False	47.2	9.92	20.3	0.1	0.075	B
+BlueprintEncode	Union_All	naive B cell	B	427	12.6	epithelial	20.6	True	25.0	2.43	4.9	0.8	0.152	C_cross
+BlueprintEncode	Core_25pct	memory B cell	B	116	32.5	B	32.5	False	55.6	9.57	23.4	0.08	0.068	B
+BlueprintEncode	Union_All	memory B cell	B	358	15.9	myeloid	21.0	True	33.3	3.0	5.5	0.33	0.122	C_cross
+BlueprintEncode	Core_25pct	class switched memory B cell	B	118	32.8	B	32.8	False	50.0	12.18	22.8	0.14	0.083	B
+BlueprintEncode	Union_All	class switched memory B cell	B	340	16.7	myeloid	20.5	True	36.1	2.99	5.3	0.29	0.104	C_cross
+BlueprintEncode	Core_25pct	plasma cell	B	106	22.5	B	22.5	False	30.6	4.14	11.1	0.88	0.144	B
+BlueprintEncode	Union_All	plasma cell	B	390	14.6	epithelial	21.9	True	25.0	2.58	7.3	1.66	0.165	C_cancer
+BlueprintEncode	Core_25pct	CD4-positive, alpha-beta T cell	T_NK	81	37.9	T_NK	37.9	False	62.2	14.53	37.2	0.25	0.099	B
+BlueprintEncode	Union_All	CD4-positive, alpha-beta T cell	T_NK	535	22.1	epithelial	28.0	True	28.9	2.5	10.6	2.32	0.186	C_cancer
+BlueprintEncode	Core_25pct	regulatory T cell	T_NK	124	39.1	T_NK	39.1	False	73.3	14.82	44.8	0.1	0.088	B
+BlueprintEncode	Union_All	regulatory T cell	T_NK	426	27.3	T_NK	27.3	False	44.4	4.9	17.9	0.55	0.136	B
+BlueprintEncode	Core_25pct	central memory CD4-positive, alpha-beta T cell	T_NK	114	39.5	T_NK	39.5	False	71.1	12.46	42.7	0.11	0.09	B
+BlueprintEncode	Union_All	central memory CD4-positive, alpha-beta T cell	T_NK	453	25.6	T_NK	25.6	False	37.8	3.67	15.7	0.6	0.126	B
+BlueprintEncode	Core_25pct	effector memory CD4-positive, alpha-beta T cell	T_NK	114	45.6	T_NK	45.6	False	75.6	16.91	48.0	0.11	0.08	A
+BlueprintEncode	Union_All	effector memory CD4-positive, alpha-beta T cell	T_NK	417	27.8	T_NK	27.8	False	44.4	3.21	14.1	0.36	0.114	B
+BlueprintEncode	Core_25pct	CD8-positive, alpha-beta T cell	T_NK	93	37.5	T_NK	37.5	False	64.4	8.3	29.3	0.12	0.1	B
+BlueprintEncode	Union_All	CD8-positive, alpha-beta T cell	T_NK	555	20.8	epithelial	26.0	True	28.9	2.14	10.1	1.99	0.17	C_cancer
+BlueprintEncode	Core_25pct	central memory CD8-positive, alpha-beta T cell	T_NK	115	55.9	T_NK	55.9	False	82.2	36.84	51.0	0.03	0.075	A
+BlueprintEncode	Union_All	central memory CD8-positive, alpha-beta T cell	T_NK	401	30.8	T_NK	30.8	False	46.7	4.8	17.8	0.3	0.11	B
+BlueprintEncode	Core_25pct	effector memory CD8-positive, alpha-beta T cell	T_NK	117	53.1	T_NK	53.1	False	82.2	29.71	51.0	0.03	0.079	A
+BlueprintEncode	Union_All	effector memory CD8-positive, alpha-beta T cell	T_NK	451	27.9	T_NK	27.9	False	42.2	5.94	20.8	0.51	0.128	B
+BlueprintEncode	Core_25pct	natural killer cell	T_NK	96	40.0	T_NK	40.0	False	68.9	11.66	34.2	0.08	0.078	A
+BlueprintEncode	Union_All	natural killer cell	T_NK	440	22.5	T_NK	22.5	False	35.6	4.7	15.0	0.54	0.125	B
+BlueprintEncode	Core_25pct	monocyte	myeloid	89	46.5	myeloid	46.5	False	93.5	14.43	50.1	0.12	0.059	A
+BlueprintEncode	Union_All	monocyte	myeloid	529	31.1	myeloid	31.1	False	58.7	5.11	31.4	0.8	0.117	B
+BlueprintEncode	Core_25pct	macrophage	myeloid	92	41.5	myeloid	41.5	False	78.3	8.37	40.0	0.63	0.107	B
+BlueprintEncode	Union_All	macrophage	myeloid	467	32.9	myeloid	32.9	False	56.5	6.53	35.2	1.15	0.125	B
+BlueprintEncode	Core_25pct	inflammatory macrophage	myeloid	85	39.3	myeloid	39.3	False	80.4	7.63	42.4	0.47	0.089	B
+BlueprintEncode	Union_All	inflammatory macrophage	myeloid	472	30.5	myeloid	30.5	False	54.3	4.77	29.1	1.5	0.129	B
+BlueprintEncode	Core_25pct	alternatively activated macrophage	myeloid	84	36.2	myeloid	36.2	False	65.2	4.9	29.2	0.63	0.123	B
+BlueprintEncode	Union_All	alternatively activated macrophage	myeloid	440	26.5	epithelial	27.0	True	39.1	4.52	24.1	1.77	0.148	C_cancer
+BlueprintEncode	Core_25pct	dendritic cell	myeloid	105	31.3	myeloid	31.3	False	60.9	4.81	29.9	0.38	0.104	B
+BlueprintEncode	Union_All	dendritic cell	myeloid	412	25.8	myeloid	25.8	False	47.8	4.9	32.0	1.42	0.133	B
+BlueprintEncode	Core_25pct	eosinophil	myeloid	79	30.5	myeloid	30.5	False	54.3	4.19	27.1	0.12	0.088	B
+BlueprintEncode	Union_All	eosinophil	myeloid	438	21.7	epithelial	26.1	True	28.3	2.78	19.6	1.77	0.153	C_cancer
+BlueprintEncode	Core_25pct	neutrophil	Neutrophil	88	18.6	myeloid	33.1	True	37.9	12.94	10.6	0.12	0.061	C_cross
+BlueprintEncode	Union_All	neutrophil	Neutrophil	512	10.4	myeloid	25.0	True	13.8	6.31	6.1	1.42	0.155	C_cross
+BlueprintEncode	Core_25pct	endothelial cell	stroma	95	41.1	stroma	41.1	False	57.8	11.03	32.2	0.99	0.101	A
+BlueprintEncode	Union_All	endothelial cell	stroma	448	28.2	epithelial	33.9	True	35.6	4.99	20.7	2.36	0.127	C_cancer
+BlueprintEncode	Core_25pct	microvascular endothelial cell	stroma	87	39.1	stroma	39.1	False	55.6	8.79	27.3	0.99	0.108	B
+BlueprintEncode	Union_All	microvascular endothelial cell	stroma	492	27.3	epithelial	32.8	True	35.6	4.87	19.7	2.37	0.126	C_cancer
+BlueprintEncode	Core_25pct	fibroblast	stroma	83	52.1	stroma	52.1	False	82.2	28.04	59.6	1.2	0.07	B
+BlueprintEncode	Union_All	fibroblast	stroma	551	32.7	stroma	32.7	False	40.0	6.01	24.5	2.08	0.119	B
+BlueprintEncode	Core_25pct	pericyte	stroma	96	45.1	stroma	45.1	False	75.6	14.66	43.7	1.26	0.083	B
+BlueprintEncode	Union_All	pericyte	stroma	558	27.8	epithelial	32.5	True	31.1	5.46	16.9	1.72	0.12	C_cancer
+BlueprintEncode	Core_25pct	smooth muscle cell	stroma	103	50.8	stroma	50.8	False	71.1	16.68	46.8	1.04	0.07	B
+BlueprintEncode	Union_All	smooth muscle cell	stroma	556	28.9	epithelial	32.4	True	35.6	5.69	20.6	2.26	0.134	C_cancer
+BlueprintEncode	Core_25pct	epithelial cell	epithelial	88	52.8	epithelial	52.8	False	79.1	1.9	68.0	5.37	0.094	A
+BlueprintEncode	Union_All	epithelial cell	epithelial	631	45.5	epithelial	45.5	False	81.4	1.48	52.7	4.0	0.157	A

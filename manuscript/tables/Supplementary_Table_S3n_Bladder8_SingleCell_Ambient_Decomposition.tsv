@@ -1,0 +1,9 @@
+Patient	N_Cells	Conflicting_Doublet_UMI_pct	Unassigned_UMI_pct	Pure_Epi_Cells	Epi_Cells_Carrying_TME_Anchor_pct	Ambient_Rho_T_NK_pct	Ambient_Rho_Myeloid_pct	Ambient_Rho_B_pct	Ambient_Rho_Stroma_pct	Median_Ambient_Rho_pct
+Patient2	1294	14.71	2.09	802	29.6	16.31		0.51	3.9	3.9
+Patient3	4762	12.26	29.14	1039	18.2	3.43	3.43	0.96	21.92	3.43
+Patient4	5393	10.38	13.92	1	0.0	0.0	0.0	0.0	0.0	0.0
+Patient5	20240	4.34	16.11	13025	17.0	22.03	14.47	47.56	19.17	20.6
+Patient6	7954	18.8	10.65	1613	30.8	5.35	1.26	2.68	1.4	2.04
+Patient7A	6317	11.3	10.69	275	52.0	1.2	0.87	18.97	0.91	1.05
+Patient8	7910	15.25	12.24	164	44.5	0.0	1.27	0.29	0.61	0.45
+Patient9	2046	6.58	41.08	676	21.3	4.78	4.24	4.07	96.18	4.51
