@@ -218,3 +218,47 @@ def test_hierarchical_fine12_posterior_chain_rule_and_cli(tmp_path):
     assert rc == 0
     out_df = pd.read_table(out_p).set_index("gene")
     assert out_df.loc["PECAM1", "normalized_weight"] > 0.95
+
+
+def test_m03_regularized_weight_vs_physical_majority_counterexample():
+    """Regression test (M03): regularized w_g(p) is strictly conservative relative to physical S_mol.
+
+    Exact rational counterexample: f_p = 1/10, mu_p = 10, mu_k = 1 for all k != p,
+    with no DepMap upper-envelope excess (DepMap q90 <= log2(1 + 1) = 1.0).
+    Then R = 10 > (1 - f)/f = 9 and physical S_mol = 10/19 ~= 0.5263 > 0.5,
+    whereas regularized w_g(p) = (1.05 / 2.40) * (10 / 11) = 35/88 ~= 0.3977 < 0.5.
+    Removing regularization (eps=0, det_scale=0, no DepMap excess) recovers S_mol = 10/19 exactly.
+    """
+    from fractions import Fraction
+
+    f = {"Neutrophil": 0.05, "myeloid": 0.15, "epithelial": 0.50, "T_NK": 0.10, "B": 0.10, "stroma": 0.10}
+    ref = pd.DataFrame([
+        {
+            "gene": "G_BORDER",
+            "CPM_Neutrophil": 1.0,
+            "CPM_myeloid": 1.0,
+            "CPM_epithelial": 1.0,
+            "CPM_T_NK": 10.0,
+            "CPM_B": 1.0,
+            "CPM_stroma": 1.0,
+            "DepMapTrain_q90_log2TPM": 1.0,  # linear TPM = 2^1 - 1 = 1.0 (no envelope excess)
+        }
+    ])
+    s_mol_exact = Fraction(1, 10) * 10 / (Fraction(1, 10) * 10 + Fraction(9, 10) * 1)
+    w_exact = (Fraction(1, 10) * Fraction(21, 2) / (Fraction(1, 10) * Fraction(21, 2) + Fraction(9, 10) * Fraction(3, 2))) * Fraction(10, 11)
+    assert s_mol_exact == Fraction(10, 19)
+    assert w_exact == Fraction(35, 88)
+    assert s_mol_exact > Fraction(1, 2) > w_exact
+
+    w_reg = compute_mass_action_posterior(
+        ref, "T_NK", compartment_fractions=f, pseudocount_cpm=0.5, detection_scale_cpm=1.0
+    )
+    assert np.isclose(w_reg["G_BORDER"], float(w_exact), atol=1e-12)
+    assert w_reg["G_BORDER"] < 0.5
+
+    w_unreg = compute_mass_action_posterior(
+        ref, "T_NK", compartment_fractions=f, pseudocount_cpm=0.0, detection_scale_cpm=0.0
+    )
+    assert np.isclose(w_unreg["G_BORDER"], float(s_mol_exact), atol=1e-12)
+    assert w_unreg["G_BORDER"] > 0.5
+

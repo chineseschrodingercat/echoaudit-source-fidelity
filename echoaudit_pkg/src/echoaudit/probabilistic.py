@@ -19,9 +19,13 @@ sibling conditional probability:
 
     w_g^{hier}(s) = P(Z_g in C(s) | bulk) * P(Z_g = s | Z_g in C(s))
 
-No arbitrary discrete cutoffs on fold-change, DepMap TPM, or molecular share are
-required: the analytical contour w_g(p) = 0.5 reduces identically to the physical
-mass-action threshold R*(f_p) = (1 - f_p) / f_p.
+No arbitrary discrete gene cutoffs on fold-change, DepMap TPM, or molecular share are
+required. The unregularized physical mass-action share S_mol = f_p*mu_{g,p} / sum_k f_k*mu_{g,k}
+exceeds 0.5 if and only if R > (1 - f_p) / f_p; the regularized score w_g(p) incorporates
+three conservative safeguards (pseudocount eps, DepMap q90 malignant upper envelope, and
+smooth detection shrinkage mu_{g,p}/(mu_{g,p}+det_scale)) so w_g(p) <= S_mol for modest
+expression or cancer-line excess and converges asymptotically to S_mol when mu_{g,p} >> 1
+and cancer-line expression does not exceed scRNA epithelium.
 """
 from __future__ import annotations
 

@@ -439,25 +439,32 @@ def main():
             continue
         surv = bool(grp["survived_hard"].iloc[0])
 
-        def _mz(col):
-            v = grp[col].dropna().to_numpy()
+        def _mz(col, omit_jung=False):
+            sub_g = grp[grp["cohort"] != "Jung2019_NSCLC"] if omit_jung else grp
+            v = sub_g[col].dropna().to_numpy()
             return float(v.sum() / np.sqrt(len(v))) if len(v) >= 4 else np.nan
 
         p_r = float(_mz("osZ_raw") >= 1.96)
         p_o = float(_mz("osZ_prolifAdj") >= 1.96)
         p_2 = float(_mz("osZ_prob") >= 1.96)
+        p_r5 = float(_mz("osZ_raw", omit_jung=True) >= 1.96)
+        p_25 = float(_mz("osZ_prob", omit_jung=True) >= 1.96)
         meta_rows.append(dict(
             sig_id=sid, surv=surv,
             diff_p2_raw=p_2 - p_r, diff_p2_res=p_2 - p_o, diff_res_raw=p_o - p_r,
+            diff_p2_raw_os5=p_25 - p_r5,
         ))
     mdf = pd.DataFrame(meta_rows)
-    _add("C4b_ICB6_TNK164_OS_Reprod_Prob2_minus_Raw", "Paired 6-trial T/NK OS Meta-Z>=1.96 rate diff (all 164)",
+    n_surv_tnk = int(mdf["surv"].sum())
+    _add("C4b_ICB6_TNK164_OS_Reprod_Prob2_minus_Raw", "Paired 6-trial T/NK OS/PFS Meta-Z>=1.96 rate diff (all 164, strict LOCO)",
          eval_scalar_contrast(mdf, "diff_p2_raw", lambda r: "ALL", "single_mean", ov, SEED + 480, null_val=0.0))
-    _add("C4b_ICB6_TNK88_OS_Reprod_Prob2_minus_Raw", "Paired 6-trial T/NK OS Meta-Z>=1.96 rate diff (surv 88)",
+    _add("C4b_ICB5_OSOnly_TNK164_Prob2_minus_Raw", "Paired 5-OS-only T/NK Meta-Z>=1.96 rate diff (all 164, omit Jung PFS)",
+         eval_scalar_contrast(mdf, "diff_p2_raw_os5", lambda r: "ALL", "single_mean", ov, SEED + 484, null_val=0.0))
+    _add("C4b_ICB6_TNK88_OS_Reprod_Prob2_minus_Raw", f"Paired 6-trial T/NK OS/PFS Meta-Z>=1.96 rate diff (surv {n_surv_tnk}, strict LOCO)",
          eval_scalar_contrast(mdf[mdf["surv"]], "diff_p2_raw", lambda r: "ALL", "single_mean", ov, SEED + 481, null_val=0.0))
-    _add("C4b_ICB6_TNK88_OS_Reprod_Prob2_minus_Resid", "Paired 6-trial T/NK OS Meta-Z>=1.96 rate diff (surv 88)",
+    _add("C4b_ICB6_TNK88_OS_Reprod_Prob2_minus_Resid", f"Paired 6-trial T/NK OS/PFS Meta-Z>=1.96 rate diff (surv {n_surv_tnk}, strict LOCO)",
          eval_scalar_contrast(mdf[mdf["surv"]], "diff_p2_res", lambda r: "ALL", "single_mean", ov, SEED + 482, null_val=0.0))
-    _add("C4b_ICB6_TNK88_OS_Reprod_Resid_minus_Raw", "Paired 6-trial T/NK OS Meta-Z>=1.96 rate diff (surv 88)",
+    _add("C4b_ICB6_TNK88_OS_Reprod_Resid_minus_Raw", f"Paired 6-trial T/NK OS/PFS Meta-Z>=1.96 rate diff (surv {n_surv_tnk}, strict LOCO)",
          eval_scalar_contrast(mdf[mdf["surv"]], "diff_res_raw", lambda r: "ALL", "single_mean", ov, SEED + 483, null_val=0.0))
 
     # C5. TCGA Model 1 & Model 2b survival attenuation

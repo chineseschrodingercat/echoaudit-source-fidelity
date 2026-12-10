@@ -273,11 +273,19 @@ def main():
     cat = pd.read_table(TABS / "Supplementary_Table_S2b_Master_Catalog_522_Signatures_Genes.tsv")
     sig2g = cat.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
 
-    # Build pan-4-cancer EchoAudit training reference (for hard purify & continuous posterior weights on external clinical cohorts!)
+    # Build STRICT Leave-One-Cancer-Out (LOCO) training references with explicit leakage assertions!
+    # Urothelial trials exclude Bladder; Melanoma trials exclude Melanoma; NSCLC excludes NSCLC.
     samples_all = load_46_tumors()
     cat_exp = pd.read_table(CAT_DIR / "master_catalog_expanded.tsv")
     all_genes = sorted(set.intersection(*(set(v[0]) for v in samples_all.values())) | set(cat_exp["gene"].astype(str).unique()))
     expr_dm, dm_train_ids, _, gene_cis_rho_train, _ = load_depmap_split(all_genes, seed=42)
+    cancer_excl_map = {"Urothelial": "Bladder", "Melanoma": "Melanoma", "NSCLC": "NSCLC"}
+    loco_refs = {}
+    for tc, excl_sc in cancer_excl_map.items():
+        tr_sub = {k: v for k, v in samples_all.items() if k[0] != excl_sc}
+        assert excl_sc not in {k[0] for k in tr_sub}, f"Cancer leakage detected: {excl_sc} in {tc} training ref!"
+        ref_tc, post_tc, _ = build_training_posterior_table(tr_sub, expr_dm, dm_train_ids, gene_cis_rho_train)
+        loco_refs[tc] = (ref_tc, post_tc["q90Env"])
     ref_all, post_all, _ = build_training_posterior_table(samples_all, expr_dm, dm_train_ids, gene_cis_rho_train)
 
     strict_nonepi = s6[
@@ -297,6 +305,7 @@ def main():
         prolif = zscore_sig_matrix(mat, pi)
         epi = zscore_sig_matrix(mat, ei)
         coh_pre[cn] = dict(
+            cancer=d["cancer"], endpoint=("PFS" if cn == "Jung2019_NSCLC" else "OS"),
             g2i=g2i, mat=mat, prolif=prolif, epi=epi,
             X_cov=np.column_stack([epi, prolif]),
             resp=d["resp"].to_numpy(dtype=np.float64),
@@ -305,29 +314,31 @@ def main():
             tmb=d["tmb"].to_numpy(dtype=np.float64),
         )
 
-    # Score every signature (Raw, ProlifAdj_Raw, Hard_Purify, Prob_q90_g2) in every cohort!
+    # Score every signature (Raw, ProlifAdj_Raw, Hard_Purify, Prob_q90_g2) in every cohort using STRICT cancer-holdout LOCO!
     rows = []
     for sid, srow in strict_nonepi.iterrows():
         par = str(srow["named_parent"])
         grade = str(srow["EchoAudit_Grade"])
         g_short = "Grade_A" if "GRADE_A" in grade else ("Grade_B" if "GRADE_B" in grade else ("Grade_D" if "GRADE_D" in grade else "Grade_C"))
         raw_g = sig2g.get(sid, [])
-        # Hard-purified genes from 4-cancer training ref
         mol_thr = 0.15 if par == "Neutrophil" else 0.25
-        pur_g = [
-            g for g in raw_g
-            if g in ref_all.index
-            and ref_all.loc[g, "DepMapTrain_med_log2TPM"] < 1.0
-            and ref_all.loc[g, "DepMapTrain_q90_log2TPM"] < 3.0
-            and ref_all.loc[g, f"R_{par}"] >= 2.0
-            and ref_all.loc[g, f"CPM_{par}"] >= 2.0
-            and ref_all.loc[g, f"MolShare_{par}"] >= mol_thr
-        ]
         min_req = min(4, max(2, len(raw_g)))
-        surv_hard = len(pur_g) >= min_req
-        ws = post_all["q90Env"][par]
+
+        pur_by_cancer = {}
+        for tc, (rdf, _) in loco_refs.items():
+            pur_by_cancer[tc] = [
+                g for g in raw_g
+                if g in rdf.index
+                and rdf.loc[g, "DepMapTrain_med_log2TPM"] < 1.0
+                and rdf.loc[g, "DepMapTrain_q90_log2TPM"] < 3.0
+                and rdf.loc[g, f"R_{par}"] >= 2.0
+                and rdf.loc[g, f"CPM_{par}"] >= 2.0
+                and rdf.loc[g, f"MolShare_{par}"] >= mol_thr
+            ]
+        surv_hard = all(len(pur_by_cancer[tc]) >= min_req for tc in loco_refs)
 
         for cn, cp in coh_pre.items():
+            tc = cp["cancer"]
             g2i, mat = cp["g2i"], cp["mat"]
             r_av = [g for g in raw_g if g in g2i]
             if len(r_av) < 2:
@@ -335,11 +346,14 @@ def main():
             r_idx = [g2i[g] for g in r_av]
             s_raw = zscore_sig_matrix(mat, r_idx)
             s_res_p = ols_residual(s_raw, cp["prolif"][:, None])
-            # Prob q90 g2
+            # Strict cancer-holdout Prob q90 g2
+            ws = loco_refs[tc][1][par]
             wv = np.nan_to_num(np.array([float(ws.get(g, 0.0)) for g in r_av], dtype=np.float64), nan=0.0)
             s_prob = weighted_zscore_sig(mat, r_idx, np.power(wv, 2.0))
-            # Hard purify
-            p_idx = [g2i[g] for g in pur_g if g in g2i] if surv_hard else []
+            # Strict cancer-holdout Hard purify
+            pur_g = pur_by_cancer[tc]
+            surv_here = len(pur_g) >= min_req
+            p_idx = [g2i[g] for g in pur_g if g in g2i] if surv_here else []
             s_hard = zscore_sig_matrix(mat, p_idx) if len(p_idx) >= 2 else None
 
             auc_r, z_r = auc_and_z(s_raw, cp["resp"])
@@ -349,17 +363,21 @@ def main():
 
             os_z_r = cox_z(s_raw, cp["os_t"], cp["os_e"])
             os_z_rp = cox_z(s_raw, cp["os_t"], cp["os_e"], covs=[cp["prolif"]])
+            os_z_res_pre = cox_z(s_res_p, cp["os_t"], cp["os_e"])
             os_z_pr = cox_z(s_prob, cp["os_t"], cp["os_e"])
             os_z_h = cox_z(s_hard, cp["os_t"], cp["os_e"]) if s_hard is not None else np.nan
 
             rows.append(dict(
                 sig_id=sid, parent=par, grade_full=grade, grade=g_short,
-                survived_hard=surv_hard, cohort=cn,
+                survived_hard=surv_hard, survived_hard_fold=surv_here,
+                cohort=cn, cancer=tc, endpoint=cp["endpoint"],
+                excluded_training_cancer=cancer_excl_map[tc],
                 auc_raw=auc_r, z_raw=z_r,
                 auc_prolifAdj=auc_rp, z_prolifAdj=z_rp,
                 auc_hard=auc_h, z_hard=z_h,
                 auc_prob=auc_pr, z_prob=z_pr,
-                osZ_raw=os_z_r, osZ_prolifAdj=os_z_rp, osZ_hard=os_z_h, osZ_prob=os_z_pr,
+                osZ_raw=os_z_r, osZ_prolifAdj=os_z_rp, osZ_prolifPreResid=os_z_res_pre,
+                osZ_hard=os_z_h, osZ_prob=os_z_pr,
                 rho_prolif_raw=float(spearmanr(s_raw, cp["prolif"]).statistic),
             ))
 

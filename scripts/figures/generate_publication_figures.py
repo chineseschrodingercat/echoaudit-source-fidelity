@@ -28,6 +28,7 @@ V2 = ROOT / "results" / "v2_remediation"
 V4 = ROOT / "results" / "v4_breadth"
 V5 = ROOT / "results" / "v5_final"
 V6 = ROOT / "results" / "v6_final"
+V7 = ROOT / "results" / "v7_audit"
 
 MM = 1 / 25.4
 W_MM = 180.0
@@ -506,8 +507,8 @@ def fig2():
             ax2.text(i + we3 + 0.04, v_v06 + 2.5, "4/5", ha="center", va="bottom", fontsize=4.3, color=acol)
         else:
             ax2.text(i, 3.0, "0/5", ha="center", va="bottom", fontsize=4.5, color=C["ink"] if i < 3 else C["teal"], fontweight="bold")
-    ax2.text(0.98, 0.86, "Causal Jaccard 0.63–0.66\n" + r"(P $\leq$ 3×10$^{-12}$); Val 2/5 (SD0)" + "\n& 4/5 (SD.06)\nPurif. native: 6/8 → 8/8",
-             transform=ax2.transAxes, ha="right", va="top", fontsize=4.3, color=C["ink"], linespacing=1.18,
+    ax2.text(0.98, 0.86, "Causal Jaccard 0.61–0.66\n" + r"(P $\leq$ 3.4×10$^{-10}$); Val 1/5 (SD0)" + "\n& 4/5 (SD.06); no Fisher gate\nPurif. native: 6/8 → 7/8 (6–8/8)",
+             transform=ax2.transAxes, ha="right", va="top", fontsize=4.1, color=C["ink"], linespacing=1.18,
              bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
     ax2.set_xticks(xe3); ax2.set_xticklabels([a[1] for a in arms_e3], fontsize=4.7)
     ax2.tick_params(axis="x", length=0)
@@ -543,7 +544,7 @@ def fig2():
     hs.append(Line2D([], [], color=C["ink"], ls=(0, (4, 2)), lw=0.9)); ls_.append("(1 − f) / f boundary")
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_xlim(1.8e-3, 0.6); ax.set_ylim(0.05, 2000)
-    ax.text(2.3e-3, 1500, "Parent molecular majority\n98.3% disc. · 100% unseen (318/318)", fontsize=5.0, color=C["teal"], va="top", ha="left")
+    ax.text(2.3e-3, 1500, "Parent molecular majority\n98.3% disc. · 97.2% unseen Shapley\n(309/318 pairs · 75/77 unique)", fontsize=4.7, color=C["teal"], va="top", ha="left")
     ax.set_xlabel("Median parent transcript fraction, f")
     ax.set_ylabel("Median parent specificity ratio, R")
     ax.legend(hs, ls_, loc="upper left", bbox_to_anchor=(1.03, 1.0), borderaxespad=0, handletextpad=0.3, fontsize=5.3)
@@ -647,13 +648,16 @@ def fig3():
     ax.set_xticks(range(5))
     ax.set_xticklabels(["A\nbulk-ready", "B\ncaution", "C\ncross-lin.", "C\ncancer-aut.", "D\ncopy num."], fontsize=5.3)
     ax.tick_params(axis="x", length=0)
-    ax.set_xlim(-0.5, 4.5); ax.set_ylim(0, 72); ax.set_yticks([0, 25, 50])
+    ax.set_xlim(-0.5, 4.5); ax.set_ylim(0, 78); ax.set_yticks([0, 25, 50, 75])
     ax.set_ylabel("Conditional parent share P/(P + O) (%)")
+    ax.text(0.98, 0.56, "Same-slide Xenium Gr. A:\n55.9% SC → 49.5% (16 µm)\n→ 29.3% (32 µm) → 18.3% (56 µm)",
+            transform=ax.transAxes, ha="right", va="top", fontsize=4.3, color=C["teal"], linespacing=1.18,
+            bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
     ax.legend([Patch(fc="white", ec=C["mid"], hatch="////", lw=0.75),
                Patch(fc=C["mid"], lw=0),
                Line2D([], [], marker="v", ls="none", color=C["ink"], ms=3.5)],
               ["Hatched: CRC Visium HD 8 µm (3 slides)", "Solid: 4-organ Xenium 5K (1.25M; 31.2% singlets)", "Unconditional lower bound"],
-              loc="upper right", bbox_to_anchor=(1.0, 1.01), borderaxespad=0, fontsize=4.6, handlelength=1.0)
+              loc="upper right", bbox_to_anchor=(1.0, 1.01), borderaxespad=0, fontsize=4.5, handlelength=1.0)
 
     cp = pd.read_table(V2 / "v14_visium_hd_disjoint_anchor_coloc_per_patient.tsv")
     cs = pd.read_table(V2 / "v14_visium_hd_disjoint_anchor_coloc_summary.tsv")
@@ -737,7 +741,8 @@ def fig4():
               loc="lower left", bbox_to_anchor=(-0.46, 1.02), ncol=2, borderaxespad=0.1, handlelength=1.0,
               columnspacing=0.8, fontsize=FS_K)
 
-    # ---------------- b: IMvigor210 top-20 raw BOR leaderboard
+    # ---------------- b: IMvigor210 top-20 raw BOR leaderboard (identical n = 272 complete-case OS vs TMB-adjusted OS)
+    imv_cc = pd.read_table(V7 / "v7_m11_imvigor210_top20_completecase_n272.tsv").set_index("sig_id")
     pick = [1, 2, 3, 6, 7, 8, 10, 14, 15, 19]
     sub = t20[t20["Raw_BOR_Rank"].isin(pick)].sort_values("Raw_BOR_Rank").reset_index(drop=True)
     short = {"xCell::Th1 cells": "xCell Th1", "TangCell2023::CD56dimCD16hi-c5-MKI67_top50": "Tang NK MKI67",
@@ -750,8 +755,10 @@ def fig4():
     letter(fig, 83, 140.5, "b"); title(fig, 87.2, 140.5, "IMvigor210 top-20 raw BOR predictors (18/20 Grade C/D)")
     for i, r in sub.iterrows():
         colr = GRADE_COL.get(r["EchoAudit_Grade"], C["grey"])
-        ax.barh(i - 0.18, -float(r["OS_Z_Raw"]), height=0.32, color="white", ec=colr, lw=0.8)
-        ax.barh(i + 0.18, -float(r["OS_TMBadj_Z_Raw"]), height=0.32, color=colr, lw=0)
+        z_unadj_272 = float(imv_cc.loc[r["sig_id"], "OS_Z_n272_unadj"]) if r["sig_id"] in imv_cc.index else -float(r["OS_Z_Raw"])
+        z_tmb_272 = float(imv_cc.loc[r["sig_id"], "OS_Z_n272_TMBadj"]) if r["sig_id"] in imv_cc.index else -float(r["OS_TMBadj_Z_Raw"])
+        ax.barh(i - 0.18, z_unadj_272, height=0.32, color="white", ec=colr, lw=0.8)
+        ax.barh(i + 0.18, z_tmb_272, height=0.32, color=colr, lw=0)
         ax.text(1.04, i, f"{r['BOR_AUROC_Raw']:.2f}", transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=FS_K)
     ax.text(1.04, -0.95, "AUROC", transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=FS_K, color=C["mid"])
     ax.axvline(1.96, color=C["mid"], lw=0.6, ls=(0, (3, 2)))
@@ -762,9 +769,9 @@ def fig4():
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(len(sub) - 0.45, -1.4)
     ax.set_xlim(0, 4.5); ax.set_xticks([0, 1, 2, 3, 4])
-    ax.set_xlabel("OS strength, −Wald Z")
+    ax.set_xlabel("OS strength, −Wald Z (same n = 272)")
     ax.legend([Patch(fc="white", ec=C["mid"], lw=0.8), Patch(fc=C["mid"], ec="none")],
-              ["Raw OS (n = 348)", "TMB-adjusted OS (n = 272)"], loc="lower left", bbox_to_anchor=(-0.62, 1.0),
+              ["Unadj. OS (n = 272)", "TMB-adjusted OS (n = 272)"], loc="lower left", bbox_to_anchor=(-0.62, 1.0),
               ncol=2, handlelength=1.0, borderaxespad=0.1, fontsize=FS_K)
 
     # ---------------- c: Within-cancer stratified official TIDE heatmap (bottom-left)
@@ -852,16 +859,16 @@ def fig4():
     for ii, (_, _, _, mcol) in enumerate(m_specs):
         ax2.bar([ii - wm / 2], [r_pcts[ii]], wm * 0.92, color="white", ec=mcol, lw=0.8)
         ax2.bar([ii + wm / 2], [os_pcts[ii]], wm * 0.92, color=mcol, lw=0)
-        ax2.text(ii - wm / 2, r_pcts[ii] + 1.4, f"{r_pcts[ii]:.0f}%", ha="center", va="bottom", fontsize=4.9, color=C["ink"])
-        ax2.text(ii + wm / 2, os_pcts[ii] + 1.4, f"{os_pcts[ii]:.0f}%", ha="center", va="bottom", fontsize=4.9, color=mcol)
+        ax2.text(ii - wm / 2 - 0.03, r_pcts[ii] + 1.4, f"{r_pcts[ii]:.0f}%", ha="center", va="bottom", fontsize=4.7, color=C["ink"])
+        ax2.text(ii + wm / 2 + 0.03, os_pcts[ii] + 1.4, f"{os_pcts[ii]:.0f}%", ha="center", va="bottom", fontsize=4.7, color=mcol)
     ax2.set_xticks(xm); ax2.set_xticklabels([m[0] for m in m_specs], fontsize=5.1)
     ax2.tick_params(axis="x", length=0)
-    ax2.set_ylim(0, 58); ax2.set_yticks([0, 20, 40])
-    ax2.set_ylabel("6-trial T/NK Meta-Z ≥ 1.96 (%)")
+    ax2.set_ylim(0, 64); ax2.set_yticks([0, 20, 40, 60])
+    ax2.set_ylabel("Strict-LOCO 6-trial T/NK ≥ 1.96 (%)")
     ax2.legend([Patch(fc="white", ec=C["mid"], lw=0.8), Patch(fc=C["mid"], ec="none")],
-               ["Response", "Survival (OS/PFS)"], loc="upper left", fontsize=5.1, handlelength=0.85, borderaxespad=0.1)
-    ax2.text(0.98, 0.97, "IMv top-20 ext.:\n0/18 C/D vs 1/1 A", transform=ax2.transAxes,
-             ha="right", va="top", fontsize=4.9, color=C["mid"], linespacing=1.15)
+               ["Response", "Surv. (5 OS + 1 PFS)"], loc="upper left", fontsize=4.6, handlelength=0.85, borderaxespad=0.1)
+    ax2.text(0.98, 0.98, "Ext. 5-trial top-20:\nRaw 2/18 C/D vs 1/1 A\nAdj. 0/18 vs 0/1", transform=ax2.transAxes,
+             ha="right", va="top", fontsize=4.3, color=C["mid"], linespacing=1.15)
     return fig
 
 
@@ -1380,9 +1387,9 @@ def ed4():
     sp = sp[sp["SpikeIn_pct"] > 0]
     ax = axmm(fig, 138, 14, 40, 66)
     letter(fig, 124, 86, "c"); title(fig, 128.2, 86, "Spike-in titration: state fidelity")
-    for mk_, ml, mc, m, ls in [("deconv_gated_echopurge", "Gated recovery", C["teal"], "o", "-"),
-                               ("floor_only", "Floor-aware only", C["grey"], "s", "--"),
-                               ("orig", "Official EcoTyper", C["verm"], "^", ":")]:
+    for mk_, ml, mc, m, ls in [("deconv_gated_echopurge", "Purified (21 testable)", C["teal"], "o", "-"),
+                               ("floor_only", "Floor-aware (63)", C["grey"], "s", "--"),
+                               ("orig", "Official EcoTyper (63)", C["verm"], "^", ":")]:
         d = sp[sp["Mode"] == mk_].sort_values("SpikeIn_pct")
         ax.plot(d["SpikeIn_pct"], d["Med_FixedTruth_rho_Testable"], color=mc, marker=m, ls=ls, lw=1.0, ms=3.2, label=ml)
     ax.set_xscale("log"); ax.set_xticks([0.5, 1, 2, 5, 10, 20]); ax.set_xticklabels(["0.5", "1", "2", "5", "10", "20"])
@@ -1537,50 +1544,55 @@ def ed7():
     ptit_dom = ptit[ptit["was_dom"].astype(bool)]
     ax = axmm(fig, 13, 73, 70, 39)
     letter(fig, 2, 119.5, "a"); title(fig, 6.2, 119.5, "Non-circular unsupervised-subcluster titration (bladder; γ = 2)")
+    tit_dom = tit[tit["was_dominated"].astype(bool)]
     groups = [
-        ("Fixed prop.\nall (157)", [float(tsum.loc["All_surviving", "Med_rho_State_Raw"]),
-          float(tsum.loc["All_surviving", "Med_rho_State_PurityProlifResid"]),
-          float(tsum.loc["All_surviving", "Med_rho_State_EchoAuditPurify"]),
+        ("Fixed prop.\nall (157)", [float(tit["rho_state_Raw"].median()),
+          float(tit["rho_state_PurityProlifResid"].median()),
+          float(tit["rho_state_EchoAuditPurify"].median()),
           float(ptit["Prob_g2_fix"].median()),
-          float(tsum.loc["All_surviving", "Med_rho_State_SizeMatchedRandParent"])]),
-        ("Fixed prop.\ndom. (58)", [float(tsum.loc["Previously_dominated", "Med_rho_State_Raw"]),
-          float(tsum.loc["Previously_dominated", "Med_rho_State_PurityProlifResid"]),
-          float(tsum.loc["Previously_dominated", "Med_rho_State_EchoAuditPurify"]),
+          float(tit["rho_state_SizeMatchedRandParent"].median()),
+          float(tit["rho_state_GenericParentMarker"].median())]),
+        ("Fixed prop.\ndom. (58)", [float(tit_dom["rho_state_Raw"].median()),
+          float(tit_dom["rho_state_PurityProlifResid"].median()),
+          float(tit_dom["rho_state_EchoAuditPurify"].median()),
           float(ptit_dom["Prob_g2_fix"].median()),
-          float(tsum.loc["Previously_dominated", "Med_rho_State_SizeMatchedRandParent"])]),
-        ("Varying\npartial (157)", [float(tsum.loc["All_surviving", "VarF_Med_Partial_Raw"]),
-          float(tsum.loc["All_surviving", "VarF_Med_Partial_Resid"]),
-          float(tsum.loc["All_surviving", "VarF_Med_Partial_Purify"]),
+          float(tit_dom["rho_state_SizeMatchedRandParent"].median()),
+          float(tit_dom["rho_state_GenericParentMarker"].median())]),
+        ("Varying\npartial (157)", [float(tit["varF_partial_rho_Raw"].median()),
+          float(tit["varF_partial_rho_Resid"].median()),
+          float(tit["varF_partial_rho_Purify"].median()),
           float(ptit["Prob_g2_part"].median()),
-          float(tsum.loc["All_surviving", "VarF_Med_Partial_RandParent"])]),
-        ("Varying\ndom. (58)", [float(tsum.loc["Previously_dominated", "VarF_Med_Partial_Raw"]),
-          float(tsum.loc["Previously_dominated", "VarF_Med_Partial_Resid"]),
-          float(tsum.loc["Previously_dominated", "VarF_Med_Partial_Purify"]),
+          float(tit["varF_partial_rho_RandParent"].median()),
+          float(tit["varF_partial_rho_Generic"].median())]),
+        ("Varying\ndom. (58)", [float(tit_dom["varF_partial_rho_Raw"].median()),
+          float(tit_dom["varF_partial_rho_Resid"].median()),
+          float(tit_dom["varF_partial_rho_Purify"].median()),
           float(ptit_dom["Prob_g2_part"].median()),
-          float(tsum.loc["Previously_dominated", "VarF_Med_Partial_RandParent"])]),
+          float(tit_dom["varF_partial_rho_RandParent"].median()),
+          float(tit_dom["varF_partial_rho_Generic"].median())]),
     ]
-    bars = [("Raw", C["verm"]), ("Resid.", C["orange"]), ("Purify", C["teal"]), ("Prob (γ=2)", C["blue"]), ("Rand. parent", "#B7A6D8")]
-    x = np.arange(len(groups)); w = 0.155
+    bars = [("Raw", C["verm"]), ("Resid.", C["orange"]), ("Purify", C["teal"]),
+            ("Prob (γ=2)", C["blue"]), ("Rand. par.", "#B7A6D8"), ("Gen. par.", C["grey"])]
+    x = np.arange(len(groups)); w = 0.132
     for bi, (bl, bc) in enumerate(bars):
         vals = [g[1][bi] for g in groups]
-        xo = x + (bi - 2.0) * w
-        ax.bar(xo, vals, w * 0.9, color=bc, lw=0)
-        if bi == 2:
+        xo = x + (bi - 2.5) * w
+        ax.bar(xo, vals, w * 0.88, color=bc, lw=0)
+        if bi in (2, 3, 5):
+            dy_t = 0.018 if bi != 3 else 0.095
+            dx_t = -0.02 if bi == 2 else (0.025 if bi == 3 else 0.0)
             for xi, v in zip(xo, vals):
-                ax.text(xi - 0.03, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=4.6, color=C["teal"])
-        elif bi == 3:
-            for xi, v in zip(xo, vals):
-                ax.text(xi + 0.05, v + 0.06, f"{v:.2f}", ha="center", va="bottom", fontsize=4.6, color=C["blue"])
-        elif bi == 4:
-            for xi, v in zip(xo, vals):
-                ax.text(xi, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=4.5, color="#5C4A82")
+                ax.text(xi + dx_t, v + dy_t, f"{v:.2f}", ha="center", va="bottom", fontsize=4.0, color=bc if bi != 5 else C["mid"])
     ax.axvline(1.5, color=C["grey_l"], lw=0.6)
-    ax.set_xticks(x); ax.set_xticklabels([g[0] for g in groups], fontsize=5.1)
+    ax.text(0.50, 0.98, "2-fold donor-split (58 dom.): Gen. = 0.00, Raw = 0.12, Prob = 0.30 (paired Δ = +0.34, " + r"P = 2.1×10$^{-4}$" + ")",
+            transform=ax.transAxes, ha="center", va="top", fontsize=4.0, color=C["ink"],
+            bbox=dict(boxstyle="round,pad=0.14", fc=C["box"], ec=C["edge"], lw=0.4))
+    ax.set_xticks(x); ax.set_xticklabels([g[0] for g in groups], fontsize=5.0)
     ax.tick_params(axis="x", length=0)
-    ax.set_ylim(0, 1.15); ax.set_yticks([0, 0.5, 1.0])
+    ax.set_ylim(0, 1.24); ax.set_yticks([0, 0.5, 1.0])
     ax.set_ylabel("Subcluster-tracking Spearman ρ")
     ax.legend([Patch(fc=b[1]) for b in bars], [b[0] for b in bars], loc="lower left",
-              bbox_to_anchor=(-0.06, 1.01), ncol=5, handlelength=0.75, columnspacing=0.45, fontsize=4.6)
+              bbox_to_anchor=(-0.08, 1.01), ncol=6, handlelength=0.65, columnspacing=0.35, fontsize=4.2)
 
     # ---------------- b: Per-lineage bladder subcluster tracking vs malignant leakage (n=157)
     ax = axmm(fig, 111, 73, 66, 39)
@@ -1692,13 +1704,13 @@ def ed8():
         ax.text(i - wc, vr + 0.02, f"{vr:.2f}", ha="center", va="bottom", fontsize=4.7, color=C["verm"])
         ax.text(i, vo + 0.02, f"{vo:.2f}", ha="center", va="bottom", fontsize=4.7, color=C["mid"])
         ax.text(i + wc, vp + 0.02, f"{vp:.2f}", ha="center", va="bottom", fontsize=4.8, color=C["blue"], fontweight="bold")
-    ax.text(0.98, 0.97, "Unseen Grade A→D MolShare:\n64.8% → 33.0% → 11.3% → 11.1%\n(1−f)/f precision: 100% (318/318)",
-            transform=ax.transAxes, ha="right", va="top", fontsize=4.6, color=C["ink"],
+    ax.text(0.98, 0.97, "Unseen Grade A→D MolShare:\n64.8% → 33.0% → 11.3% → 11.1%\nTrue Shapley: 97.2% (309/318)",
+            transform=ax.transAxes, ha="right", va="top", fontsize=4.5, color=C["ink"],
             bbox=dict(boxstyle="round,pad=0.22", fc=C["box"], ec=C["edge"], lw=0.45), linespacing=1.18)
     ax.set_xticks(xc); ax.set_xticklabels([c[1] for c in cohs], fontsize=5.3)
     ax.tick_params(axis="x", length=0)
     ax.set_ylim(0, 1.08); ax.set_yticks([0, 0.3, 0.6, 0.9])
-    ax.set_ylabel("Parent-fraction ρ (all 235 dom. sigs)")
+    ax.set_ylabel("Parent-fraction ρ (235 dom. sigs)")
     ax.legend([Patch(fc=C["verm"]), Patch(fc=C["grey"]), Patch(fc=C["blue"])],
               ["Raw", "Purity+Prolif resid.", "EchoAudit-Prob (γ = 2)"],
               loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=3, fontsize=4.8, handlelength=0.8, columnspacing=0.45)
@@ -1953,7 +1965,7 @@ def ed10():
             ax.bar(xp, v, wa * 0.90, color=gcol, lw=0)
             lbl_v = f"{v * 100:.0f}%" if i in (1, 3) else f"{v:.2f}"
             ax.text(xp, v + 0.02, lbl_v, ha="center", va="bottom", fontsize=4.5, color=gcol, fontweight="bold" if j == 0 else "normal")
-    ax.text(0.98, 0.96, "Grade D (n=3): CPTAC 0.19\nUnseen54 >50%→Rk1: 100% (164/164)\nICB 6-trial ρ: A 0.25 > B 0.23 > C 0.04",
+    ax.text(0.98, 0.96, "Grade D (n=3): CPTAC 0.19\nUnseen54 Shapley: 99.4% (163/164)\nICB 6-trial ρ: A 0.25 > B 0.23 > C 0.04",
             transform=ax.transAxes, ha="right", va="top", fontsize=4.3, color=C["ink"], linespacing=1.18,
             bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
     ax.set_xticks(xa); ax.set_xticklabels([m[0] for m in mods_a], fontsize=5.0)
@@ -2038,8 +2050,8 @@ def ed10():
         ("C3_WuBreast24_RealBulk_GradeA_vs_GradeD", "Wu24 bulk ρ (A − D)", 1.0),
         ("C6b_Unseen54_MolShare_GradeA_vs_GradeD", "Unseen54 share (A − D)", 1.0),
         ("C5_TCGA_Model1_Attenuation_Dom_vs_Parent", "TCGA M1 loss (Dom − Par)", 1.0),
-        ("C4b_ICB6_TNK164_OS_Reprod_Prob2_minus_Raw", "ICB6 T/NK OS (Prob2 − Raw)", 1.0),
-        ("C4b_ICB6_TNK88_OS_Reprod_Prob2_minus_Resid", "ICB6 T/NK OS (Prob2 − Res)", 1.0),
+        ("C4b_ICB6_TNK164_OS_Reprod_Prob2_minus_Raw", "ICB6 T/NK surv (Prob2 − Raw)", 1.0),
+        ("C4b_ICB5_OSOnly_TNK164_Prob2_minus_Raw", "ICB5 OS-only (Prob2 − Raw)", 1.0),
         ("C4_ICB6_GradeA_vs_GradeD (z_raw)", "ICB6 15-pair (A − D; nD=19)", 1.0),
     ]
     yf = np.arange(len(f_specs))

@@ -1,0 +1,11 @@
+cohort	MP_tier	n_sigs	PF_Raw	PF_Prob2	dPF_med	PF_up	Part_Raw	Part_Prob2	dPart_med	Part_up
+Breast	High_MalignantMP (R2>=0.70)	45	0.42	0.82	0.243	43	0.558	0.585	-0.006	22
+Breast	LowMod_MalignantMP (R2<0.70)	190	0.366	0.824	0.293	183	0.513	0.445	-0.026	82
+Breast24_RealBulk	High_MalignantMP (R2>=0.70)	45	0.19	0.4	0.177	34	0.099	0.165	0.013	27
+Breast24_RealBulk	LowMod_MalignantMP (R2<0.70)	190	0.11	0.318	0.162	158	0.091	0.102	-0.002	94
+HCC	High_MalignantMP (R2>=0.70)	45	0.588	0.733	0.145	37	0.617	0.412	-0.116	15
+HCC	LowMod_MalignantMP (R2<0.70)	190	0.6	0.721	0.109	133	0.695	0.503	-0.153	46
+LUAD_Ext	High_MalignantMP (R2>=0.70)	45	0.191	0.745	0.455	45	0.445	0.616	0.061	28
+LUAD_Ext	LowMod_MalignantMP (R2<0.70)	190	0.214	0.718	0.4	179	0.607	0.55	-0.046	81
+ccRCC	High_MalignantMP (R2>=0.70)	44	-0.036	0.786	0.607	41	0.63	0.513	-0.045	19
+ccRCC	LowMod_MalignantMP (R2<0.70)	187	0.214	0.732	0.396	163	0.459	0.378	-0.064	71

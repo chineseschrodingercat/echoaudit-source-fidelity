@@ -165,3 +165,23 @@ def test_dual_gated_nmf_blocks_absent_lineage_and_preserves_intact():
     )
     assert qc_open["pass_qc"].all()
     assert qc_open["stage1_lineage_gate_pass"].all()
+
+
+def test_m01_bundled_catalog_exact_grading_parity():
+    """Regression test (M01): bundled 522-signature catalog matches grade_signature_table(strict=True) 100%."""
+    from echoaudit.catalog import load_catalog
+
+    cat = load_catalog()
+    regraded = grade_signature_table(cat, strict=True)
+    old_norm = cat["EchoAudit_Grade"].str.replace("HIJACKED", "DOMINATED", regex=False)
+    assert (old_norm.values == regraded["EchoAudit_Grade"].values).all()
+    # Explicit threshold boundary checks matching frozen EchoAuditThresholds (30%, 1.5, 2.5, 0.35)
+    g_a_edge, _ = grade_signature_row("T_NK", True, False, 30.0, 3.5, "T_NK", 30.0, depmap_med_log2tpm=1.49, cis_dna_cn_rho=0.10)
+    assert g_a_edge == "GRADE_A_BULK_READY"
+    g_b_shap, _ = grade_signature_row("T_NK", True, False, 29.9, 25.0, "T_NK", 29.9, depmap_med_log2tpm=0.10, cis_dna_cn_rho=0.05)
+    assert g_b_shap == "GRADE_B_CAUTION_CONDITIONED"
+    g_b_dm, _ = grade_signature_row("T_NK", True, False, 55.0, 25.0, "T_NK", 55.0, depmap_med_log2tpm=1.50, cis_dna_cn_rho=0.05)
+    assert g_b_dm == "GRADE_B_CAUTION_CONDITIONED"
+    g_epi_a, _ = grade_signature_row("epithelial", True, False, 45.0, 8.0, "epithelial", 45.0, depmap_med_log2tpm=6.5, cis_dna_cn_rho=0.40)
+    assert g_epi_a == "GRADE_A_BULK_READY"
+

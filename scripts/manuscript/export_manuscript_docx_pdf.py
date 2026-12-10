@@ -128,8 +128,8 @@ def preprocess_markdown(md_text: str, fig_map: dict, is_supp: bool = False) -> s
                     out_lines.append("")
                 with Image.open(fpath) as im:
                     iw, ih = im.size
-                # Cap width <= 6.35 in and height <= 5.05 in so figure + 150-word legend always fit on 1 page with zero overflow
-                max_w, max_h = 6.35, 4.80 if (is_supp and fnum == 1) else 5.05
+                # Cap width <= 6.30 in and height <= 4.72 in so figure + legend always fit on 1 page with zero overflow
+                max_w, max_h = 6.30, 4.65 if (is_supp and fnum == 1) else 4.72
                 w_use = min(max_w, max_h * (iw / max(ih, 1)))
                 p_posix = str(fpath).replace("\\", "/")
                 out_lines.append(f"![]({p_posix}){{ width={w_use:.2f}in }}")
@@ -366,7 +366,7 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
     for tbl in doc.tables:
         ncols = len(tbl.columns)
         nrows = len(tbl.rows)
-        fpt = 7.0 if ncols >= 10 else (7.2 if (is_main and nrows >= 8) else (7.6 if ncols >= 7 else 8.4))
+        fpt = 7.0 if ncols >= 10 else (7.1 if nrows >= 8 else (7.6 if ncols >= 7 else 8.2))
         style_table_booktabs(tbl, font_pt=fpt)
 
     # Polish figure captions & references
@@ -387,11 +387,11 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
 
         # Keep figure legends crisp single-spaced so figure + legend always fit on one page
         if t.startswith("Figure ") or t.startswith("Extended Data Figure "):
-            p.paragraph_format.line_spacing = 1.12
-            p.paragraph_format.space_after = Pt(5)
+            p.paragraph_format.line_spacing = 1.09
+            p.paragraph_format.space_after = Pt(4)
             for r in p.runs:
-                if not r.font.size or r.font.size.pt >= 9.5:
-                    r.font.size = Pt(8.6)
+                if not r.font.size or r.font.size.pt >= 9.0:
+                    r.font.size = Pt(8.2)
 
         # Tighten reference list font to Nature 8.8 pt
         if in_refs and t and t not in ("References", "Supplementary References"):
@@ -400,9 +400,11 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
             for r in p.runs:
                 r.font.size = Pt(8.8)
 
-        # Keep table titles glued to their tables
+        # Keep table titles glued to their tables; start Extended Data Table 2 on a fresh landscape page
         if t.startswith("Table 1 |") or t.startswith("Table 2 |") or t.startswith("Extended Data Table "):
             p.paragraph_format.keep_with_next = True
+            if t.startswith("Extended Data Table 2 |"):
+                p.paragraph_format.page_break_before = True
 
     if is_main:
         make_section_landscape_for_main_tables(doc)

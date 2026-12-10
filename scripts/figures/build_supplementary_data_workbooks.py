@@ -13,6 +13,7 @@ TAB = ROOT / "manuscript" / "tables"
 V5 = ROOT / "results" / "v5_final"
 V6 = ROOT / "results" / "v6_final"
 V62 = ROOT / "results" / "v6_2_final"
+V7 = ROOT / "results" / "v7_audit"
 OUT_DIR = ROOT / "manuscript" / "supplementary_data"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -72,6 +73,31 @@ EXTRA_COPIES = [
      TAB / "Supplementary_Table_S8h_xCell2_Wu24_RealMatchedBulk.tsv"),
     (V62 / "xcell2_cptac7_proteomics.tsv",
      TAB / "Supplementary_Table_S8i_xCell2_CPTAC7_Proteomics.tsv"),
+    # v7 independent audit & remediation tables (M01-M11)
+    (V7 / "v7_m04_mixednative30_stress.tsv",
+     TAB / "Supplementary_Table_S4j_Causal_SCNA_MixedNative30_StressTest.tsv"),
+    (V7 / "v7_m01_grade_sensitivity.tsv",
+     TAB / "Supplementary_Table_S6f_Frozen_vs_StrictTier_Grade_Sensitivity.tsv"),
+    (V7 / "v7_m02_discovery46_same6_reconciliation.tsv",
+     TAB / "Supplementary_Table_S6g_Discovery46_SameUniverse6_UMI_vs_Shapley.tsv"),
+    (V7 / "v7_m06_xenium_same_slide_resolution_summary.tsv",
+     TAB / "Supplementary_Table_S7g_Xenium5K_SameSlide_Resolution_Coarsening.tsv"),
+    (V7 / "v7_m06_xenium_56um_zero_anchor_missrate.tsv",
+     TAB / "Supplementary_Table_S7h_Xenium5K_56um_ZeroAnchor_MissRate.tsv"),
+    (V7 / "v7_m08_icb_strict_loco_sensitivity.tsv",
+     TAB / "Supplementary_Table_S9j_ICB_6Trials_StrictLOCO_LeaveOneOut_Sensitivity.tsv"),
+    (V7 / "v7_m11_imvigor210_top20_completecase_n272.tsv",
+     TAB / "Supplementary_Table_S9k_IMvigor210_Top20_CompleteCase_n272_OS.tsv"),
+    (V7 / "v7_m11_patient_level_paired_bootstrap.tsv",
+     TAB / "Supplementary_Table_S9l_Paired_PatientLevel_Bootstrap_1000.tsv"),
+    (V7 / "v7_m02_unseen54_catalog_true_shapley_per_cohort.tsv",
+     TAB / "Supplementary_Table_S10p_Unseen54_Catalog_True64Shapley.tsv"),
+    (V7 / "v7_m05_donor_split_titration_per_sig.tsv",
+     TAB / "Supplementary_Table_S10q_Bladder_DonorSplit_State_Titration_157Sigs.tsv"),
+    (V7 / "v7_m05_abundance_vs_state_by_mp.tsv",
+     TAB / "Supplementary_Table_S10r_Unseen54_RealBulk_Abundance_vs_State_by_MP.tsv"),
+    (V7 / "v7_m02_unseen54_heldout_true_shapley_per_cohort.tsv",
+     TAB / "Supplementary_Table_S12j_HeldOut_13Papers_Unseen54_True64Shapley.tsv"),
 ]
 for src, dst in EXTRA_COPIES:
     if src.exists():
@@ -123,6 +149,7 @@ WORKBOOKS = [
             ("S4g_Causal_EcoTyper_States", "Supplementary_Table_S4g_Causal_SCNA_Official_EcoTyper_NMF_States.tsv"),
             ("S4h_Gavish41MP_460Strict", "Supplementary_Table_S4h_Gavish2023_41MPs_460Strict_Decomposition.tsv"),
             ("S4i_Gavish41MP_Spatial26", "Supplementary_Table_S4i_SpatialEcoTyper2026_Gavish41MPs.tsv"),
+            ("S4j_Causal_MixedNat30", "Supplementary_Table_S4j_Causal_SCNA_MixedNative30_StressTest.tsv"),
         ],
     ),
     (
@@ -136,6 +163,8 @@ WORKBOOKS = [
             ("S6c_EqWt_7Can_100Tum", "Supplementary_Table_S6c_EqualWeight_7Cancer_100Tumors_Robustness.tsv"),
             ("S6d_Overlap_6Contrasts", "Supplementary_Table_S6d_GeneOverlapAware_Robustness_6Contrasts.tsv"),
             ("S6e_Overlap_460Clusters", "Supplementary_Table_S6e_460Strict_GeneOverlap_Clusters.tsv"),
+            ("S6f_GradeA_Sensitivity", "Supplementary_Table_S6f_Frozen_vs_StrictTier_Grade_Sensitivity.tsv"),
+            ("S6g_Disc46_Same6_UMI_Shap", "Supplementary_Table_S6g_Discovery46_SameUniverse6_UMI_vs_Shapley.tsv"),
         ],
     ),
     (
@@ -148,6 +177,8 @@ WORKBOOKS = [
             ("S7d_Xenium5K_4Organs", "Supplementary_Table_S7d_Xenium5K_4Cancers_SingleCell_Audit.tsv"),
             ("S7e_Xenium5K_Empty56", "Supplementary_Table_S7e_Xenium5K_4Cancers_56um_EmptyTile_Colocalization.tsv"),
             ("S7f_Xenium5K_Meta", "Supplementary_Table_S7f_Xenium5K_4Cancers_Slide_Metadata.tsv"),
+            ("S7g_Xenium5K_Resolution", "Supplementary_Table_S7g_Xenium5K_SameSlide_Resolution_Coarsening.tsv"),
+            ("S7h_Xenium5K_ZeroAncMiss", "Supplementary_Table_S7h_Xenium5K_56um_ZeroAnchor_MissRate.tsv"),
         ],
     ),
     (
@@ -177,6 +208,9 @@ WORKBOOKS = [
             ("S9f_IMv_CD8_ResPur", "Supplementary_Table_S9f_IMvigor210_CD8_Residual_vs_Purify.tsv"),
             ("S9g_ICB_6Trials", "Supplementary_Table_S9g_ICB_6Cohorts_CrossTrial_Reproducibility_442Sigs.tsv"),
             ("S9h_IMv_to_5Ext", "Supplementary_Table_S9h_IMvigor210_to_5External_ICB_Replication.tsv"),
+            ("S9j_ICB_StrictLOCO_Sens", "Supplementary_Table_S9j_ICB_6Trials_StrictLOCO_LeaveOneOut_Sensitivity.tsv"),
+            ("S9k_IMv210_Top20_n272", "Supplementary_Table_S9k_IMvigor210_Top20_CompleteCase_n272_OS.tsv"),
+            ("S9l_Patient_Bootstrap", "Supplementary_Table_S9l_Paired_PatientLevel_Bootstrap_1000.tsv"),
         ],
     ),
     (
@@ -205,6 +239,9 @@ WORKBOOKS = [
             ("S10m_Unseen54_4Coh", "Supplementary_Table_S10m_Unseen54_4Cohorts_ZeroShot_Audit.tsv"),
             ("S10n_Wu24_RealBulk", "Supplementary_Table_S10n_Wu2021_Breast24_RealMatchedBulk_Audit.tsv"),
             ("S10o_Hier_Fine12", "Supplementary_Table_S10o_MultiCancer_45Tumors_Hierarchical_Fine12_Audit.tsv"),
+            ("S10p_Unseen54_TrueShap", "Supplementary_Table_S10p_Unseen54_Catalog_True64Shapley.tsv"),
+            ("S10q_DonorSplit_Titr", "Supplementary_Table_S10q_Bladder_DonorSplit_State_Titration_157Sigs.tsv"),
+            ("S10r_PF_vs_Part_MP", "Supplementary_Table_S10r_Unseen54_RealBulk_Abundance_vs_State_by_MP.tsv"),
         ],
     ),
     (
@@ -232,6 +269,7 @@ WORKBOOKS = [
             ("S12g_HeldOut_Xenium5K", "Supplementary_Table_S12g_HeldOut_Xenium5K_4Organs_ZeroShot.tsv"),
             ("S12h_HeldOut_ICB6", "Supplementary_Table_S12h_HeldOut_ICB6_ZeroShot.tsv"),
             ("S12i_HeldOut_140Genes", "Supplementary_Table_S12i_HeldOut_140Sigs_Verbatim_Genes.tsv"),
+            ("S12j_HeldOut_TrueShap", "Supplementary_Table_S12j_HeldOut_13Papers_Unseen54_True64Shapley.tsv"),
         ],
     ),
 ]

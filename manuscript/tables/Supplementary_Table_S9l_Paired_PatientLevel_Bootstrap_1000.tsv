@@ -1,0 +1,7 @@
+contrast	resample_unit	B	point_est	CI95_lo	CI95_hi	boot_SE	P_two_sided
+ICB_6Trial_TNK164_Prob_minus_Raw_pp	Patients_Paired (within-cohort)	1000	14.63	-7.927	31.707	11.403	0.4256
+ICB_5OSOnly_TNK164_Prob_minus_Raw_pp	Patients_Paired (within-cohort)	1000	-1.83	-15.854	21.951	9.426	1.0
+Wu24_RealBulk_GradeA_minus_GradeD	Patients_Paired (n=24 Wu2021)	1000	0.3365	0.0973	0.4572	0.0951	0.006
+Wu24_RealBulk_All390_Prob2_minus_Raw	Patients_Paired (n=24 Wu2021)	1000	0.1452	0.0574	0.2387	0.0464	0.002
+IMvigor210_CD8IHC_All40_Prob2_minus_Raw	Patients_Paired (n=150 IvD IMvigor210)	1000	0.0296	0.0126	0.0522	0.0103	0.002
+IMvigor210_CD8IHC_Dom17_Prob2_minus_Raw	Patients_Paired (n=150 IvD IMvigor210)	1000	0.1152	0.0662	0.1596	0.0238	0.002

@@ -1,0 +1,21 @@
+sig_id	grade	IMv_AUC	N_all	Events_all	OS_Z_n348_unadj	N_cc	Events_cc	OS_Z_n272_unadj	OS_Z_n272_TMBadj	delta_sample_drop	delta_tmb_adj
+xCell::Th1 cells	Grade_D	0.688	348	232	2.716	272	173	2.909	1.94	0.193	-0.969
+TangCell2023::CD56dimCD16hi-c5-MKI67_top50	Grade_C	0.678	348	232	2.264	272	173	1.671	0.379	-0.594	-1.291
+YangCell2024::c15_cycling_ASC	Grade_C	0.664	348	232	1.734	272	173	1.62	0.73	-0.114	-0.89
+YangCell2024::c13_Bgc_DZ-like	Grade_C	0.664	348	232	1.868	272	173	1.318	0.241	-0.55	-1.076
+EcoTyperLymphoma::Plasma.cells S02	Grade_C	0.659	348	232	2.772	272	173	2.748	1.703	-0.023	-1.045
+xCell::Tgd cells	Grade_C	0.658	348	232	3.625	272	173	3.444	2.672	-0.181	-0.772
+MaPCTAM::Prolif-TAMs	Grade_C	0.657	348	232	2.027	272	173	1.686	0.52	-0.341	-1.166
+EcoTyper::Plasma cells S06	Grade_D	0.656	348	232	4.196	272	173	3.346	2.624	-0.85	-0.723
+Bindea2013::Th2_cells	Grade_C	0.656	348	232	2.984	272	173	2.331	1.705	-0.653	-0.626
+EcoTyperLymphoma::T.cells.CD4 S01	Grade_D	0.655	348	232	2.66	272	173	1.375	0.605	-1.285	-0.77
+EcoTyperLymphoma::T.cells.CD8 S01	Grade_C	0.646	348	232	3.325	272	173	3.432	2.477	0.107	-0.956
+EcoTyperLymphoma::Dendritic.cells S01	Grade_D	0.642	348	232	3.079	272	173	2.221	1.645	-0.858	-0.576
+YangCell2024::c14_Bm_activated-cycling	Grade_C	0.641	348	232	1.286	272	173	0.94	-0.152	-0.347	-1.092
+Charoentong2017::Activated CD4 T cell	Grade_B	0.641	348	232	2.812	272	173	2.887	2.349	0.074	-0.538
+Danaher2017::NK_cells	Grade_A	0.64	348	232	2.345	272	173	3.06	2.773	0.715	-0.287
+EcoTyperLymphoma::Monocytes.and.Macrophages S01	Grade_D	0.64	348	232	3.052	272	173	2.065	1.186	-0.987	-0.88
+xCell::NK cells	Grade_C	0.638	348	232	3.747	272	173	3.849	3.464	0.102	-0.385
+ZhengSci2021::CD8+ NME1+ T	Grade_C	0.635	348	232	1.475	272	173	1.783	0.753	0.307	-1.03
+EcoTyper::Monocytes/Macrophages S08	Grade_D	0.625	348	232	2.775	272	173	1.386	0.394	-1.389	-0.991
+xCell::Plasma cells	Grade_C	0.622	348	232	3.745	272	173	3.716	3.244	-0.029	-0.471

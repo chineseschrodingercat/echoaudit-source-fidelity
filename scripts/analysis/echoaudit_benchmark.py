@@ -187,42 +187,15 @@ def build_echoaudit_grade_cards():
     m["R_star_50pct"] = np.where((m["med_parent_f"] > 0) & (m["med_parent_f"] < 1), (1.0 - m["med_parent_f"]) / m["med_parent_f"], np.nan)
     m["mass_action_margin_log2"] = np.where((m["med_parent_R"] > 0) & (m["R_star_50pct"] > 0), np.log2(m["med_parent_R"] / m["R_star_50pct"]), np.nan)
 
-    # 4-Axis EchoAudit Grade Assignment (strictly transparent rule-based gate)
-    grades = []
-    reasons = []
-    for _, r in m.iterrows():
-        par = r["named_parent"]
-        sct = bool(r["strict_cell_type"])
-        if not sct or par not in LINEAGES:
-            grades.append("EXEMPT_FUNCTIONAL_OR_NONTME")
-            reasons.append("Multi-compartment functional/ecosystem or non-TME tissue module (audited descriptively)")
-            continue
-        is_non_epi = par != "epithelial"
-        cn_rho = r["DepMap_med_cis_DNA_CN_rho"] if pd.notna(r["DepMap_med_cis_DNA_CN_rho"]) else 0.0
-        dm_tpm = r["DepMap_899_med_log2TPM"] if pd.notna(r["DepMap_899_med_log2TPM"]) else 0.0
-        shap = r["med_parent_shap_pct"] if pd.notna(r["med_parent_shap_pct"]) else 0.0
-        hij = bool(r["hijacked_in_46t"])
-        par_R = r["med_parent_R"] if pd.notna(r["med_parent_R"]) else 0.0
+    # 4-Axis EchoAudit Grade Assignment (single source of truth via echoaudit.auditor.grade_signature_table)
+    _pkg_src = ROOT / "_github_repo_echoaudit" / "echoaudit_pkg" / "src"
+    if _pkg_src.exists() and str(_pkg_src) not in sys.path:
+        sys.path.insert(0, str(_pkg_src))
+    from echoaudit.auditor import grade_signature_table
 
-        # Tiered deterministic gate
-        if is_non_epi and cn_rho >= 0.35 and dm_tpm >= 2.5:
-            grades.append("GRADE_D_SCNA_DOSAGE_ARTIFACT")
-            reasons.append(f"Cis DNA-CN dosage rho={cn_rho:.2f} & DepMap={dm_tpm:.2f} log2TPM")
-        elif hij and (is_non_epi and dm_tpm >= 1.5):
-            grades.append("GRADE_C_CANCER_AUTONOMOUS_LEAK")
-            reasons.append(f"Hijacked by {r['top_med_lineage']} ({r['top_med_shap_pct']:.1f}%) + DepMap={dm_tpm:.2f} log2TPM")
-        elif hij:
-            grades.append("GRADE_C_CROSS_LINEAGE_HIJACKED")
-            reasons.append(f"Hijacked by {r['top_med_lineage']} ({r['top_med_shap_pct']:.1f}% vs parent {shap:.1f}%, R={par_R:.1f})")
-        elif (is_non_epi and dm_tpm >= 1.5) or shap < 30.0:
-            grades.append("GRADE_B_CAUTION_CONDITIONED")
-            reasons.append(f"Parent leads ({shap:.1f}%) but moderate background (DepMap={dm_tpm:.2f} or Shapley<30%)")
-        else:
-            grades.append("GRADE_A_BULK_READY")
-            reasons.append(f"Parent-owned (Shapley={shap:.1f}%, R={par_R:.1f}x, DepMap={dm_tpm:.2f} log2TPM)")
-
-    m["EchoAudit_Grade"] = grades
-    m["EchoAudit_Reason"] = reasons
+    m_graded = grade_signature_table(m, strict=True)
+    m["EchoAudit_Grade"] = m_graded["EchoAudit_Grade"]
+    m["EchoAudit_Reason"] = m_graded["EchoAudit_Reason"]
     m.to_csv(OUT_DIR / "echoaudit_522sigs_master_grade_card.tsv", sep="\t", index=False)
 
     strict = m[m["EchoAudit_Grade"] != "EXEMPT_FUNCTIONAL_OR_NONTME"]

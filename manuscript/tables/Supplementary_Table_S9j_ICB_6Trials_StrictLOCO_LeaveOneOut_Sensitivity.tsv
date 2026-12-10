@@ -1,0 +1,10 @@
+subset	k_cohorts	Raw_hits	ProlifCoxAdj_hits	ProlifPreResid_hits	Prob_StrictLOCO_hits	Prob_FullRef4_hits	Diff_LOCO_minus_Raw_pp
+All_6_Trials (5 OS + 1 PFS)	6	30	8	19	54	55	14.63
+OS_Only_5_Trials (omit Jung PFS)	5	17	5	6	14	14	-1.83
+Omit_IMvigor210	5	0	0	0	2	3	1.22
+Omit_Rose	5	2	0	0	6	6	2.44
+Omit_Liu	5	7	0	0	17	18	6.1
+Omit_Riaz	5	64	70	72	114	114	30.49
+Omit_Hugo	5	68	68	72	111	112	26.22
+Omit_Both_Urothelial	4	0	0	0	0	0	0.0
+Omit_All_3_Melanoma	3	70	82	80	117	118	28.66
