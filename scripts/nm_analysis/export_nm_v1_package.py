@@ -143,7 +143,7 @@ def build_supplementary_data_13():
             ("S15f_All10_Ecotypes", "Supplementary_Table_S15f_All10_Carcinoma_Ecotypes_CE1_to_CE10_Audit.tsv",
              "Unified same-denominator audit across all 10 Carcinoma EcoTyper ecotypes (CE1-CE10): grades, DepMap within-lineage CN, TCGA within-cancer CN, CPTAC proteomics, and Xenium 5K"),
             ("S15g_All69_States_Master", "Supplementary_Table_S15g_All69_Carcinoma_States_DepMap_TCGA_CPTAC_Xenium.tsv",
-             "All 69 Carcinoma EcoTyper states across DepMap (pooled & 24-lineage stratified), TCGA (9,234 tumors, 28 cancers), CPTAC, and Xenium 5K"),
+             "All 69 Carcinoma EcoTyper states across DepMap (pooled & 24-lineage stratified), pan-TCGA (9,234 tumors, 28 cancers) and overlapping EcoTyper discovery set (5,804 tumors, 15/16 cancers), CPTAC, and Xenium 5K"),
             ("S15h_TCGA_CE7_PerCancer", "Supplementary_Table_S15h_TCGA_CE7_PerCancer_FocalAmplicon_CN.tsv",
              "Per-cancer TCGA within-cancer correlation of CE7 states with matched-gene cis-CN and focal 13q34, 12q13-15, and 3q26 amplicon CN"),
             ("S15i_VisiumHD_UMI_Ctrl", "Supplementary_Table_S15i_VisiumHD_ZeroAnchor_TotalUMI_DepthControl.tsv",

@@ -253,12 +253,12 @@ def build_fig1():
 
     # ---- Panel b: pooled mean-ownership failure by discovery data type and by design class (95% Wilson CI) ----
     axb = axmm(fig, 136, 153, 41, 25)
-    phead(fig, 122, 188, "b", "Design matters, data type does not")
+    phead(fig, 122, 188, "b", "Pan-TME filtering beats single-cell origin")
     grp = [
         (0.0, "Bulk-\ndesigned", st[~st["is_sc"]], C["grey"]),
         (1.0, "Single-cell\natlases", st[st["is_sc"]], C["grey"]),
         (2.5, "Negatively\nselected*", st[st["is_neg"]], C["teal"]),
-        (3.5, "Un-\nscreened", st[~st["is_neg"]], C["verm"]),
+        (3.5, "Other 16\nlibraries", st[~st["is_neg"]], C["verm"]),
     ]
     for xp, _, sub, col in grp:
         k, n = int(sub["fail"].sum()), len(sub)
@@ -888,30 +888,36 @@ def build_fig5():
     ax_bl = axmm(fig, 104, 96, 31, 56)
     ax_br = axmm(fig, 148, 96, 30, 56)
 
-    # Left: Single-label bin attribution share (SingleCell -> 56 um)
+    # Left: Single-label bin attribution share (SingleCell -> 56 um; all five grade curves)
     orig = s7j[s7j["config"] == "Orig103_3x_ZeroOverlap"]
     scales = ["SingleCell", "16um", "32um", "56um"]
     xs = np.arange(len(scales))
-    for g_key, lbl, col, mk in [("Grade_A", "Grade A", C["teal"], "o"), ("Grade_B", "Grade B", C["sky"], "s"),
-                                ("Grade_C_Canc", "Grade C", C["verm"], "v"), ("Grade_D", "Grade D", C["wine"], "D")]:
+    grade_specs = [
+        ("Grade_A", "Grade A", C["teal"], "o", -0.12),
+        ("Grade_B", "Grade B", C["sky"], "s", -0.06),
+        ("Grade_C_Cross", "Grade C (cross)", C["orange"], "^", 0.00),
+        ("Grade_C_Canc", "Grade C (canc)", C["verm"], "v", 0.06),
+        ("Grade_D", "Grade D", C["wine"], "D", 0.12),
+    ]
+    for g_key, lbl, col, mk, _ in grade_specs:
         sg = orig[orig["grade"] == g_key].set_index("scale").reindex(scales)
-        ax_bl.plot(xs, sg["Cond_pct"], f"{mk}-", color=col, lw=1.15, ms=3.5, label=lbl)
+        ax_bl.plot(xs, sg["Cond_pct"], f"{mk}-", color=col, lw=1.1, ms=3.2, label=lbl)
     ax_bl.set_xticks(xs); ax_bl.set_xticklabels(["SC", "16", "32", "56"], fontsize=4.9)
     ax_bl.set_ylim(0, 62); ax_bl.set_xlabel("Bin scale (µm)", fontsize=5.1)
     ax_bl.set_ylabel("Single-label parent share (%)", fontsize=5.1)
-    ax_bl.legend(loc="upper right", fontsize=4.3, handlelength=0.8)
+    ax_bl.legend(loc="upper right", fontsize=3.95, handlelength=0.85, labelspacing=0.25, borderpad=0.2)
 
-    # Right: Direct bin-level score vs TRUE parent cell proportion (Compact56_2x, >=5 retained genes, n=394)
+    # Right: Direct bin-level score vs TRUE parent cell proportion (Compact56_2x, >=5 retained genes, all n=394)
     sub_b = s15l[(s15l["Config"] == "Compact56_2x_ZeroOverlap") & (s15l["Min_Retained_Genes"] == 5)]
     sc_nums = [16, 32, 56]
-    xb = np.arange(len(sc_nums))
-    for g_key, lbl, col, mk in [("Grade_A", "Grade A", C["teal"], "o"), ("Grade_B", "Grade B", C["sky"], "s"),
-                                ("Grade_C_Canc", "Grade C", C["verm"], "v"), ("Grade_D", "Grade D", C["wine"], "D")]:
+    xb = np.arange(len(sc_nums), dtype=float)
+    for g_key, lbl, col, mk, dx in grade_specs:
         sg = sub_b[sub_b["Grade"] == g_key].set_index("Scale_um").reindex(sc_nums)
-        ax_br.errorbar(xb, sg["Median_BinProp_Rho"],
+        ax_br.errorbar(xb + dx, sg["Median_BinProp_Rho"],
                        yerr=[sg["Median_BinProp_Rho"] - sg["IQR_25"], sg["IQR_75"] - sg["Median_BinProp_Rho"]],
-                       fmt=f"{mk}-", color=col, lw=1.15, ms=3.5, capsize=1.8, alpha=0.9)
+                       fmt=f"{mk}-", color=col, lw=1.05, ms=3.2, capsize=1.5, alpha=0.9)
     ax_br.axhline(0, color=C["ink"], ls=":", lw=0.65)
+    ax_br.set_xlim(-0.35, 2.35)
     ax_br.set_xticks(xb); ax_br.set_xticklabels(["16\n(2c)", "32\n(5c)", "56\n(13c)"], fontsize=4.7)
     ax_br.set_ylim(-0.22, 0.56)
     ax_br.set_xlabel("Bin scale µm (med. cells)", fontsize=5.0)
@@ -986,7 +992,9 @@ def build_fig5():
     ax.set_ylim(-0.78, 1.12)
     ax.set_yticks([-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8])
     ax.set_ylabel("Nuclear bulk vs RNAScope/IF Spearman ρ")
-    ax.text(0.03, 0.985, f"All 215: −0.09 → +0.12 (donor P = 0.048)\nGrade C: −0.19 → +0.04 (donor P = 0.046)\nDashed line: generic markers ({gen_med:+.2f})",
+    all_r, all_p = float(np.median(grps_d[2][1])), float(np.median(grps_d[3][1]))
+    gc_r, gc_p = float(np.median(grps_d[1][1])), float(np.median(grps_d[4][1]))
+    ax.text(0.03, 0.985, f"All 215: {all_r:+.2f} → {all_p:+.2f} (donor P = 0.048)\nGrade C: {gc_r:+.2f} → {gc_p:+.2f} (donor P = 0.046)\nDashed line: generic markers ({gen_med:+.2f})",
             transform=ax.transAxes, ha="left", va="top", fontsize=4.3, color=C["mid"], linespacing=1.2)
 
     save_fig(fig, "Fig5_Proteomics_SpatialBinProp_and_Cortex")
