@@ -14,6 +14,8 @@ import pandas as pd
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+from matplotlib.colors import TwoSlopeNorm
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
@@ -399,6 +401,182 @@ def build_ed3_gavish_clean():
     save_fig(fig, "ExtendedData_Fig3_Gavish2023_41MPs_and_Stripping")
 
 
+def build_ed5_clinical_and_xcell2_clean():
+    """Extended Data Fig. 5: Clinical confounding (TCGA n=8,086, IMvigor210 top-20 BOR/TMB, official TIDE)
+    and official xCell 2.0 multi-modal audit vs EchoAudit-Prob (replacing stale duplicate held-out panel)."""
+    cox = pd.read_table(T / "Supplementary_Table_S9a_TCGA_Unified_CompleteCase_Cox_HR_95CI_527Sigs.tsv").set_index("sig_id")
+    t20 = pd.read_table(T / "Supplementary_Table_S9d_IMvigor210_Top20_Raw_BOR_Artifact_Audit.tsv")
+    imv_cc = pd.read_table(T / "Supplementary_Table_S9k_IMvigor210_Top20_CompleteCase_n272_OS.tsv").set_index("sig_id")
+    td = pd.read_table(T / "Supplementary_Table_S8b_TIDE_WithinCancer_Stratified_46Tumors.tsv")
+    s8e = pd.read_table(T / "Supplementary_Table_S8e_xCell2_46Tumors_Parent_and_Leakage.tsv")
+    s8h = pd.read_table(T / "Supplementary_Table_S8h_xCell2_Wu24_RealMatchedBulk.tsv")
+    s8i = pd.read_table(T / "Supplementary_Table_S8i_xCell2_CPTAC7_Proteomics.tsv")
+
+    GRADE_COL = {
+        "GRADE_A_BULK_READY": C["teal"],
+        "GRADE_B_CAUTION_CONDITIONED": C["sky"],
+        "GRADE_C_CROSS_LINEAGE_DOMINATED": C["orange"],
+        "GRADE_C_CANCER_AUTONOMOUS_LEAK": C["verm"],
+        "GRADE_D_SCNA_DOSAGE_ARTIFACT": C["purple"],
+    }
+    gl = {
+        "GRADE_A_BULK_READY": "A",
+        "GRADE_B_CAUTION_CONDITIONED": "B",
+        "GRADE_C_CROSS_LINEAGE_DOMINATED": "C",
+        "GRADE_C_CANCER_AUTONOMOUS_LEAK": "C",
+        "GRADE_D_SCNA_DOSAGE_ARTIFACT": "D",
+    }
+
+    fig = new_fig(146)
+
+    # a: TCGA OS forest plot
+    sigs = [("TIDE::MDSC", "TIDE MDSC", 1),
+            ("EcoTyper::Monocytes/Macrophages S06", "CE1 Mac S06*", 1),
+            ("SpatialEcoTyper2026::SE8_consensus", "Spatial SE8", 1),
+            ("EcoTyper::NK cells S03", "CE1 NK S03", 1),
+            ("EcoTyper::Monocytes/Macrophages S08", "CE7 Mac S08", 1),
+            ("EcoTyper::Plasma cells S06", "CE7 PC S06", 1),
+            ("TIDE::Dysfunction", "TIDE Dysfunction", 1),
+            ("Bagaev::T_cells", "Bagaev T cells", 0),
+            ("EcoTyper::CD8 T cells S03", "CE9 CD8 S03", 0),
+            ("Bagaev::CAF", "Bagaev CAF", 0),
+            ("TIDE::CAF", "TIDE CAF", 0)]
+    ax = axmm(fig, 26, 82, 51, 45)
+    letter(fig, 2, 140.5, "a"); title(fig, 6.2, 140.5, "TCGA hazard ratios under non-parent adjustment")
+    ax.axvline(1.0, color=C["ink"], lw=0.6, ls=(0, (3, 2)))
+    ax.axhline(6.5, color=C["grey_l"], lw=0.5)
+    for i, (sid, lbl, bad) in enumerate(sigs):
+        r = cox.loc[sid]; colr = C["verm"] if bad else C["teal"]
+        ax.errorbar(r["M0_HR"], i - 0.17, xerr=[[r["M0_HR"] - r["M0_CI_lo"]], [r["M0_CI_hi"] - r["M0_HR"]]],
+                    fmt="o", ms=3.2, mfc="white", mec=colr, mew=0.8, ecolor=colr, elinewidth=0.7, capsize=0)
+        ax.errorbar(r["M1_HR"], i + 0.17, xerr=[[r["M1_HR"] - r["M1_CI_lo"]], [r["M1_CI_hi"] - r["M1_HR"]]],
+                    fmt="s", ms=3.0, mfc=colr, mec=colr, ecolor=colr, elinewidth=0.9, capsize=0)
+    ax.text(1.59, 2.05, "*collinear\nSE 2.9×", ha="right", va="center", fontsize=5.1, color=C["verm"], linespacing=1.1)
+    ax.set_yticks(range(len(sigs))); ax.set_yticklabels([s[1] for s in sigs])
+    for t, (_, _, bad) in zip(ax.get_yticklabels(), sigs):
+        t.set_color(C["verm"] if bad else C["teal"])
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(sigs) - 0.4, -0.6)
+    ax.set_xlim(0.68, 1.65); ax.set_xticks([0.8, 1.0, 1.2, 1.4, 1.6])
+    ax.set_xlabel("OS hazard ratio per SD (95% CI; n = 8,086)")
+    ax.legend([Line2D([], [], marker="o", ls="none", mfc="white", mec=C["mid"], mew=0.8, ms=3.4),
+               Line2D([], [], color=C["verm"], lw=1.2),
+               Line2D([], [], marker="s", ls="none", mfc=C["mid"], mec=C["mid"], ms=3.2),
+               Line2D([], [], color=C["teal"], lw=1.2)],
+              ["Model 0, univariate", "Flagged signatures", "Model 1, non-parent adj.", "Reference signatures"],
+              loc="lower left", bbox_to_anchor=(-0.46, 1.02), ncol=2, borderaxespad=0.1, handlelength=1.0,
+              columnspacing=0.8, fontsize=FS_K)
+
+    # b: IMvigor210 top-20 raw BOR leaderboard (same n = 272)
+    pick = [1, 2, 3, 6, 7, 8, 10, 14, 15, 19]
+    sub = t20[t20["Raw_BOR_Rank"].isin(pick)].sort_values("Raw_BOR_Rank").reset_index(drop=True)
+    short = {"xCell::Th1 cells": "xCell Th1", "TangCell2023::CD56dimCD16hi-c5-MKI67_top50": "Tang NK MKI67",
+             "YangCell2024::c15_cycling_ASC": "Yang cycling ASC", "xCell::Tgd cells": "xCell Tgd",
+             "MaPCTAM::Prolif-TAMs": "Ma Prolif-TAM", "EcoTyper::Plasma cells S06": "CE7 PC S06 (OS #1)",
+             "EcoTyperLymphoma::T.cells.CD4 S01": "Lymphoma CD4 S01", "Charoentong2017::Activated CD4 T cell": "Charoentong act. CD4",
+             "Danaher2017::NK_cells": "Danaher NK", "EcoTyper::Monocytes/Macrophages S08": "CE7 Mac S08"}
+    ax = axmm(fig, 115, 82, 43, 50)
+    letter(fig, 83, 140.5, "b"); title(fig, 87.2, 140.5, "IMvigor210 top-20 raw BOR predictors (18/20 Grade C/D)")
+    for i, r in sub.iterrows():
+        colr = GRADE_COL.get(r["EchoAudit_Grade"], C["grey"])
+        z_unadj_272 = float(imv_cc.loc[r["sig_id"], "OS_Z_n272_unadj"]) if r["sig_id"] in imv_cc.index else -float(r["OS_Z_Raw"])
+        z_tmb_272 = float(imv_cc.loc[r["sig_id"], "OS_Z_n272_TMBadj"]) if r["sig_id"] in imv_cc.index else -float(r["OS_TMBadj_Z_Raw"])
+        ax.barh(i - 0.18, z_unadj_272, height=0.32, color="white", ec=colr, lw=0.8)
+        ax.barh(i + 0.18, z_tmb_272, height=0.32, color=colr, lw=0)
+        ax.text(1.04, i, f"{r['BOR_AUROC_Raw']:.2f}", transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=FS_K)
+    ax.text(1.04, -0.95, "AUROC", transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=FS_K, color=C["mid"])
+    ax.axvline(1.96, color=C["mid"], lw=0.6, ls=(0, (3, 2)))
+    ax.text(2.06, -0.95, "P = 0.05", fontsize=FS_K, color=C["mid"], va="center", ha="left")
+    ax.set_yticks(range(len(sub)))
+    ax.set_yticklabels([f"#{int(r.Raw_BOR_Rank)} {short.get(r.sig_id, r.sig_id)} [{gl.get(r.EchoAudit_Grade, '?')}]"
+                        for r in sub.itertuples()], fontsize=5.6)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(sub) - 0.45, -1.4)
+    ax.set_xlim(0, 4.5); ax.set_xticks([0, 1, 2, 3, 4])
+    ax.set_xlabel("OS strength, −Wald Z (same n = 272)")
+    ax.legend([Patch(fc="white", ec=C["mid"], lw=0.8), Patch(fc=C["mid"], ec="none")],
+              ["Unadj. OS (n = 272)", "TMB-adjusted OS (n = 272)"], loc="lower left", bbox_to_anchor=(-0.62, 1.0),
+              ncol=2, handlelength=1.0, borderaxespad=0.1, fontsize=FS_K)
+
+    # c: Within-cancer stratified official TIDE heatmap
+    mods = ["TIDE::MDSC", "TIDE::CAF", "TIDE::TAM M2", "TIDE::Dysfunction"]
+    cols_ = [("rho_epithelial", "Epithelial /\nproliferative"), ("rho_stroma", "Stroma"), ("rho_T_NK", "T/NK")]
+    M = td[td["TIDE_score"].isin(mods)].groupby("TIDE_score")[[c for c, _ in cols_]].median().loc[mods]
+    ax = axmm(fig, 24, 14, 42, 46)
+    letter(fig, 2, 68.5, "c"); title(fig, 6.2, 68.5, "Within-cancer stratified official TIDE audit")
+    im = ax.imshow(M.to_numpy(), cmap="RdBu_r", norm=TwoSlopeNorm(vmin=-1, vcenter=0, vmax=1), aspect="auto")
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            v = M.iat[i, j]
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=FS_A,
+                    color="white" if abs(v) > 0.55 else C["ink"])
+    ax.set_xticks(range(3)); ax.set_xticklabels([c[1] for c in cols_])
+    ax.set_yticks(range(4)); ax.set_yticklabels([m.replace("TIDE::", "") for m in mods])
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    cax = axmm(fig, 68.5, 18, 2.4, 38)
+    cb = fig.colorbar(im, cax=cax, ticks=[-1, 0, 1])
+    cb.outline.set_linewidth(0.4); cb.ax.tick_params(labelsize=FS_K, length=2, width=0.5)
+    cb.set_label("Median within-cancer ρ\n(4 cancers)", fontsize=FS_K)
+
+    # d: Official xCell 2.0 multi-modal benchmark vs EchoAudit-Prob (69 TME types, 3 references)
+    ax = axmm(fig, 96, 15, 79, 43)
+    letter(fig, 83, 68.5, "d")
+    title(fig, 87.2, 68.5, "Official xCell 2.0 vs EchoAudit-Prob across modalities (69 TME types)")
+    refs = ["PanCancer", "TMECompendium", "BlueprintEncode"]
+    s8e_piv = s8e.groupby(["Ref", "Mode"])["Parent_Frac_rho"].median().unstack()
+    s8h_m = s8h.groupby("Ref")[["xCell2_Raw_rho", "xCell2_Full_rho", "EchoAuditProb2_Core_rho"]].median()
+    s8i_c = s8i[s8i["Domain"] == "CPTAC6_Carc"].groupby("Ref")[["xCell2_Raw_ProtRho", "xCell2_Full_ProtRho", "EchoAuditProb2_Core_ProtRho"]].median()
+    s8i_g = s8i[s8i["Domain"] == "OOD_GBM"].groupby("Ref")[["xCell2_Raw_ProtRho", "xCell2_Full_ProtRho", "EchoAuditProb2_Core_ProtRho"]].median()
+
+    # Plot mean across 3 references as bars + individual 3 references as overlaid dots!
+    mods_x2 = [
+        ("46 tumors\n(parent frac.)",
+         [s8e_piv.loc[r, "xCell2_RawSingscore"] for r in refs],
+         [s8e_piv.loc[r, "xCell2_FullSpillover"] for r in refs],
+         None),
+        ("Wu 24\nreal bulk",
+         [s8h_m.loc[r, "xCell2_Raw_rho"] for r in refs],
+         [s8h_m.loc[r, "xCell2_Full_rho"] for r in refs],
+         [s8h_m.loc[r, "EchoAuditProb2_Core_rho"] for r in refs]),
+        ("CPTAC6\nproteomics",
+         [s8i_c.loc[r, "xCell2_Raw_ProtRho"] for r in refs],
+         [s8i_c.loc[r, "xCell2_Full_ProtRho"] for r in refs],
+         [s8i_c.loc[r, "EchoAuditProb2_Core_ProtRho"] for r in refs]),
+        ("OOD GBM\nproteomics",
+         [s8i_g.loc[r, "xCell2_Raw_ProtRho"] for r in refs],
+         [s8i_g.loc[r, "xCell2_Full_ProtRho"] for r in refs],
+         [s8i_g.loc[r, "EchoAuditProb2_Core_ProtRho"] for r in refs]),
+    ]
+    xm = np.arange(len(mods_x2)); wm = 0.25
+    meth_specs = [
+        ("xCell 2.0 raw singscore", C["sky"]),
+        ("xCell 2.0 full NNLS spillover", C["verm"]),
+        ("EchoAudit-Prob (γ = 2, Core)", C["blue"]),
+    ]
+    for mi, (mlbl, v_raw, v_full, v_prob) in enumerate(mods_x2):
+        series = [(j, v, c) for j, (v, c) in enumerate([(v_raw, C["sky"]), (v_full, C["verm"]), (v_prob, C["blue"])]) if v is not None]
+        n_s = len(series)
+        for idx_s, (j, vals, colr) in enumerate(series):
+            x0 = mi + (idx_s - (n_s - 1) / 2.0) * wm
+            med_v = float(np.median(vals))
+            ax.bar(x0, med_v, wm * 0.88, color=colr, alpha=0.88, lw=0)
+            ax.scatter(np.full(len(vals), x0) + np.array([-0.04, 0.0, 0.04]), vals,
+                       s=11, color="white", edgecolors=C["ink"], lw=0.55, zorder=4)
+            ax.text(x0, max(vals) + 0.025, f"{med_v:.2f}", ha="center", va="bottom",
+                    fontsize=4.5, fontweight="bold" if j == 2 else "normal",
+                    color=C["blue"] if j == 2 else C["ink"])
+    ax.set_xticks(xm); ax.set_xticklabels([m[0] for m in mods_x2], fontsize=5.2)
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(0, 1.08); ax.set_yticks([0, 0.25, 0.50, 0.75, 1.0])
+    ax.set_ylabel("Median parent alignment (ρ)")
+    ax.legend([Patch(fc=m[1]) for m in meth_specs], [m[0] for m in meth_specs],
+              loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=2, fontsize=4.6,
+              handlelength=0.85, columnspacing=0.65, borderaxespad=0.1)
+    save_fig(fig, "ExtendedData_Fig5_Clinical_Confounding_TCGA_IMvigor210_TIDE")
+
+
 def main():
     print("=== Assembling Strictly 10 Extended Data Figures for NMA v1.0 ===")
     # 8 verified non-overlapping vector PDF+PNG figures mapped cleanly to ED Figs 1-5 & 7-9
@@ -421,6 +599,7 @@ def main():
             print(f"  [COPIED] {dst_stem}.pdf / .png")
 
     build_ed3_gavish_clean()
+    build_ed5_clinical_and_xcell2_clean()
     build_ed6_dream_deep()
     build_ed10_brain_deep()
     print(f"[DONE] Total Main PNGs: {len(list(NM_FIG.glob('Fig*.png')))} | Total ED PNGs: {len(list(NM_FIG.glob('ExtendedData_*.png')))}")

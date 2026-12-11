@@ -154,6 +154,10 @@ def build_supplementary_data_13():
              "Xenium 5K (4 organs, 0% overlap) bin-level signature score vs true in-bin parent cell-count proportion across 16/32/56 um and retained-gene thresholds (>=1,>=3,>=5,>=10)"),
             ("S15m_Xenium_BinCoverage", "Supplementary_Table_S15m_Xenium5K_Classified_Bin_Coverage_by_Scale.tsv",
              "Exact classified cell/bin coverage and median cells per bin across SingleCell, 16, 32, and 56 um scales"),
+            ("S15n_DesignClass_Provenance", "Supplementary_Table_S15n_DesignClass_Labels_and_Provenance_22Libs_13Studies.tsv",
+             "Primary-source Methods provenance and design-class labels across all 22 catalog libraries (460 signatures) and 13 held-out 2020-2026 studies (124 signatures, 14 panels)"),
+            ("S15o_DesignClass_WilsonCI", "Supplementary_Table_S15o_DesignClass_Pooled_Failure_and_WilsonCI.tsv",
+             "Pooled failure rates and exact 95% Wilson confidence intervals by discovery data type, design class, positive-control tag, cross-tumor variance, and held-out studies"),
         ],
     )
 
