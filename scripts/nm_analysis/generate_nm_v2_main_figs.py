@@ -262,8 +262,8 @@ def build_fig1():
     leg_h = [Patch(fc=col, label=lbl) for _, lbl, col in GRADES_ORDER] + [
         Line2D([0], [0], marker="D", color="none", mfc="white", mec=C["ink"], ms=3.8, label="Variance fail (100t)")
     ]
-    ax.legend(handles=leg_h, loc="upper center", bbox_to_anchor=(0.35, -0.075), ncol=3,
-              fontsize=4.7, handlelength=0.9, columnspacing=0.6)
+    ax.legend(handles=leg_h, loc="upper center", bbox_to_anchor=(0.40, -0.075), ncol=3,
+              fontsize=4.65, handlelength=0.9, handletextpad=0.45, columnspacing=1.05)
 
     # ---- Panel c: NEW M1 Cross-Tumor Standardized Variance Decomposition (100 Pan-Cancer Tumors) ----
     ax = axmm(fig, 118, 77, 59, 51)
@@ -461,7 +461,7 @@ def build_fig3():
     fig = new_fig(166)
 
     # ---- Panel a: All 10 Carcinoma Ecotypes (CE1-CE10) Multi-Axis Audit Dot/Bar Comparison ----
-    ax = axmm(fig, 17, 96, 68, 58)
+    ax = axmm(fig, 17, 94, 68, 51)
     phead(fig, 2, 162, "a", "All-10 ecotypes: CE9/10/3 pass; CE7 is SCNA outlier")
 
     # Clean 3-metric grouped horizontal summary (normalized visual table/barstrip: CPTAC Parent, TCGA cis-CN, DepMap within-lineage cis-CN)
@@ -485,7 +485,7 @@ def build_fig3():
     ax.get_yticklabels()[ce7_y].set_color(C["wine"])
     ax.set_xlim(-0.12, 0.72)
     ax.set_xlabel("Median Spearman ρ across non-epithelial states")
-    ax.legend(loc="lower right", fontsize=4.8, handlelength=0.9)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.46, 1.02), ncol=2, fontsize=4.45, handlelength=0.85, columnspacing=0.7)
 
     # ---- Panel b: DepMap Within-Lineage cis-CN Rank Curve (24 lineages, n = 1,597 models) ----
     ax = axmm(fig, 105, 96, 71, 58)
@@ -558,7 +558,7 @@ def build_fig3():
     ax_cr.set_title("Top TCGA cancers", fontsize=5.1, pad=2)
 
     # ---- Panel d: CPTAC 7-Cohort Signed Parent vs Proliferation Proteomics (Labeled!) ----
-    ax = axmm(fig, 105, 16, 71, 56)
+    ax = axmm(fig, 105, 16, 71, 50)
     phead(fig, 94, 82, "d", "CPTAC patient proteomics (n = 770): exact signed parent vs prolif.")
 
     ce7_order = [
@@ -588,7 +588,7 @@ def build_fig3():
     ax.set_xticklabels([x[1] for x in ce7_order], fontsize=5.3)
     ax.set_ylim(-0.58, 0.62)
     ax.set_ylabel("Signed Spearman ρ across 7 CPTAC cohorts\n(each point = 1 cancer cohort)")
-    ax.legend(loc="upper right", fontsize=4.9, handlelength=1.0)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.50, 1.03), ncol=2, fontsize=4.7, handlelength=0.9, columnspacing=0.9)
 
     save_fig(fig, "Fig3_All10Ecotypes_and_CE7_TCGA_CN")
 
@@ -606,7 +606,7 @@ def build_fig4():
     fig = new_fig(166)
 
     # ---- Panel a: Task 2 Parent Abundance (Cohort A vs Cohort B + 60-mix vs All-96 Residual Flip, Boxplots!) ----
-    ax = axmm(fig, 14, 96, 72, 56)
+    ax = axmm(fig, 14, 95, 72, 49)
     phead(fig, 2, 160, "a", "Task 2 (abundance, n = 390): Cohorts A & B replicate")
 
     # Show 4 clean cohort blocks x 4 methods as slim boxplots (distributions + IQRs!)
@@ -633,17 +633,17 @@ def build_fig4():
     ax.axvline(1.5, color=C["grey_l"], ls="--", lw=0.8)
     ax.axhline(0, color=C["ink"], ls=":", lw=0.65)
     ax.set_xticks(range(len(cohs_a))); ax.set_xticklabels([c[0] for c in cohs_a], fontsize=5.0)
-    ax.set_ylim(-0.35, 1.06)
+    ax.set_ylim(-0.38, 1.06)
     ax.set_ylabel("Spearman ρ vs physical parent RNA")
     leg_a = [Patch(fc=c, ec=C["ink"], lw=0.5, label=l) for _, l, c in meths_a[:3]] + [
         Line2D([0], [0], marker="D", color=C["verm"], ms=4.2, lw=1.0, label="Generic markers (IQR)")
     ]
-    ax.legend(handles=leg_a, loc="lower left", ncol=2, fontsize=4.7, handlelength=0.9, columnspacing=0.6)
+    ax.legend(handles=leg_a, loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=2, fontsize=4.6, handlelength=0.9, columnspacing=0.9)
 
     # ---- Panel b: Task 3A — Treg 14/14 Paired Dumbbell Lift in BOTH Independent Donor Cohorts A & B ----
     phead(fig, 94, 160, "b", "Task 3A (fixed CD4): 14/14 Treg lifted in Cohort A & B (8 clusters)")
-    ax_bl = axmm(fig, 118, 96, 28, 56)
-    ax_br = axmm(fig, 150, 96, 28, 56)
+    ax_bl = axmm(fig, 118, 95, 28, 49)
+    ax_br = axmm(fig, 150, 95, 28, 49)
 
     trA = t3a[(t3a["cohort"] == "CohortA_48") & (t3a["target"] == "Treg")].sort_values("part_Prob_F12", ascending=True).reset_index(drop=True)
     trB = t3a[(t3a["cohort"] == "CohortB_48") & (t3a["target"] == "Treg")].set_index("sig_id").reindex(trA["sig_id"]).reset_index()
@@ -682,9 +682,16 @@ def build_fig4():
         ax_sub.set_yticklabels([short_treg(s) for s in df_tr["sig_id"]] if show_y else [], fontsize=4.3)
         ax_sub.set_xlim(-0.45, 0.92)
         ax_sub.set_xticks([-0.4, 0.0, 0.4, 0.8])
-        ax_sub.set_title(ttl, fontsize=5.5, fontweight="bold", pad=2)
+        ax_sub.set_title(ttl, fontsize=5.4, fontweight="bold", pad=2)
         ax_sub.set_xlabel("Partial ρ (ctrl CD4)", fontsize=4.9)
-    ax_br.legend(loc="lower right", fontsize=4.1, handlelength=0.9, framealpha=0.92)
+    leg_b = [
+        Line2D([0], [0], marker="o", color="none", mfc=C["grey"], mec="none", ms=4.2, label="Raw"),
+        Line2D([0], [0], marker="o", color="none", mfc=C["teal"], mec="none", ms=4.2, label="Fine-12 Prob"),
+        Line2D([0], [0], color=C["verm"], ls="--", lw=0.95, label="Generic CD4"),
+        Line2D([0], [0], color=C["orange"], ls="-.", lw=1.05, label="Treg (6g)"),
+    ]
+    fig.legend(handles=leg_b, loc="lower center", bbox_to_anchor=(0.815, 0.903), ncol=4,
+               fontsize=4.25, frameon=False, handlelength=0.95, handletextpad=0.35, columnspacing=0.55)
 
     # ---- Panel c: Task 3B (n = 274 Matched Fine Sublineages, Streamlined 3 Methods Across Cohorts A & B + Sublineages) ----
     ax = axmm(fig, 14, 16, 72, 56)
@@ -726,7 +733,7 @@ def build_fig4():
     ax.legend(loc="upper left", ncol=3, fontsize=4.6, handlelength=0.85, columnspacing=0.5)
 
     # ---- Panel d: Cross-Donor Held-Out Bladder Intra-Lineage State Titration (Boxplots + IQRs!) ----
-    ax = axmm(fig, 105, 16, 71, 56)
+    ax = axmm(fig, 105, 16, 71, 50)
     phead(fig, 94, 80, "d", "Cross-donor bladder state titration (n = 157, fixed parent, 0% overlap)")
 
     dom_q = s10q[s10q["was_dom"] == True]
@@ -745,15 +752,15 @@ def build_fig4():
             bp["boxes"][0].set_facecolor(clr); bp["boxes"][0].set_alpha(0.8); bp["boxes"][0].set_edgecolor(C["ink"]); bp["boxes"][0].set_linewidth(0.55)
             med = float(np.median(vals))
             if (gi == 0 and col in ("ds_Raw", "ds_Prob2")) or (gi == 1 and col in ("ds_Raw", "ds_Resid", "ds_Prob2")):
-                ax.text(pos, 1.03, f"{med:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=clr if clr != C["grey"] else C["ink"])
+                ax.text(pos, 1.04, f"{med:.2f}", ha="center", va="bottom", fontsize=4.8, fontweight="bold", color=clr if clr != C["grey"] else C["ink"])
     ax.axhline(0, color=C["ink"], ls=":", lw=0.7)
     ax.set_xticks([0, 1]); ax.set_xticklabels([g[0] for g in grps_d], fontsize=5.5)
-    ax.set_ylim(-0.62, 1.44)
-    ax.set_yticks([-0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_ylim(-1.04, 1.38)
+    ax.set_yticks([-1.0, -0.5, 0.0, 0.5, 1.0])
     ax.set_ylabel("Cross-donor held-out state ρ\n(fixed parent abundance)")
     leg_d = [Patch(fc=c, ec=C["ink"], lw=0.5, label=l) for _, l, c in meths_d]
-    ax.legend(handles=leg_d, loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=4, fontsize=4.25, handlelength=0.75, columnspacing=0.45)
-    ax.text(0.50, 0.89, r"DOM Prob vs Raw $P = 0.030$ · vs Generic $P = 2.1 \times 10^{-4}$",
+    ax.legend(handles=leg_d, loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=4, fontsize=4.3, handlelength=0.8, columnspacing=0.55)
+    ax.text(0.50, 0.96, r"DOM Prob vs Raw $P = 0.030$ · vs Generic $P = 2.1 \times 10^{-4}$",
             transform=ax.transAxes, ha="center", va="top", fontsize=4.5, color=C["mid"])
 
     save_fig(fig, "Fig4_Task2_vs_Task3_IndependentCohorts_and_Bladder")
@@ -773,7 +780,7 @@ def build_fig5():
     fig = new_fig(166)
 
     # ---- Panel a: CPTAC Mass-Spec Proteomics (n = 770 tumors, 0% overlap, Boxplots across Grades A-D + All Carc/GBM) ----
-    ax = axmm(fig, 14, 96, 72, 56)
+    ax = axmm(fig, 14, 95, 72, 50)
     phead(fig, 2, 160, "a", "CPTAC proteomics (n = 770, 0% overlap): grades stratify & generic leads")
 
     carc = s9i[~s9i["is_cns"]].groupby("sig_id").agg(grade=("grade", "first"), Raw=("protPar_Raw", "median"), Prob=("protPar_Prob2", "median"))
@@ -799,13 +806,13 @@ def build_fig5():
     ax.axvline(3.5, color=C["grey_l"], ls="--", lw=0.75)
     ax.axhline(0, color=C["ink"], ls=":", lw=0.6)
     ax.set_xticks(range(len(grps_a))); ax.set_xticklabels([g[0] for g in grps_a], fontsize=4.9)
-    ax.set_ylim(-0.42, 0.98)
+    ax.set_ylim(-0.34, 0.98)
     ax.set_yticks([-0.2, 0.0, 0.2, 0.4, 0.6, 0.8])
     ax.set_ylabel("RNA-to-parent-protein Spearman ρ")
     leg_a = [Patch(fc=C["grey"], ec=C["ink"], lw=0.5, label="Raw score"),
              Patch(fc=C["teal"], ec=C["ink"], lw=0.5, label="EchoAudit-Prob"),
              Line2D([0], [0], color=C["verm"], ls="--", lw=1.0, label="Generic markers (0.71)")]
-    ax.legend(handles=leg_a, loc="lower center", ncol=3, fontsize=4.55, handlelength=0.9, columnspacing=0.45)
+    ax.legend(handles=leg_a, loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=3, fontsize=4.55, handlelength=0.9, columnspacing=0.65)
 
     # ---- Panel b: NEW M11 Xenium 5K Same-Slide Spatial Coarsening + Direct Bin-Level True Cell-Proportion Tracking ----
     phead(fig, 94, 160, "b", "Xenium 5K (4 organs, 0% overlap): coarsening & bin prop.")
@@ -842,7 +849,7 @@ def build_fig5():
     ax_br.set_ylabel("Score vs true bin cell prop. ρ\n(≥ 5 retained genes)", fontsize=5.0)
 
     # ---- Panel c: Normal Human Cortex (DLPFC, n = 215) — Compartment Strip/Boxplot vs Exact (1-f)/f Threshold! ----
-    ax = axmm(fig, 14, 16, 72, 56)
+    ax = axmm(fig, 14, 16, 72, 49)
     phead(fig, 2, 80, "c", "Normal human cortex (n = 215): (1 − f)/f by compartment")
 
     comp_ord = ["Micro", "OPC", "EndoMural", "Astro", "Oligo", "Inhib", "Excit"]
@@ -863,14 +870,14 @@ def build_fig5():
     ax.set_yscale("log")
     ax.set_xticks(range(len(comp_ord)))
     ax.set_xticklabels([f"{c}\n({s13a[s13a['named_parent']==c]['med_parent_f'].median()*100:.1f}%)" for c in comp_ord], fontsize=4.7)
-    ax.set_ylim(0.12, 600)
+    ax.set_ylim(0.16, 520)
     ax.set_xlabel("Brain compartment (median nuclear transcript fraction f)")
     ax.set_ylabel("Median parent enrichment, R")
     leg_c = [Line2D([0], [0], marker="o", color="none", mfc=C["teal"], mec="white", ms=4.5, label="Grade A (36)"),
              Line2D([0], [0], marker="o", color="none", mfc=C["sky"], mec="white", ms=4.5, label="Grade B (3)"),
              Line2D([0], [0], marker="o", color="none", mfc=C["verm"], mec="white", ms=4.5, label="Grade C fail (176)"),
              Line2D([0], [0], color=C["ink"], ls="--", lw=1.1, label="(1 − f)/f (32/32 PPV)")]
-    ax.legend(handles=leg_c, loc="lower left", ncol=2, fontsize=4.5, handlelength=1.0, columnspacing=0.5)
+    ax.legend(handles=leg_c, loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=2, fontsize=4.5, handlelength=1.0, columnspacing=0.8)
 
     # ---- Panel d: DLPFC Real Nuclear Bulk vs Orthogonal RNAScope/IF Microscopy (Boxplots + IQRs, n = 9 donors) ----
     ax = axmm(fig, 105, 16, 71, 56)

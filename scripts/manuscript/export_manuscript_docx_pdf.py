@@ -29,8 +29,8 @@ MAIN_FIG_MAP = {
     2: FIG_DIR / "Fig2_Three_Mechanisms_and_CopyNumber_Dosage.png",
     3: FIG_DIR / "Fig3_VisiumHD_TissueROI_and_Disjoint_Colocalization.png",
     4: FIG_DIR / "Fig4_Clinical_Consequences_TCGA_IMvigor210_TIDE.png",
-    5: FIG_DIR / "Fig5_Remediation_Baselines_and_BayesPrism.png",
-    6: FIG_DIR / "Fig6_State_Titration_and_CD8_IHC_Validation.png",
+    5: FIG_DIR / "Fig5_Orthogonal_Validation_and_Posterior_Weighting.png",
+    6: FIG_DIR / "Fig6_Brain_DLPFC_NonOncology_Validation.png",
 }
 
 ED_FIG_MAP = {
@@ -44,6 +44,7 @@ ED_FIG_MAP = {
     8: FIG_DIR / "ExtendedData_Fig8_Unseen54_RealBulk_and_Hierarchical_Fine12.png",
     9: FIG_DIR / "ExtendedData_Fig9_Gavish2023_41MPs_Decomposition_and_Stripping.png",
     10: FIG_DIR / "ExtendedData_Fig10_HeldOut_2020_2026_StressTest_and_OverlapCI.png",
+    11: FIG_DIR / "Supplementary_Fig11_GatedRecovery_LOCO_BayesPrism_and_ICB6.png",
 }
 
 CODE_PAT = re.compile(
@@ -99,13 +100,13 @@ def preprocess_markdown(md_text: str, fig_map: dict, is_supp: bool = False) -> s
     lines = txt.splitlines()
     out_lines = []
     fig_pat = (
-        re.compile(r"^\*\*Extended Data Figure (\d+)\s*\|")
+        re.compile(r"^\*\*(?:Supplementary|Extended Data) Figure (\d+)\s*\|")
         if is_supp
         else re.compile(r"^\*\*Figure (\d+)\s*\|")
     )
     from PIL import Image
     for line in lines:
-        if is_supp and line.strip() == "## Extended Data Figure Legends":
+        if is_supp and line.strip() in ("## Supplementary Figure Legends", "## Extended Data Figure Legends"):
             # Put page break BEFORE the section heading so it stays with Extended Data Figure 1 on page 2 (no orphan on page 1)
             out_lines.append("")
             out_lines.append("```{=openxml}")
@@ -275,51 +276,103 @@ def set_cell_margins(cell, top=55, bottom=55, left=75, right=75):
     tcPr.append(tcMar)
 
 
-def style_table_booktabs(table, font_pt: float = 7.5):
-    """Apply crisp Nature-style booktabs formatting to a Word table."""
+def set_cell_borders(cell, top=None, bottom=None, left="none", right="none"):
+    """Explicitly set OOXML cell-level borders (used for classic Nature three-line tables)."""
+    tcPr = cell._tc.get_or_add_tcPr()
+    for child in list(tcPr):
+        if child.tag == qn("w:tcBorders"):
+            tcPr.remove(child)
+    parts = [f'<w:tcBorders {nsdecls("w")}>']
+    for side, spec in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
+        if spec is None or spec == "none":
+            parts.append(f'<w:{side} w:val="none" w:sz="0" w:space="0" w:color="auto"/>')
+        else:
+            sz, col = spec
+            parts.append(f'<w:{side} w:val="single" w:sz="{sz}" w:space="0" w:color="{col}"/>')
+    parts.append("</w:tcBorders>")
+    tcPr.append(parse_xml("".join(parts)))
+
+
+def clear_cell_shading(cell):
+    """Remove any Pandoc/Word default cell shading for pure white Nature table styling."""
+    tcPr = cell._tc.get_or_add_tcPr()
+    for child in list(tcPr):
+        if child.tag == qn("w:shd"):
+            tcPr.remove(child)
+    tcPr.append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="FFFFFF"/>'))
+
+
+def style_table_booktabs(table, font_pt: float = 8.0):
+    """Apply classic Nature / Nature Methods three-line table (三线表) typography:
+      - Thick top rule (1.5 pt = sz 12, #111827) above column headers
+      - Medium-thin mid rule (0.75 pt = sz 6, #111827) below column headers
+      - Thick bottom rule (1.5 pt = sz 12, #111827) below the final data row
+      - ZERO vertical borders, ZERO interior row gridlines, ZERO background shading boxes.
+    """
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = True
 
     tblPr = table._tbl.tblPr
-    # Set table width = 100% (5000 pct)
     for child in list(tblPr):
-        if child.tag in (qn("w:tblBorders"), qn("w:tblW")):
+        if child.tag in (qn("w:tblBorders"), qn("w:tblW"), qn("w:tblLook"), qn("w:tblStyle")):
             tblPr.remove(child)
-    tblW = parse_xml(f'<w:tblW {nsdecls("w")} w:w="5000" w:type="pct"/>')
-    tblPr.append(tblW)
-    borders = parse_xml(
+    tblPr.append(parse_xml(f'<w:tblW {nsdecls("w")} w:w="5000" w:type="pct"/>'))
+    tblPr.append(parse_xml(
         f'<w:tblBorders {nsdecls("w")}>'
-        f'<w:top w:val="single" w:sz="10" w:space="0" w:color="0F172A"/>'
-        f'<w:bottom w:val="single" w:sz="10" w:space="0" w:color="0F172A"/>'
-        f'<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
-        f'<w:left w:val="none"/><w:right w:val="none"/><w:insideV w:val="none"/>'
+        f'<w:top w:val="single" w:sz="12" w:space="0" w:color="111827"/>'
+        f'<w:bottom w:val="single" w:sz="12" w:space="0" w:color="111827"/>'
+        f'<w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
+        f'<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
+        f'<w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
+        f'<w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>'
         f"</w:tblBorders>"
-    )
-    tblPr.append(borders)
+    ))
 
+    n_rows = len(table.rows)
     for r_idx, row in enumerate(table.rows):
         trPr = row._tr.get_or_add_trPr()
-        # Prevent row split across pages
+        for child in list(trPr):
+            if child.tag in (qn("w:cantSplit"), qn("w:tblHeader")):
+                trPr.remove(child)
         trPr.append(parse_xml(f'<w:cantSplit {nsdecls("w")}/>'))
         if r_idx == 0:
             trPr.append(parse_xml(f'<w:tblHeader {nsdecls("w")}/>'))
-        for c_idx, cell in enumerate(row.cells):
-            cell.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
-            set_cell_margins(cell, top=55, bottom=55, left=65, right=65)
-            if r_idx == 0:
-                set_cell_shading(cell, "E2E8F0")
-            elif r_idx % 2 == 0:
-                set_cell_shading(cell, "F8FAFC")
+
+        is_header = (r_idx == 0)
+        is_last = (r_idx == n_rows - 1)
+        for cell in row.cells:
+            clear_cell_shading(cell)
+            cell.vertical_alignment = WD_ALIGN_VERTICAL.BOTTOM if is_header else WD_ALIGN_VERTICAL.TOP
+            if is_header:
+                set_cell_margins(cell, top=80, bottom=75, left=75, right=75)
+                set_cell_borders(
+                    cell,
+                    top=(12, "111827"),
+                    bottom=(12, "111827") if is_last else (6, "111827"),
+                )
+            else:
+                set_cell_margins(
+                    cell,
+                    top=70 if r_idx == 1 else 55,
+                    bottom=80 if is_last else 55,
+                    left=75,
+                    right=75,
+                )
+                set_cell_borders(
+                    cell,
+                    top=None,
+                    bottom=(12, "111827") if is_last else None,
+                )
             for p in cell.paragraphs:
                 p.paragraph_format.space_before = Pt(0)
                 p.paragraph_format.space_after = Pt(0)
-                p.paragraph_format.line_spacing = 1.08
+                p.paragraph_format.line_spacing = 1.12
                 for run in p.runs:
                     run.font.name = "Arial"
                     run.font.size = Pt(font_pt)
-                    if r_idx == 0:
+                    run.font.color.rgb = RGBColor(0x11, 0x18, 0x27)
+                    if is_header:
                         run.font.bold = True
-                        run.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
 
 
 def make_section_landscape_for_main_tables(doc: docx.Document):
@@ -375,7 +428,7 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
         t = p.text.strip()
         if t in ("References", "Supplementary References"):
             in_refs = True
-        elif t in ("Main Figure Legends", "Main Tables", "Extended Data Figure Legends", "Extended Data Tables"):
+        elif t in ("Main Figure Legends", "Main Tables", "Extended Data Figure Legends", "Extended Data Tables", "Supplementary Figure Legends", "Supplementary Tables"):
             in_refs = False
 
         # Center embedded figure paragraphs cleanly
@@ -386,7 +439,7 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
             p.paragraph_format.keep_with_next = True
 
         # Keep figure legends crisp single-spaced so figure + legend always fit on one page
-        if t.startswith("Figure ") or t.startswith("Extended Data Figure "):
+        if t.startswith("Figure ") or t.startswith("Extended Data Figure ") or t.startswith("Supplementary Figure "):
             p.paragraph_format.line_spacing = 1.09
             p.paragraph_format.space_after = Pt(4)
             for r in p.runs:
@@ -400,18 +453,26 @@ def postprocess_docx(docx_path: Path, is_main: bool = True):
             for r in p.runs:
                 r.font.size = Pt(8.8)
 
-        # Keep table titles glued to their tables; start Extended Data Table 2 on a fresh landscape page
-        if t.startswith("Table 1 |") or t.startswith("Table 2 |") or t.startswith("Extended Data Table "):
+        # Add clean breathing space directly below any Nature three-line table
+        prev_el = p._p.getprevious()
+        if prev_el is not None and prev_el.tag == qn("w:tbl") and t:
+            p.paragraph_format.space_before = Pt(9)
+
+        # Keep table titles glued cleanly right above the thick top rule (classic Nature styling)
+        if t.startswith("Table 1 |") or t.startswith("Table 2 |") or t.startswith("Extended Data Table ") or t.startswith("Supplementary Table "):
             p.paragraph_format.keep_with_next = True
-            if t.startswith("Extended Data Table 2 |"):
+            p.paragraph_format.line_spacing = 1.15
+            p.paragraph_format.space_before = Pt(8)
+            p.paragraph_format.space_after = Pt(4)
+            if t.startswith("Extended Data Table 2 |") or t.startswith("Supplementary Table 2 |") or t.startswith("Supplementary Table 3 |"):
                 p.paragraph_format.page_break_before = True
 
     if is_main:
         make_section_landscape_for_main_tables(doc)
     else:
-        # Also switch Extended Data Tables to landscape if present
+        # Also switch Supplementary / Extended Data Tables to landscape if present
         for p in doc.paragraphs:
-            if p.text.strip() == "Extended Data Tables":
+            if p.text.strip() in ("Supplementary Tables", "Extended Data Tables"):
                 p_before = p.insert_paragraph_before("")
                 pPr = p_before._p.get_or_add_pPr()
                 pPr.append(parse_xml(

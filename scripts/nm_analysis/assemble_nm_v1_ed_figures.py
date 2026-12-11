@@ -216,12 +216,12 @@ def build_ed10_brain_deep():
         ax.text(101.5, i, f"{r[4]}/{r[5]} ({r[3]:.0f}%)", va="center", ha="left", fontsize=4.4, color=C["mid"])
     ax.axhline(1.5, color=C["ink"], ls="--", lw=0.7)
     ax.set_yticks(yy); ax.set_yticklabels([r[0] for r in rows_a], fontsize=4.8)
-    ax.invert_yaxis(); ax.set_xlim(0, 128)
+    ax.invert_yaxis(); ax.set_xlim(0, 128); ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("Share of brain signatures (%)")
-    ax.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=3, fontsize=4.3, handlelength=0.9)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.44, 1.01), ncol=3, fontsize=4.3, handlelength=0.9)
 
     # Panel b: All 6 real-bulk extraction protocols (polyA vs RiboZeroGold x Nuc/Bulk/Cyto) vs RNAScope/IF
-    ax = axmm(fig, 108, 78, 69, 56)
+    ax = axmm(fig, 108, 78, 69, 50)
     letter(fig, 96, 141, "b"); title(fig, 100.2, 141, "RNAScope/IF concordance across all 6 DLPFC bulk protocols")
     prots = ["polyA_Nuc", "RiboZeroGold_Nuc", "polyA_Bulk", "RiboZeroGold_Bulk", "polyA_Cyto", "RiboZeroGold_Cyto"]
     xp = np.arange(len(prots))
@@ -234,9 +234,9 @@ def build_ed10_brain_deep():
     ax.axhline(0, color=C["ink"], lw=0.65)
     ax.axvline(1.5, color=C["grey_l"], ls="--", lw=0.7)
     ax.set_xticks(xp); ax.set_xticklabels([p.replace("_", "\n") for p in prots], fontsize=4.3)
-    ax.set_ylim(-0.22, 0.28)
+    ax.set_ylim(-0.22, 0.27)
     ax.set_ylabel("Median Spearman ρ vs RNAScope/IF")
-    ax.legend(loc="upper right", fontsize=4.2, handlelength=0.9)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=3, fontsize=4.15, handlelength=0.85, columnspacing=0.55)
 
     # Panel c: Simple R vs E[w] vs MolShare predicting Nuclear Bulk RNAScope/IF across all 198 brain signatures
     ax = axmm(fig, 14, 13, 73, 49)
@@ -275,6 +275,130 @@ def build_ed10_brain_deep():
     save_fig(fig, "ExtendedData_Fig10_Brain_DLPFC_Diagnostics")
 
 
+def build_ed3_gavish_clean():
+    """Extended Data Fig. 3: Gavish 2023 36 solid Cancer MPs decomposition (zero box-over-bar overlap)."""
+    V6 = ROOT / "results" / "v6_final"
+    e1 = pd.read_table(V6 / "e1_460strict_gavish_mp41_decomposition.tsv")
+    hits = pd.read_table(V6 / "e1_460strict_significant_mp_hits_q05.tsv")
+    sp26 = pd.read_table(V6 / "e1_spatial_ecotyper2026_mp41_decomposition.tsv")
+    s10j = pd.read_table(T / "Supplementary_Table_S10j_ZeroThreshold_PosteriorWeighting_LOCO_460Sigs.tsv")
+    ne = e1[e1["is_non_epi"].astype(bool)].copy()
+    ew_map = s10j[s10j["Method"] == "Prob_q90Env_g2"].groupby("sig_id")["MeanPostW"].mean()
+    ne["ew_loco"] = ne["sig_id"].map(ew_map)
+
+    fig = new_fig(132)
+
+    # Panel a: DepMap 899 CV-R2 across Grades A-D (clean 1-line subtitle above axis -> ZERO bar overlap!)
+    ax = axmm(fig, 13, 76, 68, 39)
+    letter(fig, 2, 126.5, "a"); title(fig, 6.2, 126.5, "Malignant MP variance explained in DepMap (n = 899 lines)")
+    fig.text(6.2 / W_MM, 120.8 / fig._h_mm,
+             r"C/D vs A/B: $R^2$ 0.753 vs 0.358 · Mann–Whitney $P = 6.3 \times 10^{-28}$ (top: median $R^2$ / Fisher q < 0.05%)",
+             fontsize=4.35, color=C["mid"], ha="left", va="top")
+    g_spec = [
+        ("GRADE_A_BULK_READY", "A\nbulk-ready", C["teal"]),
+        ("GRADE_B_CAUTION_CONDITIONED", "B\ncaution", C["sky"]),
+        ("GRADE_C_CROSS_LINEAGE_DOMINATED", "C\ncross-lin.", C["orange"]),
+        ("GRADE_C_CANCER_AUTONOMOUS_LEAK", "C\ncancer-aut.", C["verm"]),
+        ("GRADE_D_SCNA_DOSAGE_ARTIFACT", "D\ncopy num.", C["purple"]),
+    ]
+    rng = np.random.default_rng(42)
+    for i, (gk, _, colr) in enumerate(g_spec):
+        sub = ne[ne["grade_full"] == gk]
+        vals = sub["dm899_r2_cv36"].dropna().to_numpy()
+        med = float(np.median(vals))
+        q25, q75 = np.percentile(vals, [25, 75])
+        fish_pct = 100.0 * float((sub["n_sig_solid36_MPs_q05"] > 0).mean())
+        jit = rng.uniform(-0.18, 0.18, size=len(vals))
+        ax.scatter(i + jit, vals, s=6.5, color=colr, alpha=0.35, lw=0, zorder=2)
+        ax.bar(i, med, 0.48, facecolor="none", edgecolor=colr, lw=1.0, zorder=3)
+        ax.plot([i, i], [q25, q75], color=C["ink"], lw=1.1, zorder=4)
+        ax.scatter([i], [med], s=18, color=colr, edgecolors="white", lw=0.4, zorder=5)
+        ax.text(i, 1.03, f"{med:.2f}\n({fish_pct:.0f}%)", ha="center", va="bottom", fontsize=4.5,
+                color=colr, fontweight="bold", linespacing=1.05)
+    ax.set_xticks(range(5)); ax.set_xticklabels([g[1] for g in g_spec], fontsize=5.1)
+    ax.tick_params(axis="x", length=0)
+    ax.set_xlim(-0.55, 4.55); ax.set_ylim(-0.04, 1.24); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_ylabel("5-fold CV R² on 36 solid Cancer MPs")
+
+    # Panel b: Top 10 Gavish solid MPs
+    ax = axmm(fig, 118, 76, 59, 41)
+    letter(fig, 88, 126.5, "b"); title(fig, 92.2, 126.5, "Top malignant MPs enriched in Grade C/D signatures (q < 0.05)")
+    cd_ids = set(ne[ne["is_fail_cd"].astype(bool)]["sig_id"])
+    cd_hits = hits[hits["sig_id"].isin(cd_ids)]
+    mp_cnt = cd_hits.groupby(["mp_id", "mp_name", "mp_family"]).size().reset_index(name="n_sigs").sort_values("n_sigs", ascending=False).head(10)
+    fam_col = {"IFN/MHC-II": C["blue"], "EMT/MES": C["orange"], "Stress/Hypoxia": C["verm"], "Secreted": C["pink"], "Cell Cycle": C["purple"]}
+    ymp = np.arange(len(mp_cnt))
+    for i, r in enumerate(mp_cnt.itertuples()):
+        colr = fam_col.get(r.mp_family, C["mid"])
+        ax.barh(i, r.n_sigs, height=0.68, color=colr, lw=0)
+        ax.text(r.n_sigs + 0.6, i, str(int(r.n_sigs)), va="center", ha="left", fontsize=4.8, color=C["ink"])
+    short_mp = [str(r.mp_name).replace("Interferon/MHC-II", "IFN/MHC-II").replace(" (in vitro)", " (in v.)") for r in mp_cnt.itertuples()]
+    ax.set_yticks(ymp); ax.set_yticklabels(short_mp, fontsize=4.9)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(mp_cnt) - 0.45, -0.55); ax.set_xlim(0, 38); ax.set_xticks([0, 10, 20, 30])
+    ax.set_xlabel("Enriched Grade C/D signatures (BH q < 0.05)")
+
+    # Panel c: Spatial EcoTyper 2026 SE1-SE9
+    ax = axmm(fig, 21, 14, 62, 44)
+    letter(fig, 2, 65.5, "c"); title(fig, 6.2, 65.5, "Spatial EcoTyper 2026 consensus SE1–SE9 malignant MP overlap")
+    se_c = sp26[sp26["source"] == "SE_consensus"].sort_values("pct_in_solid36_MP", ascending=False).reset_index(drop=True)
+    yse = np.arange(len(se_c))
+    for i, r in enumerate(se_c.itertuples()):
+        colr = C["verm"] if "Stress" in str(r.top_fisher_MP) else (
+            C["blue"] if "Interferon" in str(r.top_fisher_MP) else (
+                C["purple"] if "Hypoxia" in str(r.top_fisher_MP) else C["orange"]))
+        ax.barh(i, r.pct_in_solid36_MP, height=0.64, color=colr, lw=0)
+        mp_short = str(r.top_fisher_MP).split()[0] + " " + str(r.top_fisher_MP).split()[1].replace("Interferon/MHC-II", "IFN")
+        ax.text(r.pct_in_solid36_MP + 1.5, i, f"{r.pct_in_solid36_MP:.0f}% · {mp_short} (ρ={r.dm899_max_rho:.2f})",
+                va="center", ha="left", fontsize=4.4, color=C["ink"])
+    ax.set_yticks(yse); ax.set_yticklabels(se_c["entity"].tolist(), fontsize=5.2, fontweight="bold")
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(len(se_c) - 0.45, -0.55); ax.set_xlim(0, 142); ax.set_xticks([0, 25, 50, 75])
+    ax.set_xlabel("Genes in Gavish 36 solid Cancer MPs (%)")
+    ax.text(0.99, 0.04, "69 non-epi W states:\n50.7% q<0.05; R²=0.603\n7 SE08 CTs→MP17\n(ρ=0.77–0.85)",
+            transform=ax.transAxes, ha="right", va="bottom", fontsize=4.2, color=C["mid"], linespacing=1.15,
+            bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
+
+    # Panel d: Held-out 453 DepMap stripping
+    ax = axmm(fig, 102, 14, 75, 44)
+    letter(fig, 88, 65.5, "d"); title(fig, 92.2, 65.5, "Out-of-sample malignant MP stripping (453 held-out carcinoma lines)")
+    ne_cd = ne[ne["is_fail_cd"].astype(bool)]
+    ne_ew = ne[ne["ew_loco"] >= 0.50]
+    ne_hd = ne[ne["survived_hard"].astype(bool)]
+    groups_d = [
+        ("Raw\n(all 442)", float(ne["pct_genes_in_solid36_MP"].median()), float(ne["te453_raw_r2_cv36"].median()), C["verm"]),
+        ("Prob γ=2\n(all 442)", float(ne["te453_prob2_mp_mass_pct"].median()), float(ne["te453_prob2_r2_cv36"].median()), C["blue"]),
+        ("Prob γ=2\nE[w]≥0.5 (275)", float(ne_ew["te453_prob2_mp_mass_pct"].median()), float(ne_ew["te453_prob2_r2_cv36"].median()), C["sky"]),
+        ("Hard purify\n(228 surv.)", float(ne_hd["te453_hard_mp_pct"].median()), float(ne_hd["te453_hard_r2_cv36"].median()), C["teal"]),
+        ("Grade C/D\nRaw → Prob2", float(ne_cd["te453_prob2_mp_mass_pct"].median()), float(ne_cd["te453_prob2_r2_cv36"].median()), C["purple"]),
+    ]
+    xd = np.arange(len(groups_d)); wd = 0.34
+    for i, (_, mp_m, r2_v, colr) in enumerate(groups_d):
+        if i == 4:
+            r2_raw_cd = float(ne_cd["te453_raw_r2_cv36"].median())
+            ax.bar(i - wd / 2, r2_raw_cd, wd * 0.9, facecolor="white", edgecolor=C["purple"], lw=0.9)
+            ax.bar(i + wd / 2, r2_v, wd * 0.9, color=C["purple"], lw=0)
+            ax.text(i - wd / 2, r2_raw_cd + 0.02, f"{r2_raw_cd:.2f}", ha="center", va="bottom", fontsize=4.6, color=C["purple"])
+            ax.text(i + wd / 2, r2_v + 0.02, f"{r2_v:.2f}", ha="center", va="bottom", fontsize=4.6, color=C["purple"], fontweight="bold")
+        else:
+            ax.bar(i - wd / 2, mp_m / 100.0, wd * 0.9, facecolor="white", edgecolor=colr, hatch="////", lw=0.75)
+            ax.bar(i + wd / 2, r2_v, wd * 0.9, color=colr, lw=0)
+            ax.text(i - wd / 2, mp_m / 100.0 + 0.02, f"{mp_m:.1f}%", ha="center", va="bottom", fontsize=4.4, color=C["mid"])
+            ax.text(i + wd / 2, r2_v + 0.02, f"{r2_v:.2f}", ha="center", va="bottom", fontsize=4.6, color=colr, fontweight="bold")
+    ax.axvline(3.5, color=C["mid"], lw=0.55, ls=(0, (2, 2)))
+    ax.text(0.50, 0.96, "Mixed rescued: Zheng ISG+ CD8 (0.81→0.09), Tang TaNK (0.72→0.03)\nZero-anchor gated out: Ma Prolif-TAM (E[w]=0.06), Yang stress-B (0.12)",
+            transform=ax.transAxes, ha="center", va="top", fontsize=4.2, color=C["ink"], linespacing=1.18,
+            bbox=dict(boxstyle="round,pad=0.18", fc=C["box"], ec=C["edge"], lw=0.4))
+    ax.set_xticks(xd); ax.set_xticklabels([g[0] for g in groups_d], fontsize=4.8)
+    ax.tick_params(axis="x", length=0)
+    ax.set_ylim(0, 1.02); ax.set_yticks([0, 0.25, 0.5, 0.75])
+    ax.set_ylabel("Held-out CV R² (solid) / MP mass frac. (hatched)")
+    ax.legend([Patch(fc="white", ec=C["mid"], hatch="////", lw=0.7), Patch(fc=C["mid"])],
+              ["Solid-MP gene mass (cols 1–4)", "Held-out CV R² (col 5: C/D raw vs Prob2)"],
+              loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=2, fontsize=4.6, handlelength=0.9, columnspacing=0.5)
+    save_fig(fig, "ExtendedData_Fig3_Gavish2023_41MPs_and_Stripping")
+
+
 def main():
     print("=== Assembling Strictly 10 Extended Data Figures for NMA v1.0 ===")
     # 8 verified non-overlapping vector PDF+PNG figures mapped cleanly to ED Figs 1-5 & 7-9
@@ -296,6 +420,7 @@ def main():
                     shutil.copy2(src, NM_FIG / f"{dst_stem}{ext}")
             print(f"  [COPIED] {dst_stem}.pdf / .png")
 
+    build_ed3_gavish_clean()
     build_ed6_dream_deep()
     build_ed10_brain_deep()
     print(f"[DONE] Total Main PNGs: {len(list(NM_FIG.glob('Fig*.png')))} | Total ED PNGs: {len(list(NM_FIG.glob('ExtendedData_*.png')))}")
