@@ -1,7 +1,7 @@
 # EchoAudit
 
 **Official Python package, 522-signature graded catalog, and reproducible analysis code for:**  
-*Source fidelity of cell-state signatures across bulk and spatial transcriptomics*  
+*Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes*  
 Minhao Liu & Zhicheng Peng — Department of Chemistry and Biochemistry, Texas Tech University
 
 ---
@@ -17,7 +17,7 @@ This repository accompanies the manuscript and includes:
   - **Wet-lab physical RNA mixtures (`DREAM GSE199324`)**: 96 Illumina-sequenced in-vitro mixtures (60 tumor-like 57–85% breast+CRC RNA + 36 random across independent donor Cohorts A & B) plus 22 unmixed purified populations evaluated across Task 1 (official CRAN `NMF` v0.28 + verbatim `lib/ecotyper.R` cohort-level recovery on omitted vs represented lineages), Task 2 (parent abundance across 390 signatures), Task 3A (31 intra-CD4 substates controlling for total CD4 RNA), and Task 3B (277 within-broad fine sublineages, including granularity-matched 6-gene fine markers across 274 matched sets).
   - **Oncology pan-atlas & held-out validation**: 100 scRNA-seq tumor biopsies across 7 solid cancers (plus biopsy-site and Shapley-algorithm sensitivity in `S13d`), 13 independent 2020–2026 held-out studies (140 verbatim signatures; screened from 39 candidates), 5-organ intact FFPE spatial transcriptomics (Visium HD 8 µm + 4-organ Xenium Prime 5K with 0%-overlap same-slide resolution coarsening), four microenvironment-free controls (DepMap 24Q4, PDX, real-bulk bladder PDOs, and three-tier ambient-RNA-decontaminated LOCO lineage ablation), 5-seed causal SCNA imputation simulations, 7 CPTAC proteomics cohorts (*n* = 770 incl. OOD CNS GBM with signed parent & proliferation correlations), TCGA Pan-Cancer (*n* = 8,086), 6 clinical ICB trials (*n* = 662), and official `xCell 1.0` / `xCell 2.0` / `TIDE` / `BayesPrism` audits.
   - **Non-neoplastic normal human brain validation (`Huuki-Myers et al., 2025`)**: 215 curated published human brain signatures (0 zero-matched after resolving Seurat duplicate suffixes) evaluated under the identical canonical fixed-background 128-coalition Shapley framework across 19 postmortem DLPFC blocks (10 donors, 56,447 nuclei, 110 paired real bulk libraries across six extraction protocols, and orthogonal RNAScope/immunofluorescence microscopy).
-- **All 132 audited result tables** — packaged both as 14 consolidated multi-sheet Excel workbooks (`manuscript/supplementary_data/`) and as machine-readable TSV files (`manuscript/tables/`), together with a complete public dataset manifest with accessions and SHA-256 checksums (`data/DATA_MANIFEST.tsv`).
+- **All 134 audited result tables (`S1`–`S15o`, machine-readable supplementary data tables corresponding to Main Figs. 1–5, Table 1, and Extended Data Figs. 1–10)** — packaged both as 14 consolidated multi-sheet Excel workbooks (`manuscript/supplementary_data/`) and as machine-readable TSV files (`manuscript/tables/`), together with a complete public dataset manifest with accessions and SHA-256 checksums (`data/DATA_MANIFEST.tsv`).
 
 ---
 
@@ -37,7 +37,7 @@ echoaudit-source-fidelity/
 │   └── tests/                       # 32 automated unit & integration tests (pytest)
 ├── manuscript/
 │   ├── supplementary_data/          # 14 multi-sheet Excel workbooks (Supplementary Data 1–14)
-│   └── tables/                      # All 132 machine-readable supplementary TSV tables
+│   └── tables/                      # All 134 machine-readable supplementary TSV tables (S1–S15o)
 └── scripts/
     ├── paths.py                     # Centralized path resolution (ECHOAUDIT_ROOT / config.yaml)
     ├── download/                    # Public resource retrieval & reference export scripts
@@ -51,7 +51,7 @@ echoaudit-source-fidelity/
 
 ## Installation
 
-Python 3.9 or newer is required.
+Python 3.9 or newer is required (tested on Python 3.13; core runtime dependencies: `numpy>=1.23`, `pandas>=1.5`, `scipy>=1.10`; optional test dependencies: `pytest>=7.0`, `statsmodels>=0.14`).
 
 ```bash
 git clone https://github.com/chineseschrodingercat/echoaudit-source-fidelity.git
@@ -143,9 +143,9 @@ graded_df = grade_signature_table(pd.read_table("metrics.tsv"), strict=True)
 
 ---
 
-## Supplementary Data workbooks (132 tables across 14 workbooks)
+## Supplementary Data workbooks (134 tables across 14 workbooks)
 
-All 132 audited result tables are consolidated into 14 thematic multi-sheet Excel workbooks in [`manuscript/supplementary_data/`](manuscript/supplementary_data/), with identical machine-readable `.tsv` tables in [`manuscript/tables/`](manuscript/tables/):
+All 134 audited result tables (numbered `S1` through `S15o`, backing **Main Figs. 1–5**, **Table 1**, and **Extended Data Figs. 1–10**) are consolidated into 14 thematic multi-sheet Excel workbooks in [`manuscript/supplementary_data/`](manuscript/supplementary_data/), with identical machine-readable `.tsv` tables in [`manuscript/tables/`](manuscript/tables/):
 
 | Workbook | Sheets | Contents |
 | :--- | :---: | :--- |
@@ -157,12 +157,12 @@ All 132 audited result tables are consolidated into 14 thematic multi-sheet Exce
 | `Supplementary_Data_6_TIDE_and_xCell_Audits.xlsx` | 9 | Official TIDE audit, full `xCell 1.0` spillover audit (`S8a–S8c`), and official `xCell 2.0` multi-modal audit across `PanCancer`, `TMECompendium`, and `BlueprintEncode` (`S8d–S8i`) |
 | `Supplementary_Data_7_TCGA_IMvigor210_and_6Trial_ICB.xlsx` | 11 | Unified TCGA Cox (*n* = 8,086), IMvigor210 CD8 IHC / BOR / TMB-OS (`S9k`), strict cancer-holdout 6-trial & 5-OS-only ICB sensitivity (`S9e–S9h, S9j`), and patient-level bootstrap (`S9l`) |
 | `Supplementary_Data_8_CPTAC_7Cohorts_770Tumors_Proteomics.xlsx` | 2 | 7-cohort CPTAC paired RNA-seq + TMT mass-spectrometry proteomics validation (*n* = 770 incl. OOD CNS GBM with signed parent & proliferation correlations; `S9i`) and unified `GenericParentMarkers` ceiling & Grade D split (`S9m`) |
-| `Supplementary_Data_9_LOCO_Titration_Unseen54_RealBulk_Fine12.xlsx` | 18 | Strict-LOCO baselines, Pareto grid, ablations, strict 2-fold donor-split bladder titration (`S10q`), 54 unseen scRNA tumors + exact 64-coalition Shapley (`S10p`), Wu 24 real bulk, and 45-tumor Hierarchical Fine-12 |
+| `Supplementary_Data_9_LOCO_Titration_Unseen54_RealBulk_Fine12.xlsx` | 18 | Strict outer-fold LOCO head-to-head baselines, 60-configuration Pareto grid, 6-way ablation, within-lineage collapse audit, Visium HD 11-fine enrichment, non-circular bladder state titration (`157` signatures), `EchoAudit-Prob` (`γ = 2` and `γ = 3`) across LOCO, IMvigor210 CD8 IHC, 54 unseen scRNA tumors + exact 64-coalition Shapley (`S10p`), Wu 24 real matched bulk RNA-seq, 45-tumor Hierarchical Fine-12 LOO, strict 2-fold cross-donor bladder titration with generic parent controls (`S10q`), and MP-stratified abundance vs conditioned state trade-off (`S10a–S10r`) |
 | `Supplementary_Data_10_Native_BayesPrism_MCMC_and_R_Parity.xlsx` | 6 | Converged native two-stage BayesPrism (6,000/3,000/5, MAP $\sigma = 2$) coarse & Fine-12 proportions, $\hat{R}$/ESS, and official R 4.6.2 CRAN `NMF` v0.28 / `nnls` v1.6 parity (`S11a–S11f`) |
 | `Supplementary_Data_11_HeldOut_2020_2026_13Papers_StressTest.xlsx` | 11 | PRISMA 39-candidate screening manifest (`S12k`) and zero-leakage held-out validation of frozen `echoaudit` v1.3.0 across 13 independent 2020–2026 studies (`S12a–S12j`) |
 | `Supplementary_Data_12_Normal_Human_Brain_DLPFC_Validation.xlsx` | 4 | Non-neoplastic normal human prefrontal cortex validation (Huuki-Myers et al., *Genome Biol.* 2025; 215 curated brain signatures, unified canonical $2^7$ Shapley, donor-level CV, paired real bulk & RNAScope/IF; `S13a–S13c`) plus Shapley algorithm & biopsy-site sensitivity (`S13d`) |
 | `Supplementary_Data_13_DREAM_GSE199324_WetLab_and_ThreeTask_HeadToHead.xlsx` | 8 | Public physical RNA mixture benchmark (`DREAM GSE199324`): raw target mapping (`S14a`), purified 22-population check (`S14a2`), Task 1 official CRAN `NMF` EcoTyper recovery (`S14b`), Task 2 parent abundance (`S14c`), Task 3A intra-CD4 (`S14d`), Task 3B 277 fine sublineages with 6-gene fine marker baseline (`S14e`), full grading vs simple enrichment $R$ (`S14f`), and 3-task master summary (`S14g`) |
-| `Supplementary_Data_14_NM_v2_Variance_All10Ecotypes_TCGA_LOD_BinProp.xlsx` | 13 | Cross-tumor standardized bulk variance decomposition across 46 & 100 tumors (`S15a`), intact-prior canonical Shapley (`S15b`), DREAM omitted-lineage marker verification (`S15c`), constructive Task 1 95%-specificity LOD curves (`S15d–S15e`), all-10 carcinoma ecotypes & TCGA 9,234-tumor GISTIC2 CN (`S15f–S15h`), Visium HD total-UMI control (`S15i`), non-circular scRNA-only MP audit (`S15j`), Dataset Role Matrix (`S15k`), and Xenium 5K bin score vs true cell proportion (`S15l–S15m`) |
+| `Supplementary_Data_14_NM_v2_Variance_All10Ecotypes_TCGA_LOD_BinProp.xlsx` | 15 | Cross-tumor standardized bulk variance decomposition across 46 & 100 tumors (`S15a`), intact-prior canonical Shapley (`S15b`), DREAM omitted-lineage marker verification (`S15c`), constructive Task 1 95%-specificity LOD curves (`S15d–S15e`), all-10 carcinoma ecotypes & TCGA 9,234-tumor GISTIC2 CN (`S15f–S15h`), Visium HD total-UMI control (`S15i`), non-circular scRNA-only MP audit (`S15j`), Dataset Role Matrix (`S15k`), Xenium 5K bin score vs true cell proportion & classified coverage (`S15l–S15m`), and primary-source design-class provenance labels plus pooled failure rates with 95% Wilson CIs across all 22 catalog libraries and 13 held-out studies (`S15n–S15o`) |
 
 ---
 
@@ -178,7 +178,7 @@ Key retrieval and benchmarking scripts include:
 - **Normal human prefrontal cortex (DLPFC; Huuki-Myers et al. 2025) & Shapley/biopsy sensitivity**: `scripts/download/fetch_dlpfc_huukimyers2025.R`, `scripts/download/aggregate_dlpfc_h5_fast.py`, `scripts/analysis/v9_curate_brain_signatures.py`, `scripts/analysis/v9_brain_dlpfc_source_fidelity.py`, `scripts/analysis/v10_shapley_and_biopsy_sensitivity.py`
 - **Official R CRAN `NMF` v0.28 / `xCell 2.0` parity, non-circular 0%-overlap Xenium 5K coarsening, `GenericParentMarkers` ceiling & PRISMA audit**: `scripts/analysis/v8_official_r_ecotyper_xcell2_parity.py`, `scripts/analysis/v8_xenium5k_noncircular_audit.py`, `scripts/analysis/v8_generic_baseline_and_graded_audit.py`, `scripts/analysis/v8_dissociation_and_prisma_audit.py`, `scripts/analysis/v8_heldout_prisma_exact.py`
 - **Variance decomposition, all-10 ecotypes, TCGA 9,234-tumor GISTIC2 CN, Task 1 LOD, non-circular MP audit & Xenium bin-proportion**: `scripts/analysis/v11_m1_variance_and_m3_intact_shapley.py`, `scripts/analysis/v11_m5_m6_dream_purity_lod_and_cohorts.py`, `scripts/analysis/v11_m7_all10_ecotypes_tcga_depmap_vhd.py`, `scripts/analysis/v11_m8_noncircular_and_m11_xenium_binprop.py`
-- **Nature Methods Analysis v2.0 figures, table compilation & package assembly**: `scripts/nm_analysis/generate_nm_v2_main_figs.py`, `scripts/nm_analysis/assemble_nm_v1_ed_figures.py`, `scripts/nm_analysis/build_nm_v1_supp_and_reporting.py`, `scripts/nm_analysis/export_nm_v1_package.py`
+- **Main Figs. 1–5, Extended Data Figs. 1–10, design-class provenance tables (`S15n–S15o`), and package export**: `scripts/nm_analysis/generate_nm_v3_main_figs.py`, `scripts/nm_analysis/assemble_nm_v1_ed_figures.py`, `scripts/nm_analysis/build_design_class_tables_s15n_s15o.py`, `scripts/nm_analysis/build_nm_v1_supp_and_reporting.py`, `scripts/nm_analysis/export_nm_v1_package.py`
 
 ### Path configuration
 
@@ -192,7 +192,7 @@ If you use EchoAudit or the graded signature catalogs in your work, please cite:
 
 ```bibtex
 @article{liu_echoaudit_2026,
-  title   = {Source fidelity of cell-state signatures across bulk and spatial transcriptomics},
+  title   = {Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes},
   author  = {Liu, Minhao and Peng, Zhicheng},
   journal = {Manuscript submitted},
   year    = {2026},
