@@ -1,0 +1,27 @@
+{
+  "title": "EchoAudit: Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes",
+  "description": "Open-source Python package (echoaudit v1.3.0), bundled 522-signature graded catalog, 25,097-gene hierarchical 12-sublineage reference, 134 audited supplementary tables across 14 workbooks, and portable reproducible analysis and figure scripts accompanying the Nature Methods Analysis submission.",
+  "upload_type": "software",
+  "version": "1.3.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Liu, Minhao",
+      "affiliation": "Department of Chemistry and Biochemistry, Texas Tech University"
+    },
+    {
+      "name": "Peng, Zhicheng",
+      "affiliation": "Department of Chemistry and Biochemistry, Texas Tech University"
+    }
+  ],
+  "keywords": [
+    "bioinformatics",
+    "deconvolution",
+    "cell-state signatures",
+    "tumor microenvironment",
+    "single-cell RNA-seq",
+    "spatial transcriptomics",
+    "source fidelity",
+    "copy-number dosage"
+  ]
+}

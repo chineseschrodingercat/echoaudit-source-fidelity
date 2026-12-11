@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use EchoAudit or the graded signature catalogs in your work, please cite this software and accompanying manuscript."
+type: software
+title: "EchoAudit: Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes"
+version: "1.3.0"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/chineseschrodingercat/echoaudit-source-fidelity"
+url: "https://github.com/chineseschrodingercat/echoaudit-source-fidelity"
+authors:
+  - family-names: Liu
+    given-names: Minhao
+    email: minhliu@ttu.edu
+    affiliation: "Department of Chemistry and Biochemistry, Texas Tech University, Lubbock, TX, USA"
+  - family-names: Peng
+    given-names: Zhicheng
+    email: zhpeng@ttu.edu
+    affiliation: "Department of Chemistry and Biochemistry, Texas Tech University, Lubbock, TX, USA"
+keywords:
+  - bioinformatics
+  - deconvolution
+  - cell-state-signatures
+  - tumor-microenvironment
+  - single-cell-transcriptomics
+  - spatial-transcriptomics
+  - source-fidelity
+  - copy-number-dosage
