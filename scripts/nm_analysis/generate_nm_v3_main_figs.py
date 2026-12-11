@@ -1,6 +1,7 @@
 """Generate all 5 Publication-Grade Main Figures for Nature Methods Analysis v3.0
 (+ Table 1 in manuscript = 6 display items total, strictly compliant with Nature Methods art standards):
   - Writes vector PDF + 450-DPI PNG to manuscript_NM/figures (or manuscript/figures, or NM_FIG_OUT).
+  - 100% self-contained from manuscript tables (no external results/ dependency).
   - Consistent Okabe-Ito colorblind-safe palette across all 5 figures
   - Readable print typography (5.5-7.0 pt at 180 mm double-column width)
   - Full distributions (boxplots/IQRs/points/dumbbells/95% Wilson CIs) instead of naked median bars
@@ -40,7 +41,7 @@ warnings.filterwarnings("ignore")
 
 import os
 
-# Project root: ECHOAUDIT_ROOT if set, else two levels up (scripts/nm_analysis/ -> project root)
+# Project root: ECHOAUDIT_ROOT if set, else two levels up (scripts/nm_v1/ or scripts/nm_analysis/ -> project root)
 ROOT = Path(os.environ.get("ECHOAUDIT_ROOT") or Path(__file__).resolve().parents[2])
 NM_DIR = (ROOT / "manuscript_NM") if (ROOT / "manuscript_NM").exists() else (ROOT / "manuscript")
 T = NM_DIR / "tables"
@@ -277,7 +278,7 @@ def build_fig1():
     ax = axmm(fig, 44, 18, 53, 110)
     phead(fig, 2, 136, "c", "Grades by library (22 libraries, n = 460 signatures)")
     fig.text(6.3 / W_MM, 130.8 / fig._h_mm,
-             "Six negatively selected libraries (*) lie below the dashed line; diamonds, variance failure",
+             "Six pan-TME negatively selected libraries (*) below dashed line; diamonds, variance failure",
              fontsize=5.1, color=C["mid"], ha="left", va="top")
 
     ctab = pd.crosstab(st["library"], st["EchoAudit_Grade"])
@@ -533,7 +534,7 @@ def build_fig3():
     ce_ord = ce10.sort_values("CPTAC_signed_ParProt_med", ascending=True).reset_index(drop=True)
     y0 = np.arange(len(ce_ord))
     h = 0.27
-    ax.barh(y0 + h, ce_ord["CPTAC_signed_ParProt_med"], h, color=C["teal"], edgecolor="white", lw=0.3, label="CPTAC parent protein ρ")
+    ax.barh(y0 + h, ce_ord["CPTAC_signed_ParProt_med"], h, color=C["teal"], edgecolor="white", lw=0.3, label="CPTAC6 parent protein ρ (n = 671)")
     ax.barh(y0, ce_ord["TCGA_withinCancer_cisCN_med"], h, color=C["wine"], edgecolor="white", lw=0.3, label="TCGA within-cancer cis-CN ρ")
     ax.barh(y0 - h, ce_ord["DepMap_cisCN_withinLin_med"], h, color=C["orange"], edgecolor="white", lw=0.3, label="DepMap within-lineage cis-CN ρ")
     ax.axvline(0, color=C["ink"], lw=0.7)
@@ -585,8 +586,8 @@ def build_fig3():
     ax_in.set_xlim(0, 72); ax_in.tick_params(axis="x", labelsize=4.0)
     ax_in.set_title("Focal amplicon fold (k/n)", fontsize=4.4, pad=1.5)
 
-    # ---- Panel c: NEW M7 DIRECT TCGA DISCOVERY-COHORT WITHIN-CANCER CN (n = 9,234 tumors, 28 cancers) ----
-    phead(fig, 2, 82, "c", "Direct TCGA discovery-cohort validation (n = 9,234 tumors, 28 cancers)")
+    # ---- Panel c: EXTENDED PAN-TCGA WITHIN-CANCER CN (n = 9,234 tumors, 28 cancers) ----
+    phead(fig, 2, 82, "c", "Extended pan-TCGA validation (n = 9,234 tumors, 28 cancers)")
     ax_cl = axmm(fig, 15, 16, 42, 56)
     ax_cr = axmm(fig, 64, 16, 23, 56)
 
@@ -627,7 +628,7 @@ def build_fig3():
 
     # ---- Panel d: CPTAC 7-Cohort Signed Parent vs Proliferation Proteomics (Labeled!) ----
     ax = axmm(fig, 105, 16, 71, 50)
-    phead(fig, 94, 82, "d", "CPTAC proteomics (n = 770): parent vs proliferation protein")
+    phead(fig, 94, 82, "d", "CPTAC7 proteomics (n = 770): parent vs proliferation protein")
 
     ce7_order = [
         ("EcoTyper::CD4 T cells S06", "CD4 T S06"),
@@ -837,7 +838,13 @@ def build_fig5():
     s15l = pd.read_table(T / "Supplementary_Table_S15l_Xenium5K_BinScore_vs_TrueCellProp_GeneThresh.tsv")
     s7j = pd.read_table(T / "Supplementary_Table_S7j_Xenium5K_NonCircular_Resolution_Coarsening.tsv")
     s13a = pd.read_table(T / "Supplementary_Table_S13a_Brain_DLPFC_215Sigs_Shapley_Grades_and_Provenance.tsv")
-    nuc_df = pd.read_table(ROOT / "results" / "v9_brain_dlpfc" / "brain_dlpfc_nuclear_realbulk_215sigs.tsv")
+    s13b = pd.read_table(T / "Supplementary_Table_S13b_Brain_DLPFC_RealBulk_snRNA_and_RNAScope_DonorCV.tsv")
+    nuc_df = (
+        s13b[s13b["assay_group"] == "Nuclear_RealBulk"]
+        .groupby("sig_id", as_index=False)[["RNAScope_Raw", "RNAScope_Prob2", "RNAScope_Generic", "E_w_Prob2"]]
+        .mean()
+        .merge(s13a[["sig_id", "Brain_Grade"]], on="sig_id", how="left")
+    )
 
     fig = new_fig(166)
 

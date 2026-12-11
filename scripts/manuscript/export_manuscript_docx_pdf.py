@@ -129,8 +129,11 @@ def preprocess_markdown(md_text: str, fig_map: dict, is_supp: bool = False) -> s
                     out_lines.append("")
                 with Image.open(fpath) as im:
                     iw, ih = im.size
-                # Cap width <= 6.30 in and height <= 4.72 in so figure + legend always fit on 1 page with zero overflow
-                max_w, max_h = 6.30, 4.65 if (is_supp and fnum == 1) else 4.72
+                # Allow full-width crisp display for Main Figures (~143-165 mm wide) while keeping figure + legend on 1 page
+                if is_supp:
+                    max_w, max_h = 6.30, 4.65 if fnum == 1 else 4.72
+                else:
+                    max_w, max_h = 6.50, 5.60 if fnum == 3 else 5.95
                 w_use = min(max_w, max_h * (iw / max(ih, 1)))
                 p_posix = str(fpath).replace("\\", "/")
                 out_lines.append(f"![]({p_posix}){{ width={w_use:.2f}in }}")

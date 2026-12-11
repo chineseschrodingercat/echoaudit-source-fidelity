@@ -1,18 +1,23 @@
-scope	grouping	group	n_fail	n_signatures	fail_pct	wilson95_low	wilson95_high
-catalog	all	all 460	286	460	62.2	57.7	66.5
-catalog	discovery_data	bulk_designed	182	296	61.5	55.8	66.8
-catalog	discovery_data	single_cell_atlas	104	164	63.4	55.8	70.4
-catalog	design_class (6 libraries)	negatively_selected	6	69	8.7	4.0	17.7
-catalog	design_class (6 libraries)	unscreened	280	391	71.6	66.9	75.9
-catalog	catalog positive-control tag	PositiveControl_*	5	59	8.5	3.7	18.4
-catalog	catalog positive-control tag	other	281	401	70.1	65.4	74.3
-catalog_variance_100_tumors	all	all 460	316	460	68.7	64.3	72.8
-catalog_variance_100_tumors	design_class (6 libraries)	negatively_selected	8	69	11.6	6.0	21.2
-catalog_variance_100_tumors	design_class (6 libraries)	unscreened	308	391	78.8	74.4	82.5
-heldout	all	all 124	38	124	30.6	23.2	39.2
-heldout	design_class (4 Methods-verified panels)	negatively_selected	1	32	3.1	0.6	15.7
-heldout	design_class (4 Methods-verified panels)	unscreened	37	92	40.2	30.8	50.4
-heldout_within_study	Caronni_Nature2023	author_filtered_MNP	0	4	0.0	0.0	49.0
-heldout_within_study	Caronni_Nature2023	unfiltered_scRNA	3	6	50.0	18.8	81.2
-heldout_within_study	Bill_Science2023	TableS2_dominant_bulk_3x	1	8	12.5	2.2	47.1
-heldout_within_study	Bill_Science2023	TablesS5S6_macrophage_only	1	4	25.0	4.6	69.9
+scope	grouping	group	n_clusters	n_fail	n_signatures	fail_pct	wilson95_low	wilson95_high	cluster_boot95_low	cluster_boot95_high	leave_one_cluster_out_range
+catalog	all	all 460	22	286	460	62.2	57.7	66.5	46.7	74.4	58.4-64.5%
+catalog	discovery_data	bulk_designed	12	182	296	61.5	55.8	66.8	40.1	74.7	55.2-64.6%
+catalog	discovery_data	single_cell_atlas	10	104	164	63.4	55.8	70.4	36.6	84.9	53.5-71.8%
+catalog	design_class_panTME (6 libraries)	pan_TME_negatively_selected	6	6	69	8.7	4.0	17.7	2.9	15.6	5.4-10.9%
+catalog	design_class_panTME (6 libraries)	other_16_libraries	16	280	391	71.6	66.9	75.9	59.5	83.1	68.3-75.5%
+catalog	design_class_inclusive_xCell_CCLE44	panTME_plus_xCell44_CCLE	7	38	113	33.6	25.6	42.7	4.1	57.2	8.7-38.4%
+catalog	design_class_inclusive_xCell_CCLE44	other_unscreened	16	248	347	71.5	66.5	76.0	57.1	84.3	67.7-75.9%
+catalog	catalog_positive_control_tag	PositiveControl_*	6	5	59	8.5	3.7	18.4	1.8	16.9	4.3-11.1%
+catalog	catalog_positive_control_tag	other	17	281	401	70.1	65.4	74.3	57.1	81.2	66.7-73.7%
+catalog_variance_100_tumors	all	all 460	22	316	460	68.7	64.3	72.8	55.8	77.9	66.1-70.7%
+catalog_variance_100_tumors	design_class_panTME (6 libraries)	pan_TME_negatively_selected	6	8	69	11.6	6.0	21.2	7.2	16.2	9.8-12.9%
+catalog_variance_100_tumors	design_class_panTME (6 libraries)	other_16_libraries	16	308	391	78.8	74.4	82.5	71.5	86.3	76.7-81.2%
+catalog_variance_100_tumors	design_class_inclusive_xCell_CCLE44	panTME_plus_xCell44_CCLE	7	39	113	34.5	26.4	43.7	8.2	56.0	11.6-38.1%
+catalog_variance_100_tumors	design_class_inclusive_xCell_CCLE44	other_unscreened	16	277	347	79.8	75.3	83.7	71.7	87.9	77.6-82.7%
+heldout	all	all 124	14	38	124	30.6	23.2	39.2	13.2	50.5	22.0-36.2%
+heldout	design_class_panTME (4 panels)	pan_TME_negatively_selected	4	1	32	3.1	0.6	15.7	0.0	11.1	0.0-7.7%
+heldout	design_class_panTME (4 panels)	other_10_panels	10	37	92	40.2	30.8	50.4	21.6	62.0	29.9-45.5%
+heldout	design_class_panTME_excl_NalioRamos	pan_TME_3_panels	3	1	13	7.7	1.4	33.3	0.0	12.5	0.0-11.1%
+heldout_within_study	Caronni_Nature2023	author_filtered_MNP	1	0	4	0.0	0.0	49.0	0.0	0.0	
+heldout_within_study	Caronni_Nature2023	unfiltered_scRNA	1	3	6	50.0	18.8	81.2	50.0	50.0	
+heldout_within_study	Bill_Science2023	TableS2_dominant_bulk_3x	1	1	8	12.5	2.2	47.1	12.5	12.5	
+heldout_within_study	Bill_Science2023	TablesS5S6_macrophage_only	1	1	4	25.0	4.6	69.9	25.0	25.0	
