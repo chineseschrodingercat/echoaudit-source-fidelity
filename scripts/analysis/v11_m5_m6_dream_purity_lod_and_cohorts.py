@@ -135,7 +135,7 @@ def run_m5_lod_curves(tpm: pd.DataFrame, props: pd.DataFrame):
         "myeloid": ["CD68", "CD14", "CSF1R", "LYZ", "C1QA", "C1QB", "TYROBP", "FCER1G", "AIF1", "MS4A6A"],
         "B": ["MS4A1", "CD79A", "CD79B", "CD19", "BANK1", "BLK", "CD22", "FCRL5", "PAX5", "IGKC"],
         "stroma": ["COL1A1", "COL1A2", "DCN", "LUM", "FAP", "PDGFRB", "PECAM1", "VWF", "CLDN5", "CDH5"],
-        "Neutrophil": ["CSF3R", "FCGR3B", "CXCR2", "S100A8", "S100A9", "G0S2", "PROK2", "CXCR1", "CMTM2", "FPR1"],
+        "Neutrophil": ["FCGR3B", "CXCR2", "CXCR1", "PROK2", "CMTM2", "ADGRG3", "MGAM", "GLT1D1", "TNFRSF10C", "CEACAM3"],
     }
 
     spike_grid = [0.001, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
@@ -234,7 +234,7 @@ def run_m6_independent_donor_cohorts():
     s6e = pd.read_table(T_NM / "Supplementary_Table_S6e_460Strict_GeneOverlap_Clusters.tsv")
 
     print("\n--- Task 2 (n=390) by Donor Cohort A vs Cohort B ---")
-    for coh in ["Cohort_A_48", "Cohort_B_48", "BM_60_TumorLike", "RM_36_Random", "ALL_96"]:
+    for coh in ["CohortA_48", "CohortB_48", "BM_60_TumorLike", "RM_36_Random", "ALL_96"]:
         sub = t2[t2["cohort"] == coh]
         if len(sub) == 0:
             continue
@@ -242,15 +242,15 @@ def run_m6_independent_donor_cohorts():
         print(f"  {coh:18s}: Raw={sub['rho_Raw'].median():.3f} | Resid={sub['rho_Resid'].median():.3f} | "
               f"ProbC6={sub['rho_Prob_C6'].median():.3f} | Generic={sub['rho_Generic'].median():.3f} || "
               f"DOM Raw={dom['rho_Raw'].median():.3f} -> ProbC6={dom['rho_Prob_C6'].median():.3f} | "
-              f"GrA={sub[sub['grade']=='Grade_A']['rho_Raw'].median():.3f} vs GrD={sub[sub['grade']=='Grade_D']['rho_Raw'].median():.3f}")
+              f"GrA={sub[sub['grade']=='GRADE_A_BULK_READY']['rho_Raw'].median():.3f} vs GrD={sub[sub['grade']=='GRADE_D_SCNA_ARTIFACT']['rho_Raw'].median():.3f}")
     # Cross-cohort signature correlation A vs B
-    ca = t2[t2["cohort"] == "Cohort_A_48"].set_index("sig_id")
-    cb = t2[t2["cohort"] == "Cohort_B_48"].set_index("sig_id").reindex(ca.index)
+    ca = t2[t2["cohort"] == "CohortA_48"].set_index("sig_id")
+    cb = t2[t2["cohort"] == "CohortB_48"].set_index("sig_id").reindex(ca.index)
     print(f"  Cohort A vs B cross-signature Spearman r: Raw={spearmanr(ca['rho_Raw'], cb['rho_Raw']).statistic:.3f}, "
           f"ProbC6={spearmanr(ca['rho_Prob_C6'], cb['rho_Prob_C6']).statistic:.3f}")
 
     print("\n--- Task 3A (n=31 intra-CD4; Treg n=14) by Donor Cohort A vs Cohort B ---")
-    for coh in ["Cohort_A_48", "Cohort_B_48", "BM_60_TumorLike", "RM_36_Random", "ALL_96"]:
+    for coh in ["CohortA_48", "CohortB_48", "BM_60_TumorLike", "RM_36_Random", "ALL_96"]:
         sub = t3a[t3a["cohort"] == coh]
         tr = sub[sub["target"] == "Treg"]
         cln = sub[~sub["is_dom"]]
@@ -281,7 +281,7 @@ def run_m6_independent_donor_cohorts():
     print(f"    Core genes present: FOXP3={has_foxp3}/14, IL2RA={has_il2ra}/14, CTLA4={has_ctla4}/14")
 
     print("\n--- Task 3B (n=274 matched fine sublineages) by Donor Cohort A vs Cohort B ---")
-    for coh in ["Cohort_A_48", "Cohort_B_48", "BM_60_TumorLike", "RM_36_Random", "ALL_96"]:
+    for coh in ["CohortA_48", "CohortB_48", "BM_60_TumorLike", "RM_36_Random", "ALL_96"]:
         sub = t3b[(t3b["cohort"] == coh) & (t3b["part_FineGeneric6"].notna())]
         if len(sub) == 0:
             continue

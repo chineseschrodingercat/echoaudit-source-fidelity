@@ -318,6 +318,8 @@ def main():
             gen_sc[ln] = z.loc[ok].mean(axis=0).to_numpy(dtype=float)
         cd4_gen_ok = [g for g in ["CD4", "CD3D", "CD3E", "CD3G", "IL7R", "TRAC", "LCK", "CD2"] if g in z.index]
         gen_sc["Total_CD4_Generic"] = z.loc[cd4_gen_ok].mean(axis=0).to_numpy(dtype=float)
+        treg6_ok = [g for g in ["FOXP3", "IL2RA", "CTLA4", "TIGIT", "IKZF2", "TNFRSF4"] if g in z.index]
+        gen_sc["Treg_Generic6"] = z.loc[treg6_ok].mean(axis=0).to_numpy(dtype=float)
 
         # Granularity-matched 6-gene fine-sublineage marker baselines (pre-defined in GENERIC_PARENT_MARKERS)
         fine_gen_sc = {}
@@ -334,7 +336,7 @@ def main():
             ft_dream = row.dream_fine_sublineage_target if pd.notna(row.dream_fine_sublineage_target) else None
             gs = [g for g in sig_genes.get(sid, []) if g in z.index]
             if len(gs) < 2:
-                scores[sid] = {m: np.full(len(sample_ids), np.nan) for m in ("Raw", "Resid", "Hard", "Prob_C6", "Prob_F12", "Generic", "Generic_CD4", "FineGeneric6")}
+                scores[sid] = {m: np.full(len(sample_ids), np.nan) for m in ("Raw", "Resid", "Hard", "Prob_C6", "Prob_F12", "Generic", "Generic_CD4", "TregGeneric6", "FineGeneric6")}
                 continue
             mat = z.loc[gs].to_numpy(dtype=float)
             s_raw = mat.mean(axis=0)
@@ -363,6 +365,7 @@ def main():
                 "Raw": s_raw, "Resid": s_res, "Hard": s_hard,
                 "Prob_C6": s_c6, "Prob_F12": s_f12,
                 "Generic": gen_sc[par], "Generic_CD4": gen_sc["Total_CD4_Generic"],
+                "TregGeneric6": gen_sc["Treg_Generic6"],
                 "FineGeneric6": s_fg6,
             }
         return scores
@@ -423,6 +426,7 @@ def main():
             rec = dict(cohort=cname, sig_id=sid, library=row.library, target=tgt, grade=row.EchoAudit_Grade, is_dom=bool(row.is_dominated_frozen))
             for m in ("Raw", "Resid", "Hard", "Prob_C6", "Prob_F12", "Generic", "Generic_CD4"):
                 rec[f"part_{m}"] = float(partial_spearman_batch(sc[sid][m][None, :], y_rat[None, :], z_tot_cd4[None, :])[0])
+            rec["part_TregGeneric6"] = float(partial_spearman_batch(sc[sid]["TregGeneric6"][None, :], y_rat[None, :], z_tot_cd4[None, :])[0]) if tgt == "Treg" else float("nan")
             t3a_rows.append(rec)
     df_t3a = pd.DataFrame(t3a_rows)
 

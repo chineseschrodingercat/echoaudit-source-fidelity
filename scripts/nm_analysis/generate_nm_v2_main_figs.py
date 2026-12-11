@@ -654,7 +654,7 @@ def build_fig4():
             return f"Lymph. Treg {st}"
         if "Zheng" in s:
             tail = s.split("::")[-1].replace("CD4+ ", "").replace("CD4_", "").replace("CD4.", "")
-            return f"Zheng {tail}".replace("Treg", "Treg")[:18]
+            return f"Zheng {tail}".replace("Treg", "Treg")[:20]
         if "Charoentong" in s:
             return "Charoentong Treg"
         if "Rooney" in s:
@@ -674,15 +674,17 @@ def build_fig4():
         ax_sub.scatter(df_tr["part_Raw"], yt, s=16, color=C["grey"], zorder=3, label="Raw")
         ax_sub.scatter(df_tr["part_Prob_F12"], yt, s=18, color=C["teal"], zorder=4, label="Fine-12 Prob")
         gen_med = float(df_tr["part_Generic_CD4"].median())
+        treg6_med = float(df_tr["part_TregGeneric6"].median())
         ax_sub.axvline(gen_med, color=C["verm"], ls="--", lw=0.9, label="Generic CD4")
+        ax_sub.axvline(treg6_med, color=C["orange"], ls="-.", lw=1.0, label="Treg markers (6g)")
         ax_sub.axvline(0, color=C["ink"], ls=":", lw=0.6)
         ax_sub.set_yticks(yt)
         ax_sub.set_yticklabels([short_treg(s) for s in df_tr["sig_id"]] if show_y else [], fontsize=4.3)
-        ax_sub.set_xlim(-0.45, 0.90)
+        ax_sub.set_xlim(-0.45, 0.92)
         ax_sub.set_xticks([-0.4, 0.0, 0.4, 0.8])
         ax_sub.set_title(ttl, fontsize=5.5, fontweight="bold", pad=2)
         ax_sub.set_xlabel("Partial ρ (ctrl CD4)", fontsize=4.9)
-    ax_br.legend(loc="lower right", fontsize=4.4, handlelength=0.8)
+    ax_br.legend(loc="lower right", fontsize=4.1, handlelength=0.9, framealpha=0.92)
 
     # ---- Panel c: Task 3B (n = 274 Matched Fine Sublineages, Streamlined 3 Methods Across Cohorts A & B + Sublineages) ----
     ax = axmm(fig, 14, 16, 72, 56)
