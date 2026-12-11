@@ -89,6 +89,8 @@ def build_supplementary_data_13():
         [
             ("S9i_CPTAC7_Proteomics", "Supplementary_Table_S9i_CPTAC_7Cohorts_770Tumors_Proteomics_Audit.tsv",
              "7-cohort CPTAC paired RNA-seq + TMT mass-spectrometry proteomics (n=770 incl. OOD GBM; strictly 0% gene-protein overlap; signed parent and proliferation Spearman rho)"),
+            ("S9m_GenericParent_Ceiling", "Supplementary_Table_S9m_GenericParent_Baseline_and_Neff_Collapse_Audit.tsv",
+             "Unified full-denominator GenericParentMarkers ceiling, effective gene count N_eff, pairwise within-lineage collapse, and Grade D focal-vs-mixed disaggregation"),
         ],
     )
     _write_formatted_workbook(
