@@ -1,0 +1,5 @@
+Scenario	N_eval	Shapley_Fail_n	Shapley_Fail_pct	Agreement_vs_Empirical_pct	Total_Flipped	Fail_to_Pass	Pass_to_Fail	Neutrophil_fail_pct	myeloid_fail_pct	epithelial_fail_pct	T_NK_fail_pct	B_fail_pct	stroma_fail_pct
+Empirical_scRNA_46t	460	288	62.61	100.0	0	0	0	96.2	49.5	5.6	59.1	84.7	61.3
+Intact_Moderate_Str15_Neu1	460	258	56.09	91.74	38	34	4	96.2	48.6	16.7	47.6	86.4	40.3
+Intact_StromaRich_Str25_Neu3	460	246	53.48	89.57	48	45	3	94.2	46.7	22.2	47.6	84.7	25.8
+Intact_HighImmune_Str20_Neu5	460	223	48.48	84.13	73	69	4	88.5	40.0	22.2	38.4	86.4	27.4

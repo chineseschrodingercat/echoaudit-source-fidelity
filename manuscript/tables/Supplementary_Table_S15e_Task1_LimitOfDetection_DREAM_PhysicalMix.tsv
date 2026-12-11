@@ -1,0 +1,17 @@
+Domain	Lineage	n_markers	n_null	n_pos	True_RNA_Bin	Null_q95_log2TPM	Pos_median_log2TPM	AUROC	Sensitivity_at_95pct_Spec
+DREAM_PhysicalMix_vs_ZeroParentPure	T_NK	10	12	34	5-10%	1.22	3.22	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	T_NK	10	12	28	10-20%	1.22	3.947	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	T_NK	10	12	34	>=20%	1.22	5.333	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	myeloid	10	15	15	2-5%	2.866	3.113	0.9111	66.7
+DREAM_PhysicalMix_vs_ZeroParentPure	myeloid	10	15	39	5-10%	2.866	3.609	0.9624	92.3
+DREAM_PhysicalMix_vs_ZeroParentPure	myeloid	10	15	21	10-20%	2.866	4.091	0.9841	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	myeloid	10	15	21	>=20%	2.866	5.521	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	B	10	21	33	0-2%	2.458	1.664	0.8095	0.0
+DREAM_PhysicalMix_vs_ZeroParentPure	B	10	21	44	2-5%	2.458	2.183	0.9232	29.5
+DREAM_PhysicalMix_vs_ZeroParentPure	B	10	21	6	5-10%	2.458	3.238	0.9921	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	B	10	21	3	10-20%	2.458	3.712	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	B	10	21	7	>=20%	2.458	5.051	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	stroma	10	20	53	2-5%	1.414	1.951	0.9972	98.1
+DREAM_PhysicalMix_vs_ZeroParentPure	stroma	10	20	15	5-10%	1.414	2.664	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	stroma	10	20	15	10-20%	1.414	3.189	1.0	100.0
+DREAM_PhysicalMix_vs_ZeroParentPure	stroma	10	20	13	>=20%	1.414	4.228	1.0	100.0

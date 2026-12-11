@@ -1,0 +1,33 @@
+Config	Organ	Scale	n_units	Classified_pct	Median_cells_per_bin	n_eval_bins
+Compact56_2x_ZeroOverlap	Lung_Xenium5K	SingleCell	267436	39.59	1.0	
+Compact56_2x_ZeroOverlap	Lung_Xenium5K	16um	135033	52.3	2.0	25000.0
+Compact56_2x_ZeroOverlap	Lung_Xenium5K	32um	48888	60.14	5.0	25000.0
+Compact56_2x_ZeroOverlap	Lung_Xenium5K	56um	17850	62.52	13.0	15881.0
+Compact56_2x_ZeroOverlap	Breast_Xenium5K	SingleCell	446543	22.58	1.0	
+Compact56_2x_ZeroOverlap	Breast_Xenium5K	16um	226090	38.03	2.0	25000.0
+Compact56_2x_ZeroOverlap	Breast_Xenium5K	32um	82440	48.93	5.0	25000.0
+Compact56_2x_ZeroOverlap	Breast_Xenium5K	56um	33103	49.0	11.0	22933.0
+Compact56_2x_ZeroOverlap	Ovarian_Xenium5K	SingleCell	366903	42.61	1.0	
+Compact56_2x_ZeroOverlap	Ovarian_Xenium5K	16um	169578	55.06	2.0	25000.0
+Compact56_2x_ZeroOverlap	Ovarian_Xenium5K	32um	58504	56.45	5.0	25000.0
+Compact56_2x_ZeroOverlap	Ovarian_Xenium5K	56um	21707	61.23	14.0	17128.0
+Compact56_2x_ZeroOverlap	Prostate_Xenium5K	SingleCell	169400	17.77	1.0	
+Compact56_2x_ZeroOverlap	Prostate_Xenium5K	16um	86865	30.93	2.0	24116.0
+Compact56_2x_ZeroOverlap	Prostate_Xenium5K	32um	31689	49.29	5.0	14982.0
+Compact56_2x_ZeroOverlap	Prostate_Xenium5K	56um	11338	65.87	14.0	7968.0
+Orig103_3x_ZeroOverlap	Lung_Xenium5K	SingleCell	267436	49.5	1.0	
+Orig103_3x_ZeroOverlap	Lung_Xenium5K	16um	135033	51.94	2.0	25000.0
+Orig103_3x_ZeroOverlap	Lung_Xenium5K	32um	48888	47.99	5.0	25000.0
+Orig103_3x_ZeroOverlap	Lung_Xenium5K	56um	17850	42.15	13.0	16846.0
+Orig103_3x_ZeroOverlap	Breast_Xenium5K	SingleCell	446543	23.48	1.0	
+Orig103_3x_ZeroOverlap	Breast_Xenium5K	16um	226090	25.31	2.0	25000.0
+Orig103_3x_ZeroOverlap	Breast_Xenium5K	32um	82440	24.81	5.0	25000.0
+Orig103_3x_ZeroOverlap	Breast_Xenium5K	56um	33103	23.82	11.0	25000.0
+Orig103_3x_ZeroOverlap	Ovarian_Xenium5K	SingleCell	366903	33.9	1.0	
+Orig103_3x_ZeroOverlap	Ovarian_Xenium5K	16um	169578	49.12	2.0	25000.0
+Orig103_3x_ZeroOverlap	Ovarian_Xenium5K	32um	58504	55.94	5.0	25000.0
+Orig103_3x_ZeroOverlap	Ovarian_Xenium5K	56um	21707	55.89	14.0	19546.0
+Orig103_3x_ZeroOverlap	Prostate_Xenium5K	SingleCell	169400	16.95	1.0	
+Orig103_3x_ZeroOverlap	Prostate_Xenium5K	16um	86865	18.54	2.0	24169.0
+Orig103_3x_ZeroOverlap	Prostate_Xenium5K	32um	31689	16.72	5.0	16215.0
+Orig103_3x_ZeroOverlap	Prostate_Xenium5K	56um	11338	12.62	14.0	8751.0
