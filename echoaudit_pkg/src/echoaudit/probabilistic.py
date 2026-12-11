@@ -167,13 +167,16 @@ def compute_mass_action_posterior(
         raise ValueError("compartment_fractions must sum to a positive value.")
     f_map = {ln: v / f_tot for ln, v in f_map.items()}
 
-    epi_sc = pd.to_numeric(df["CPM_epithelial"], errors="coerce").fillna(0.0).to_numpy(dtype=np.float64)
-    if depmap_col in df.columns:
-        dm_log = pd.to_numeric(df[depmap_col], errors="coerce").fillna(0.0).to_numpy(dtype=np.float64)
-        dm_lin = np.maximum(np.power(2.0, dm_log) - 1.0, 0.0)
-        epi_rate = np.maximum(epi_sc, dm_lin)
+    if "CPM_epithelial" in df.columns:
+        epi_sc = pd.to_numeric(df["CPM_epithelial"], errors="coerce").fillna(0.0).to_numpy(dtype=np.float64)
+        if depmap_col in df.columns:
+            dm_log = pd.to_numeric(df[depmap_col], errors="coerce").fillna(0.0).to_numpy(dtype=np.float64)
+            dm_lin = np.maximum(np.power(2.0, dm_log) - 1.0, 0.0)
+            epi_rate = np.maximum(epi_sc, dm_lin)
+        else:
+            epi_rate = epi_sc
     else:
-        epi_rate = epi_sc
+        epi_rate = np.zeros(len(df), dtype=np.float64)
 
     eps = float(pseudocount_cpm)
     denom = f_map["epithelial"] * (epi_rate + eps) if "epithelial" in f_map else np.zeros(len(df), dtype=np.float64)

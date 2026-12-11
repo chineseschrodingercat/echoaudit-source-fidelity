@@ -1,0 +1,305 @@
+"""Nature Methods Analysis (v1.0) — Strictly 10 Extended Data Figures (NM <= 10 limit)
+Copies 8 verified non-overlapping vector PDF+PNG figures from manuscript_NC/figures/
+and generates 2 brand-new dedicated Extended Data Figures:
+  - Extended Data Fig. 6: DREAM GSE199324 deep wet-lab validation (Cohort A/B, RM 36, purified check, 0% Neutrophils)
+  - Extended Data Fig. 10: Normal human cortex (DLPFC) detailed diagnostics (7 compartments, 2-fold donor CV, snRNA vs IF)
+"""
+from __future__ import annotations
+
+import shutil
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+import matplotlib as mpl
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
+
+NM_DIR = (ROOT / "manuscript_NM") if (ROOT / "manuscript_NM").exists() else (ROOT / "manuscript")
+T = NM_DIR / "tables"
+NC_FIG = ROOT / "manuscript_NC" / "figures"
+NM_FIG = NM_DIR / "figures"
+NM_FIG.mkdir(parents=True, exist_ok=True)
+
+MM = 1.0 / 25.4
+W_MM = 180.0
+C = dict(
+    teal="#009E73", teal_l="#93D5BF", sky="#56B4E9", blue="#0072B2",
+    orange="#E69F00", verm="#D55E00", verm_l="#F2B38A", purple="#882255", pink="#CC79A7",
+    ink="#1F2933", mid="#52606D", grey="#8C96A3", grey_l="#CBD2D9", box="#F5F7FA", edge="#9AA5B1",
+)
+FS_T, FS_A, FS_K = 6.8, 6.2, 5.5
+
+
+def apply_style():
+    mpl.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Arial", "Liberation Sans", "Helvetica", "DejaVu Sans"],
+        "font.size": FS_A, "axes.titlesize": FS_T, "axes.labelsize": FS_A,
+        "xtick.labelsize": FS_K, "ytick.labelsize": FS_K, "legend.fontsize": FS_K,
+        "legend.frameon": False, "axes.spines.top": False, "axes.spines.right": False,
+        "axes.linewidth": 0.7, "axes.edgecolor": C["ink"], "axes.labelcolor": C["ink"],
+        "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none",
+    })
+
+
+def new_fig(h_mm: float):
+    apply_style()
+    fig = plt.figure(figsize=(W_MM * MM, h_mm * MM), facecolor="white")
+    fig._h_mm = h_mm
+    return fig
+
+
+def axmm(fig, x, y, w, h):
+    return fig.add_axes([x / W_MM, y / fig._h_mm, w / W_MM, h / fig._h_mm])
+
+
+def letter(fig, x, y, ch):
+    fig.text(x / W_MM, y / fig._h_mm, ch, fontsize=8.0, fontweight="bold", color=C["ink"], ha="left", va="top")
+
+
+def title(fig, x, y, txt):
+    fig.text(x / W_MM, y / fig._h_mm, txt, fontsize=FS_T, fontweight="bold", color=C["ink"], ha="left", va="top")
+
+
+def save_fig(fig, stem: str):
+    fig.savefig(NM_FIG / f"{stem}.pdf", dpi=450)
+    fig.savefig(NM_FIG / f"{stem}.png", dpi=450)
+    plt.close(fig)
+    print(f"  [SAVED] {stem}.pdf / .png")
+
+
+def build_ed6_dream_deep():
+    """Extended Data Fig. 6: DREAM GSE199324 deep wet-lab validation (Cohort A/B, RM 36, purified check, 0% Neutrophil)."""
+    t2 = pd.read_table(T / "Supplementary_Table_S14c_DREAM_GSE199324_Task2_ParentAbundance_390Sigs.tsv")
+    t3a = pd.read_table(T / "Supplementary_Table_S14d_DREAM_GSE199324_Task3A_IntraCD4_31Sigs.tsv")
+    t3b = pd.read_table(T / "Supplementary_Table_S14e_DREAM_GSE199324_Task3B_FineSublineages_277Sigs.tsv")
+    s14a2 = pd.read_table(T / "Supplementary_Table_S14a2_DREAM_GSE199324_Purified22_SanityCheck.tsv")
+
+    fig = new_fig(152)
+
+    # Panel a: Independent human donor Cohort A vs Cohort B + RM_36 replication on Task 2
+    ax = axmm(fig, 13, 88, 73, 52)
+    letter(fig, 2, 147, "a"); title(fig, 6.2, 147, "Independent donor cohorts (A vs B) & random mixes replicate Task 2")
+    cohs = [("CohortA_48", "Cohort A (n=48)"), ("CohortB_48", "Cohort B (n=48)"), ("RM_36_Random", "RM 36 (random)")]
+    x = np.arange(len(cohs))
+    w = 0.16
+    for j, (gp, lbl, col) in enumerate([
+        ("GRADE_A", "Grade A Raw", C["teal"]), ("GRADE_B", "Grade B Raw", C["sky"]),
+        ("GRADE_C", "Grade C Raw", C["verm"]), ("GRADE_D", "Grade D Raw", C["purple"]),
+    ]):
+        vals = [t2[(t2["cohort"] == ck) & (t2["grade"].str.startswith(gp))]["rho_Raw"].median() for ck, _ in cohs]
+        ax.bar(x + (j - 1.5) * w, vals, w, color=col, edgecolor="white", lw=0.35, label=lbl)
+        for i, v in enumerate(vals):
+            if j in (0, 3):
+                ax.text(i + (j - 1.5) * w, max(v, 0) + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=4.2, color=C["ink"])
+    ax.axhline(0, color=C["ink"], lw=0.6)
+    ax.set_xticks(x); ax.set_xticklabels([c[1] for c in cohs], fontsize=5.1)
+    ax.set_ylim(-0.08, 1.00)
+    ax.set_ylabel("Median parent abundance ρ (n = 390)")
+    ax.legend(loc="upper right", ncol=2, fontsize=4.2, handlelength=0.9)
+
+    # Panel b: Task 3A & 3B replication across RM_36, Cohort A, and Cohort B
+    ax = axmm(fig, 105, 88, 72, 52)
+    letter(fig, 94, 147, "b"); title(fig, 98.2, 147, "Task 3 substate/sublineage replication across cohorts & RM 36")
+    grps = [
+        ("T3A Clean\nRM 36 (12)", t3a[(t3a["cohort"] == "RM_36_Random") & (~t3a["is_dom"])], "part_Generic_CD4"),
+        ("T3A Clean\nCoh A (12)", t3a[(t3a["cohort"] == "CohortA_48") & (~t3a["is_dom"])], "part_Generic_CD4"),
+        ("T3A Clean\nCoh B (12)", t3a[(t3a["cohort"] == "CohortB_48") & (~t3a["is_dom"])], "part_Generic_CD4"),
+        ("T3B All\nRM 36 (277)", t3b[t3b["cohort"] == "RM_36_Random"], "part_Generic"),
+        ("T3B All\nCoh A (277)", t3b[t3b["cohort"] == "CohortA_48"], "part_Generic"),
+        ("T3B All\nCoh B (277)", t3b[t3b["cohort"] == "CohortB_48"], "part_Generic"),
+    ]
+    xb = np.arange(len(grps))
+    wb = 0.20
+    for j, (col, lbl, clr) in enumerate([
+        ("part_Raw", "Raw", C["grey"]), ("part_Prob_C6", "Prob (C6)", C["sky"]),
+        ("part_Prob_F12", "Prob (Fine-12)", C["teal"]), ("GEN", "Generic", C["verm"]),
+    ]):
+        vals = [g[gcol].median() if col == "GEN" else g[col].median() for _, g, gcol in grps]
+        ax.bar(xb + (j - 1.5) * wb, vals, wb, color=clr, edgecolor="white", lw=0.3, label=lbl)
+    ax.axhline(0, color=C["ink"], lw=0.6)
+    ax.axvline(2.5, color=C["grey_l"], ls="--", lw=0.7)
+    ax.set_xticks(xb); ax.set_xticklabels([g[0] for g in grps], fontsize=4.3)
+    ax.set_ylim(-0.22, 0.62)
+    ax.set_ylabel("Median partial Spearman ρ")
+    ax.legend(loc="upper right", ncol=2, fontsize=4.2, handlelength=0.9)
+
+    # Panel c: Purified 22-population sanity check (Intra-CD4 Δlog2 + In-vitro Macro/DC polarization)
+    ax = axmm(fig, 13, 14, 73, 55)
+    letter(fig, 2, 76, "c"); title(fig, 6.2, 76, "Purified DREAM populations explain Memory CD4 & Macro/DC behavior")
+    pur = s14a2.copy()
+    tgts = [("Treg\n(11/14 top)", "Treg", C["teal"]), ("Naive CD4\n(3/4 top)", "Naive_CD4", C["blue"]), ("Memory CD4\n(4/13 top)", "Memory_CD4", C["verm"])]
+    xc = np.arange(len(tgts))
+    w = 0.25
+    for j, (col, lbl, clr) in enumerate([("lfc_vs_otherCD4", "Δlog2 vs other CD4", C["teal"]),
+                                         ("lfc_vs_cd8", "Δlog2 vs CD8 T", C["orange"]),
+                                         ("lfc_vs_epi", "Δlog2 vs cancer", C["grey"])]):
+        vals = [pur[pur["target"] == k][col].median() for _, k, _ in tgts]
+        ax.bar(xc + (j - 1) * w, vals, w, color=clr, edgecolor="white", lw=0.35, label=lbl)
+    ax.axhline(0, color=C["ink"], lw=0.65)
+    ax.set_xticks(xc); ax.set_xticklabels([t[0] for t in tgts], fontsize=4.9)
+    ax.set_ylim(-0.75, 3.6)
+    ax.set_ylabel("Median Δlog2(TPM + 1) in purified cells")
+    ax.legend(loc="upper left", fontsize=4.2, handlelength=0.9)
+    ax.text(0.98, 0.96,
+            "In-vitro myeloid check (purified):\n"
+            "  C1QB: DC 7.0 vs Macro 2.6\n"
+            "  C1QC: DC 7.4 vs Macro 2.1\n"
+            "  MRC1: DC 9.3 vs Macro 6.0\n"
+            "  CD163: DC 2.9 vs Macro 1.4",
+            transform=ax.transAxes, ha="right", va="top", fontsize=4.15, color=C["ink"],
+            bbox=dict(boxstyle="round,pad=0.17", fc=C["box"], ec=C["edge"], lw=0.4))
+
+    # Panel d: All 14 Treg signatures paired Raw vs Prob_F12 in 60 tumor-like mixtures (14/14 = 100% improved!)
+    ax = axmm(fig, 105, 14, 72, 55)
+    letter(fig, 94, 76, "d"); title(fig, 98.2, 76, "All 14/14 Treg signatures improve under Fine-12 (60 tumor-like)")
+    tr = t3a[(t3a["cohort"] == "BM_60_TumorLike") & (t3a["target"] == "Treg")].sort_values("part_Prob_F12", ascending=True)
+    y = np.arange(len(tr))
+    for i, r in enumerate(tr.itertuples()):
+        ax.plot([r.part_Raw, r.part_Prob_F12], [i, i], color=C["teal"], lw=1.0, zorder=2)
+        ax.scatter(r.part_Raw, i, s=16, c=C["grey"], edgecolors="white", lw=0.25, zorder=3, label="Raw" if i == 0 else None)
+        ax.scatter(r.part_Prob_F12, i, s=20, c=C["teal"], edgecolors="white", lw=0.25, zorder=4, label="Prob (Fine-12)" if i == 0 else None)
+    ax.axvline(0.127, color=C["verm"], ls="--", lw=0.85, label="Generic CD4 (+0.127)")
+    ax.axvline(0, color=C["ink"], ls=":", lw=0.6)
+    short_n = [
+        s.replace("Bagaev::Treg", "Bagaev Treg").replace("KotlovLME::Treg", "Kotlov Treg")
+         .replace("Rooney_2015::Treg_Rooney_et_al", "Rooney Treg")
+         .replace("xCell::Tregs", "xCell Tregs")
+         .replace("EcoTyperLymphoma::Tregs ", "Lymph. Treg ")
+         .replace("Charoentong2017::Regulatory T cell", "Charoentong Treg")
+         .replace("ZhengSci2021::CD4+ ", "Zheng ")
+         .replace("ZhengSci2021::", "Zheng ")[:26]
+        for s in tr["sig_id"]
+    ]
+    ax.set_yticks(y); ax.set_yticklabels(short_n, fontsize=4.2)
+    ax.set_xlim(-0.20, 0.74)
+    ax.set_xlabel("Partial Spearman ρ vs Treg/Total_CD4 (60 tumor-like)")
+    ax.legend(loc="lower right", fontsize=4.15, handlelength=0.9)
+
+    save_fig(fig, "ExtendedData_Fig6_DREAM_GSE199324_Deep_Validation")
+
+
+def build_ed10_brain_deep():
+    """Extended Data Fig. 10: Normal human cortex (DLPFC) detailed diagnostics."""
+    s13a = pd.read_table(T / "Supplementary_Table_S13a_Brain_DLPFC_215Sigs_Shapley_Grades_and_Provenance.tsv")
+    s13b = pd.read_table(T / "Supplementary_Table_S13b_Brain_DLPFC_RealBulk_snRNA_and_RNAScope_DonorCV.tsv")
+    s13c = pd.read_table(T / "Supplementary_Table_S13c_Brain_DLPFC_Summary_and_DonorBootstrap_Stats.tsv")
+
+    fig = new_fig(146)
+
+    # Panel a: Brain Grade A/B/C across all 7 compartments + design class
+    ax = axmm(fig, 28, 80, 60, 50)
+    letter(fig, 2, 141, "a"); title(fig, 6.2, 141, "DLPFC brain failure by design class and compartment (n = 215)")
+    comp_order = ["Micro", "OPC", "EndoMural", "Astro", "Oligo", "Inhib", "Excit"]
+    rows_a = []
+    for dc, lbl in [("CrossCellType_Panel", "Cross-type panels"), ("WithinLineage_StateAtlas", "Within-lineage states")]:
+        sub = s13a[s13a["design_class"] == dc]
+        rows_a.append((f"{lbl} ({len(sub)})", (sub["Brain_Grade"] == "Grade_A").mean() * 100,
+                       (sub["Brain_Grade"] == "Grade_B").mean() * 100, (sub["Brain_Grade"] == "Grade_C").mean() * 100,
+                       int((sub["Brain_Grade"] == "Grade_C").sum()), len(sub)))
+    for comp in comp_order:
+        sub = s13a[s13a["named_parent"] == comp]
+        rows_a.append((f"{comp} ({len(sub)})", (sub["Brain_Grade"] == "Grade_A").mean() * 100,
+                       (sub["Brain_Grade"] == "Grade_B").mean() * 100, (sub["Brain_Grade"] == "Grade_C").mean() * 100,
+                       int((sub["Brain_Grade"] == "Grade_C").sum()), len(sub)))
+
+    yy = np.arange(len(rows_a))
+    a_v = np.array([r[1] for r in rows_a]); b_v = np.array([r[2] for r in rows_a]); c_v = np.array([r[3] for r in rows_a])
+    ax.barh(yy, a_v, height=0.68, color=C["teal"], edgecolor="white", lw=0.35, label="Grade A")
+    ax.barh(yy, b_v, left=a_v, height=0.68, color=C["sky"], edgecolor="white", lw=0.35, label="Grade B")
+    ax.barh(yy, c_v, left=a_v + b_v, height=0.68, color=C["verm"], edgecolor="white", lw=0.35, label="Grade C fail")
+    for i, r in enumerate(rows_a):
+        ax.text(101.5, i, f"{r[4]}/{r[5]} ({r[3]:.0f}%)", va="center", ha="left", fontsize=4.4, color=C["mid"])
+    ax.axhline(1.5, color=C["ink"], ls="--", lw=0.7)
+    ax.set_yticks(yy); ax.set_yticklabels([r[0] for r in rows_a], fontsize=4.8)
+    ax.invert_yaxis(); ax.set_xlim(0, 128)
+    ax.set_xlabel("Share of brain signatures (%)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.48, 1.01), ncol=3, fontsize=4.3, handlelength=0.9)
+
+    # Panel b: All 6 real-bulk extraction protocols (polyA vs RiboZeroGold x Nuc/Bulk/Cyto) vs RNAScope/IF
+    ax = axmm(fig, 108, 78, 69, 56)
+    letter(fig, 96, 141, "b"); title(fig, 100.2, 141, "RNAScope/IF concordance across all 6 DLPFC bulk protocols")
+    prots = ["polyA_Nuc", "RiboZeroGold_Nuc", "polyA_Bulk", "RiboZeroGold_Bulk", "polyA_Cyto", "RiboZeroGold_Cyto"]
+    xp = np.arange(len(prots))
+    wp = 0.25
+    for j, (col, lbl, clr) in enumerate([("RNAScope_Raw", "Raw (all 215)", C["grey"]),
+                                         ("RNAScope_Prob2", "LODO Prob (all 215)", C["teal"]),
+                                         ("RNAScope_Generic", "GenericMarkers", C["verm"])]):
+        vals = [s13b[s13b["protocol"] == p][col].median() for p in prots]
+        ax.bar(xp + (j - 1) * wp, vals, wp, color=clr, edgecolor="white", lw=0.3, label=lbl)
+    ax.axhline(0, color=C["ink"], lw=0.65)
+    ax.axvline(1.5, color=C["grey_l"], ls="--", lw=0.7)
+    ax.set_xticks(xp); ax.set_xticklabels([p.replace("_", "\n") for p in prots], fontsize=4.3)
+    ax.set_ylim(-0.22, 0.28)
+    ax.set_ylabel("Median Spearman ρ vs RNAScope/IF")
+    ax.legend(loc="upper right", fontsize=4.2, handlelength=0.9)
+
+    # Panel c: Simple R vs E[w] vs MolShare predicting Nuclear Bulk RNAScope/IF across all 198 brain signatures
+    ax = axmm(fig, 14, 13, 73, 49)
+    letter(fig, 2, 68, "c"); title(fig, 6.2, 68, "Mass-action E[w] outperforms simple R on DLPFC Nuclear Bulk IF")
+    nuc_m = s13b[s13b["assay_group"] == "Nuclear_RealBulk"].groupby("sig_id")[["RNAScope_Raw", "E_w_Prob2"]].mean()
+    m = s13a.set_index("sig_id").join(nuc_m).dropna(subset=["RNAScope_Raw", "E_w_Prob2"])
+    for gk, col in [("Grade_A", C["teal"]), ("Grade_B", C["sky"]), ("Grade_C", C["verm"])]:
+        sm = m[m["Brain_Grade"] == gk]
+        ax.scatter(sm["E_w_Prob2"], sm["RNAScope_Raw"], s=11, c=col, alpha=0.82, edgecolors="white", lw=0.25, label=gk.replace("_", " "))
+    ax.axhline(0, color=C["ink"], ls=":", lw=0.6)
+    ax.set_xlabel("Expected mass-action posterior fidelity, E[w] (zero cancer env.)")
+    ax.set_ylabel("Nuclear bulk vs RNAScope/IF ρ")
+    ax.legend(loc="lower right", fontsize=4.3)
+    ax.text(0.03, 0.96, "Cross-sig Spearman vs RNAScope/IF (n=215):\n  E[w]: +0.661 · MolShare: +0.692\n  Simple enrichment R: +0.147",
+            transform=ax.transAxes, ha="left", va="top", fontsize=4.25, color=C["ink"],
+            bbox=dict(boxstyle="round,pad=0.17", fc=C["box"], ec=C["edge"], lw=0.4))
+
+    # Panel d: snRNA vs RNAScope/IF adjacent-section baseline + donor-fold reproducibility
+    ax = axmm(fig, 108, 13, 69, 49)
+    letter(fig, 96, 68, "d"); title(fig, 100.2, 68, "Adjacent-section snRNA vs RNAScope/IF ceiling & donor CV")
+    # Verified Huuki-Myers adjacent-section snRNA-vs-IF correlations from S13c / Results
+    adj = [("Inhib", 0.891, C["teal"]), ("OligoOPC", 0.490, C["blue"]), ("Excit", 0.415, C["sky"]),
+           ("Astro", 0.310, C["orange"]), ("Micro", 0.007, C["verm"]), ("EndoMural", -0.373, C["purple"])]
+    xa = np.arange(len(adj))
+    ax.bar(xa, [a[1] for a in adj], 0.62, color=[a[2] for a in adj], edgecolor="white", lw=0.35)
+    for i, (_, v, _) in enumerate(adj):
+        ax.text(i, v + (0.03 if v >= 0 else -0.06), f"{v:+.2f}", ha="center", va="bottom" if v >= 0 else "top", fontsize=4.4, fontweight="bold", color=C["ink"])
+    ax.axhline(0, color=C["ink"], lw=0.65)
+    ax.set_xticks(xa); ax.set_xticklabels([a[0] for a in adj], fontsize=4.8)
+    ax.set_ylim(-0.52, 1.05)
+    ax.set_ylabel("snRNA vs RNAScope/IF ρ\n(same-donor adjacent sections)")
+    ax.text(0.98, 0.96, "Canonical Shapley (215 clean):\n  81.9% fail · PPV 32/32 (100%)\n  Re-rank sens.: 19.1% (S13d)",
+            transform=ax.transAxes, ha="right", va="top", fontsize=4.15, color=C["ink"],
+            bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=C["edge"], lw=0.4))
+
+    save_fig(fig, "ExtendedData_Fig10_Brain_DLPFC_Diagnostics")
+
+
+def main():
+    print("=== Assembling Strictly 10 Extended Data Figures for NMA v1.0 ===")
+    # 8 verified non-overlapping vector PDF+PNG figures mapped cleanly to ED Figs 1-5 & 7-9
+    copies = [
+        ("ExtendedData_Fig1_Lymphoma_Sarcoma_Spatial2026", "ExtendedData_Fig1_Lymphoma_Sarcoma_Spatial2026"),
+        ("ExtendedData_Fig10_HeldOut_2020_2026_StressTest_and_OverlapCI", "ExtendedData_Fig2_OverlapBootstrap_and_HeldOutDetails"),
+        ("ExtendedData_Fig9_Gavish2023_41MPs_Decomposition_and_Stripping", "ExtendedData_Fig3_Gavish2023_41MPs_and_Stripping"),
+        ("Fig3_VisiumHD_TissueROI_and_Disjoint_Colocalization", "ExtendedData_Fig4_VisiumHD_ROI_and_EmptyTiles"),
+        ("Fig4_Clinical_Consequences_TCGA_IMvigor210_TIDE", "ExtendedData_Fig5_Clinical_Confounding_TCGA_IMvigor210_TIDE"),
+        ("ExtendedData_Fig8_Unseen54_RealBulk_and_Hierarchical_Fine12", "ExtendedData_Fig7_Unseen54_and_Hierarchical_Fine12"),
+        ("Supplementary_Fig11_GatedRecovery_LOCO_BayesPrism_and_ICB6", "ExtendedData_Fig8_GatedRecovery_LOCO_BayesPrism_ICB6"),
+        ("ExtendedData_Fig2_xCell_Spillover_and_11Fine_VisiumHD", "ExtendedData_Fig9_xCell_Spillover_and_FineSublineage_Spatial"),
+    ]
+    if NC_FIG.exists():
+        for src_stem, dst_stem in copies:
+            for ext in (".pdf", ".png"):
+                src = NC_FIG / f"{src_stem}{ext}"
+                if src.exists():
+                    shutil.copy2(src, NM_FIG / f"{dst_stem}{ext}")
+            print(f"  [COPIED] {dst_stem}.pdf / .png")
+
+    build_ed6_dream_deep()
+    build_ed10_brain_deep()
+    print(f"[DONE] Total Main PNGs: {len(list(NM_FIG.glob('Fig*.png')))} | Total ED PNGs: {len(list(NM_FIG.glob('ExtendedData_*.png')))}")
+
+
+if __name__ == "__main__":
+    main()

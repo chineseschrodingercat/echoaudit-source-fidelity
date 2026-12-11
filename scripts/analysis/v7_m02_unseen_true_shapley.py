@@ -20,7 +20,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(r"e:\Oncology Nature method")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from pan_atlas_46tumors_audit import load_46_tumors
 

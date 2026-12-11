@@ -21,7 +21,8 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 warnings.filterwarnings("ignore")
-ROOT = Path(r"e:\Oncology Nature method")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from echoaudit_benchmark import CAT_DIR, load_46_tumors
 from echopurge_loco_ablation import load_depmap_split, build_training_reference
@@ -31,6 +32,7 @@ from state_titration_and_residual_baseline import PROLIF_GENES, EPI_RNA_GENES, z
 CPTAC_DIR = ROOT / "temp" / "data" / "cptac"
 TEMP_RES = ROOT / "temp" / "results"
 TEMP_RES.mkdir(parents=True, exist_ok=True)
+T_NM = (ROOT / "manuscript_NM" / "tables") if (ROOT / "manuscript_NM" / "tables").exists() else (ROOT / "manuscript" / "tables")
 
 # Canonical mass-spec detectable lineage & proliferation protein panels (excluding genes in S per signature!)
 PROT_ANCHORS = {
@@ -148,7 +150,10 @@ def main():
     # 1. Load catalog & build strictly leak-free training references (Full 4-cancer, CRC-held-out, NSCLC-held-out)
     samples_all = load_46_tumors()
     cat_df = pd.read_table(CAT_DIR / "master_catalog_expanded.tsv")
-    s6 = pd.read_table(ROOT / "manuscript" / "tables" / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv").set_index("sig_id")
+    s6_path = T_NM / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
+    if not s6_path.exists():
+        s6_path = ROOT / "manuscript_NC" / "tables" / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
+    s6 = pd.read_table(s6_path).set_index("sig_id")
     strict_sids = s6[s6["strict_cell_type"].astype(bool) & (s6["named_parent"] != "epithelial")].index.tolist()
     sig_genes_raw = cat_df.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
 
@@ -244,26 +249,28 @@ def main():
 
             def _eval(sc):
                 if sc is None:
-                    return np.nan, np.nan, np.nan, np.nan
+                    return np.nan, np.nan, np.nan, np.nan, np.nan
                 r_p = safe_spearman(sc, p_par)
-                r_pr = abs(safe_spearman(sc, p_pro)) if p_pro is not None else np.nan
-                r_ep = abs(safe_spearman(sc, p_epi)) if p_epi is not None else np.nan
+                # Preserve exact SIGNED Spearman rho for proliferation and epithelial proteins (never abs()!)
+                r_pr = safe_spearman(sc, p_pro) if p_pro is not None else np.nan
+                r_pr_abs = abs(r_pr) if np.isfinite(r_pr) else np.nan
+                r_ep = safe_spearman(sc, p_epi) if p_epi is not None else np.nan
                 # Protein rank-1 check: is named parent protein highest among all available compartments?
                 r_map = {ln: safe_spearman(sc, pv) for ln, pv in p_all.items()}
                 r_map = {k: v for k, v in r_map.items() if np.isfinite(v)}
                 rk1 = float(max(r_map, key=r_map.get) == par) if (par in r_map and len(r_map) >= 4) else np.nan
-                return r_p, r_pr, r_ep, rk1
+                return r_p, r_pr, r_pr_abs, r_ep, rk1
 
-            rp_r, rpr_r, rep_r, rk_r = _eval(s_raw)
-            rp_o, rpr_o, rep_o, rk_o = _eval(s_res)
-            rp_h, rpr_h, rep_h, rk_h = _eval(s_hard)
-            rp_2, rpr_2, rep_2, rk_2 = _eval(s_p2)
-            rp_3, rpr_3, rep_3, rk_3 = _eval(s_p3)
+            rp_r, rpr_r, rpr_abs_r, rep_r, rk_r = _eval(s_raw)
+            rp_o, rpr_o, _, rep_o, rk_o = _eval(s_res)
+            rp_h, rpr_h, _, rep_h, rk_h = _eval(s_hard)
+            rp_2, rpr_2, _, rep_2, rk_2 = _eval(s_p2)
+            rp_3, rpr_3, _, rep_3, rk_3 = _eval(s_p3)
 
             rows.append(dict(
                 cohort=cname, is_cns=is_cns, sig_id=sid, parent=par, grade=grd_short,
                 was_dom=was_dom, survived_hard=surv_hard, n_prot_anchor=n_par_p,
-                protPar_Raw=rp_r, protProlif_Raw=rpr_r, protEpi_Raw=rep_r, protRk1_Raw=rk_r,
+                protPar_Raw=rp_r, protProlif_Raw=rpr_r, protProlif_Abs_Raw=rpr_abs_r, protEpi_Raw=rep_r, protRk1_Raw=rk_r,
                 protPar_Resid=rp_o, protProlif_Resid=rpr_o, protRk1_Resid=rk_o,
                 protPar_Hard=rp_h, protProlif_Hard=rpr_h, protRk1_Hard=rk_h,
                 protPar_Prob2=rp_2, protProlif_Prob2=rpr_2, protRk1_Prob2=rk_2,
@@ -272,6 +279,7 @@ def main():
 
     df = pd.DataFrame(rows)
     df.to_csv(TEMP_RES / "c1_cptac_7cohorts_proteomics_long.tsv", sep="\t", index=False)
+    df.to_csv(T_NM / "Supplementary_Table_S9i_CPTAC_7Cohorts_770Tumors_Proteomics_Audit.tsv", sep="\t", index=False)
     tot_n = sum(x[1] for x in cohort_stats)
     carc_n = sum(x[1] for x in cohort_stats if x[0] != "GBM")
     print(f"\nTotal paired RNA + Mass-Spec Proteomics tumors: {tot_n} across 7 cancers ({carc_n} across 6 solid carcinomas + {tot_n - carc_n} CNS GBM)")

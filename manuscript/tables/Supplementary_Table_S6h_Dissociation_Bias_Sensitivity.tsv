@@ -1,0 +1,5 @@
+Scenario	N_Strict	Fail_Rank1_n	Fail_Rank1_pct	Fail_Below50pct_n	Fail_Below50pct_pct	Neutrophil_Fail_pct	Neutrophil_Fail_n	myeloid_Fail_pct	myeloid_Fail_n	epithelial_Fail_pct	epithelial_Fail_n	T_NK_Fail_pct	T_NK_Fail_n	B_Fail_pct	B_Fail_n	stroma_Fail_pct	stroma_Fail_n
+1_Empirical_Dissociated_scRNA_46t	449	339	75.5	385	85.7	96.0	48/50	66.0	68/103	0.0	0/17	80.1	129/161	87.9	51/58	71.7	43/60
+2_Intact_Moderate (Str15%_Neu1%_Epi55%)	449	308	68.6	363	80.8	96.0	48/50	63.1	65/103	0.0	0/17	68.9	111/161	86.2	50/58	56.7	34/60
+3_Intact_StromaRich (Str25%_Neu3%_Epi45%)	449	299	66.6	358	79.7	96.0	48/50	58.3	60/103	17.6	3/17	70.8	114/161	86.2	50/58	40.0	24/60
+4_Intact_HighImmune (Str20%_Neu5%_Epi40%)	449	273	60.8	367	81.7	94.0	47/50	48.5	50/103	23.5	4/17	59.0	95/161	86.2	50/58	45.0	27/60

@@ -27,7 +27,8 @@ from scipy.sparse import csr_matrix
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(r"e:\Oncology Nature method")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from echoaudit_benchmark import CAT_DIR
 from xenium5k_4cancers_spatial import (

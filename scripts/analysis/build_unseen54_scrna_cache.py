@@ -10,7 +10,9 @@ from scipy.io import mmread
 from scipy.sparse import csc_matrix
 
 warnings.filterwarnings("ignore")
-ROOT = Path(r"e:\Oncology Nature method")
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
 SC_DIR = ROOT / "temp" / "data" / "scrna_unseen"
 OUT_CACHE = SC_DIR / "unseen54_cache.npz"
 

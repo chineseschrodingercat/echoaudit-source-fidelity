@@ -1,0 +1,143 @@
+cohort	CellType	State	sig_id	in_69_catalog	physically_absent	Z_official	pass_official	EchoAudit_Grade	echoaudit_eligible_AB	pass_gradeAB_gated
+BM_60_TumorLike	PMNs	S01	EcoTyper::Neutrophils S01	True	True	1.28564126932272	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	PMNs	S02	EcoTyper::Neutrophils S02	True	True	9.97066371697368	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	PMNs	S03	EcoTyper::Neutrophils S03	True	True	20.5124522792779	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Mast.cells	S01	EcoTyper::Mast cells S01	True	True	6.77285826840421	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Mast.cells	S02	EcoTyper::Mast cells S02	True	True		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Mast.cells	S03	EcoTyper::Mast cells S03	True	True	6.84596195844231	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Mast.cells	S04	EcoTyper::Mast cells S04	True	True	8.76674527072027	True	GRADE_B_CAUTION_CONDITIONED	True	True
+BM_60_TumorLike	Mast.cells	S05	EcoTyper::Mast cells S05	True	True	-0.327428066815963	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Mast.cells	S06	EcoTyper::Mast cells S06	True	True	4.22284575880108	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	PCs	S01	EcoTyper::Plasma cells S01	True	True		False	GRADE_B_CAUTION_CONDITIONED	True	False
+BM_60_TumorLike	PCs	S02	EcoTyper::Plasma cells S02	True	True	5.70987306554031	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	PCs	S03	EcoTyper::Plasma cells S03	True	True	4.72702278790372	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	PCs	S04	EcoTyper::Plasma cells S04	True	True	3.01991512975863	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	PCs	S05	EcoTyper::Plasma cells S05	True	True	1.39859821262072	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	PCs	S06	EcoTyper::Plasma cells S06	True	True	2.85938406906173	True	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+BM_60_TumorLike	Epithelial.cells	S01	EcoTyper::Epithelial cells S01	True	False	11.9949325400149	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Epithelial.cells	S02	EcoTyper::Epithelial cells S02	True	False		False	GRADE_B_CAUTION_CONDITIONED	True	False
+BM_60_TumorLike	Epithelial.cells	S03	EcoTyper::Epithelial cells S03	True	False	18.3050261681783	True	GRADE_B_CAUTION_CONDITIONED	True	True
+BM_60_TumorLike	Epithelial.cells	S04	EcoTyper::Epithelial cells S04	True	False	10.2066796594022	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Epithelial.cells	S05	EcoTyper::Epithelial cells S05	True	False	41.7158663045055	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Epithelial.cells	S06	EcoTyper::Epithelial cells S06	True	False	14.8276597852287	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Fibroblasts	S01	EcoTyper::Fibroblasts S01	True	False	4.58718078054703	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Fibroblasts	S02	EcoTyper::Fibroblasts S02	True	False	14.1668789056973	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Fibroblasts	S03	EcoTyper::Fibroblasts S03	True	False	32.7672922846117	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Fibroblasts	S04	EcoTyper::Fibroblasts S04	True	False		False	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+BM_60_TumorLike	Fibroblasts	S05	EcoTyper::Fibroblasts S05	True	False	6.03736673695552	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Fibroblasts	S06	EcoTyper::Fibroblasts S06	True	False	8.67513245492793	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Fibroblasts	S07	EcoTyper::Fibroblasts S07	False	False		False	NOT_IN_69_CATALOG	False	False
+BM_60_TumorLike	Fibroblasts	S08	EcoTyper::Fibroblasts S08	True	False	2.65270721718615	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Endothelial.cells	S01	EcoTyper::Endothelial cells S01	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Endothelial.cells	S02	EcoTyper::Endothelial cells S02	True	False	9.95391469557616	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Endothelial.cells	S03	EcoTyper::Endothelial cells S03	False	False		False	NOT_IN_69_CATALOG	False	False
+BM_60_TumorLike	Endothelial.cells	S04	EcoTyper::Endothelial cells S04	True	False	17.8400810802224	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Endothelial.cells	S05	EcoTyper::Endothelial cells S05	True	False	2.222216482757	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Monocytes.and.Macrophages	S01	EcoTyper::Monocytes/Macrophages S01	True	False	19.8480864687202	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Monocytes.and.Macrophages	S02	EcoTyper::Monocytes/Macrophages S02	True	False	5.13771096974394	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Monocytes.and.Macrophages	S03	EcoTyper::Monocytes/Macrophages S03	True	False		False	GRADE_A_BULK_READY	True	False
+BM_60_TumorLike	Monocytes.and.Macrophages	S04	EcoTyper::Monocytes/Macrophages S04	True	False	12.2211160630801	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Monocytes.and.Macrophages	S05	EcoTyper::Monocytes/Macrophages S05	True	False	5.3216406635165	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Monocytes.and.Macrophages	S06	EcoTyper::Monocytes/Macrophages S06	True	False	3.12788538092328	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Monocytes.and.Macrophages	S07	EcoTyper::Monocytes/Macrophages S07	True	False	3.92092213422499	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Monocytes.and.Macrophages	S08	EcoTyper::Monocytes/Macrophages S08	True	False	9.56134008146612	True	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+BM_60_TumorLike	Monocytes.and.Macrophages	S09	EcoTyper::Monocytes/Macrophages S09	True	False	4.21037329690102	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Dendritic.cells	S01	EcoTyper::Dendritic cells S01	True	False	13.7882071545447	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Dendritic.cells	S02	EcoTyper::Dendritic cells S02	True	False	5.66300314870473	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	Dendritic.cells	S03	EcoTyper::Dendritic cells S03	True	False	2.38014876936643	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Dendritic.cells	S04	EcoTyper::Dendritic cells S04	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Dendritic.cells	S05	EcoTyper::Dendritic cells S05	True	False	3.99362980530692	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	Dendritic.cells	S06	EcoTyper::Dendritic cells S06	True	False		False	GRADE_A_BULK_READY	True	False
+BM_60_TumorLike	Dendritic.cells	S07	EcoTyper::Dendritic cells S07	True	False	4.15035815721354	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	Dendritic.cells	S08	EcoTyper::Dendritic cells S08	True	False	2.6170004495826	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	CD4.T.cells	S01	EcoTyper::CD4 T cells S01	True	False	1.71971394843616	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	CD4.T.cells	S02	EcoTyper::CD4 T cells S02	True	False	10.4154946752888	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	CD4.T.cells	S03	EcoTyper::CD4 T cells S03	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	CD4.T.cells	S04	EcoTyper::CD4 T cells S04	True	False	1.89252744238391	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	CD4.T.cells	S05	EcoTyper::CD4 T cells S05	True	False	-0.582968944057374	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	CD4.T.cells	S06	EcoTyper::CD4 T cells S06	True	False		False	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+BM_60_TumorLike	CD4.T.cells	S07	EcoTyper::CD4 T cells S07	True	False	5.14756418547603	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	CD8.T.cells	S01	EcoTyper::CD8 T cells S01	True	False	25.0893797997724	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	CD8.T.cells	S02	EcoTyper::CD8 T cells S02	True	False	2.55678891296515	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	CD8.T.cells	S03	EcoTyper::CD8 T cells S03	True	False	-2.39700863024412	False	GRADE_A_BULK_READY	True	False
+BM_60_TumorLike	NK.cells	S01	EcoTyper::NK cells S01	True	False	8.44007675179949	True	GRADE_A_BULK_READY	True	True
+BM_60_TumorLike	NK.cells	S02	EcoTyper::NK cells S02	True	False	5.08159654543294	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	NK.cells	S03	EcoTyper::NK cells S03	True	False	6.84278148048718	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	NK.cells	S04	EcoTyper::NK cells S04	True	False	-0.0323735469172816	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	NK.cells	S05	EcoTyper::NK cells S05	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	B.cells	S01	EcoTyper::B cells S01	True	False	15.4507543741474	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	B.cells	S02	EcoTyper::B cells S02	True	False	1.28520268072766	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	B.cells	S03	EcoTyper::B cells S03	True	False	1.24224517421016	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+BM_60_TumorLike	B.cells	S04	EcoTyper::B cells S04	True	False	5.22720622404956	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+BM_60_TumorLike	B.cells	S05	EcoTyper::B cells S05	True	False	8.06614137864398	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PMNs	S01	EcoTyper::Neutrophils S01	True	True	6.48007467898681	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PMNs	S02	EcoTyper::Neutrophils S02	True	True	10.6819983448545	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PMNs	S03	EcoTyper::Neutrophils S03	True	True	34.6030964907357	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Mast.cells	S01	EcoTyper::Mast cells S01	True	True	19.1554895253005	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Mast.cells	S02	EcoTyper::Mast cells S02	True	True	3.6890341594948	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Mast.cells	S03	EcoTyper::Mast cells S03	True	True	10.6509457301015	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Mast.cells	S04	EcoTyper::Mast cells S04	True	True	9.11347925849228	True	GRADE_B_CAUTION_CONDITIONED	True	True
+ALL_96	Mast.cells	S05	EcoTyper::Mast cells S05	True	True	1.08359345130431	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Mast.cells	S06	EcoTyper::Mast cells S06	True	True	3.21676282801084	True	GRADE_A_BULK_READY	True	True
+ALL_96	PCs	S01	EcoTyper::Plasma cells S01	True	True	9.52627798549618	True	GRADE_B_CAUTION_CONDITIONED	True	True
+ALL_96	PCs	S02	EcoTyper::Plasma cells S02	True	True	8.47819610226303	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PCs	S03	EcoTyper::Plasma cells S03	True	True	4.36921293304908	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PCs	S04	EcoTyper::Plasma cells S04	True	True	2.6858015259055	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PCs	S05	EcoTyper::Plasma cells S05	True	True	5.58943257211195	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	PCs	S06	EcoTyper::Plasma cells S06	True	True	4.16424418817646	True	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+ALL_96	Epithelial.cells	S01	EcoTyper::Epithelial cells S01	True	False		False	GRADE_A_BULK_READY	True	False
+ALL_96	Epithelial.cells	S02	EcoTyper::Epithelial cells S02	True	False	20.5886559539142	True	GRADE_B_CAUTION_CONDITIONED	True	True
+ALL_96	Epithelial.cells	S03	EcoTyper::Epithelial cells S03	True	False	22.5445992621338	True	GRADE_B_CAUTION_CONDITIONED	True	True
+ALL_96	Epithelial.cells	S04	EcoTyper::Epithelial cells S04	True	False	13.3867987577795	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Epithelial.cells	S05	EcoTyper::Epithelial cells S05	True	False	49.5664975792125	True	GRADE_A_BULK_READY	True	True
+ALL_96	Epithelial.cells	S06	EcoTyper::Epithelial cells S06	True	False	23.0599660295859	True	GRADE_A_BULK_READY	True	True
+ALL_96	Fibroblasts	S01	EcoTyper::Fibroblasts S01	True	False	2.6656847910433	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Fibroblasts	S02	EcoTyper::Fibroblasts S02	True	False	21.2952956369486	True	GRADE_A_BULK_READY	True	True
+ALL_96	Fibroblasts	S03	EcoTyper::Fibroblasts S03	True	False	15.0277559085902	True	GRADE_A_BULK_READY	True	True
+ALL_96	Fibroblasts	S04	EcoTyper::Fibroblasts S04	True	False	6.72280081029447	True	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+ALL_96	Fibroblasts	S05	EcoTyper::Fibroblasts S05	True	False	20.6719216154797	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Fibroblasts	S06	EcoTyper::Fibroblasts S06	True	False	9.10142252388304	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Fibroblasts	S07	EcoTyper::Fibroblasts S07	False	False	13.0532947679794	True	NOT_IN_69_CATALOG	False	False
+ALL_96	Fibroblasts	S08	EcoTyper::Fibroblasts S08	True	False	4.75852275933831	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Endothelial.cells	S01	EcoTyper::Endothelial cells S01	True	False	18.9248951237753	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Endothelial.cells	S02	EcoTyper::Endothelial cells S02	True	False	10.691642835356	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Endothelial.cells	S03	EcoTyper::Endothelial cells S03	False	False	7.37791280020276	True	NOT_IN_69_CATALOG	False	False
+ALL_96	Endothelial.cells	S04	EcoTyper::Endothelial cells S04	True	False	26.9560557231842	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Endothelial.cells	S05	EcoTyper::Endothelial cells S05	True	False	5.18426008742612	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Monocytes.and.Macrophages	S01	EcoTyper::Monocytes/Macrophages S01	True	False	30.2962476965406	True	GRADE_A_BULK_READY	True	True
+ALL_96	Monocytes.and.Macrophages	S02	EcoTyper::Monocytes/Macrophages S02	True	False	12.2130973825049	True	GRADE_A_BULK_READY	True	True
+ALL_96	Monocytes.and.Macrophages	S03	EcoTyper::Monocytes/Macrophages S03	True	False		False	GRADE_A_BULK_READY	True	False
+ALL_96	Monocytes.and.Macrophages	S04	EcoTyper::Monocytes/Macrophages S04	True	False	18.5917228150952	True	GRADE_A_BULK_READY	True	True
+ALL_96	Monocytes.and.Macrophages	S05	EcoTyper::Monocytes/Macrophages S05	True	False	12.9625698617174	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Monocytes.and.Macrophages	S06	EcoTyper::Monocytes/Macrophages S06	True	False	10.4893980105531	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Monocytes.and.Macrophages	S07	EcoTyper::Monocytes/Macrophages S07	True	False	8.60134709389896	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Monocytes.and.Macrophages	S08	EcoTyper::Monocytes/Macrophages S08	True	False	7.33530741595262	True	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+ALL_96	Monocytes.and.Macrophages	S09	EcoTyper::Monocytes/Macrophages S09	True	False	5.6326505781925	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Dendritic.cells	S01	EcoTyper::Dendritic cells S01	True	False	15.7293144731486	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Dendritic.cells	S02	EcoTyper::Dendritic cells S02	True	False	5.21539615269981	True	GRADE_A_BULK_READY	True	True
+ALL_96	Dendritic.cells	S03	EcoTyper::Dendritic cells S03	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Dendritic.cells	S04	EcoTyper::Dendritic cells S04	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Dendritic.cells	S05	EcoTyper::Dendritic cells S05	True	False	8.3303064707308	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	Dendritic.cells	S06	EcoTyper::Dendritic cells S06	True	False		False	GRADE_A_BULK_READY	True	False
+ALL_96	Dendritic.cells	S07	EcoTyper::Dendritic cells S07	True	False		False	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	Dendritic.cells	S08	EcoTyper::Dendritic cells S08	True	False	9.19398371117562	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	CD4.T.cells	S01	EcoTyper::CD4 T cells S01	True	False	5.08769396254181	True	GRADE_A_BULK_READY	True	True
+ALL_96	CD4.T.cells	S02	EcoTyper::CD4 T cells S02	True	False	23.8344519983037	True	GRADE_A_BULK_READY	True	True
+ALL_96	CD4.T.cells	S03	EcoTyper::CD4 T cells S03	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	CD4.T.cells	S04	EcoTyper::CD4 T cells S04	True	False	3.97503164681599	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	CD4.T.cells	S05	EcoTyper::CD4 T cells S05	True	False		False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	CD4.T.cells	S06	EcoTyper::CD4 T cells S06	True	False	2.25433210061285	True	GRADE_D_SCNA_DOSAGE_ARTIFACT	False	False
+ALL_96	CD4.T.cells	S07	EcoTyper::CD4 T cells S07	True	False	4.8111813682048	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	CD8.T.cells	S01	EcoTyper::CD8 T cells S01	True	False	39.4672656078813	True	GRADE_A_BULK_READY	True	True
+ALL_96	CD8.T.cells	S02	EcoTyper::CD8 T cells S02	True	False	5.73626835023533	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	CD8.T.cells	S03	EcoTyper::CD8 T cells S03	True	False		False	GRADE_A_BULK_READY	True	False
+ALL_96	NK.cells	S01	EcoTyper::NK cells S01	True	False	11.6328430861331	True	GRADE_A_BULK_READY	True	True
+ALL_96	NK.cells	S02	EcoTyper::NK cells S02	True	False	9.15724981519879	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	NK.cells	S03	EcoTyper::NK cells S03	True	False	11.1951255647131	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	NK.cells	S04	EcoTyper::NK cells S04	True	False	0.644485127637416	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	NK.cells	S05	EcoTyper::NK cells S05	True	False	0.551362538041103	False	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	B.cells	S01	EcoTyper::B cells S01	True	False	17.6887179756871	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	B.cells	S02	EcoTyper::B cells S02	True	False	9.06932634711349	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	B.cells	S03	EcoTyper::B cells S03	True	False	10.3697900799621	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False
+ALL_96	B.cells	S04	EcoTyper::B cells S04	True	False	13.8637275312326	True	GRADE_C_CANCER_AUTONOMOUS_LEAK	False	False
+ALL_96	B.cells	S05	EcoTyper::B cells S05	True	False	12.2325917028937	True	GRADE_C_CROSS_LINEAGE_DOMINATED	False	False

@@ -16,7 +16,8 @@ import numpy as np
 import pandas as pd
 
 warnings.filterwarnings("ignore")
-ROOT = Path(r"e:\Oncology Nature method")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 sys.path.insert(0, str(ROOT / "temp" / "scripts"))
 from echoaudit_benchmark import CAT_DIR, load_46_tumors

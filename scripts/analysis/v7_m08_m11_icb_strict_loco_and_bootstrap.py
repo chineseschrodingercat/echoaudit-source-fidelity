@@ -29,7 +29,8 @@ from sklearn.metrics import roc_auc_score
 
 warnings.filterwarnings("ignore")
 
-ROOT = Path(r"e:\Oncology Nature method")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from paths import ROOT
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 sys.path.insert(0, str(ROOT / "_github_repo_echoaudit" / "echoaudit_pkg" / "src"))
 

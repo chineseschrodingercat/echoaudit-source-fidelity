@@ -1,0 +1,5 @@
+Endpoint	Denominator_n	Raw	Resid	EchoAudit_Prob2	GenericParent_Top10	Notes
+CPTAC6_Carcinomas_AllStrict	440	0.464	0.437	0.597	0.706	0% gene-protein overlap; within-T_NK pairwise r 0.471->0.689
+CPTAC_OOD_GBM_AllStrict	428	0.596	0.465	0.687	0.7	All 428 strict non-epi signatures (surviving n=209: Raw 0.701, Resid 0.541, Prob2 0.737)
+IMvigor210_CD8_IHC_All40_CD8Sets	40	0.884	0.866	0.911	0.916	CD8A+CD8B 2-gene AUROC=0.911; dominated n=17: Raw 0.761, Resid 0.769, Prob2 0.879; surviving n=28: Raw 0.895, Resid 0.880, Hard 0.927
+Wu24_RealBulk_Breast_AllStrict	390	0.218	0.088	0.363	0.523	Matched n=24 real Illumina bulk tumors; GenericParent per-lineage: T_NK 0.523, myeloid 0.383, B 0.586, stroma 0.122

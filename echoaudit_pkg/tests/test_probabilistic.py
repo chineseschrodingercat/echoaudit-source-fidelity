@@ -262,3 +262,16 @@ def test_m03_regularized_weight_vs_physical_majority_counterexample():
     assert np.isclose(w_unreg["G_BORDER"], float(s_mol_exact), atol=1e-12)
     assert w_unreg["G_BORDER"] > 0.5
 
+
+def test_custom_non_oncology_tissue_without_epithelial_or_depmap():
+    """Verify unmodified closed-form mass-action posterior works natively on non-oncology tissues."""
+    f = {"Excit": 0.45, "Inhib": 0.15, "Oligo": 0.20, "Astro": 0.10, "OPC": 0.05, "Micro": 0.03, "EndoMural": 0.02}
+    ref = pd.DataFrame([
+        {"gene": "CX3CR1", "CPM_Excit": 0.1, "CPM_Inhib": 0.1, "CPM_Oligo": 0.2, "CPM_Astro": 0.3, "CPM_OPC": 0.2, "CPM_Micro": 250.0, "CPM_EndoMural": 0.2},
+        {"gene": "ACTB", "CPM_Excit": 100.0, "CPM_Inhib": 100.0, "CPM_Oligo": 100.0, "CPM_Astro": 100.0, "CPM_OPC": 100.0, "CPM_Micro": 100.0, "CPM_EndoMural": 100.0},
+    ])
+    w = compute_mass_action_posterior(ref, "Micro", compartment_fractions=f)
+    assert w["CX3CR1"] > 0.90
+    assert w["ACTB"] < 0.05
+
+
