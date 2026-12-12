@@ -1,13 +1,13 @@
 Patient	Pair	Tile_Mask	n_tiles	Median_Tile_UMI	Spearman_raw	Partial_Spearman_ctrl_logUMI
 P1CRC	CE7_CD4S06_vs_PlasmaS06	All_tiles	10597	8086.0	0.5117	0.1135
-P1CRC	CE7_CD4S06_vs_PlasmaS06	Zero_singlet	10597	8086.0	0.5117	0.1135
-P1CRC	CE7_CD4S06_vs_PlasmaS06	Zero_anchor	456	1023.0	0.5123	0.1034
+P1CRC	CE7_CD4S06_vs_PlasmaS06	Zero_singlet	8831	8139.0	0.554	0.1004
+P1CRC	CE7_CD4S06_vs_PlasmaS06	Zero_anchor	455	1016.0	0.512	0.1033
 P1CRC	Bagaev_T_vs_B_ctrl	All_tiles	10597	8086.0	0.5442	0.5433
-P1CRC	Bagaev_T_vs_B_ctrl	Zero_singlet	10597	8086.0	0.5442	0.5433
-P1CRC	Bagaev_T_vs_B_ctrl	Zero_anchor	456	1023.0	0.1325	0.1108
+P1CRC	Bagaev_T_vs_B_ctrl	Zero_singlet	8831	8139.0	0.3492	0.3469
+P1CRC	Bagaev_T_vs_B_ctrl	Zero_anchor	455	1016.0	0.1324	0.1105
 P2CRC	CE7_CD4S06_vs_PlasmaS06	All_tiles	11290	21231.5	0.4722	0.1811
-P2CRC	CE7_CD4S06_vs_PlasmaS06	Zero_singlet	11290	21231.5	0.4722	0.1811
+P2CRC	CE7_CD4S06_vs_PlasmaS06	Zero_singlet	9639	23128.0	0.4665	0.1733
 P2CRC	CE7_CD4S06_vs_PlasmaS06	Zero_anchor	34	510.5	0.519	0.4111
 P2CRC	Bagaev_T_vs_B_ctrl	All_tiles	11290	21231.5	0.3995	0.4052
-P2CRC	Bagaev_T_vs_B_ctrl	Zero_singlet	11290	21231.5	0.3995	0.4052
+P2CRC	Bagaev_T_vs_B_ctrl	Zero_singlet	9639	23128.0	0.3185	0.3254
 P2CRC	Bagaev_T_vs_B_ctrl	Zero_anchor	34	510.5		

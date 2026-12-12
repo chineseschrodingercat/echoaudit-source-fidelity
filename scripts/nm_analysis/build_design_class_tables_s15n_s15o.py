@@ -210,11 +210,11 @@ PROVENANCE_HELDOUT = {
     ),
     "Bill_Science2023 (Tables S5-S6 macrophage polarity)": (
         "Bill et al., Science 381, 515-524 (2023), Tables S5-S6: macrophage-only CXCL9:SPP1 polarity correlates and ligand-receptor "
-        "programs derived within macrophages without pan-tissue negative filtering (paired within-study contrast vs Table S2)."
+        "programs derived within macrophages without pan-tissue negative filtering (different targets from Table S2, no matched pairs)."
     ),
     "Caronni_Nature2023 (raw scRNA)": (
         "Caronni et al., Nature 623, 415-422 (2023), Table S1 ('scRNAseq_TAMs_Markers'): "
-        "unfiltered within-TAM scRNA-seq cluster DEGs prior to non-MNP negative filtering (paired within-study contrast vs MNPfilt)."
+        "unfiltered within-TAM scRNA-seq cluster DEGs prior to non-MNP negative filtering (four matched programs and two unpaired programs, S15q)."
     ),
     "Simkin_NatGenet2026": (
         "Simkin et al., Nat. Genet. 58, 2240-2253 (2026), Methods p. 16 & Table S2: whole-tissue Visium NMF and Leiden consensus "

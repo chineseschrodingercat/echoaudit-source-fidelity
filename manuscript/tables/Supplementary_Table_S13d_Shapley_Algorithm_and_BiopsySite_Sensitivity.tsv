@@ -1,7 +1,7 @@
-Domain	N_Samples	N_Sigs	Shapley_Definition	N_Fail	Fail_Pct	Agreement_vs_Canonical_Pct	Notes
-Oncology_46Tumors_All	46	460	Canonical_FixedBackground_Monotonic	286	62.17	100.0	Primary definition (echoaudit.metrics.exact_shapley_shares); includes 22 Pozniak pre-treatment melanoma biopsies
-Oncology_46Tumors_All	46	460	FullGenome_Reranking_Clipped	168	36.52	71.74	Coalition full-transcriptome re-ranking sensitivity (negative Shapley clipped to 0)
-Oncology_24Primary_ExclMelanoma	24	460	Canonical_FixedBackground_Monotonic	261	56.74	91.96	Strictly primary tumors (CRC 11, NSCLC 5, Bladder 8), excluding 22 Pozniak pre-treatment metastatic/cutaneous/subcutaneous/LN melanoma biopsies
-Oncology_24Primary_ExclMelanoma	24	460	FullGenome_Reranking_Clipped	140	30.43	91.74	Full-genome re-ranking sensitivity on strictly primary 24 tumors
-Brain_DLPFC_19Blocks_CleanGerrits	19	215	Canonical_FixedBackground_Monotonic	176	81.86	100.0	Identical canonical fixed-background Shapley as oncology; Gerrits R duplicate suffixes resolved (0 zero-match); R>(1-f)/f PPV = 32/32 (100.0%)
-Brain_DLPFC_19Blocks_CleanGerrits	19	215	FullGenome_Reranking_Clipped	41	19.07	29.77	Coalition full-transcriptome re-ranking sensitivity in DLPFC (Gerrits R duplicate suffixes resolved)
+Domain	N_Samples	N_Sigs	Shapley_Definition	N_Fail	Fail_Pct	Agreement_vs_fixed_same_samples_pct	Agreement_vs_46_same_algorithm_pct	Notes
+Oncology_46Tumors_All	46	460	Canonical_FixedBackground_Monotonic	286	62.17	100.0	100.0	Primary definition (echoaudit.metrics.exact_shapley_shares); includes 22 Pozniak pre-treatment melanoma biopsies
+Oncology_46Tumors_All	46	460	FullGenome_Reranking_Clipped	168	36.52	71.74	100.0	Coalition full-transcriptome re-ranking sensitivity (negative Shapley clipped to 0)
+Oncology_24Primary_ExclMelanoma	24	460	Canonical_FixedBackground_Monotonic	261	56.74	100.0	91.96	Strictly primary tumors (CRC 11, NSCLC 5, Bladder 8), excluding 22 Pozniak pre-treatment metastatic/cutaneous/subcutaneous/LN melanoma biopsies
+Oncology_24Primary_ExclMelanoma	24	460	FullGenome_Reranking_Clipped	140	30.43	71.52	91.74	Full-genome re-ranking sensitivity on strictly primary 24 tumors
+Brain_DLPFC_19Blocks_CleanGerrits	19	215	Canonical_FixedBackground_Monotonic	176	81.86	100.0		Identical canonical fixed-background Shapley as oncology; Gerrits R duplicate suffixes resolved (0 zero-match); R>(1-f)/f PPV = 32/32 (100.0%)
+Brain_DLPFC_19Blocks_CleanGerrits	19	215	FullGenome_Reranking_Clipped	41	19.07	29.77		Coalition full-transcriptome re-ranking sensitivity in DLPFC (Gerrits R duplicate suffixes resolved)

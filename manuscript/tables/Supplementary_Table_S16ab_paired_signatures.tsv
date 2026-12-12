@@ -1,0 +1,92 @@
+study	donor	target	signature	top1_raw	auroc_raw	direct_accuracy_raw	target_rise_raw	top1_weighted	auroc_weighted	direct_accuracy_weighted	target_rise_weighted	top1_delta	auroc_delta	direct_accuracy_delta	target_rise_delta	rank_change	auc_change
+HIRISA	2616BW	B	MaSci2024::B02.IFIT3+B	1	0.9375	0.875	1	1	1	0.75	1	0	0.0625	-0.125	0	same	up
+HIRISA	2616BW	B	YangCell2024::c03_Bn_IFN-response	1	0.9375	0.625	1	0	0	0.5	0	-1	-0.9375	-0.125	-1	down	down
+HIRISA	2616BW	B	YangCell2024::c07_Bm_IFN-response	1	0.9375	0.875	1	1	1	0.5	1	0	0.0625	-0.375	0	same	up
+HIRISA	2616BW	M	MulderImm2021::MoMac_c04_ISG_Mo	1	0.9375	0.875	1	1	1	0.5	1	0	0.0625	-0.375	0	same	up
+HIRISA	2616BW	T	ChuNatMed2023::CD8_c5_Tisg	0	0.6875	0.625	1	0	0	0.5	0	0	-0.6875	-0.125	-1	same	down
+HIRISA	2616BW	T	ZhengSci2021::CD4+ ISG+ Th	0	0.6875	0.625	1	1	0.9375	0.5	1	1	0.25	-0.125	0	up	up
+HIRISA	2616BW	T	ZhengSci2021::ISG+ CD8+ T	0	0.6875	0.625	1	1	1	0.5	1	1	0.3125	-0.125	0	up	up
+HIRISA	3283BW	B	MaSci2024::B02.IFIT3+B	0	0.8125	0.625	1	1	0.9375	0.875	1	1	0.125	0.25	0	up	up
+HIRISA	3283BW	B	YangCell2024::c03_Bn_IFN-response	0	0.8125	0.625	1	0	0.25	0.5	0	0	-0.5625	-0.125	-1	same	down
+HIRISA	3283BW	B	YangCell2024::c07_Bm_IFN-response	0	0.8125	0.75	1	1	1	0.5	1	1	0.1875	-0.25	0	up	up
+HIRISA	3283BW	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.875	1	1	1	0.5	1	0	0	-0.375	0	same	same
+HIRISA	3283BW	T	ChuNatMed2023::CD8_c5_Tisg	0	0.6875	0.625	1	0	0.25	0.5	1	0	-0.4375	-0.125	0	same	down
+HIRISA	3283BW	T	ZhengSci2021::CD4+ ISG+ Th	0	0.6875	0.5	1	1	0.9375	0.625	1	1	0.25	0.125	0	up	up
+HIRISA	3283BW	T	ZhengSci2021::ISG+ CD8+ T	0	0.75	0.625	1	1	1	0.5	1	1	0.25	-0.125	0	up	up
+HIRISA	3491BW	B	MaSci2024::B02.IFIT3+B	1	0.9375	0.75	1	1	1	0.875	1	0	0.0625	0.125	0	same	up
+HIRISA	3491BW	B	YangCell2024::c03_Bn_IFN-response	1	0.9375	0.625	1	0	0.3125	0.5	0	-1	-0.625	-0.125	-1	down	down
+HIRISA	3491BW	B	YangCell2024::c07_Bm_IFN-response	1	0.9375	0.75	1	1	1	0.5	1	0	0.0625	-0.25	0	same	up
+HIRISA	3491BW	M	MulderImm2021::MoMac_c04_ISG_Mo	1	0.9375	0.75	1	1	1	0.5	1	0	0.0625	-0.25	0	same	up
+HIRISA	3491BW	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.625	1	1	1	0.5	1	1	0.1875	-0.125	0	up	up
+HIRISA	3491BW	T	ZhengSci2021::CD4+ ISG+ Th	0	0.8125	0.5	1	1	1	0.5	1	1	0.1875	0	0	up	up
+HIRISA	3491BW	T	ZhengSci2021::ISG+ CD8+ T	1	0.9375	0.625	1	1	1	0.5	1	0	0.0625	-0.125	0	same	up
+HIRISA	3955BW	B	MaSci2024::B02.IFIT3+B	1	1	0.75	1	1	1	0.75	1	0	0	0	0	same	same
+HIRISA	3955BW	B	YangCell2024::c03_Bn_IFN-response	1	1	0.625	1	0	0.25	0.5	0	-1	-0.75	-0.125	-1	down	down
+HIRISA	3955BW	B	YangCell2024::c07_Bm_IFN-response	1	0.9375	0.75	1	1	1	0.5	1	0	0.0625	-0.25	0	same	up
+HIRISA	3955BW	M	MulderImm2021::MoMac_c04_ISG_Mo	0	0.6875	0.625	1	0	0.6875	0.625	1	0	0	0	0	same	same
+HIRISA	3955BW	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.5	1	1	1	0.5	1	1	0.1875	0	0	up	up
+HIRISA	3955BW	T	ZhengSci2021::CD4+ ISG+ Th	0	0.75	0.5	1	1	1	0.5	1	1	0.25	0	0	up	up
+HIRISA	3955BW	T	ZhengSci2021::ISG+ CD8+ T	1	0.9375	0.5	1	1	1	0.5	1	0	0.0625	0	0	same	up
+HIRISA	6811BW	B	MaSci2024::B02.IFIT3+B	1	0.9375	0.75	1	1	1	0.875	1	0	0.0625	0.125	0	same	up
+HIRISA	6811BW	B	YangCell2024::c03_Bn_IFN-response	1	0.9375	0.5	1	0	0.25	0.5	0	-1	-0.6875	0	-1	down	down
+HIRISA	6811BW	B	YangCell2024::c07_Bm_IFN-response	1	0.9375	0.625	1	1	1	0.5	1	0	0.0625	-0.125	0	same	up
+HIRISA	6811BW	M	MulderImm2021::MoMac_c04_ISG_Mo	1	0.9375	0.625	1	1	1	0.625	1	0	0.0625	0	0	same	up
+HIRISA	6811BW	T	ChuNatMed2023::CD8_c5_Tisg	1	0.9375	0.625	1	1	1	0.5	1	0	0.0625	-0.125	0	same	up
+HIRISA	6811BW	T	ZhengSci2021::CD4+ ISG+ Th	0	0.8125	0.5	1	1	1	0.5	1	1	0.1875	0	0	up	up
+HIRISA	6811BW	T	ZhengSci2021::ISG+ CD8+ T	1	0.9375	0.625	1	1	1	0.5	1	0	0.0625	-0.125	0	same	up
+Parse	Donor1	B	MaSci2024::B02.IFIT3+B	0	0.375	0.5	0	0	0.125	0.5	0	0	-0.25	0	0	same	down
+Parse	Donor1	B	YangCell2024::c03_Bn_IFN-response	0	0.375	0.5	0	1	1	0.5	1	1	0.625	0	1	up	up
+Parse	Donor1	B	YangCell2024::c07_Bm_IFN-response	0	0.625	0.5	1	1	1	0.5	1	1	0.375	0	0	up	up
+Parse	Donor1	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.5	1	1	1	0.5	1	0	0	0	0	same	same
+Parse	Donor1	T	ChuNatMed2023::CD8_c5_Tisg	0	0.75	0.5	1	0	0.6875	0.5	1	0	-0.0625	0	0	same	down
+Parse	Donor1	T	ZhengSci2021::CD4+ ISG+ Th	1	1	0.5	1	1	1	0.5	1	0	0	0	0	same	same
+Parse	Donor1	T	ZhengSci2021::ISG+ CD8+ T	1	0.9375	0.5	1	1	1	0.5	1	0	0.0625	0	0	same	up
+Parse	Donor10	B	MaSci2024::B02.IFIT3+B	0	0.6875	0.5	1	0	0.625	0.5	1	0	-0.0625	0	0	same	down
+Parse	Donor10	B	YangCell2024::c03_Bn_IFN-response	0	0.375	0.5	0	0	0	0.25	0	0	-0.375	-0.25	0	same	down
+Parse	Donor10	B	YangCell2024::c07_Bm_IFN-response	0	0.625	0.5	1	1	1	0.5	1	1	0.375	0	0	up	up
+Parse	Donor10	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.5	1	1	1	0.5	1	0	0	0	0	same	same
+Parse	Donor10	T	ChuNatMed2023::CD8_c5_Tisg	0	0.75	0.5	1	0	0	0.5	0	0	-0.75	0	-1	same	down
+Parse	Donor10	T	ZhengSci2021::CD4+ ISG+ Th	0	0.6875	0.5	1	1	0.9375	0.5	1	1	0.25	0	0	up	up
+Parse	Donor10	T	ZhengSci2021::ISG+ CD8+ T	0	0.8125	0.5	1	1	1	0.5	1	1	0.1875	0	0	up	up
+Parse	Donor11	B	MaSci2024::B02.IFIT3+B	0	0.6875	0.5	1	0	0.8125	0.5	1	0	0.125	0	0	same	up
+Parse	Donor11	B	YangCell2024::c03_Bn_IFN-response	0	0.6875	0.75	1	0	0	0.25	0	0	-0.6875	-0.5	-1	same	down
+Parse	Donor11	B	YangCell2024::c07_Bm_IFN-response	0	0.6875	0.625	1	0	0	0.5	0	0	-0.6875	-0.125	-1	same	down
+Parse	Donor11	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.75	1	1	1	0.5	1	0	0	-0.25	0	same	same
+Parse	Donor11	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.5	1	0	0	0.5	0	0	-0.8125	0	-1	same	down
+Parse	Donor11	T	ZhengSci2021::CD4+ ISG+ Th	0	0.8125	0.625	1	1	1	0.5	1	1	0.1875	-0.125	0	up	up
+Parse	Donor11	T	ZhengSci2021::ISG+ CD8+ T	0	0.8125	0.5	1	0	0	0.5	0	0	-0.8125	0	-1	same	down
+Parse	Donor12	B	MaSci2024::B02.IFIT3+B	1	0.9375	0.75	1	0	0.6875	0.5	1	-1	-0.25	-0.25	0	down	down
+Parse	Donor12	B	YangCell2024::c03_Bn_IFN-response	0	0.6875	0.625	1	0	0	0.25	0	0	-0.6875	-0.375	-1	same	down
+Parse	Donor12	B	YangCell2024::c07_Bm_IFN-response	0	0.75	0.5	1	1	1	0.5	1	1	0.25	0	0	up	up
+Parse	Donor12	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	1	1	1	1	0.875	1	0	0	-0.125	0	same	same
+Parse	Donor12	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.75	1	0	0	0.5	0	0	-0.8125	-0.25	-1	same	down
+Parse	Donor12	T	ZhengSci2021::CD4+ ISG+ Th	0	0.875	0.625	1	1	0.9375	0.5	1	1	0.0625	-0.125	0	up	up
+Parse	Donor12	T	ZhengSci2021::ISG+ CD8+ T	0	0.8125	0.75	1	1	1	0.5	1	1	0.1875	-0.25	0	up	up
+Parse	Donor2	B	MaSci2024::B02.IFIT3+B	0	0.6875	0.5	1	0	0.6875	0.5	1	0	0	0	0	same	same
+Parse	Donor2	B	YangCell2024::c03_Bn_IFN-response	0	0.6875	0.75	1	0	0.25	0.5	0	0	-0.4375	-0.25	-1	same	down
+Parse	Donor2	B	YangCell2024::c07_Bm_IFN-response	0	0.6875	0.75	1	1	1	0.5	1	1	0.3125	-0.25	0	up	up
+Parse	Donor2	M	MulderImm2021::MoMac_c04_ISG_Mo	1	0.9375	0.875	1	1	1	0.5	1	0	0.0625	-0.375	0	same	up
+Parse	Donor2	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.5	1	0	0	0.5	0	0	-0.8125	0	-1	same	down
+Parse	Donor2	T	ZhengSci2021::CD4+ ISG+ Th	0	0.8125	0.75	1	1	0.9375	0.5	1	1	0.125	-0.25	0	up	up
+Parse	Donor2	T	ZhengSci2021::ISG+ CD8+ T	0	0.8125	0.5	1	0	0.75	0.5	1	0	-0.0625	0	0	same	down
+Parse	Donor6	B	MaSci2024::B02.IFIT3+B	0	0.6875	0.625	1	0	0.6875	0.5	1	0	0	-0.125	0	same	same
+Parse	Donor6	B	YangCell2024::c03_Bn_IFN-response	0	0.6875	0.625	1	0	0.25	0.5	0	0	-0.4375	-0.125	-1	same	down
+Parse	Donor6	B	YangCell2024::c07_Bm_IFN-response	0	0.6875	0.625	1	1	1	0.5	1	1	0.3125	-0.125	0	up	up
+Parse	Donor6	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.875	1	1	1	0.75	1	0	0	-0.125	0	same	same
+Parse	Donor6	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.5	1	0	0	0.5	0	0	-0.8125	0	-1	same	down
+Parse	Donor6	T	ZhengSci2021::CD4+ ISG+ Th	1	0.9375	0.5	1	1	1	0.5	1	0	0.0625	0	0	same	up
+Parse	Donor6	T	ZhengSci2021::ISG+ CD8+ T	1	0.9375	0.625	1	1	1	0.5	1	0	0.0625	-0.125	0	same	up
+Parse	Donor8	B	MaSci2024::B02.IFIT3+B	0	0.75	0.625	1	0	0.8125	0.5	1	0	0.0625	-0.125	0	same	up
+Parse	Donor8	B	YangCell2024::c03_Bn_IFN-response	0	0.6875	0.5	1	0	0.25	0.25	0	0	-0.4375	-0.25	-1	same	down
+Parse	Donor8	B	YangCell2024::c07_Bm_IFN-response	0	0.6875	0.75	1	1	1	0.5	1	1	0.3125	-0.25	0	up	up
+Parse	Donor8	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.875	1	1	1	0.625	1	0	0	-0.25	0	same	same
+Parse	Donor8	T	ChuNatMed2023::CD8_c5_Tisg	0	0.75	0.5	1	0	0	0.5	0	0	-0.75	0	-1	same	down
+Parse	Donor8	T	ZhengSci2021::CD4+ ISG+ Th	0	0.875	0.625	1	1	1	0.5	1	1	0.125	-0.125	0	up	up
+Parse	Donor8	T	ZhengSci2021::ISG+ CD8+ T	0	0.8125	0.625	1	0	0	0.5	0	0	-0.8125	-0.125	-1	same	down
+Parse	Donor9	B	MaSci2024::B02.IFIT3+B	1	0.9375	0.5	1	1	0.875	0.5	1	0	-0.0625	0	0	same	down
+Parse	Donor9	B	YangCell2024::c03_Bn_IFN-response	0	0.6875	0.75	1	0	0.25	0.25	0	0	-0.4375	-0.5	-1	same	down
+Parse	Donor9	B	YangCell2024::c07_Bm_IFN-response	0	0.75	0.625	1	1	1	0.5	1	1	0.25	-0.125	0	up	up
+Parse	Donor9	M	MulderImm2021::MoMac_c04_ISG_Mo	1	1	0.625	1	1	1	0.5	1	0	0	-0.125	0	same	same
+Parse	Donor9	T	ChuNatMed2023::CD8_c5_Tisg	0	0.8125	0.5	1	0	0.0625	0.5	0	0	-0.75	0	-1	same	down
+Parse	Donor9	T	ZhengSci2021::CD4+ ISG+ Th	0	0.8125	0.625	1	1	0.9375	0.5	1	1	0.125	-0.125	0	up	up
+Parse	Donor9	T	ZhengSci2021::ISG+ CD8+ T	0	0.8125	0.5	1	0	0.3125	0.5	0	0	-0.5	0	-1	same	down

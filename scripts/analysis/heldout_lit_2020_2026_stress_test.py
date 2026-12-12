@@ -261,7 +261,8 @@ def main():
     graded["dm_te453_max_MP_rho"] = pd.Series(mp_te_rho)
     graded["dm_te453_MP_r2_cv36"] = pd.Series(mp_te_r2)
 
-    graded.to_csv(OUT_RES / "e2_heldout_140sigs_grade_card.tsv", sep="\t")
+    # The frozen v1.3.0 scoring interface uses the legacy column name. Label the actual training subset in the export.
+    graded.rename(columns={"DepMap_899_med_log2TPM": "DepMap_Train446_med_log2TPM"}).to_csv(OUT_RES / "e2_heldout_140sigs_grade_card.tsv", sep="\t")
 
     print("\n=== E2.1: FROZEN ECHOAUDIT v1.3.0 GRADING ON 124 STRICT UNSEEN EXTERNAL SIGNATURES ===")
     st_g = graded[graded["strict_cell_type"]]

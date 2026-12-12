@@ -312,6 +312,27 @@ def run_tcga_discovery_cn_audit(sig_genes: dict[str, list[str]], eco69_ids: list
     return df_st, df_ce7_c
 
 
+def aligned_singlets(meta, barcodes):
+    """Align the annotated GSE280318 bins by barcode and reject unknown schemas."""
+    keys = [col for col in ("barcode", "Barcode") if col in meta]
+    if keys:
+        meta = meta.set_index(keys[0], verify_integrity=True)
+    if not meta.index.is_unique or not pd.Index(barcodes).is_unique:
+        raise ValueError("Duplicated bin barcodes")
+    if not pd.Index(barcodes).isin(meta.index).all():
+        raise ValueError("Metadata missing H5 barcodes")
+    for level, label in (("DeconvolutionClass", "DeconvolutionLabel1"),
+                         ("Level1", "Level2"), ("spot_class", "first_type")):
+        if {level, label}.issubset(meta.columns):
+            matched = meta.loc[barcodes, [level, label]]
+            mask = matched[level].eq("singlet").fillna(False).to_numpy(dtype=bool)
+            labels = matched[label].astype("string").fillna("").to_numpy(dtype=str)
+            if not mask.any() or not (labels[mask] != "").any():
+                raise ValueError("Empty singlet labels after barcode alignment")
+            return mask, labels
+    raise ValueError("Unsupported deconvolution metadata schema")
+
+
 def run_visium_hd_umi_control_and_overlap(sig_genes: dict[str, list[str]]):
     """Part 4: P1CRC & P2CRC Visium HD 56-um zero-anchor co-localization controlling for log10(tile total UMI) + gene overlap."""
     print("\n=== VISIUM HD ZERO-ANCHOR TOTAL-UMI CONTROL & CE7 PAIRWISE GENE OVERLAP ===", flush=True)
@@ -373,13 +394,7 @@ def run_visium_hd_umi_control_and_overlap(sig_genes: dict[str, list[str]]):
             n_tiles = len(valid_t)
 
             # Align metadata singlets
-            bc_meta = meta.set_index("Barcode") if "Barcode" in meta.columns else meta
-            l1 = bc_meta["Level1"].reindex(barcodes).astype(str).to_numpy() if "Level1" in bc_meta.columns else np.full(n_bins, "")
-            l2 = bc_meta["Level2"].reindex(barcodes).astype(str).to_numpy() if "Level2" in bc_meta.columns else np.full(n_bins, "")
-            is_sing = (l1 == "singlet") if "Level1" in bc_meta.columns else np.zeros(n_bins, dtype=bool)
-            if not is_sing.any() and "spot_class" in bc_meta.columns:
-                is_sing = bc_meta["spot_class"].reindex(barcodes).astype(str).to_numpy() == "singlet"
-                l2 = bc_meta["first_type"].reindex(barcodes).astype(str).to_numpy()
+            is_sing, l2 = aligned_singlets(meta, barcodes)
 
             # Read matrix in chunks to build tile_lib and tile_gene_counts (len(g_sel) x n_tiles)
             tile_lib = np.zeros(n_tiles, dtype=np.float64)
@@ -391,6 +406,9 @@ def run_visium_hd_umi_control_and_overlap(sig_genes: dict[str, list[str]]):
                 if cm.any():
                     np.add.at(tile_tnk_s if c_idx == "T_NK" else tile_b_s, bin_tile[cm], 1)
 
+            if not tile_tnk_s.any() or not tile_b_s.any():
+                raise ValueError(f"{patient}: no labeled T/NK or B singlets in retained tiles")
+            print(f"{patient}: retained {n_tiles} tiles, T/NK {tile_tnk_s.sum()}, B {tile_b_s.sum()}")
             chunk = 80000
             data_ds, indices_ds = m["data"], m["indices"]
             sel_mask = np.zeros(len(features), dtype=bool)
@@ -549,4 +567,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--visium-only"]:
+        catalog = pd.read_table(next(T_NM.glob("*_S2b_*")))
+        sets = catalog.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
+        run_visium_hd_umi_control_and_overlap(sets)
+    elif sys.argv[1:]:
+        raise SystemExit("Expected no arguments or --visium-only")
+    else:
+        main()

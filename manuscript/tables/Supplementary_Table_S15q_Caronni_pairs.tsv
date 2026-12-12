@@ -1,0 +1,7 @@
+pair	raw_failure	filtered_failure	raw_parent_pct	filtered_parent_pct	matched
+FOLR2+_TAMs	False	False	37.25	67.1	True
+HSP+_TAMs	True	False	15.1	42.51	True
+IL1B+_TAMs	False	False	28.56	39.8	True
+MT+_TAMs	True		12.62		False
+Proliferating_TAMs	True		9.5		False
+SPP1+_TAMs	False	False	31.88	38.64	True

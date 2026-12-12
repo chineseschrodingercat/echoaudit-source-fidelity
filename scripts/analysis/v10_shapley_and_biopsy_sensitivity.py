@@ -120,29 +120,41 @@ def main():
     rows = [
         dict(Domain="Oncology_46Tumors_All", N_Samples=46, N_Sigs=n_s, Shapley_Definition="Canonical_FixedBackground_Monotonic",
              N_Fail=int(fail_all_fix.sum()), Fail_Pct=round(100.0 * fail_all_fix.mean(), 2),
-             Agreement_vs_Canonical_Pct=100.0, Notes="Primary definition (echoaudit.metrics.exact_shapley_shares); includes 22 Pozniak pre-treatment melanoma biopsies"),
+             reference_agreement=100.0, Notes="Primary definition (echoaudit.metrics.exact_shapley_shares); includes 22 Pozniak pre-treatment melanoma biopsies"),
         dict(Domain="Oncology_46Tumors_All", N_Samples=46, N_Sigs=n_s, Shapley_Definition="FullGenome_Reranking_Clipped",
              N_Fail=int(fail_all_rr.sum()), Fail_Pct=round(100.0 * fail_all_rr.mean(), 2),
-             Agreement_vs_Canonical_Pct=round(100.0 * (fail_all_rr == fail_all_fix).mean(), 2),
+             reference_agreement=round(100.0 * (fail_all_rr == fail_all_fix).mean(), 2),
              Notes="Coalition full-transcriptome re-ranking sensitivity (negative Shapley clipped to 0)"),
         dict(Domain="Oncology_24Primary_ExclMelanoma", N_Samples=int((~is_mel).sum()), N_Sigs=n_s, Shapley_Definition="Canonical_FixedBackground_Monotonic",
              N_Fail=int(fail_nomel_fix.sum()), Fail_Pct=round(100.0 * fail_nomel_fix.mean(), 2),
-             Agreement_vs_Canonical_Pct=round(100.0 * (fail_nomel_fix == fail_all_fix).mean(), 2),
+             reference_agreement=round(100.0 * (fail_nomel_fix == fail_all_fix).mean(), 2),
              Notes="Strictly primary tumors (CRC 11, NSCLC 5, Bladder 8), excluding 22 Pozniak pre-treatment metastatic/cutaneous/subcutaneous/LN melanoma biopsies"),
         dict(Domain="Oncology_24Primary_ExclMelanoma", N_Samples=int((~is_mel).sum()), N_Sigs=n_s, Shapley_Definition="FullGenome_Reranking_Clipped",
              N_Fail=int(fail_nomel_rr.sum()), Fail_Pct=round(100.0 * fail_nomel_rr.mean(), 2),
-             Agreement_vs_Canonical_Pct=round(100.0 * (fail_nomel_rr == fail_all_rr).mean(), 2),
+             reference_agreement=round(100.0 * (fail_nomel_rr == fail_all_rr).mean(), 2),
              Notes="Full-genome re-ranking sensitivity on strictly primary 24 tumors"),
         dict(Domain="Brain_DLPFC_19Blocks_CleanGerrits", N_Samples=19, N_Sigs=n_br, Shapley_Definition="Canonical_FixedBackground_Monotonic",
              N_Fail=br_fix_fail, Fail_Pct=round(100.0 * br_fix_fail / n_br, 2),
-             Agreement_vs_Canonical_Pct=100.0,
+             reference_agreement=100.0,
              Notes="Identical canonical fixed-background Shapley as oncology; Gerrits R duplicate suffixes resolved (0 zero-match); R>(1-f)/f PPV = 32/32 (100.0%)"),
         dict(Domain="Brain_DLPFC_19Blocks_CleanGerrits", N_Samples=19, N_Sigs=n_br, Shapley_Definition="FullGenome_Reranking_Clipped",
              N_Fail=br_rr_fail, Fail_Pct=round(100.0 * br_rr_fail / n_br, 2),
-             Agreement_vs_Canonical_Pct=round(100.0 * (br_eval["Shapley_rank1"].astype(bool) == br_eval["rerank_Shapley_rank1"].astype(bool)).mean(), 2),
+             reference_agreement=round(100.0 * (br_eval["Shapley_rank1"].astype(bool) == br_eval["rerank_Shapley_rank1"].astype(bool)).mean(), 2),
              Notes="Coalition full-transcriptome re-ranking sensitivity in DLPFC (Gerrits R duplicate suffixes resolved)"),
     ]
+    # Separate comparisons at fixed cohort from comparisons at fixed algorithm.
+    if (n_t, int((~is_mel).sum()), n_s) != (46, 24, 460):
+        raise ValueError("Unexpected cohort or signature selection in S13d")
     df_out = pd.DataFrame(rows)
+    reference = df_out.pop("reference_agreement")
+    df_out.insert(6, "Agreement_vs_fixed_same_samples_pct",
+                  [100.0, reference.iloc[1], 100.0, round(100.0 * np.mean(fail_nomel_fix == fail_nomel_rr), 2), 100.0, reference.iloc[5]])
+    df_out.insert(7, "Agreement_vs_46_same_algorithm_pct",
+                  [100.0, 100.0, reference.iloc[2], reference.iloc[3], np.nan, np.nan])
+    for i, j in ((0, 1), (2, 3), (4, 5)):
+        upper = 100 * (1 - abs(rows[i]["N_Fail"] - rows[j]["N_Fail"]) / rows[i]["N_Sigs"])
+        if df_out.iloc[j, 6] > upper + 0.005:
+            raise ValueError("Incompatible agreement and failure counts")
     out_path = T_NM / "Supplementary_Table_S13d_Shapley_Algorithm_and_BiopsySite_Sensitivity.tsv"
     df_out.to_csv(out_path, sep="\t", index=False)
     print(df_out.to_string(index=False))

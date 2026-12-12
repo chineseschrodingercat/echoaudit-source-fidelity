@@ -301,9 +301,9 @@ def main():
         add_sig(
             f"CaronniNat2023::scRaw_{str(cl).replace(' ', '_')}", "P1-11", "Caronni_Nature2023", 2023,
             "10.1038/s41586-023-06685-2", "Bulk_Spatial_Projected",
-            "paper.pdf p.2,14-16 (Unfiltered scRNA TAM markers prior to MNP filtering; paired comparison)",
+            "paper.pdf p.2,14-16 (Original TAM markers before MNP filtering)",
             "41586_2023_6685_MOESM3_ESM.xlsx", "scRNAseq_TAMs_Markers",
-            "myeloid", True, top30, "Unfiltered scRNA TAM DEGs (paired control vs MNPfilt above)",
+            "myeloid", True, top30, ("Unfiltered TAM markers, one of four matched programs" if str(cl).replace(" ", "_") in ['FOLR2+_TAMs', 'HSP+_TAMs', 'IL1B+_TAMs', 'SPP1+_TAMs'] else "Unfiltered TAM markers without a filtered counterpart"),
         )
 
     # -------------------------------------------------------------------------
