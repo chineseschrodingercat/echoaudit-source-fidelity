@@ -231,7 +231,7 @@ def styled_boxplot(ax, data_list, positions, colors, widths=0.52, pt_size=4.5, p
         patch.set_edgecolor(C["ink"])
         patch.set_linewidth(0.6)
     for pos, values, color in zip(positions, data_list, colors):
-        queue(ax, pos, values, color, widths * 0.69, pt_size**0.5)
+        queue(ax, pos, values, color, widths * 0.9, pt_size**0.5)
 
     return bp
 
@@ -1015,7 +1015,7 @@ def build_fig5():
     ]
     wa = 0.30
     for i, (_, gdf) in enumerate(grps_a):
-        for j, (col, clr) in enumerate([("Raw", C["grey"]), ("Prob", C["teal"])]):
+        for j, (col, clr) in enumerate([("Raw", C["grey"]), ("Prob", C["blue"])]):
             vals = gdf[col].dropna().to_numpy()
             pos = i + (j - 0.5) * wa
             bp = ax.boxplot(
@@ -1041,9 +1041,9 @@ def build_fig5():
     ax.set_yticks([-0.2, 0.0, 0.2, 0.4, 0.6, 0.8])
     ax.set_ylabel("RNA-to-parent-protein Spearman ρ")
     leg_a = [
-        Patch(fc=C["grey"], ec=C["ink"], lw=0.5, label="Raw score"),
-        Patch(fc=C["teal"], ec=C["ink"], lw=0.5, label="EchoAudit-Prob"),
-        Line2D([0], [0], color=C["verm"], ls="--", lw=1.0, label="Generic markers (0.71)"),
+        Patch(fc=C["grey"], ec=C["ink"], lw=0.5, label="Raw"),
+        Patch(fc=C["blue"], ec=C["ink"], lw=0.5, label="Source-weighted"),
+        Line2D([0], [0], color=C["verm"], ls="--", lw=1.0, label="Parent markers (0.71)"),
     ]
     ax.legend(
         handles=leg_a,
@@ -1076,7 +1076,7 @@ def build_fig5():
         ax_bl.plot(
             xs + (off * 2.25),
             sg["Cond_pct"],
-            mk if g_key.startswith("Grade_C") else f"{mk}-",
+            f"{mk}-",
             color=col,
             lw=0.74,
             ms=2.9,
@@ -1128,7 +1128,7 @@ def build_fig5():
 
     # Panel c: normal human cortex, parent enrichment R against each compartment's (1 - f)/f threshold
     ax = axmm(fig, 13, 16, 43, 49)
-    phead(fig, 2, 80, "c", "Cortex (215 signatures)")
+    phead(fig, 2, 76, "c", "Cortex (215 signatures)")
 
     comp_ord = ["Micro", "OPC", "EndoMural", "Astro", "Oligo", "Inhib", "Excit"]
     comp_lbl = {"EndoMural": "Endo"}
@@ -1221,7 +1221,7 @@ def build_fig5():
         bbox=FRAME,
     )
     ax = axmm(fig, 74, 16, 43, 49)
-    phead(fig, 63, 80, "d", "Fidelity and microscopy")
+    phead(fig, 63, 76, "d", "Fidelity and microscopy")
 
     ax.axhline(0, color=C["ink"], ls=":", lw=0.65)
 
@@ -1239,7 +1239,7 @@ def build_fig5():
 
     # Panel e: nuclear bulk versus RNAScope/IF by grade, raw and after leave-one-donor-out weighting
     ax = axmm(fig, 135, 16, 43, 49)
-    phead(fig, 124, 80, "e", "Bulk vs RNAScope/IF (9 donors)")
+    phead(fig, 124, 76, "e", "Bulk vs RNAScope/IF (9 donors)")
 
     grps_d = [
         (
@@ -1257,7 +1257,7 @@ def build_fig5():
         (
             "Grade C\nProb",
             nuc_df[nuc_df["Brain_Grade"] == "Grade_C"]["RNAScope_Prob2"].dropna().to_numpy(),
-            C["sky"],
+            C["blue"],
         ),
     ]
     pos_d = np.arange(len(grps_d))
@@ -1272,13 +1272,14 @@ def build_fig5():
     )
     ax.axhline(0, color=C["ink"], ls=":", lw=0.75)
     gen_med = float(nuc_df["RNAScope_Generic"].median())
-    ax.axhline(gen_med, color=C["orange"], ls="--", lw=1.0)
+    ax.axhline(gen_med, color=C["verm"], ls="--", lw=1.0)
+    ax.legend(handles=[Line2D([0], [0], color=C["verm"], ls="--", lw=1.0, label="Parent markers (median)")], loc="lower center", bbox_to_anchor=(0.5, 1.02), fontsize=4.4, handlelength=1.8)
     for i, (_, arr, _) in enumerate(grps_d):
         med = float(np.median(arr))
         ax.text(
             i,
             0.71,
-            f"{med:+.2f}",
+            f"{med:+.2f}".replace("-", "−"),
             ha="center",
             va="bottom",
             fontsize=4.8,
@@ -1286,7 +1287,11 @@ def build_fig5():
             color=C["ink"],
         )
     ax.set_xticks(pos_d)
-    ax.set_xticklabels([f"{g[0]}\n({len(g[1])})" for g in grps_d], fontsize=4.5)
+    ax.set_xticklabels([f"{g[0].split(chr(10))[0]}\n({len(g[1])})" for g in grps_d], fontsize=4.5)
+    ax.axvline(2.5, color=C["grey_l"], ls="--", lw=0.75)
+    for x0_, x1_, lab_ in [(-0.3, 2.3, "Raw"), (2.7, 4.3, "Source-weighted")]:
+        ax.plot([x0_, x1_], [-0.185, -0.185], transform=ax.get_xaxis_transform(), color="black", lw=0.6, clip_on=False)
+        ax.text((x0_ + x1_) / 2, -0.205, lab_, transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=5.5)
     ax.set_ylim(-0.78, 0.9)
     ax.set_yticks([-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6, 0.8])
     ax.set_ylabel("Nuclear bulk vs RNAScope/IF Spearman ρ")

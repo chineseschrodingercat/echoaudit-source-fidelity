@@ -59,22 +59,32 @@ def test_survival_groups_and_time():
     assert np.isfinite(frame.PH_logtime_score_Z).all()
 
 
-def test_closed_plot_frame():
+def test_restyled_plot_frames():
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from plot_details import finish
+    from plot_details import FRAME_WIDTH, TYPE_LADDER, finish
 
-    fig, ax = plt.subplots()
-    ax.set_ylim(5, -1)
-    ax.spines["left"].set_bounds(0, 2)
-    ax.spines["right"].set_visible(False)
+    fig, (ax_open, ax_box, ax_none) = plt.subplots(1, 3)
+    ax_open.set_xlim(0, 125)
+    ax_open._xbounds = (0, 100)
+    ax_box._frame = "box"
+    ax_none._frame = "none"
+    ax_open.set_title("panel", fontsize=6.8)
     finish(fig)
-    for side, spine in ax.spines.items():
-        assert spine.get_visible() and spine.get_linewidth() == 1.05
-        assert spine.get_edgecolor() == (0.0, 0.0, 0.0, 1.0)
-        np.testing.assert_allclose(
-            spine.get_bounds(), ax.get_ybound() if side in ("left", "right") else ax.get_xbound()
-        )
+
+    for side in ("left", "bottom"):
+        assert ax_open.spines[side].get_visible()
+        assert ax_open.spines[side].get_linewidth() == FRAME_WIDTH == 0.6
+        assert ax_open.spines[side].get_edgecolor() == (0.0, 0.0, 0.0, 1.0)
+    for side in ("right", "top"):
+        assert not ax_open.spines[side].get_visible()
+    np.testing.assert_allclose(ax_open.spines["bottom"].get_bounds(), (0.0, 100.0))
+
+    for spine in ax_box.spines.values():
+        assert spine.get_visible() and spine.get_linewidth() == FRAME_WIDTH
+    for spine in ax_none.spines.values():
+        assert not spine.get_visible()
+    assert ax_open.title.get_fontsize() in TYPE_LADDER
     plt.close(fig)

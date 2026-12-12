@@ -196,7 +196,7 @@ def styled_boxplot(ax, data_list, positions, colors, widths=0.52, pt_size=4.5):
         patch.set_edgecolor(C["ink"])
         patch.set_linewidth(0.6)
     for pos, values, color in zip(positions, data_list, colors):
-        queue(ax, pos, values, color, widths * 0.69, pt_size**0.5)
+        queue(ax, pos, values, color, widths * 0.9, pt_size**0.5)
     return bp
 
 
@@ -217,7 +217,7 @@ def compute_strategy_matrix():
     s16_ext = s16i[s16i["study"] == "External"].set_index("method")
 
     rows = [
-        "Published (unweighted)",
+        "Published (raw, unweighted)",
         "Published (residualized)",
         "Published (source-weighted)",
         "Published (Fine-12 weighted)",
@@ -302,13 +302,14 @@ def build_fig3():
     ce10 = ce10[ce10["Ecotype"] != "Unassigned"].copy()
     s9a = pd.read_table(T / "Supplementary_Table_S9a_TCGA_Unified_CompleteCase_Cox_HR_95CI_527Sigs.tsv")
 
-    fig = new_fig(188)
+    fig = new_fig(182)
 
     # ---------------- Panel a: Strategy x 9-Endpoint Matrix ----------------
-    phead(fig, 2, 185, "a", "Scoring strategies across nine matched endpoints (no tested strategy leads in more than one group)")
+    phead(fig, 2, 179, "a", "Scoring strategies across nine matched endpoints (no tested strategy leads in more than one group)")
 
     # Group header bars above columns
-    ax = axmm(fig, 42, 108, 134, 58)
+    ax = axmm(fig, 42, 102, 134, 58)
+    ax._frame = "none"
     n_r, n_c = mat.shape
     cmap_pos = LinearSegmentedColormap.from_list("pos", ["#F7FAFC", "#B8DFD4", "#3FA68A", "#007B63"])
     cmap_neg = LinearSegmentedColormap.from_list("neg", ["#FDECE5", "#F3B69C"])
@@ -373,7 +374,7 @@ def build_fig3():
     ax.tick_params(axis="x", pad=2.5)
 
     # Colored group headers directly above matrix
-    ax_hdr = axmm(fig, 42, 168.0, 134, 9.2)
+    ax_hdr = axmm(fig, 42, 162.0, 134, 9.2)
     ax_hdr.set_xlim(-0.5, n_c - 0.5)
     ax_hdr.set_ylim(0, 1)
     ax_hdr.axis("off")
@@ -388,7 +389,7 @@ def build_fig3():
     # Anti-circularity footnote & legend directly under Panel a
     fig.text(
         42 / W_MM,
-        92.5 / fig._h_mm,
+        90.5 / fig._h_mm,
         "*Purpose-built marker panels (rows 5–7) reflect construction for that inference; bold outline marks column leader; color scales linearly from chance to leader.",
         fontsize=5.05,
         color=C["mid"],
@@ -412,8 +413,8 @@ def build_fig3():
 
     y = np.arange(len(cats))
     bh = 0.34
-    axb.barh(y - bh / 2, c6_vals, bh, color=C["blue"], edgecolor=C["ink"], lw=0.45, alpha=0.88, label="Broad weighting (C6)")
-    axb.barh(y + bh / 2, f12_vals, bh, color=C["teal"], edgecolor=C["ink"], lw=0.45, alpha=0.88, label="Fine-12 weighting")
+    axb.barh(y - bh / 2, c6_vals, bh, color=C["blue"], edgecolor=C["ink"], lw=0.45, alpha=0.88, label="Source-weighted")
+    axb.barh(y + bh / 2, f12_vals, bh, color=C["teal"], edgecolor=C["ink"], lw=0.45, alpha=0.88, label="Fine-12 weighted")
     # Highlight the 57 trade-off bar subtly
     axb.axhspan(1 - 0.45, 1 + 0.45, color="#FDF2EC", zorder=0)
     for yi, (v1, v2) in enumerate(zip(c6_vals, f12_vals)):
@@ -437,7 +438,7 @@ def build_fig3():
     h = 0.27
     axc.barh(y0 + h, ce_ord["CPTAC_signed_ParProt_med"], h, color=C["teal"], edgecolor="white", lw=0.25, label="CPTAC6 protein (n=671)")
     axc.barh(y0, ce_ord["TCGA_withinCancer_cisCN_med"], h, color=C["wine"], edgecolor="white", lw=0.25, label="TCGA cis-CN (n=9,234)")
-    axc.barh(y0 - h, ce_ord["DepMap_cisCN_withinLin_med"], h, color=C["orange"], edgecolor="white", lw=0.25, label="DepMap cis-CN (1,597)")
+    axc.barh(y0 - h, ce_ord["DepMap_cisCN_withinLin_med"], h, color=C["orange"], edgecolor="white", lw=0.25, label="DepMap cis-CN (n=1,597)")
     axc.axvline(0, color=C["ink"], lw=0.7)
     ce7_y = int(ce_ord.index[ce_ord["Ecotype"] == "CE7"][0])
     axc.axhspan(ce7_y - 0.45, ce7_y + 0.45, color="#F9EBF2", zorder=0)

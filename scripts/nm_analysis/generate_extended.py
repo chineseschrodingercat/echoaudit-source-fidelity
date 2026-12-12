@@ -116,6 +116,7 @@ def title(fig, x, y, txt):
 def bounded_x(ax, lo, hi, ticks, lim_hi):
     ax.set_xlim(lo, lim_hi)
     ax.set_xticks(ticks)
+    ax._xbounds = (lo, hi)
 
 
 def _pts_per_unit(fig, ax):
@@ -314,7 +315,7 @@ def external():
     ]
     xb = np.arange(len(b_specs))
     wb = 0.19
-    b_cols = [C["verm"], C["grey"], C["teal"], C["blue"]]
+    b_cols = [C["grey"], C["orange"], C["teal"], C["blue"]]
     for i, (_, vals) in enumerate(b_specs):
         for m_i, (v, colr) in enumerate(zip(vals, b_cols)):
             xp = i + (m_i - 1.5) * wb
@@ -329,7 +330,7 @@ def external():
     ax.set_ylabel("Median parent concordance (ρ)")
     ax.legend(
         [Patch(fc=c) for c in b_cols],
-        ["Raw", "Purity+Prolif resid.", "Hard purify", "EchoAudit-Prob (γ=2)"],
+        ["Raw", "Residualized", "Hard-filtered", "Source-weighted (γ=2)"],
         loc="lower left",
         bbox_to_anchor=(-0.02, 1.01),
         ncol=4,
@@ -358,7 +359,7 @@ def external():
         cr, cp2 = float(r["cptacRaw"]), float(r["cptacP2"])
         xr, xp2 = float(r["xenRaw"]), float(r["xenP2"])
         is_c = "[C]" in lbl
-        col_line = C["blue"] if is_c else C["teal"]
+        col_line = C["verm"] if is_c else C["teal"]
         dy = 0.16 if abs(cr - cp2) < 0.05 else 0
         ax.plot([cr, cp2], [i - dy, i + dy], color=col_line, lw=1.0)
         ax.scatter(cr, i - dy, s=10, facecolors="white", edgecolors=col_line, lw=0.7, zorder=3)
@@ -372,7 +373,7 @@ def external():
     ax.set_ylim(len(spots) - 0.45, -1.25)
     ax.set_xlim(-0.04, 1.15)
     ax.set_xticks([0, 0.4, 0.8])
-    ax.set_xlabel("CPTAC6 parent protein ρ (open = Raw, filled = Prob γ=2)")
+    ax.set_xlabel("CPTAC6 parent protein ρ (open, raw; filled, source-weighted)")
 
     ax = axmm(fig, 120, 14, 57, 49)
     letter(fig, 89, 70.5, "d")
@@ -589,7 +590,8 @@ def programs():
     ax.tick_params(axis="y", length=0)
     ax.set_ylim(len(se_c) - 0.45, -0.55)
     ax.set_xlim(0, 142)
-    ax.set_xticks([0, 25, 50, 75])
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax._xbounds = (0, 100)
     ax.set_xlabel("Genes in 36 malignant programs (%)")
 
     ax = axmm(fig, 102, 14, 75, 44)
@@ -603,28 +605,28 @@ def programs():
             "Raw\n(all 442)",
             float(ne["pct_genes_in_solid36_MP"].median()),
             float(ne["te453_raw_r2_cv36"].median()),
-            C["verm"],
+            C["grey"],
         ),
         (
-            "Prob γ=2\n(all 442)",
+            "Weighted\n(all 442)",
             float(ne["te453_prob2_mp_mass_pct"].median()),
             float(ne["te453_prob2_r2_cv36"].median()),
             C["blue"],
         ),
         (
-            "Prob γ=2\nE[w]≥0.5 (275)",
+            "Weighted\nE[w]≥0.5 (275)",
             float(ne_ew["te453_prob2_mp_mass_pct"].median()),
             float(ne_ew["te453_prob2_r2_cv36"].median()),
             C["sky"],
         ),
         (
-            "Hard purify\n(228 surv.)",
+            "Hard-filtered\n(228 surv.)",
             float(ne_hd["te453_hard_mp_pct"].median()),
             float(ne_hd["te453_hard_r2_cv36"].median()),
             C["teal"],
         ),
         (
-            "Grade C/D\nRaw → Prob2",
+            "Grade C/D\nraw → weighted",
             float(ne_cd["te453_prob2_mp_mass_pct"].median()),
             float(ne_cd["te453_prob2_r2_cv36"].median()),
             C["purple"],
@@ -731,6 +733,7 @@ def tissue():
     )
 
     ax = axmm(fig, 6, 78, 78, 56)
+    ax._frame = "box"
     letter(fig, 2, 139.5, "a")
     title(fig, 6.2, 139.5, f"P1CRC tissue ROI: native 8 µm singlets (n = {len(roi8):,})")
     comp = [
@@ -764,6 +767,7 @@ def tissue():
     )
 
     ax = axmm(fig, 92, 78, 70, 56)
+    ax._frame = "box"
     letter(fig, 90, 139.5, "b")
     title(fig, 94.2, 139.5, "CE1 Mac S06 scores in 56 µm tiles")
     ax.set_xlim(*xr)
@@ -899,17 +903,18 @@ def tissue():
         r = cs[(cs["Sig1"] == s1) & (cs["Sig2"] == s2)].iloc[0]
         rp = cp[(cp["Sig1"] == s1) & (cp["Sig2"] == s2)]
         ax.barh(i - 0.18, r["Med_rho_All"], height=0.32, color="white", ec=C["mid"], lw=0.6)
-        ax.barh(i + 0.18, r["Med_rho_DisjZeroAnc"], height=0.32, color=colr, lw=0)
+        ax.barh(i + 0.18, r["Med_rho_DisjZeroAnc"], height=0.32, color=C["grey"], lw=0)
         for j, (m, pt) in enumerate(pm):
             v = rp.loc[rp["Patient"] == pt, "rho_DisjointZeroAnchor"]
             if len(v) and np.isfinite(v.iloc[0]):
                 ax.scatter(
                     v.iloc[0],
                     i + 0.18 + (j - 1) * 0.112,
-                    s=3.2,
+                    s=7,
                     marker=m,
                     color=C["ink"],
-                    lw=0,
+                    edgecolors="white",
+                    lw=0.3,
                     zorder=5,
                 )
     ax.axvline(0, color=C["ink"], lw=0.5)
@@ -1191,7 +1196,7 @@ def clinical():
         fig,
         87.2,
         68.5,
-        "Official xCell 2.0 vs EchoAudit-Prob across modalities (69 TME types)",
+        "Official xCell 2.0 vs source-weighted scores (69 TME types)",
     )
     refs = ["PanCancer", "TMECompendium", "BlueprintEncode"]
     s8e_piv = s8e.groupby(["Ref", "Mode"])["Parent_Frac_rho"].median().unstack()
@@ -1242,15 +1247,15 @@ def clinical():
     xm = np.arange(len(mods_x2))
     wm = 0.25
     meth_specs = [
-        ("xCell 2.0 raw singscore", C["sky"]),
-        ("xCell 2.0 full NNLS spillover", C["verm"]),
-        ("EchoAudit-Prob (γ = 2, Core)", C["blue"]),
+        ("xCell 2.0 raw singscore", C["grey"]),
+        ("xCell 2.0 full NNLS spillover", C["sky"]),
+        ("Source-weighted (γ = 2, core)", C["blue"]),
     ]
     for mi, (mlbl, v_raw, v_full, v_prob) in enumerate(mods_x2):
         series = [
             (j, v, c)
             for j, (v, c) in enumerate(
-                [(v_raw, C["sky"]), (v_full, C["verm"]), (v_prob, C["blue"])]
+                [(v_raw, C["grey"]), (v_full, C["sky"]), (v_prob, C["blue"])]
             )
             if v is not None
         ]
@@ -1320,8 +1325,8 @@ def hierarchy():
         vr = float(sub["PF_Raw"].median())
         vo = float(sub["PF_Res"].median())
         vp = float(sub["PF_Prob2"].median())
-        ax.bar(i - wc, vr, wc * 0.90, color=C["verm"], lw=0)
-        ax.bar(i, vo, wc * 0.90, color=C["grey"], lw=0)
+        ax.bar(i - wc, vr, wc * 0.90, color=C["grey"], lw=0)
+        ax.bar(i, vo, wc * 0.90, color=C["orange"], lw=0)
         ax.bar(i + wc, vp, wc * 0.90, color=C["blue"], lw=0)
 
     ax.set_xticks(xc)
@@ -1331,8 +1336,8 @@ def hierarchy():
     ax.set_yticks([0, 0.3, 0.6, 0.9])
     ax.set_ylabel("Parent-fraction ρ (235 dom. sigs)")
     ax.legend(
-        [Patch(fc=C["verm"]), Patch(fc=C["grey"]), Patch(fc=C["blue"])],
-        ["Raw", "Purity+Prolif resid.", "EchoAudit-Prob (γ = 2)"],
+        [Patch(fc=C["grey"]), Patch(fc=C["orange"]), Patch(fc=C["blue"])],
+        ["Raw", "Residualized", "Source-weighted (γ = 2)"],
         loc="lower left",
         bbox_to_anchor=(0.0, 1.01),
         ncol=3,
@@ -1382,7 +1387,7 @@ def hierarchy():
         ]:
             s_use = sub[sub[sfx_b] == 1.0] if cond_b else sub
             vals.append(100.0 * float(s_use[sfx_m].mean()))
-        cols_h = [C["verm"], C["orange"], C["blue"]]
+        cols_h = [C["grey"], C["blue"], C["teal"]]
         for mi, (v, col_i) in enumerate(zip(vals, cols_h)):
             xp = i + (mi - 1) * wh
             ax.bar(xp, v, wh * 0.90, color=col_i, lw=0)
@@ -1405,11 +1410,11 @@ def hierarchy():
     ax.set_yticks([0, 25, 50, 75, 100])
     ax.set_ylabel("Organ–signature tests (%)")
     ax.legend(
-        [Patch(fc=C["verm"]), Patch(fc=C["orange"]), Patch(fc=C["blue"])],
+        [Patch(fc=C["grey"]), Patch(fc=C["blue"]), Patch(fc=C["teal"])],
         [
             "Raw",
-            "Coarse-6 (γ=2)",
-            "Fine-12",
+            "Source-weighted (C6)",
+            "Fine-12 weighted",
         ],
         loc="lower left",
         bbox_to_anchor=(-0.04, 1.01),
@@ -1441,7 +1446,7 @@ def hierarchy():
             [v0, v6, vh],
             [-0.297, 0, 0.297],
             ["o", "s", "D"],
-            ["verm", "orange", "blue"],
+            ["grey", "blue", "teal"],
         ):
             ax.scatter(u, i + shift, s=5.7, color=C[color], marker=symbol, zorder=4, lw=0)
         ax.plot([v0, v6, vh], [i - 0.297, i, i + 0.297], lw=0.8, c=C["grey"], zorder=2)
@@ -1458,11 +1463,11 @@ def hierarchy():
     ax.set_xlabel("Leave-one-organ-out Fine-12 Rank-1 (%)")
     ax.legend(
         [
-            Line2D([0], [0], marker="o", color="w", mfc=C["verm"], ms=4),
-            Line2D([0], [0], marker="s", color="w", mfc=C["orange"], ms=4),
-            Line2D([0], [0], marker="D", color="w", mfc=C["blue"], ms=4),
+            Line2D([0], [0], marker="o", color="w", mfc=C["grey"], ms=4),
+            Line2D([0], [0], marker="s", color="w", mfc=C["blue"], ms=4),
+            Line2D([0], [0], marker="D", color="w", mfc=C["teal"], ms=4),
         ],
-        ["Raw", "Coarse-6", "Fine-12"],
+        ["Raw", "Source-weighted (C6)", "Fine-12 weighted"],
         loc="lower left",
         bbox_to_anchor=(-0.22, 1.01),
         ncol=3,
@@ -1579,14 +1584,14 @@ def gating():
     prob_loco = table("S10j")
     p_g2 = prob_loco[(prob_loco["in_192"].astype(bool)) & (prob_loco["Method"] == "Prob_q90Env_g2")]
     meths = [
-        ("Raw", "Raw", C["verm"]),
-        ("PurityProlifResid_RNA", "Resid.", C["orange"]),
-        ("DepMapOnly", "DepMap", "#D3D9E0"),
-        ("SafeTME_Style", "SafeTME", C["grey"]),
-        ("Tirosh_Style", "scRNA", C["mid"]),
-        ("SizeMatched_RandomParent", "Rand. par.", "#B7A6D8"),
-        ("EchoPurge", "Purify", C["teal"]),
-        ("EchoAudit_Prob", "Prob", C["blue"]),
+        ("Raw", "Raw", C["grey"]),
+        ("PurityProlifResid_RNA", "Residualized", C["orange"]),
+        ("DepMapOnly", "DepMap", "#DCCFEA"),
+        ("SafeTME_Style", "SafeTME", "#B09AD3"),
+        ("Tirosh_Style", "scRNA", "#7460A8"),
+        ("SizeMatched_RandomParent", "Rand. par.", "#F0C6DA"),
+        ("EchoPurge", "Hard-filtered", C["teal"]),
+        ("EchoAudit_Prob", "Source-weighted", C["blue"]),
     ]
     mets = [
         ("LOCO_Shapley_pct", "LOCO\nShapley", 0.01),
@@ -1736,9 +1741,9 @@ def gating():
         sub_j["Raw_hits"],
         height=0.32,
         color="white",
-        ec=C["verm"],
+        ec=C["mid"],
         lw=0.8,
-        label="Raw T/NK hits",
+        label="Raw",
     )
     ax.barh(
         yj + 0.18,
@@ -1746,7 +1751,7 @@ def gating():
         height=0.32,
         color=C["blue"],
         lw=0,
-        label="EchoAudit-Prob (LOCO)",
+        label="Source-weighted (LOCO)",
     )
     for i, (r_h, p_h) in enumerate(zip(sub_j["Raw_hits"], sub_j["Prob_StrictLOCO_hits"])):
         ax.text(
@@ -1785,7 +1790,7 @@ def within_lineage():
                 h["rho_RawXCell_vs_ParentFrac"].median(),
                 h["abs_rho_RawXCell_Epi"].median(),
             ],
-            C["verm"],
+            C["grey"],
         ),
         "xCell spillover-comp.": (
             [
@@ -1793,9 +1798,9 @@ def within_lineage():
                 h["rho_SpillCompXCell_vs_ParentFrac"].median(),
                 h["abs_rho_SpillCompXCell_Epi"].median(),
             ],
-            C["grey"],
+            C["sky"],
         ),
-        "EchoAudit purify": (
+        "Hard-filtered": (
             [
                 h["rho_EchoPurge_vs_FixedTruth"].median(),
                 h["rho_EchoPurge_vs_ParentFrac"].median(),
@@ -2013,6 +2018,7 @@ def cortex():
     ax.set_xlim(0, 128)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("Share of brain signatures (%)")
+    ax._xbounds = (0, 100)
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.44, 1.01),
@@ -2037,8 +2043,8 @@ def cortex():
     for j, (col, lbl, clr) in enumerate(
         [
             ("RNAScope_Raw", "Raw (all 215)", C["grey"]),
-            ("RNAScope_Prob2", "LODO Prob (all 215)", C["teal"]),
-            ("RNAScope_Generic", "Generic markers", C["verm"]),
+            ("RNAScope_Prob2", "Source-weighted, LODO (all 215)", C["blue"]),
+            ("RNAScope_Generic", "Parent markers", C["verm"]),
         ]
     ):
         vals = [s13b[s13b["protocol"] == p][col].median() for p in prots]

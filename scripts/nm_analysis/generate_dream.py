@@ -205,8 +205,8 @@ def build_ed6_dream_deep():
     for j, (col, lbl, clr) in enumerate(
         [
             ("part_Raw", "Raw", C["grey"]),
-            ("part_Prob_C6", "Prob (C6)", C["sky"]),
-            ("part_Prob_F12", "Prob (Fine-12)", C["teal"]),
+            ("part_Prob_C6", "Source-weighted", C["blue"]),
+            ("part_Prob_F12", "Fine-12 weighted", C["teal"]),
             ("GEN", "Parent markers", C["verm"]),
         ]
     ):
@@ -296,7 +296,7 @@ def build_ed6_dream_deep():
             edgecolors="white",
             lw=0.25,
             zorder=4,
-            label="Prob (Fine-12)" if i == 0 else None,
+            label="Fine-12 weighted" if i == 0 else None,
         )
     if tr.part_Generic_CD4.nunique() != 1:
         raise ValueError("Expected one CD4 marker baseline for the tumor-like mixtures")
@@ -306,7 +306,7 @@ def build_ed6_dream_deep():
         color=C["verm"],
         ls="--",
         lw=0.85,
-        label=f"Generic CD4 ({baseline:+.3f})",
+        label=f"Parent markers ({baseline:+.3f})",
     )
     ax.axvline(0, color=C["ink"], ls=":", lw=0.6)
     short_n = [

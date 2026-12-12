@@ -197,7 +197,7 @@ def styled_boxplot(ax, data_list, positions, colors, widths=0.52, pt_size=4.5, p
         patch.set_edgecolor(C["ink"])
         patch.set_linewidth(0.6)
     for pos, values, color in zip(positions, data_list, colors):
-        queue(ax, pos, values, color, widths * 0.69, pt_size**0.5)
+        queue(ax, pos, values, color, widths * 0.9, pt_size**0.5)
 
     return bp
 
@@ -308,7 +308,7 @@ def build_fig2():
             ax.add_patch(Rectangle((gx - 1.0, 14.0), 12.2, 1.5, fc="white", ec=C["grey"], lw=0.45))
             ax.add_patch(Rectangle((gx - 1.0, 14.0), 12.2 * score, 1.5, fc=C["mid"], ec="none"))
         ax.text(x0 + ww / 2, 12.1, "Signature score", fontsize=5.0, color=C["mid"], ha="center", va="center")
-        ax.text(x0 + 2.6, 8.2, t3, fontsize=4.85, color=C["mid"], va="center")
+        ax.text(x0 + 2.6, 8.3, t3.replace("Ground truth: ", "Ground truth\n"), fontsize=4.85, color=C["mid"], va="center", linespacing=1.2)
     for lx, fc_, ec_, lw_, lab in [
         (3.0, lin_fc, lin_fc, 0.3, "Named lineage"),
         (33.0, oth_fc, C["grey"], 0.3, "Other cells"),
@@ -332,7 +332,7 @@ def build_fig2():
             counts = recovery.loc[cohort, omitted, gate]
             name = "Omitted" if omitted else "Other"
             marker = "^" if gate else ("o" if omitted else "s")
-            color = ("orange" if omitted else "teal") if gate else ("verm" if omitted else "blue")
+            color = "verm" if omitted else "blue"
             label = f"{tag}\n{name} ({counts.finite} finite Z)"
             pts.append((label, counts.passed, counts.candidates, C[color], marker))
     yy = np.arange(len(pts))[::-1]
@@ -345,6 +345,7 @@ def build_fig2():
     ax.set_yticks(yy)
     ax.set_yticklabels([p_[0] for p_ in pts], fontsize=4.95)
     ax.set_xlim(0, 132)
+    ax._xbounds = (0, 100)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("EcoTyper states passing recovery QC (%)")
 
@@ -356,12 +357,12 @@ def build_fig2():
     for key, label, color in [
         ("noise", "Gaussian noise null", "grey"),
         ("intact", "Intact tumors ref", "blue"),
-        ("organoid", "Bladder PDOs", "orange"),
-        ("sarcoma", "Sarcoma lines", "verm_l"),
+        ("organoid", "Bladder PDOs", "verm"),
+        ("sarcoma", "Sarcoma lines", "verm"),
         ("pdx", "Breast PDXs", "verm"),
         ("ablated", "Lineage-ablated", "verm"),
-        ("lymphoma", "Lymphoma lines", "wine"),
-        ("carcinoma", "Carcinoma DepMap", "wine"),
+        ("lymphoma", "Lymphoma lines", "verm"),
+        ("carcinoma", "Carcinoma DepMap", "verm"),
     ]:
         k, n = controls[key]
         if not 0 <= k <= n or n == 0:
@@ -377,6 +378,7 @@ def build_fig2():
     ax.set_yticks(yy_b)
     ax.set_yticklabels([b[0] for b in ctrl_bars], fontsize=4.95)
     ax.set_xlim(0, 126)
+    ax._xbounds = (0, 100)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("States passing Z > 1.65 (%)")
 
@@ -501,9 +503,9 @@ def build_fig4():
     ]
     meths_a = [
         ("rho_Raw", "Raw", C["grey"]),
-        ("rho_Resid", "Residual", C["orange"]),
-        ("rho_Prob_C6", "Prob (broad)", C["blue"]),
-        ("rho_Generic", "Generic markers", C["verm"]),
+        ("rho_Resid", "Residualized", C["orange"]),
+        ("rho_Prob_C6", "Source-weighted", C["blue"]),
+        ("rho_Generic", "Parent markers", C["verm"]),
     ]
     width_a = 0.18
     for ci, (_, ck) in enumerate(cohs_a):
@@ -555,7 +557,7 @@ def build_fig4():
             color=C["verm"],
             ms=4.2,
             lw=1.0,
-            label="Generic markers (IQR)",
+            label="Parent markers (IQR)",
         )
     ]
     ax.legend(
@@ -613,10 +615,10 @@ def build_fig4():
 
         gen_med = float(df_tr["part_Generic_CD4"].median())
         treg6_med = float(df_tr["part_TregGeneric6"].median())
-        ax_sub.axvline(gen_med, color=C["verm"], ls="--", lw=0.64, zorder=1, label="Generic CD4")
+        ax_sub.axvline(gen_med, color=C["verm"], ls="--", lw=0.64, zorder=1, label="Parent markers")
         ax_sub.axvline(
             treg6_med,
-            color=C["orange"],
+            color="#CC79A7",
             ls="-.",
             lw=0.69,
             zorder=1,
@@ -650,10 +652,10 @@ def build_fig4():
             mfc=C["teal"],
             mec="none",
             ms=4.2,
-            label="Fine-12 Prob",
+            label="Fine-12 weighted",
         ),
-        Line2D([0], [0], color=C["verm"], ls="--", lw=0.95, label="Generic CD4"),
-        Line2D([0], [0], color=C["orange"], ls="-.", lw=1.05, label="Treg (6 genes)"),
+        Line2D([0], [0], color=C["verm"], ls="--", lw=0.95, label="Parent markers"),
+        Line2D([0], [0], color="#CC79A7", ls="-.", lw=1.05, label="Sublineage markers"),
     ]
     fig.legend(
         handles=leg_b,
@@ -706,9 +708,9 @@ def build_fig4():
     ]
     wc = 0.24
     meth_c = [
-        ("part_Raw", "Raw score", C["grey"], "o"),
-        ("part_Prob_F12", "Fine-12 Prob", C["teal"], "s"),
-        ("part_FineGeneric6", "Fine generic (6 genes)", C["orange"], "D"),
+        ("part_Raw", "Raw", C["grey"], "o"),
+        ("part_Prob_F12", "Fine-12 weighted", C["teal"], "s"),
+        ("part_FineGeneric6", "Sublineage markers", "#CC79A7", "D"),
     ]
     for gi, (_, gdf) in enumerate(grps_c):
         for mi, (col, lbl, clr, mk) in enumerate(meth_c):
@@ -751,8 +753,8 @@ def build_fig4():
     grps_d = [("Grade C/D\n(n = 58)", dom_q), ("Grade A/B\n(n = 99)", cln_q)]
     meths_d = [
         ("ds_Raw", "Raw", C["grey"]),
-        ("ds_Resid", "Residual", C["orange"]),
-        ("ds_Prob2", "EchoAudit-Prob", C["teal"]),
+        ("ds_Resid", "Residualized", C["orange"]),
+        ("ds_Prob2", "Source-weighted", C["blue"]),
         ("ds_GenericParent", "Parent markers", C["verm"]),
     ]
     wd = 0.18
@@ -775,13 +777,11 @@ def build_fig4():
             bp["boxes"][0].set_edgecolor(C["ink"])
             bp["boxes"][0].set_linewidth(0.55)
             med = float(np.median(vals))
-            if (gi == 0 and col in ("ds_Raw", "ds_Prob2")) or (
-                gi == 1 and col in ("ds_Raw", "ds_Resid", "ds_Prob2")
-            ):
+            if True:
                 ax.text(
                     pos,
                     1.04,
-                    f"{med:.2f}",
+                    f"{round(med, 2) + 0.0:.2f}".replace("-", "−"),
                     ha="center",
                     va="bottom",
                     fontsize=5.05,
@@ -947,8 +947,8 @@ def add_transfer_panels(fig, n):
         z = read16("af")
         for j, (m, lab, col, mk) in enumerate(
             [
-                ("raw", "Raw", C["mid"], "o"),
-                ("weighted", "EchoAudit-Prob", C["teal"], "s"),
+                ("raw", "Raw", C["grey"], "o"),
+                ("weighted", "Source-weighted", C["blue"], "s"),
             ]
         ):
             for y, e in enumerate(["direct_accuracy", "auroc", "top1"]):

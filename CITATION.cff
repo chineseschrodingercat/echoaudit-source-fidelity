@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use EchoAudit or the graded signature catalogs in your work, please cite this software and accompanying manuscript."
 type: software
 title: "EchoAudit analysis: Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes"
-version: "3.7"
+version: "3.8"
 date-released: "2026-12-12"
 license: MIT
 repository-code: "https://github.com/chineseschrodingercat/echoaudit-source-fidelity"

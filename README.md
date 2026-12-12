@@ -24,7 +24,7 @@ The demo uses synthetic data. `echoaudit test` evaluates any user-supplied gene 
 
 ## Work with the published tables
 
-Analysis 3.7 uses library 1.4.0 (retaining the locked v3.5 data and code SHA-256 manifest). The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
+Analysis 3.8 uses library 1.4.0 (retaining all locked v3.5 data tables and numerical replay outputs; Supplementary Code 1 updated only for v3.8 figure scripts). The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
 
     python scripts/nm_analysis/verify_analysis.py
     python scripts/nm_analysis/verify_tables.py
