@@ -1,11 +1,5 @@
-"""Reproducible Sensitivity Audit (S13d):
-1. Compares the canonical fixed-background monotonic Shapley attribution (echoaudit.metrics.exact_shapley_shares)
-   against full-genome coalition re-ranking Shapley across BOTH 46 discovery tumors (460 strict signatures)
-   and 19 normal human DLPFC cortex blocks (215 clean signatures).
-2. Evaluates specimen-site sensitivity by computing the oncology failure rate excluding the 22 Pozniak
-   pre-treatment melanoma biopsies (which include cutaneous, subcutaneous, and lymph-node metastases),
-   leaving 24 strictly primary tumors (CRC 11, NSCLC 5, Bladder 8).
-"""
+"""Compare two attribution rules and quantify the effect of excluding melanoma."""
+
 from __future__ import annotations
 
 import sys
@@ -17,7 +11,11 @@ from scipy.stats import rankdata
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
-for _cand in (ROOT / "echoaudit_pkg" / "src", ROOT / "_github_repo_echoaudit" / "echoaudit_pkg" / "src"):
+
+for _cand in (
+    ROOT / "echoaudit_pkg" / "src",
+    Path(__file__).resolve().parents[2] / "echoaudit_pkg" / "src",
+):
     if _cand.exists():
         sys.path.insert(0, str(_cand))
         break
@@ -26,7 +24,11 @@ sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from echoaudit.metrics import exact_shapley_shares
 from pan_atlas_46tumors_audit import LINEAGES, load_46_tumors
 
-T_NM = (ROOT / "manuscript_NM" / "tables") if (ROOT / "manuscript_NM" / "tables").exists() else (ROOT / "manuscript" / "tables")
+T_NM = (
+    (ROOT / "manuscript_NM" / "tables")
+    if (ROOT / "manuscript_NM" / "tables").exists()
+    else (ROOT / "manuscript" / "tables")
+)
 
 
 def compute_rerank_shapley_7(mat_7xG: np.ndarray, sig_gene_idxs: list[np.ndarray]) -> np.ndarray:
@@ -62,11 +64,11 @@ def compute_rerank_shapley_7(mat_7xG: np.ndarray, sig_gene_idxs: list[np.ndarray
 
 def main():
     t0 = time.time()
-    print("=" * 96)
-    print("S13d SENSITIVITY AUDIT: SHAPLEY DEFINITION (TUMOR & BRAIN) + LEAVE-MELANOMA-OUT BIOPSY SITE")
-    print("=" * 96, flush=True)
+    print("Sensitivity to the definition of source attribution")
 
-    s6 = pd.read_table(T_NM / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv")
+    s6 = pd.read_table(
+        T_NM / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
+    )
     s2b = pd.read_table(T_NM / "Supplementary_Table_S2b_Master_Catalog_522_Signatures_Genes.tsv")
     strict = s6[s6["strict_cell_type"].astype(bool)].copy().reset_index(drop=True)
     sig2g = s2b.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
@@ -92,7 +94,11 @@ def main():
             if len(ix) < 2:
                 ix = [g2i.get(g) if g in g2i else g2i.get(g.replace(".", "-")) for g in glist]
                 ix = [x for x in ix if x is not None]
-            ix_arr = np.array(sorted(set(ix)), dtype=np.int64) if len(ix) >= 2 else np.array([], dtype=np.int64)
+            ix_arr = (
+                np.array(sorted(set(ix)), dtype=np.int64)
+                if len(ix) >= 2
+                else np.array([], dtype=np.int64)
+            )
             idxs.append(ix_arr)
         for si, ix in enumerate(idxs):
             if len(ix) >= 2 and mat[:, ix].sum() > 0:
@@ -111,46 +117,105 @@ def main():
     fail_nomel_rr = eval_fail(sh_rr[~is_mel])
 
     # Load clean brain S13a (computed by updated v9_brain_dlpfc_source_fidelity.py)
-    s13a = pd.read_table(T_NM / "Supplementary_Table_S13a_Brain_DLPFC_215Sigs_Shapley_Grades_and_Provenance.tsv")
+    s13a = pd.read_table(
+        T_NM / "Supplementary_Table_S13a_Brain_DLPFC_215Sigs_Shapley_Grades_and_Provenance.tsv"
+    )
     br_eval = s13a[s13a["n_genes_in_snRNA"] > 0]
     br_fix_fail = int((br_eval["Brain_Grade"] == "Grade_C").sum())
     br_rr_fail = int((~br_eval["rerank_Shapley_rank1"].astype(bool)).sum())
     n_br = len(br_eval)
 
     rows = [
-        dict(Domain="Oncology_46Tumors_All", N_Samples=46, N_Sigs=n_s, Shapley_Definition="Canonical_FixedBackground_Monotonic",
-             N_Fail=int(fail_all_fix.sum()), Fail_Pct=round(100.0 * fail_all_fix.mean(), 2),
-             reference_agreement=100.0, Notes="Primary definition (echoaudit.metrics.exact_shapley_shares); includes 22 Pozniak pre-treatment melanoma biopsies"),
-        dict(Domain="Oncology_46Tumors_All", N_Samples=46, N_Sigs=n_s, Shapley_Definition="FullGenome_Reranking_Clipped",
-             N_Fail=int(fail_all_rr.sum()), Fail_Pct=round(100.0 * fail_all_rr.mean(), 2),
-             reference_agreement=round(100.0 * (fail_all_rr == fail_all_fix).mean(), 2),
-             Notes="Coalition full-transcriptome re-ranking sensitivity (negative Shapley clipped to 0)"),
-        dict(Domain="Oncology_24Primary_ExclMelanoma", N_Samples=int((~is_mel).sum()), N_Sigs=n_s, Shapley_Definition="Canonical_FixedBackground_Monotonic",
-             N_Fail=int(fail_nomel_fix.sum()), Fail_Pct=round(100.0 * fail_nomel_fix.mean(), 2),
-             reference_agreement=round(100.0 * (fail_nomel_fix == fail_all_fix).mean(), 2),
-             Notes="Strictly primary tumors (CRC 11, NSCLC 5, Bladder 8), excluding 22 Pozniak pre-treatment metastatic/cutaneous/subcutaneous/LN melanoma biopsies"),
-        dict(Domain="Oncology_24Primary_ExclMelanoma", N_Samples=int((~is_mel).sum()), N_Sigs=n_s, Shapley_Definition="FullGenome_Reranking_Clipped",
-             N_Fail=int(fail_nomel_rr.sum()), Fail_Pct=round(100.0 * fail_nomel_rr.mean(), 2),
-             reference_agreement=round(100.0 * (fail_nomel_rr == fail_all_rr).mean(), 2),
-             Notes="Full-genome re-ranking sensitivity on strictly primary 24 tumors"),
-        dict(Domain="Brain_DLPFC_19Blocks_CleanGerrits", N_Samples=19, N_Sigs=n_br, Shapley_Definition="Canonical_FixedBackground_Monotonic",
-             N_Fail=br_fix_fail, Fail_Pct=round(100.0 * br_fix_fail / n_br, 2),
-             reference_agreement=100.0,
-             Notes="Identical canonical fixed-background Shapley as oncology; Gerrits R duplicate suffixes resolved (0 zero-match); R>(1-f)/f PPV = 32/32 (100.0%)"),
-        dict(Domain="Brain_DLPFC_19Blocks_CleanGerrits", N_Samples=19, N_Sigs=n_br, Shapley_Definition="FullGenome_Reranking_Clipped",
-             N_Fail=br_rr_fail, Fail_Pct=round(100.0 * br_rr_fail / n_br, 2),
-             reference_agreement=round(100.0 * (br_eval["Shapley_rank1"].astype(bool) == br_eval["rerank_Shapley_rank1"].astype(bool)).mean(), 2),
-             Notes="Coalition full-transcriptome re-ranking sensitivity in DLPFC (Gerrits R duplicate suffixes resolved)"),
+        dict(
+            Domain="Oncology_46Tumors_All",
+            N_Samples=46,
+            N_Sigs=n_s,
+            Shapley_Definition="Canonical_FixedBackground_Monotonic",
+            N_Fail=int(fail_all_fix.sum()),
+            Fail_Pct=round(100.0 * fail_all_fix.mean(), 2),
+            reference_agreement=100.0,
+            Notes="Primary definition (echoaudit.metrics.exact_shapley_shares); includes 22 Pozniak pre-treatment melanoma biopsies",
+        ),
+        dict(
+            Domain="Oncology_46Tumors_All",
+            N_Samples=46,
+            N_Sigs=n_s,
+            Shapley_Definition="FullGenome_Reranking_Clipped",
+            N_Fail=int(fail_all_rr.sum()),
+            Fail_Pct=round(100.0 * fail_all_rr.mean(), 2),
+            reference_agreement=round(100.0 * (fail_all_rr == fail_all_fix).mean(), 2),
+            Notes="Coalition full-transcriptome re-ranking sensitivity (negative Shapley clipped to 0)",
+        ),
+        dict(
+            Domain="Oncology_24Primary_ExclMelanoma",
+            N_Samples=int((~is_mel).sum()),
+            N_Sigs=n_s,
+            Shapley_Definition="Canonical_FixedBackground_Monotonic",
+            N_Fail=int(fail_nomel_fix.sum()),
+            Fail_Pct=round(100.0 * fail_nomel_fix.mean(), 2),
+            reference_agreement=round(100.0 * (fail_nomel_fix == fail_all_fix).mean(), 2),
+            Notes="primary tumors (CRC 11, NSCLC 5, Bladder 8), excluding 22 Pozniak pre-treatment metastatic/cutaneous/subcutaneous/LN melanoma biopsies",
+        ),
+        dict(
+            Domain="Oncology_24Primary_ExclMelanoma",
+            N_Samples=int((~is_mel).sum()),
+            N_Sigs=n_s,
+            Shapley_Definition="FullGenome_Reranking_Clipped",
+            N_Fail=int(fail_nomel_rr.sum()),
+            Fail_Pct=round(100.0 * fail_nomel_rr.mean(), 2),
+            reference_agreement=round(100.0 * (fail_nomel_rr == fail_all_rr).mean(), 2),
+            Notes="Full-genome re-ranking sensitivity on strictly primary 24 tumors",
+        ),
+        dict(
+            Domain="Brain_DLPFC_19Blocks_CleanGerrits",
+            N_Samples=19,
+            N_Sigs=n_br,
+            Shapley_Definition="Canonical_FixedBackground_Monotonic",
+            N_Fail=br_fix_fail,
+            Fail_Pct=round(100.0 * br_fix_fail / n_br, 2),
+            reference_agreement=100.0,
+            Notes="Identical canonical fixed-background Shapley as oncology; Gerrits R duplicate suffixes resolved (0 zero-match); R>(1-f)/f PPV = 32/32 (100.0%)",
+        ),
+        dict(
+            Domain="Brain_DLPFC_19Blocks_CleanGerrits",
+            N_Samples=19,
+            N_Sigs=n_br,
+            Shapley_Definition="FullGenome_Reranking_Clipped",
+            N_Fail=br_rr_fail,
+            Fail_Pct=round(100.0 * br_rr_fail / n_br, 2),
+            reference_agreement=round(
+                100.0
+                * (
+                    br_eval["Shapley_rank1"].astype(bool)
+                    == br_eval["rerank_Shapley_rank1"].astype(bool)
+                ).mean(),
+                2,
+            ),
+            Notes="Coalition full-transcriptome re-ranking sensitivity in DLPFC (Gerrits R duplicate suffixes resolved)",
+        ),
     ]
     # Separate comparisons at fixed cohort from comparisons at fixed algorithm.
     if (n_t, int((~is_mel).sum()), n_s) != (46, 24, 460):
         raise ValueError("Unexpected cohort or signature selection in S13d")
     df_out = pd.DataFrame(rows)
     reference = df_out.pop("reference_agreement")
-    df_out.insert(6, "Agreement_vs_fixed_same_samples_pct",
-                  [100.0, reference.iloc[1], 100.0, round(100.0 * np.mean(fail_nomel_fix == fail_nomel_rr), 2), 100.0, reference.iloc[5]])
-    df_out.insert(7, "Agreement_vs_46_same_algorithm_pct",
-                  [100.0, 100.0, reference.iloc[2], reference.iloc[3], np.nan, np.nan])
+    df_out.insert(
+        6,
+        "Agreement_vs_fixed_same_samples_pct",
+        [
+            100.0,
+            reference.iloc[1],
+            100.0,
+            round(100.0 * np.mean(fail_nomel_fix == fail_nomel_rr), 2),
+            100.0,
+            reference.iloc[5],
+        ],
+    )
+    df_out.insert(
+        7,
+        "Agreement_vs_46_same_algorithm_pct",
+        [100.0, 100.0, reference.iloc[2], reference.iloc[3], np.nan, np.nan],
+    )
     for i, j in ((0, 1), (2, 3), (4, 5)):
         upper = 100 * (1 - abs(rows[i]["N_Fail"] - rows[j]["N_Fail"]) / rows[i]["N_Sigs"])
         if df_out.iloc[j, 6] > upper + 0.005:
@@ -158,7 +223,7 @@ def main():
     out_path = T_NM / "Supplementary_Table_S13d_Shapley_Algorithm_and_BiopsySite_Sensitivity.tsv"
     df_out.to_csv(out_path, sep="\t", index=False)
     print(df_out.to_string(index=False))
-    print(f"\n[DONE] Saved {out_path.name} in {time.time()-t0:.1f}s.")
+    print(f"\nSaved {out_path.name} in {time.time() - t0:.1f}s.")
 
 
 if __name__ == "__main__":

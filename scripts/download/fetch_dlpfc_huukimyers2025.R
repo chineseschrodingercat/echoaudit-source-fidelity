@@ -1,4 +1,3 @@
-if (dir.exists("C:/R/library/4.6")) .libPaths(c("C:/R/library/4.6", .libPaths()))
 suppressPackageStartupMessages({
   library(DeconvoBuddies)
   library(ExperimentHub)
@@ -58,7 +57,7 @@ if (is.character(sce_obj)) {
     h5_dirs <- unique(dirname(files_u[grepl("se\\.rds$", files_u)]))
     if (length(h5_dirs) > 0) {
       if (!requireNamespace("HDF5Array", quietly = TRUE)) {
-        BiocManager::install("HDF5Array", lib = "C:/R/library/4.6", update = FALSE, ask = FALSE)
+        stop("Install HDF5Array in the active Bioconductor environment before reading the archive.")
       }
       sce <- HDF5Array::loadHDF5SummarizedExperiment(h5_dirs[1])
     } else {

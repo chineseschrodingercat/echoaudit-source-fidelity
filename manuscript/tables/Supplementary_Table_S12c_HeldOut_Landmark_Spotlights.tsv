@@ -6,12 +6,12 @@ DominguezCD2020::LRRC15_TGFb_CAF_11g	Bulk_Proj	stroma	Grade_A	56.68	stroma	1.155
 CabritaNat2020::TLS_9gene_EDTable4	Bulk_Proj	EXEMPT_TLS	EXEMPT		T_NK	0.724	MP28 Oligo normal	22.2					0.49	0.96	0.36	-0.17	0.87	0.79
 NalioRamosCell2022::Folr2_macrophages	Bulk_Proj	myeloid	Grade_A	42.71	myeloid	1.316	MP30 PDAC-classical	33.3	0.166	0.434	30.0	40.5	0.458	0.22	-0.37	-0.04	0.12	0.56
 NalioRamosCell2022::Trem2_macrophages	Bulk_Proj	myeloid	Grade_A	55.34	myeloid	0.83	MP10 Protein maturat	50.0	0.43	0.477			0.489	-0.63	1.79	1.83	1.12	1.14
-NgSci2024::Neutrophil_T1	Bulk_Spat	Neutrophil	Grade_C	10.02	myeloid	2.993	MP22 Secreted I	7.7	0.292	0.3	0.1	0.1	0.516	1.02	1.42	-0.05	1.25	1.45
-NgSci2024::Neutrophil_T2	Bulk_Spat	Neutrophil	Grade_C	19.26	myeloid	3.427	MP17 Interferon/MHC-	50.0	0.435	0.65	0.4	3.5	0.514	-0.09	0.21	0.91	0.62	1.1
-NgSci2024::Neutrophil_T3	Bulk_Spat	Neutrophil	Grade_C	9.37	myeloid	4.143	MP6 Hypoxia	45.0	0.51	0.532	0.1	0.4	0.501	-0.34	0.5	-1.19	0.09	-0.93
-XueNat2022::Neu_08_CD74	Bulk_Proj	Neutrophil	Grade_C	25.24	myeloid	3.408	MP22 Secreted I	44.0	0.568	0.715	0.3	0.7	0.475	-0.43	0.46	0.63	0.78	1.09
-XueNat2022::Neu_10_SPP1	Bulk_Proj	Neutrophil	Grade_C	18.01	myeloid	4.075	MP6 Hypoxia	54.0	0.534	0.667	0.2	0.4	0.474	-0.75	0.25	0.21	0.56	0.87
-XueNat2022::Neu_11_CCL4	Bulk_Proj	Neutrophil	Grade_C	21.67	myeloid	2.84	MP22 Secreted I	48.0	0.578	0.616	0.2	0.3	0.472	-0.36	0.39	0.84	0.84	1.4
+NgSci2024::Neutrophil_T1	Bulk_Spat	Neutrophil	Grade_C	5.65	myeloid	2.993	MP22 Secreted I	7.7	0.292	0.3	0.1	0.1	0.516	1.02	1.42	-0.05	1.25	1.45
+NgSci2024::Neutrophil_T2	Bulk_Spat	Neutrophil	Grade_C	8.77	myeloid	3.427	MP17 Interferon/MHC-	50.0	0.435	0.65	0.4	3.5	0.514	-0.09	0.21	0.91	0.62	1.1
+NgSci2024::Neutrophil_T3	Bulk_Spat	Neutrophil	Grade_C	4.59	myeloid	4.143	MP6 Hypoxia	45.0	0.51	0.532	0.1	0.4	0.501	-0.34	0.5	-1.19	0.09	-0.93
+XueNat2022::Neu_08_CD74	Bulk_Proj	Neutrophil	Grade_C	9.28	myeloid	3.408	MP22 Secreted I	44.0	0.568	0.715	0.3	0.7	0.475	-0.43	0.46	0.63	0.78	1.09
+XueNat2022::Neu_10_SPP1	Bulk_Proj	Neutrophil	Grade_C	7.48	epithelial	4.075	MP6 Hypoxia	54.0	0.534	0.667	0.2	0.4	0.474	-0.75	0.25	0.21	0.56	0.87
+XueNat2022::Neu_11_CCL4	Bulk_Proj	Neutrophil	Grade_C	7.96	myeloid	2.84	MP22 Secreted I	48.0	0.578	0.616	0.2	0.3	0.472	-0.36	0.39	0.84	0.84	1.4
 ZhangCell2020::S3B_hM12_TAM-C1QC_top30	Bulk_Proj	myeloid	Grade_B	42.54	myeloid	1.952	MP18 Interferon/MHC-	23.3	0.598	0.633	57.3	67.8	0.495	0.81	0.99	1.26	1.39	1.38
 ZhangCell2020::S3B_hM13_TAM-SPP1_top30	Bulk_Proj	myeloid	Grade_B	30.84	myeloid	3.011	MP6 Hypoxia	56.7	0.611	0.656	13.9	34.0	0.42	-2.06	-0.85	-0.34	0.34	1.08
 CaronniNat2023::MNPfilt_IL1B+_TAMs	Bulk_Spat	myeloid	Grade_A	39.8	myeloid	1.255	MP22 Secreted I	18.8	0.587	0.61	31.8	36.4	0.459	-0.72	0.29	0.07	1.18	1.11

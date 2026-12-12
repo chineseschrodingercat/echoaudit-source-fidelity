@@ -1,6 +1,7 @@
 """Screen Carcinoma EcoTyper cell-state signatures for chromosomal cytoband,
 arm-level, and sex-chromosome enrichment using HGNC coordinates.
 """
+
 from pathlib import Path
 import re
 import time
@@ -10,8 +11,10 @@ from scipy.stats import fisher_exact, spearmanr
 from statsmodels.stats.multitest import multipletests
 
 import sys
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 DATA = ROOT / "data"
 ECO_DIR = DATA / "signatures" / "ecotyper_all12"
 DEPMAP_DIR = DATA / "depmap_24q4"
@@ -119,11 +122,23 @@ def load_ecotyper_69_genes():
 def classify_locus_biology(band: str, genes: list):
     """Transparent annotation distinguishing classic gene families from pan-cancer SCNA amplicons."""
     gstr = " ".join(genes)
-    if band and band.startswith("6p21") and any(g.startswith("HLA-") or g in {"C2", "C4A", "C4B", "TAP1", "TAP2", "PSMB8", "PSMB9", "LTA", "LTB", "TNF"} for g in genes):
+    if (
+        band
+        and band.startswith("6p21")
+        and any(
+            g.startswith("HLA-")
+            or g in {"C2", "C4A", "C4B", "TAP1", "TAP2", "PSMB8", "PSMB9", "LTA", "LTB", "TNF"}
+            for g in genes
+        )
+    ):
         return "Biological_cluster_MHC_6p21"
-    if band in {"14q32", "2p11", "22q11"} and any(g.startswith(("IGH", "IGK", "IGL")) for g in genes):
+    if band in {"14q32", "2p11", "22q11"} and any(
+        g.startswith(("IGH", "IGK", "IGL")) for g in genes
+    ):
         return "Biological_cluster_IG_locus"
-    if band == "1q21" and any(g.startswith(("S100", "SPRR", "LCE", "LOR", "IVL", "FLG")) for g in genes):
+    if band == "1q21" and any(
+        g.startswith(("S100", "SPRR", "LCE", "LOR", "IVL", "FLG")) for g in genes
+    ):
         return "Biological_cluster_EDC_S100_1q21"
     if band == "4q13" and any(g.startswith("CXCL") for g in genes):
         return "Biological_cluster_CXCL_4q13"
@@ -131,7 +146,10 @@ def classify_locus_biology(band: str, genes: list):
         return "Biological_cluster_CCL_17q12"
     if band == "12p13" and any(g.startswith(("KLR", "CLEC")) for g in genes):
         return "Biological_cluster_NK_KLR_12p13"
-    if band == "19q13" and sum(g.startswith(("KLK", "LILR", "KIR", "SIGLEC", "PSG", "CEACAM")) for g in genes) >= 2:
+    if (
+        band == "19q13"
+        and sum(g.startswith(("KLK", "LILR", "KIR", "SIGLEC", "PSG", "CEACAM")) for g in genes) >= 2
+    ):
         return "Biological_cluster_19q13_family"
     if band and band.startswith(("Xp", "Xq")):
         return "Sex_chromosome_X"
@@ -188,7 +206,9 @@ def main():
 
     n_tot = len(df_g)
     n_mapped = df_g["band"].notna().sum()
-    print(f"Mapped {n_mapped}/{n_tot} ({100*n_mapped/n_tot:.1f}%) EcoTyper gene-state entries to HGNC cytobands.")
+    print(
+        f"Mapped {n_mapped}/{n_tot} ({100 * n_mapped / n_tot:.1f}%) EcoTyper gene-state entries to HGNC cytobands."
+    )
 
     # Background counts (strict protein-coding universe and all-HGNC universe for sensitivity)
     bg_band_pc = pc_bg["band"].value_counts().to_dict()
@@ -196,9 +216,8 @@ def main():
     bg_arm_pc = pc_bg["arm"].value_counts().to_dict()
     bg_chr_pc = pc_bg["chr"].value_counts().to_dict()
 
-    # ------------------------------------------------------------------
-    # 1. Exact Fisher enrichment per (State x Cytoband) across all 69 states
-    # ------------------------------------------------------------------
+    # Exact Fisher enrichment per (State x Cytoband) across all 69 states
+
     enrich_rows = []
     state_groups = list(df_g.groupby(["ID", "CellType", "State", "Ecotype"], sort=True))
     all_bands_pc = sorted(bg_band_pc.keys())
@@ -253,10 +272,9 @@ def main():
     df_enr = df_enr.sort_values("p_value")
     df_enr.to_csv(OUT_DIR / "v2_cytoband_enrichment_all69states.tsv", sep="\t", index=False)
 
-    # ------------------------------------------------------------------
-    # 2. Ecotype-level pooled cytoband enrichment (unique genes per CE1-CE10)
+    # Ecotype-level pooled cytoband enrichment (unique genes per CE1-CE10)
     #    And multi-cell-type recurrent cytoband test
-    # ------------------------------------------------------------------
+
     ce_enr_rows = []
     for ce in [f"CE{i}" for i in range(1, 11)]:
         sub_ce = df_g[(df_g["Ecotype"] == ce) & df_g["band"].notna()]
@@ -272,7 +290,10 @@ def main():
                 continue
             M_eff = max(M, int(k))
             N_eff = max(N_pc, M_eff + n_u)
-            odds, pval = fisher_exact([[int(k), int(n_u - k)], [int(M_eff - k), int(N_eff - M_eff - (n_u - k))]], alternative="greater")
+            odds, pval = fisher_exact(
+                [[int(k), int(n_u - k)], [int(M_eff - k), int(N_eff - M_eff - (n_u - k))]],
+                alternative="greater",
+            )
             # How many different cell types in this CE contain genes from this cytoband?
             ct_sub = sub_ce[sub_ce["band"] == b]
             n_cts = ct_sub["CellType"].nunique()
@@ -300,17 +321,20 @@ def main():
     df_ce_enr = df_ce_enr.sort_values("p_value")
     df_ce_enr.to_csv(OUT_DIR / "v2_cytoband_enrichment_by_ecotype.tsv", sep="\t", index=False)
 
-    # ------------------------------------------------------------------
-    # 3. Special deep-dive on CE7: all 4 states (or all CE7 states) gene-by-gene cytoband breakdown
+    # Special deep-dive on CE7: all 4 states (or all CE7 states) gene-by-gene cytoband breakdown
     #    And composite amplicon test (12q13-15, 11q13, 3q26, 13q34) + DepMap 24Q4 cis-vs-trans correlation
-    # ------------------------------------------------------------------
+
     ce7_df = df_g[df_g["Ecotype"] == "CE7"].copy()
-    print("\n=== CE7 COMPLETE GENE-BY-GENE CYTOBAND BREAKDOWN ===")
+    print("\nCE7 genes by cytoband")
     for sid, grp in ce7_df.groupby("ID"):
         top_bands = grp["band"].value_counts().head(6).to_dict()
-        print(f"  {sid:32s} (n={len(grp):2d} genes, mapped={grp['band'].notna().sum():2d}): top bands={top_bands}")
+        print(
+            f"  {sid:32s} (n={len(grp):2d} genes, mapped={grp['band'].notna().sum():2d}): top bands={top_bands}"
+        )
         for _, gr in grp.sort_values(["chr", "subband"]).iterrows():
-            print(f"      {gr['Gene']:12s} -> {str(gr['subband']):10s} (band={str(gr['band']):6s}, match={gr['match_source']})")
+            print(
+                f"      {gr['Gene']:12s} -> {str(gr['subband']):10s} (band={str(gr['band']):6s}, match={gr['match_source']})"
+            )
 
     # Test 12q13-q15 combined amplicon locus (classic CDK4/MDM2 amplicon) in CE7
     ce7_uniq = ce7_df[ce7_df["band"].notna()].drop_duplicates("HGNC_symbol")
@@ -320,7 +344,14 @@ def main():
         "11q13 (CCND1/PAK1/RSF1 locus)": {"11q13"},
         "3q26 (PIK3CA/DCUN1D1/MCCC1 locus)": {"3q26"},
         "13q34 (CUL4A/TFDP1 locus)": {"13q34"},
-        "Composite 4 pan-cancer amplicons (12q13-15 + 11q13 + 3q26 + 13q34)": {"12q13", "12q14", "12q15", "11q13", "3q26", "13q34"},
+        "Composite 4 pan-cancer amplicons (12q13-15 + 11q13 + 3q26 + 13q34)": {
+            "12q13",
+            "12q14",
+            "12q15",
+            "11q13",
+            "3q26",
+            "13q34",
+        },
     }
     amp_rows = []
     for amp_name, bset in amplicon_defs.items():
@@ -328,7 +359,9 @@ def main():
         # Pooled CE7
         k_ce7 = int(ce7_uniq["band"].isin(bset).sum())
         n_ce7 = len(ce7_uniq)
-        _, p_ce7 = fisher_exact([[k_ce7, n_ce7 - k_ce7], [M - k_ce7, N_pc - M - (n_ce7 - k_ce7)]], alternative="greater")
+        _, p_ce7 = fisher_exact(
+            [[k_ce7, n_ce7 - k_ce7], [M - k_ce7, N_pc - M - (n_ce7 - k_ce7)]], alternative="greater"
+        )
         fe_ce7 = (k_ce7 / n_ce7) / (M / N_pc)
         amp_rows.append(
             dict(
@@ -349,7 +382,9 @@ def main():
             n_s = len(grp)
             if k_s == 0:
                 continue
-            _, p_s = fisher_exact([[k_s, n_s - k_s], [M - k_s, N_pc - M - (n_s - k_s)]], alternative="greater")
+            _, p_s = fisher_exact(
+                [[k_s, n_s - k_s], [M - k_s, N_pc - M - (n_s - k_s)]], alternative="greater"
+            )
             amp_rows.append(
                 dict(
                     Target=sid,
@@ -366,9 +401,8 @@ def main():
     df_amp = pd.DataFrame(amp_rows)
     df_amp.to_csv(OUT_DIR / "v2_ce7_amplicon_tests.tsv", sep="\t", index=False)
 
-    # ------------------------------------------------------------------
-    # 4. Check chrX / chrY sex-chromosome enrichment across all 69 states
-    # ------------------------------------------------------------------
+    # Check chrX / chrY sex-chromosome enrichment across all 69 states
+
     sex_rows = []
     for (sid, ct, st, ce), grp in state_groups:
         mapped_sub = grp[grp["chr"].notna()]
@@ -379,27 +413,37 @@ def main():
                 M = bg_chr_pc.get(schr, 0)
                 M_eff = max(M, k)
                 N_eff = max(N_pc, M_eff + n_st)
-                _, p = fisher_exact([[k, n_st - k], [M_eff - k, N_eff - M_eff - (n_st - k)]], alternative="greater")
+                _, p = fisher_exact(
+                    [[k, n_st - k], [M_eff - k, N_eff - M_eff - (n_st - k)]], alternative="greater"
+                )
                 if p < 0.05:
                     sex_rows.append(
                         dict(
-                            ID=sid, Ecotype=ce, chr=schr, k=k, n_mapped=n_st,
-                            pct=round(100.0 * k / n_st, 1), bg=M,
+                            ID=sid,
+                            Ecotype=ce,
+                            chr=schr,
+                            k=k,
+                            n_mapped=n_st,
+                            pct=round(100.0 * k / n_st, 1),
+                            bg=M,
                             fold_enrichment=round((k / n_st) / (M_eff / N_eff), 2),
                             p_value=p,
-                            genes=", ".join(sorted(mapped_sub.loc[mapped_sub["chr"] == schr, "Gene"])),
+                            genes=", ".join(
+                                sorted(mapped_sub.loc[mapped_sub["chr"] == schr, "Gene"])
+                            ),
                         )
                     )
     df_sex = pd.DataFrame(sex_rows).sort_values("p_value") if sex_rows else pd.DataFrame()
     df_sex.to_csv(OUT_DIR / "v2_sex_chromosome_enrichment_all69states.tsv", sep="\t", index=False)
 
-    # ------------------------------------------------------------------
-    # 5. DepMap 24Q4 cis-cytoband vs trans-chromosome co-expression inside CE7
+    # DepMap 24Q4 cis-cytoband vs trans-chromosome co-expression inside CE7
     #    & correlation of CE7 states with canonical oncogene amplicon drivers
-    # ------------------------------------------------------------------
+
     models = pd.read_csv(DEPMAP_DIR / "Model.csv", index_col="ModelID")
     expr = pd.read_csv(DEPMAP_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", index_col=0)
-    info = models.loc[expr.index, ["CellLineName", "ModelType", "OncotreeLineage", "OncotreePrimaryDisease"]].copy()
+    info = models.loc[
+        expr.index, ["CellLineName", "ModelType", "OncotreeLineage", "OncotreePrimaryDisease"]
+    ].copy()
     excl = (
         info.ModelType.ne("Cell Line")
         | info.OncotreeLineage.isin(["Lymphoid", "Myeloid", "B lymphoblast", "Fibroblast"])
@@ -430,7 +474,19 @@ def main():
                 trans_rhos.append(r)
 
     # Check canonical amplicon drivers vs CE7 states
-    drivers = ["CDK4", "MDM2", "HMGA2", "CCND1", "PAK1", "RSF1", "PIK3CA", "DCUN1D1", "CUL4A", "TFDP1", "MYC"]
+    drivers = [
+        "CDK4",
+        "MDM2",
+        "HMGA2",
+        "CCND1",
+        "PAK1",
+        "RSF1",
+        "PIK3CA",
+        "DCUN1D1",
+        "CUL4A",
+        "TFDP1",
+        "MYC",
+    ]
     drv_rows = []
     for sid, grp in ce7_df.groupby("ID"):
         hits = [g for g in grp["Gene"] if g in expr.index]
@@ -448,30 +504,72 @@ def main():
     pd.set_option("display.max_columns", 20)
     pd.set_option("display.max_rows", 100)
 
-    print("\n=== TOP CYTOBAND ENRICHMENTS ACROSS ALL 69 ECOTYPER STATES (FDR < 0.05) ===")
+    print("\nCytobands enriched among the 69 states")
     sig_enr = df_enr[df_enr["fdr_tested"] < 0.05]
-    print(f"Total state-cytoband pairs with FDR < 0.05: {len(sig_enr)} (Bonferroni across 69 x {len(all_bands_pc)} bands < 0.05: {(df_enr['bonferroni_all69xAllBands'] < 0.05).sum()})")
-    print(sig_enr[["ID", "Ecotype", "band", "k_in_band", "n_state_genes_mapped", "pct_of_state", "fold_enrichment", "p_value", "fdr_tested", "locus_class", "genes"]].head(35).to_string(index=False))
+    print(
+        f"Total state-cytoband pairs with FDR < 0.05: {len(sig_enr)} (Bonferroni across 69 x {len(all_bands_pc)} bands < 0.05: {(df_enr['bonferroni_all69xAllBands'] < 0.05).sum()})"
+    )
+    print(
+        sig_enr[
+            [
+                "ID",
+                "Ecotype",
+                "band",
+                "k_in_band",
+                "n_state_genes_mapped",
+                "pct_of_state",
+                "fold_enrichment",
+                "p_value",
+                "fdr_tested",
+                "locus_class",
+                "genes",
+            ]
+        ]
+        .head(35)
+        .to_string(index=False)
+    )
 
-    print("\n=== ECOTYPE-LEVEL POOLED CYTOBAND ENRICHMENT (FDR < 0.05) ===")
-    print(df_ce_enr[df_ce_enr["fdr_bh"] < 0.05][["Ecotype", "band", "k_unique_genes", "n_unique_genes_in_CE", "pct_of_CE_genes", "n_celltypes_hitting_band", "fold_enrichment", "p_value", "fdr_bh", "locus_class", "genes"]].head(25).to_string(index=False))
+    print("\nCytoband tests after pooling each ecotype")
+    print(
+        df_ce_enr[df_ce_enr["fdr_bh"] < 0.05][
+            [
+                "Ecotype",
+                "band",
+                "k_unique_genes",
+                "n_unique_genes_in_CE",
+                "pct_of_CE_genes",
+                "n_celltypes_hitting_band",
+                "fold_enrichment",
+                "p_value",
+                "fdr_bh",
+                "locus_class",
+                "genes",
+            ]
+        ]
+        .head(25)
+        .to_string(index=False)
+    )
 
-    print("\n=== CE7 TARGETED AMPLICON TESTS ===")
+    print("\nCE7 focal regions")
     print(df_amp.to_string(index=False))
 
-    print("\n=== SEX CHROMOSOME ENRICHMENT (p < 0.05) ===")
+    print("\nSex-chromosome enrichment at nominal P < 0.05")
     if len(df_sex) > 0:
         print(df_sex.to_string(index=False))
     else:
         print("None.")
 
-    print(f"\n=== CE7 CIS-AMPLICON vs TRANS-CHROMOSOME CO-EXPRESSION IN 1,329 PURE CANCER CELL LINES ===")
-    print(f"  Cis (same amplicon/band, n={len(cis_rhos)} pairs):   median rho = {np.median(cis_rhos):.3f} (IQR [{np.quantile(cis_rhos,0.25):.3f}, {np.quantile(cis_rhos,0.75):.3f}])")
-    print(f"  Trans (diff chromosome,  n={len(trans_rhos)} pairs): median rho = {np.median(trans_rhos):.3f} (IQR [{np.quantile(trans_rhos,0.25):.3f}, {np.quantile(trans_rhos,0.75):.3f}])")
+    print(f"\nCE7 CIS-AMPLICON vs TRANS-CHROMOSOME CO-EXPRESSION IN 1,329 PURE CANCER CELL LINES")
+    print(
+        f"  Cis (same amplicon/band, n={len(cis_rhos)} pairs):   median rho = {np.median(cis_rhos):.3f} (IQR [{np.quantile(cis_rhos, 0.25):.3f}, {np.quantile(cis_rhos, 0.75):.3f}])"
+    )
+    print(
+        f"  Trans (diff chromosome,  n={len(trans_rhos)} pairs): median rho = {np.median(trans_rhos):.3f} (IQR [{np.quantile(trans_rhos, 0.25):.3f}, {np.quantile(trans_rhos, 0.75):.3f}])"
+    )
     print("  Top cis gene pairs in CE7:", sorted(cis_pairs, key=lambda x: -x[4])[:12])
-    print("\n=== CE7 STATE CORRELATIONS WITH CANONICAL AMPLICON DRIVER ONCOGENES IN DEPMAP 24Q4 ===")
+    print("\nCE7 correlations with amplicons")
     print(df_drv.to_string(index=False))
-    print(f"\nTotal runtime: {time.time()-t0:.1f}s")
+    print(f"\nTotal runtime: {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

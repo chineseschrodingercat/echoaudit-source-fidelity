@@ -1,0 +1,409 @@
+dataset	sig_id	parent	grade	n_tumors	med_mol_share	umi_gt50	umi_rk1	med_shap_pct	shap_top_lin	shap_rk1	pct_tumors_shap_rk1
+Catalog_460	Bagaev::Effector_cells	T_NK	GRADE_A_BULK_READY	54	0.8956342295064774	True	True	61.28	T_NK	True	96.3
+Catalog_460	Bagaev::NK_cells	T_NK	GRADE_A_BULK_READY	54	0.8817845755126451	True	True	61.23	T_NK	True	92.6
+Catalog_460	Bagaev::T_cells	T_NK	GRADE_A_BULK_READY	54	0.9155356345007052	True	True	59.13	T_NK	True	96.3
+Catalog_460	Bagaev::B_cells	B	GRADE_A_BULK_READY	49	0.6910344827586207	True	True	50.75	B	True	89.8
+Catalog_460	Bagaev::M1_signatures	myeloid	GRADE_A_BULK_READY	54	0.5010674870573222	True	True	38.05	myeloid	True	85.2
+Catalog_460	Bagaev::Th1_signature	T_NK	GRADE_A_BULK_READY	54	0.863354798068174	True	True	65.91	T_NK	True	90.7
+Catalog_460	Bagaev::Treg	T_NK	GRADE_A_BULK_READY	54	0.5257115291847564	True	True	43.5	T_NK	True	70.4
+Catalog_460	Bagaev::MDSC	myeloid	GRADE_A_BULK_READY	54	0.6788417117374821	True	True	46.91	myeloid	True	90.7
+Catalog_460	Bagaev::Macrophages	myeloid	GRADE_A_BULK_READY	54	0.8900858365962176	True	True	61.83	myeloid	True	100.0
+Catalog_460	Bagaev::Th2_signature	T_NK	GRADE_A_BULK_READY	54	0.1279300575635635	False	False	40.01	T_NK	True	51.9
+Catalog_460	Bagaev::CAF	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.8596267596859809	True	True	57.14	stroma	True	94.4
+Catalog_460	Bagaev::Matrix	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.7979260288609997	True	True	45.28	stroma	True	77.8
+Catalog_460	Bagaev::Endothelium	stroma	GRADE_A_BULK_READY	54	0.7419605708792227	True	True	58.41	stroma	True	96.3
+Catalog_460	EcoTyper::B cells S01	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0727514399645547	False	False	18.5	T_NK	False	8.2
+Catalog_460	EcoTyper::B cells S02	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0275771503611293	False	False	8.11	epithelial	False	4.1
+Catalog_460	EcoTyper::B cells S03	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0092789483858496	False	False	5.13	myeloid	False	0.0
+Catalog_460	EcoTyper::B cells S04	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0184615384615384	False	False	7.75	epithelial	False	2.0
+Catalog_460	EcoTyper::B cells S05	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0467625899280575	False	False	14.12	myeloid	False	2.0
+Catalog_460	EcoTyper::CD4 T cells S01	T_NK	GRADE_A_BULK_READY	54	0.203409005862876	False	False	37.79	T_NK	True	68.5
+Catalog_460	EcoTyper::CD4 T cells S02	T_NK	GRADE_A_BULK_READY	54	0.6238765714033361	True	True	46.46	T_NK	True	87.0
+Catalog_460	EcoTyper::CD4 T cells S03	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0709616540740035	False	False	15.25	epithelial	False	9.3
+Catalog_460	EcoTyper::CD4 T cells S04	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1039601178138145	False	False	14.66	stroma	False	1.9
+Catalog_460	EcoTyper::CD4 T cells S05	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.107060909470171	False	False	14.31	epithelial	False	3.7
+Catalog_460	EcoTyper::CD4 T cells S06	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.115257743775764	False	False	18.68	epithelial	False	11.1
+Catalog_460	EcoTyper::CD4 T cells S07	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1124261530985034	False	False	17.25	epithelial	False	18.5
+Catalog_460	EcoTyper::CD8 T cells S01	T_NK	GRADE_A_BULK_READY	54	0.6809201476633184	True	True	46.92	T_NK	True	87.0
+Catalog_460	EcoTyper::CD8 T cells S02	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1074801649937932	False	False	18.26	myeloid	False	0.0
+Catalog_460	EcoTyper::CD8 T cells S03	T_NK	GRADE_A_BULK_READY	54	0.6157632038300187	True	True	41.65	T_NK	True	83.3
+Catalog_460	EcoTyper::Dendritic cells S01	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.3231166621735329	False	False	29.22	T_NK	False	37.0
+Catalog_460	EcoTyper::Dendritic cells S02	myeloid	GRADE_A_BULK_READY	54	0.6641154479350639	True	True	56.44	myeloid	True	100.0
+Catalog_460	EcoTyper::Dendritic cells S03	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1098819419674131	False	False	24.44	T_NK	False	11.1
+Catalog_460	EcoTyper::Dendritic cells S04	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.2750422948698811	False	True	23.53	epithelial	False	16.7
+Catalog_460	EcoTyper::Dendritic cells S05	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0764939460460608	False	False	15.15	stroma	False	3.7
+Catalog_460	EcoTyper::Dendritic cells S06	myeloid	GRADE_A_BULK_READY	54	0.8642484029223874	True	True	69.1	myeloid	True	100.0
+Catalog_460	EcoTyper::Dendritic cells S07	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.5159980358198435	True	True	27.89	epithelial	False	33.3
+Catalog_460	EcoTyper::Dendritic cells S08	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1279764443062735	False	False	24.68	stroma	False	20.4
+Catalog_460	EcoTyper::Endothelial cells S01	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.2862302613985507	False	False	38.91	stroma	True	66.7
+Catalog_460	EcoTyper::Endothelial cells S02	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2463433464606471	False	False	37.63	stroma	True	61.1
+Catalog_460	EcoTyper::Endothelial cells S04	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0751518535226473	False	False	17.72	epithelial	False	16.7
+Catalog_460	EcoTyper::Endothelial cells S05	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0736186082523214	False	False	21.36	epithelial	False	27.8
+Catalog_460	EcoTyper::Epithelial cells S01	epithelial	GRADE_A_BULK_READY	50	0.6147995791247416	True	True	45.34	epithelial	True	92.0
+Catalog_460	EcoTyper::Epithelial cells S02	epithelial	GRADE_B_CAUTION_CONDITIONED	50	0.4146884182174934	False	True	31.89	epithelial	True	46.0
+Catalog_460	EcoTyper::Epithelial cells S03	epithelial	GRADE_B_CAUTION_CONDITIONED	50	0.3651280199792814	False	True	32.92	epithelial	True	50.0
+Catalog_460	EcoTyper::Epithelial cells S04	epithelial	GRADE_C_CROSS_LINEAGE_DOMINATED	50	0.3971451216731061	False	True	25.31	myeloid	False	30.0
+Catalog_460	EcoTyper::Epithelial cells S05	epithelial	GRADE_A_BULK_READY	50	0.7845370317052196	True	True	51.31	epithelial	True	96.0
+Catalog_460	EcoTyper::Epithelial cells S06	epithelial	GRADE_A_BULK_READY	50	0.7337640215934785	True	True	45.7	epithelial	True	78.0
+Catalog_460	EcoTyper::Fibroblasts S01	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.3015778830100126	False	False	30.77	epithelial	False	42.6
+Catalog_460	EcoTyper::Fibroblasts S02	stroma	GRADE_A_BULK_READY	54	0.3258493125595937	False	True	43.06	stroma	True	72.2
+Catalog_460	EcoTyper::Fibroblasts S03	stroma	GRADE_A_BULK_READY	54	0.6379277604276125	True	True	55.62	stroma	True	87.0
+Catalog_460	EcoTyper::Fibroblasts S04	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.0733338552367684	False	False	16.76	epithelial	False	14.8
+Catalog_460	EcoTyper::Fibroblasts S05	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0704227422925564	False	False	14.43	epithelial	False	11.1
+Catalog_460	EcoTyper::Fibroblasts S06	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0630268976600015	False	False	20.42	epithelial	False	25.9
+Catalog_460	EcoTyper::Fibroblasts S08	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1051831329201298	False	False	19.06	epithelial	False	22.2
+Catalog_460	EcoTyper::Mast cells S01	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1356808434339428	False	False	17.61	stroma	False	7.4
+Catalog_460	EcoTyper::Mast cells S02	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0416744757014075	False	False	15.29	epithelial	False	5.6
+Catalog_460	EcoTyper::Mast cells S03	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1024252388951628	False	False	18.07	epithelial	False	13.0
+Catalog_460	EcoTyper::Mast cells S04	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.282241756692556	False	False	37.63	myeloid	True	81.5
+Catalog_460	EcoTyper::Mast cells S05	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1292053077659405	False	False	17.03	stroma	False	5.6
+Catalog_460	EcoTyper::Mast cells S06	myeloid	GRADE_A_BULK_READY	54	0.6307785230105967	True	True	47.16	myeloid	True	100.0
+Catalog_460	EcoTyper::Monocytes/Macrophages S01	myeloid	GRADE_A_BULK_READY	54	0.4598741865458796	False	True	39.34	myeloid	True	77.8
+Catalog_460	EcoTyper::Monocytes/Macrophages S02	myeloid	GRADE_A_BULK_READY	54	0.7666182351202676	True	True	52.08	myeloid	True	100.0
+Catalog_460	EcoTyper::Monocytes/Macrophages S03	myeloid	GRADE_A_BULK_READY	54	0.7605723162316642	True	True	55.82	myeloid	True	100.0
+Catalog_460	EcoTyper::Monocytes/Macrophages S04	myeloid	GRADE_A_BULK_READY	54	0.5813454284375823	True	True	56.31	myeloid	True	100.0
+Catalog_460	EcoTyper::Monocytes/Macrophages S05	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1298686761408927	False	False	20.27	stroma	False	7.4
+Catalog_460	EcoTyper::Monocytes/Macrophages S06	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0896369280706452	False	False	16.82	stroma	False	3.7
+Catalog_460	EcoTyper::Monocytes/Macrophages S07	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0717554756456358	False	False	16.63	epithelial	False	7.4
+Catalog_460	EcoTyper::Monocytes/Macrophages S08	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.128798889023353	False	False	19.12	epithelial	False	16.7
+Catalog_460	EcoTyper::Monocytes/Macrophages S09	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1167764281146873	False	False	16.68	epithelial	False	1.9
+Catalog_460	EcoTyper::NK cells S01	T_NK	GRADE_A_BULK_READY	54	0.2567856502919478	False	False	44.33	T_NK	True	77.8
+Catalog_460	EcoTyper::NK cells S02	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0852763847408823	False	False	16.15	epithelial	False	9.3
+Catalog_460	EcoTyper::NK cells S03	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0458511115311913	False	False	12.95	stroma	False	0.0
+Catalog_460	EcoTyper::NK cells S04	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0528273809523809	False	False	10.08	epithelial	False	1.9
+Catalog_460	EcoTyper::NK cells S05	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1004978173385862	False	False	17.98	epithelial	False	13.0
+Catalog_460	EcoTyper::Plasma cells S01	B	GRADE_B_CAUTION_CONDITIONED	49	0.3869412941961307	False	True	25.82	T_NK	False	36.7
+Catalog_460	EcoTyper::Plasma cells S02	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.041376009650687	False	False	9.7	myeloid	False	0.0
+Catalog_460	EcoTyper::Plasma cells S03	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0232456140350877	False	False	6.3	epithelial	False	4.1
+Catalog_460	EcoTyper::Plasma cells S04	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0121396054628224	False	False	4.85	epithelial	False	2.0
+Catalog_460	EcoTyper::Plasma cells S05	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.020334928229665	False	False	7.97	stroma	False	0.0
+Catalog_460	EcoTyper::Plasma cells S06	B	GRADE_D_SCNA_DOSAGE_ARTIFACT	49	0.0183649289099526	False	False	8.63	epithelial	False	2.0
+Catalog_460	SalcherS5::B cell	B	GRADE_A_BULK_READY	49	0.4140989729225023	False	True	46.69	B	True	69.4
+Catalog_460	SalcherS5::Endothelial cell	stroma	GRADE_A_BULK_READY	54	0.8306730506041214	True	True	62.91	stroma	True	87.0
+Catalog_460	SalcherS5::Macrophage	myeloid	GRADE_A_BULK_READY	54	0.7042801660230391	True	True	54.55	myeloid	True	98.1
+Catalog_460	SalcherS5::Mast cell	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.305778038755138	False	True	27.41	epithelial	False	44.4
+Catalog_460	SalcherS5::Monocyte	myeloid	GRADE_A_BULK_READY	54	0.6354166666666667	True	True	59.09	myeloid	True	100.0
+Catalog_460	SalcherS5::Plasma cell	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.6050851792269933	True	True	27.46	epithelial	False	42.9
+Catalog_460	SalcherS5::Stromal	stroma	GRADE_A_BULK_READY	54	0.7904394957040266	True	True	64.51	stroma	True	92.6
+Catalog_460	SalcherS5::T cell CD4	T_NK	GRADE_A_BULK_READY	54	0.5801041540210086	True	True	46.73	T_NK	True	75.9
+Catalog_460	SalcherS5::T cell CD8	T_NK	GRADE_A_BULK_READY	54	0.7047134549569185	True	True	50.95	T_NK	True	87.0
+Catalog_460	SalcherS5::T cell regulatory	T_NK	GRADE_A_BULK_READY	54	0.4867789436531098	False	True	43.27	T_NK	True	74.1
+Catalog_460	SalcherS5::Tumor cells	epithelial	GRADE_A_BULK_READY	50	0.7010457979404665	True	True	47.72	epithelial	True	86.0
+Catalog_460	PublishedBench::IFN-gamma-6	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.7567240528036876	True	True	32.99	myeloid	True	74.1
+Catalog_460	PublishedBench::ISG.RS	epithelial	GRADE_B_CAUTION_CONDITIONED	50	0.3070132828077647	False	True	29.35	epithelial	True	48.0
+Catalog_460	PublishedBench::IMmotion150 Angio	stroma	GRADE_A_BULK_READY	54	0.4204708716600963	False	True	43.79	stroma	True	75.9
+Catalog_460	PublishedBench::IMmotion150 Teff	T_NK	GRADE_A_BULK_READY	54	0.8616033574579247	True	True	58.03	T_NK	True	94.4
+Catalog_460	PublishedBench::IMmotion150 Myeloid	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.5836911375583975	True	True	37.88	myeloid	True	66.7
+Catalog_460	PublishedBench::Ayers 18-gene GEP	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1986075345741877	False	False	31.37	T_NK	True	61.1
+Catalog_460	PublishedBench::CD8 exhaustion	T_NK	GRADE_A_BULK_READY	54	0.5376487169271311	True	True	45.43	T_NK	True	90.7
+Catalog_460	PublishedBench::TLS / B-cell	B	GRADE_A_BULK_READY	49	0.7667269439421338	True	True	50.29	B	True	93.9
+Catalog_460	PublishedBench::Pan-F-TBRS (CAF)	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.2844362643816374	False	False	37.59	stroma	True	72.2
+Catalog_460	EcoTyperLymphoma::B.cells S01	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0177621444792047	False	False	8.71	epithelial	False	4.1
+Catalog_460	EcoTyperLymphoma::B.cells S02	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0183720539761932	False	False	7.43	epithelial	False	0.0
+Catalog_460	EcoTyperLymphoma::B.cells S03	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0328556426463718	False	False	10.13	epithelial	False	2.0
+Catalog_460	EcoTyperLymphoma::B.cells S04	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0192215664380283	False	False	8.58	epithelial	False	4.1
+Catalog_460	EcoTyperLymphoma::B.cells S05	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0154812573529676	False	False	9.19	epithelial	False	6.1
+Catalog_460	EcoTyperLymphoma::Dendritic.cells S01	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.2264620723583361	False	False	22.04	epithelial	False	22.2
+Catalog_460	EcoTyperLymphoma::Dendritic.cells S02	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0962703958946308	False	False	18.82	epithelial	False	13.0
+Catalog_460	EcoTyperLymphoma::Dendritic.cells S03	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.1803837337647281	False	False	22.64	epithelial	False	22.2
+Catalog_460	EcoTyperLymphoma::Dendritic.cells S04	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1951361978272008	False	False	17.6	epithelial	False	9.3
+Catalog_460	EcoTyperLymphoma::Endothelial.cells S01	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0620335287307272	False	False	17.83	epithelial	False	11.1
+Catalog_460	EcoTyperLymphoma::Endothelial.cells S02	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1063513366849621	False	False	27.29	epithelial	False	40.7
+Catalog_460	EcoTyperLymphoma::Endothelial.cells S03	stroma	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1408732250733168	False	False	30.17	epithelial	False	42.6
+Catalog_460	EcoTyperLymphoma::Fibroblasts S01	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0582134587157145	False	False	16.77	myeloid	False	13.0
+Catalog_460	EcoTyperLymphoma::Fibroblasts S02	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0834448340625785	False	False	20.15	epithelial	False	22.2
+Catalog_460	EcoTyperLymphoma::Fibroblasts S03	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1383345747082242	False	False	34.55	epithelial	False	48.1
+Catalog_460	EcoTyperLymphoma::Fibroblasts S04	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2348571985408978	False	False	36.28	stroma	True	57.4
+Catalog_460	EcoTyperLymphoma::Mast.cells S01	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1147037245018782	False	False	18.3	epithelial	False	7.4
+Catalog_460	EcoTyperLymphoma::Mast.cells S02	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0507032020765306	False	False	14.23	epithelial	False	7.4
+Catalog_460	EcoTyperLymphoma::Monocytes.and.Macrophages S01	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.148580884846346	False	False	19.61	epithelial	False	18.5
+Catalog_460	EcoTyperLymphoma::Monocytes.and.Macrophages S02	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1671434567390537	False	False	22.35	epithelial	False	18.5
+Catalog_460	EcoTyperLymphoma::Monocytes.and.Macrophages S03	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2982311417265419	False	False	32.73	myeloid	True	50.0
+Catalog_460	EcoTyperLymphoma::NK.cells S01	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1223017563174685	False	False	17.08	epithelial	False	9.3
+Catalog_460	EcoTyperLymphoma::NK.cells S02	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1304249303002335	False	False	19.34	epithelial	False	13.0
+Catalog_460	EcoTyperLymphoma::Plasma.cells S01	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0161829270120023	False	False	7.01	epithelial	False	0.0
+Catalog_460	EcoTyperLymphoma::Plasma.cells S02	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0269523402804774	False	False	10.42	epithelial	False	6.1
+Catalog_460	EcoTyperLymphoma::Plasma.cells S03	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0162771072013093	False	False	6.54	epithelial	False	2.0
+Catalog_460	EcoTyperLymphoma::T.cells.CD4 S01	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.1009437128091679	False	False	19.2	epithelial	False	11.1
+Catalog_460	EcoTyperLymphoma::T.cells.CD4 S02	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1358707193041029	False	False	21.19	myeloid	False	13.0
+Catalog_460	EcoTyperLymphoma::T.cells.CD4 S03	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2522199805687353	False	False	31.26	T_NK	True	48.1
+Catalog_460	EcoTyperLymphoma::T.cells.CD4 S04	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1208968485342995	False	False	17.99	epithelial	False	11.1
+Catalog_460	EcoTyperLymphoma::T.cells.CD8 S01	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1307292709323858	False	False	18.63	epithelial	False	11.1
+Catalog_460	EcoTyperLymphoma::T.cells.CD8 S02	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1707431807876754	False	False	23.97	epithelial	False	27.8
+Catalog_460	EcoTyperLymphoma::T.cells.CD8 S03	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0431170339723519	False	False	12.46	epithelial	False	0.0
+Catalog_460	EcoTyperLymphoma::T.cells.CD8 S04	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0917853641322066	False	False	23.07	myeloid	False	18.5
+Catalog_460	EcoTyperLymphoma::T.cells.follicular.helper S01	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0947642009909909	False	False	16.72	epithelial	False	7.4
+Catalog_460	EcoTyperLymphoma::T.cells.follicular.helper S02	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1626884316609572	False	False	21.3	epithelial	False	18.5
+Catalog_460	EcoTyperLymphoma::T.cells.follicular.helper S03	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2699988228296073	False	False	30.7	T_NK	True	46.3
+Catalog_460	EcoTyperLymphoma::Tregs S01	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0904773425679794	False	False	13.68	epithelial	False	1.9
+Catalog_460	EcoTyperLymphoma::Tregs S02	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0853366221787645	False	False	15.73	epithelial	False	5.6
+Catalog_460	EcoTyperLymphoma::Tregs S03	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1061578719532131	False	False	17.33	epithelial	False	11.1
+Catalog_460	EcoTyperLymphoma::Tregs S04	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1581141934654317	False	False	24.77	epithelial	False	27.8
+Catalog_460	EcoTyperLymphoma::Tregs S05	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0605098001876691	False	False	10.3	stroma	False	0.0
+Catalog_460	EcoTyperSarcoma::Epithelial.cells S01	epithelial	GRADE_A_BULK_READY	50	0.6648269932148394	True	True	45.37	epithelial	True	88.0
+Catalog_460	EcoTyperSarcoma::Epithelial.cells S02	epithelial	GRADE_A_BULK_READY	50	0.5897753216348247	True	True	37.16	epithelial	True	68.0
+Catalog_460	EcoTyperSarcoma::Epithelial.cells S03	epithelial	GRADE_A_BULK_READY	50	0.5419993598510896	True	True	37.6	epithelial	True	74.0
+Catalog_460	EcoTyperSarcoma::Epithelial.cells S04	epithelial	GRADE_A_BULK_READY	50	0.5573391869358779	True	True	37.49	epithelial	True	70.0
+Catalog_460	EcoTyperSarcoma::Fibroblasts S01	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1532130577508628	False	False	36.69	stroma	True	61.1
+Catalog_460	EcoTyperSarcoma::Fibroblasts S02	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1771792075407151	False	False	37.82	stroma	True	63.0
+Catalog_460	EcoTyperSarcoma::Endothelial.cells S01	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0649281041873106	False	False	18.55	epithelial	False	20.4
+Catalog_460	EcoTyperSarcoma::Endothelial.cells S02	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1179981513714467	False	False	29.45	epithelial	False	46.3
+Catalog_460	EcoTyperSarcoma::B.cells S01	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0598135622887764	False	False	15.61	T_NK	False	6.1
+Catalog_460	EcoTyperSarcoma::B.cells S02	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0206394857046185	False	False	11.54	myeloid	False	4.1
+Catalog_460	EcoTyperSarcoma::B.cells S03	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0705016943549053	False	False	13.95	myeloid	False	4.1
+Catalog_460	EcoTyperSarcoma::CD8.T.cells S01	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.2352936840309881	False	False	32.08	T_NK	True	53.7
+Catalog_460	EcoTyperSarcoma::CD8.T.cells S02	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1243688698036563	False	False	17.66	myeloid	False	7.4
+Catalog_460	EcoTyperSarcoma::CD8.T.cells S03	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0690929238290759	False	False	21.73	myeloid	False	16.7
+Catalog_460	EcoTyperSarcoma::Monocytes.and.Macrophages S01	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2210117714949418	False	False	24.91	epithelial	False	27.8
+Catalog_460	EcoTyperSarcoma::Monocytes.and.Macrophages S02	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1673003532339796	False	False	24.3	epithelial	False	29.6
+Catalog_460	EcoTyperSarcoma::Monocytes.and.Macrophages S03	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.4514355306734854	False	True	39.21	myeloid	True	85.2
+Catalog_460	EcoTyperSarcoma::Dendritic.cells S01	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1058696231386364	False	False	20.35	epithelial	False	16.7
+Catalog_460	EcoTyperSarcoma::Dendritic.cells S02	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1780584913520673	False	False	18.51	epithelial	False	9.3
+Catalog_460	EcoTyperSarcoma::Mast.cells S01	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1175172106006586	False	False	27.3	myeloid	True	42.6
+Catalog_460	EcoTyperSarcoma::Mast.cells S02	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1047717923291593	False	False	22.09	epithelial	False	25.9
+Catalog_460	KotlovLME::Lymphatic_endothelium	stroma	GRADE_A_BULK_READY	54	0.5802209455233575	True	True	50.73	stroma	True	81.5
+Catalog_460	KotlovLME::CAF	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.4597527121864276	False	True	43.89	stroma	True	79.6
+Catalog_460	KotlovLME::Fibroblastic_reticular_cells	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.3461354499156545	False	True	37.59	stroma	True	74.1
+Catalog_460	KotlovLME::Matrix	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.8699416835699797	True	True	49.66	stroma	True	94.4
+Catalog_460	KotlovLME::Follicular_dendritic_cells	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1689263782515697	False	False	31.57	epithelial	False	46.3
+Catalog_460	KotlovLME::Macrophages	myeloid	GRADE_A_BULK_READY	54	0.7817629520502297	True	True	56.48	myeloid	True	100.0
+Catalog_460	KotlovLME::M1_signature	myeloid	GRADE_A_BULK_READY	54	0.8487002818928153	True	True	48.37	myeloid	True	98.1
+Catalog_460	KotlovLME::Follicular_B_helper_T_cells	T_NK	GRADE_A_BULK_READY	54	0.3333687354785877	False	True	38.09	T_NK	True	77.8
+Catalog_460	KotlovLME::Treg	T_NK	GRADE_A_BULK_READY	54	0.5257115291847564	True	True	43.5	T_NK	True	70.4
+Catalog_460	KotlovLME::T_cells	T_NK	GRADE_A_BULK_READY	54	0.9163634920893556	True	True	58.88	T_NK	True	98.1
+Catalog_460	KotlovLME::NK_cells	T_NK	GRADE_A_BULK_READY	54	0.8817845755126451	True	True	61.23	T_NK	True	92.6
+Catalog_460	KotlovLME::B_cells	B	GRADE_A_BULK_READY	49	0.1528807168866048	False	False	46.69	B	True	87.8
+Catalog_460	KotlovLME::Th2_signature	T_NK	GRADE_A_BULK_READY	54	0.2155418264573194	False	False	43.6	T_NK	True	59.3
+Catalog_460	KotlovLME::Th1_signature	T_NK	GRADE_A_BULK_READY	54	0.919998289282354	True	True	72.82	T_NK	True	90.7
+Catalog_460	KotlovLME::Eosinophil_signature	myeloid	GRADE_A_BULK_READY	53	0.7755102040816326	True	True	64.11	myeloid	True	92.5
+Catalog_460	SwarbrickNG2021::Basal_SC	epithelial	GRADE_A_BULK_READY	50	0.5169481540714258	True	True	39.01	epithelial	True	76.0
+Catalog_460	SwarbrickNG2021::Her2E_SC	epithelial	GRADE_A_BULK_READY	50	0.5152998684404908	True	True	37.13	epithelial	True	84.0
+Catalog_460	SwarbrickNG2021::LumA_SC	epithelial	GRADE_A_BULK_READY	50	0.5770718689285356	True	True	36.59	epithelial	True	90.0
+Catalog_460	SwarbrickNG2021::LumB_SC	epithelial	GRADE_A_BULK_READY	50	0.4329742073819112	False	True	35.64	epithelial	True	70.0
+Catalog_460	ZhengSci2021::CD8+ Tn	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1331263084395443	False	False	30.91	T_NK	True	57.4
+Catalog_460	ZhengSci2021::CD8+ IL7R+ Tm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1267951049885958	False	False	26.47	T_NK	True	59.3
+Catalog_460	ZhengSci2021::CD8+ ZNF683+CXCR6- Tm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.2061171242229367	False	False	33.99	T_NK	True	85.2
+Catalog_460	ZhengSci2021::CD8+ GZMK+ early Tem	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1267477074716504	False	False	39.13	T_NK	True	85.2
+Catalog_460	ZhengSci2021::CD8+ GZMK+ Tem	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.119284820032088	False	False	33.73	T_NK	True	79.6
+Catalog_460	ZhengSci2021::CD8+ Temra	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.384424702125356	False	True	39.13	T_NK	True	75.9
+Catalog_460	ZhengSci2021::CD8+ KIR+EOMES+ NK-like	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1197599787432334	False	False	41.49	T_NK	True	87.0
+Catalog_460	ZhengSci2021::CD8+ KIR+TXK+ NK-like	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.2243473086637784	False	False	42.22	T_NK	True	85.2
+Catalog_460	ZhengSci2021::CD8+ ZNF683+CXCR6+ Trm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1748640468898979	False	False	34.6	T_NK	True	85.2
+Catalog_460	ZhengSci2021::CD8+ GZMK+ Tex	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1111749947336932	False	False	36.12	T_NK	True	85.2
+Catalog_460	ZhengSci2021::CD8+ terminal Tex	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1041708959631789	False	False	38.75	T_NK	True	81.5
+Catalog_460	ZhengSci2021::CD8+ OXPHOS- Tex	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1724039359996716	False	False	34.69	T_NK	True	70.4
+Catalog_460	ZhengSci2021::CD8+ TCF7+ Tex	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.243273134319744	False	True	32.42	T_NK	True	64.8
+Catalog_460	ZhengSci2021::ISG+ CD8+ T	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0582252279965647	False	False	20.11	myeloid	False	16.7
+Catalog_460	ZhengSci2021::CD8+ Tc17	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.2323412756456622	False	False	36.27	T_NK	True	64.8
+Catalog_460	ZhengSci2021::CD8+ NME1+ T	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1050060391583123	False	False	25.29	epithelial	False	33.3
+Catalog_460	ZhengSci2021::CD4+ Tn	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1369351092293642	False	False	30.15	T_NK	True	59.3
+Catalog_460	ZhengSci2021::CD4+ CXCR5+ pre-Tfh	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2092377063197846	False	False	27.97	T_NK	True	46.3
+Catalog_460	ZhengSci2021::CD4+ ADSL+ Tn	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2160583422404411	False	False	28.08	T_NK	True	44.4
+Catalog_460	ZhengSci2021::CD4+ IL7R- Tn	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1366343197709382	False	False	23.09	myeloid	False	35.2
+Catalog_460	ZhengSci2021::CD4+ TNF+ T	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1837755471017685	False	False	32.77	T_NK	True	74.1
+Catalog_460	ZhengSci2021::CD4+ AREG+ Tm	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1574043073067312	False	False	27.79	T_NK	True	51.9
+Catalog_460	ZhengSci2021::CD4+ TIMP1+ Tm	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1122970559024603	False	False	26.67	T_NK	True	51.9
+Catalog_460	ZhengSci2021::CD4+ CREM+ Tm	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1323868448748579	False	False	27.37	T_NK	True	50.0
+Catalog_460	ZhengSci2021::CD4+ CCL5+ Tm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.2574655017156656	False	True	35.45	T_NK	True	83.3
+Catalog_460	ZhengSci2021::CD4+ CAPG+ Tm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1431710497072617	False	False	29.0	T_NK	True	64.8
+Catalog_460	ZhengSci2021::CD4+ CAPG+CREM- Tm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.2069514452473669	False	False	35.74	T_NK	True	85.2
+Catalog_460	ZhengSci2021::CD4+ GZMK+ Tem	T_NK	GRADE_A_BULK_READY	54	0.1725433054377499	False	False	36.36	T_NK	True	77.8
+Catalog_460	ZhengSci2021::CD4+ Temra	T_NK	GRADE_A_BULK_READY	54	0.3938176101490308	False	True	45.12	T_NK	True	88.9
+Catalog_460	ZhengSci2021::CD4+ CCR6+ Th17	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1576867796561017	False	False	29.39	T_NK	True	57.4
+Catalog_460	ZhengSci2021::CD4+ IL26+ Th17	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1969720926444503	False	False	34.45	T_NK	True	64.8
+Catalog_460	ZhengSci2021::CD4+ IL21+ Tfh	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.2115099123908522	False	False	29.29	T_NK	True	50.0
+Catalog_460	ZhengSci2021::CD4+ IFNG+ Tfh or Th1	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.139255840284054	False	False	34.63	T_NK	True	72.2
+Catalog_460	ZhengSci2021::CD4+ TNFRSF9- Treg	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.3633831349708787	False	True	34.6	T_NK	True	57.4
+Catalog_460	ZhengSci2021::CD4+ S1PR1+ Treg	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1109120610031996	False	False	31.49	T_NK	True	53.7
+Catalog_460	ZhengSci2021::CD4+ TNFRSF9+ Treg	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.1443232760479705	False	False	36.86	T_NK	True	68.5
+Catalog_460	ZhengSci2021::CD4+ ISG+ Treg	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1136294126736227	False	False	26.24	T_NK	True	31.5
+Catalog_460	ZhengSci2021::CD4+ ISG+ Th	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.108292643458634	False	False	18.8	myeloid	False	13.0
+Catalog_460	ZhengSci2021::CD4+ NME1+CCR4- T	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1112887204469198	False	False	23.28	myeloid	False	25.9
+Catalog_460	ZhengSci2021::CD4+ NME1+CCR4+ T	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1129358131199015	False	False	24.88	T_NK	True	35.2
+Catalog_460	YangCell2024::c01_Bn_TCL1A	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0218543861088003	False	False	14.91	T_NK	False	12.2
+Catalog_460	YangCell2024::c02_Bn_NR4A2	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0173088283557597	False	False	13.87	myeloid	False	4.1
+Catalog_460	YangCell2024::c03_Bn_IFN-response	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0149869222398289	False	False	11.45	myeloid	False	2.0
+Catalog_460	YangCell2024::c04_classical-Bm_TXNIP	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.022742303955889	False	False	17.24	myeloid	False	14.3
+Catalog_460	YangCell2024::c05_classical-Bm_GPR183	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0142534302698809	False	False	13.8	myeloid	False	4.1
+Catalog_460	YangCell2024::c06_Bm_stress-response	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0192727193091871	False	False	12.83	myeloid	False	2.0
+Catalog_460	YangCell2024::c07_Bm_IFN-response	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.018073503803501	False	False	11.82	myeloid	False	0.0
+Catalog_460	YangCell2024::c08_ABC_FCRL4	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0175222129176763	False	False	14.27	myeloid	False	2.0
+Catalog_460	YangCell2024::c09_ABC_FGR	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0245699399809499	False	False	15.64	myeloid	False	10.2
+Catalog_460	YangCell2024::c10_Bm_TCL1A	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0212186604401663	False	False	15.44	myeloid	False	8.2
+Catalog_460	YangCell2024::c11_pre-GC	B	GRADE_D_SCNA_DOSAGE_ARTIFACT	49	0.0132409676264653	False	False	12.22	epithelial	False	2.0
+Catalog_460	YangCell2024::c12_Bgc_LZ-like	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0130791750939702	False	False	12.59	epithelial	False	6.1
+Catalog_460	YangCell2024::c13_Bgc_DZ-like	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0128684115856066	False	False	10.34	epithelial	False	2.0
+Catalog_460	YangCell2024::c14_Bm_activated-cycling	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0127031718478775	False	False	11.07	epithelial	False	2.0
+Catalog_460	YangCell2024::c15_cycling_ASC	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0174278794541254	False	False	12.56	epithelial	False	2.0
+Catalog_460	YangCell2024::c16_PC_IGHG	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0246416812040323	False	False	15.58	epithelial	False	18.4
+Catalog_460	YangCell2024::c17_PC_IGHA	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0315056763808161	False	False	16.09	epithelial	False	16.3
+Catalog_460	YangCell2024::c18_early-PC_MS4A1low	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0262006176587955	False	False	15.04	epithelial	False	16.3
+Catalog_460	YangCell2024::c19_early-PC_LTB	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0523912602313468	False	False	16.85	epithelial	False	18.4
+Catalog_460	YangCell2024::c20_early-PC_RGS13	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0370135991193202	False	False	16.3	epithelial	False	16.3
+Catalog_460	TangCell2023::CD56dimCD16hi-c1-IL32_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1868680486764877	False	False	19.42	epithelial	False	13.0
+Catalog_460	TangCell2023::CD56dimCD16hi-c2-CX3CR1_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0618069218536249	False	False	17.35	epithelial	False	13.0
+Catalog_460	TangCell2023::CD56dimCD16hi-c3-ZNF90_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1123644328880015	False	False	22.94	epithelial	False	27.8
+Catalog_460	TangCell2023::CD56dimCD16hi-c4-NFKBIA_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0820392160855852	False	False	18.44	myeloid	False	0.0
+Catalog_460	TangCell2023::CD56dimCD16hi-c5-MKI67_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1886113845672594	False	False	23.54	epithelial	False	24.1
+Catalog_460	TangCell2023::CD56dimCD16hi-c6-DNAJB1_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1129609118615135	False	False	18.78	epithelial	False	7.4
+Catalog_460	TangCell2023::CD56dimCD16hi-c7-NR4A3_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2229962056513826	False	False	21.29	epithelial	False	18.5
+Catalog_460	TangCell2023::CD56dimCD16hi-c8-KLRC2_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0975326202359209	False	False	30.55	T_NK	True	51.9
+Catalog_460	TangCell2023::CD56brightCD16lo-c1-GZMH_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1989070047654983	False	False	26.15	T_NK	True	38.9
+Catalog_460	TangCell2023::CD56brightCD16lo-c2-IL7R-RGS1lo_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1919429600687354	False	False	23.79	epithelial	False	27.8
+Catalog_460	TangCell2023::CD56brightCD16lo-c3-CCL3_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0814335643805805	False	False	19.0	epithelial	False	11.1
+Catalog_460	TangCell2023::CD56brightCD16lo-c4-IL7R_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0988256397596566	False	False	20.41	epithelial	False	14.8
+Catalog_460	TangCell2023::CD56brightCD16lo-c5-CREM_top50	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1810893677011956	False	False	21.26	epithelial	False	18.5
+Catalog_460	TangCell2023::CD56brightCD16hi_top50	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.0979038276867629	False	False	21.12	epithelial	False	13.0
+Catalog_460	ChengCell2021::Activated DC	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.142842147627415	False	False	25.02	epithelial	False	31.5
+Catalog_460	ChengCell2021::Migratory DC	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0865179766268058	False	False	18.91	epithelial	False	14.8
+Catalog_460	ChengCell2021::cDC1.specific	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2476322924479391	False	False	25.68	epithelial	False	31.5
+Catalog_460	ChengCell2021::cDC2.specific	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0943787374013409	False	False	23.47	epithelial	False	25.9
+Catalog_460	ChengCell2021::shared	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.137287024199092	False	False	25.18	epithelial	False	31.5
+Catalog_460	ChengCell2021::C01_cDC2_CXCR4hi	myeloid	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.116689439684648	False	False	24.05	myeloid	True	37.0
+Catalog_460	ChengCell2021::C02_cDC2_CD1A	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2105779569058221	False	False	26.22	myeloid	True	50.0
+Catalog_460	ChengCell2021::C03_cDC2_IL1B	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2755450253858593	False	False	32.1	myeloid	True	77.8
+Catalog_460	ChengCell2021::C04_cDC2_FCN1	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2016632073029416	False	False	31.96	myeloid	True	85.2
+Catalog_460	ChengCell2021::C05_cDC2_ISG15	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2651469097463146	False	True	26.46	myeloid	True	35.2
+Catalog_460	ChengCell2021::C06_cDC2_CXCL9	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2777483799566752	False	True	28.71	myeloid	True	63.0
+Catalog_460	ChengCell2021::M1	myeloid	GRADE_A_BULK_READY	54	0.3621762429772635	False	True	40.2	myeloid	True	88.9
+Catalog_460	ChengCell2021::M2	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.4380438249306341	False	True	34.73	myeloid	True	63.0
+Catalog_460	ChengCell2021::Phagocytosis	myeloid	GRADE_A_BULK_READY	54	0.9544371215795178	True	True	58.36	myeloid	True	100.0
+Catalog_460	MaPCTAM::IFN-TAMs	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.4031415684215294	False	True	33.67	myeloid	True	72.2
+Catalog_460	MaPCTAM::Reg-TAMs	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.509628361233122	True	True	36.36	myeloid	True	94.4
+Catalog_460	MaPCTAM::Inflam-TAMs	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.421672368897704	False	True	35.97	myeloid	True	90.7
+Catalog_460	MaPCTAM::Angio-TAMs	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.3045154724947019	False	False	34.81	myeloid	True	61.1
+Catalog_460	MaPCTAM::LA-TAMs	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.3868823005589028	False	True	37.21	myeloid	True	90.7
+Catalog_460	MaPCTAM::RTM-TAMs	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.4884385424933035	False	True	37.02	myeloid	True	92.6
+Catalog_460	MaPCTAM::Prolif-TAMs	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1330461448374938	False	False	20.4	epithelial	False	11.1
+Catalog_460	GoveiaCC2020::EC_artery	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1212412807918286	False	False	35.66	stroma	True	66.7
+Catalog_460	GoveiaCC2020::EC_postcapillary_vein	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.2027872108538206	False	False	39.31	stroma	True	68.5
+Catalog_460	GoveiaCC2020::EC_activated_pcv	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.0683415822584742	False	False	22.19	epithelial	False	46.3
+Catalog_460	GoveiaCC2020::EC_immature	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1015791516781292	False	False	34.6	stroma	True	64.8
+Catalog_460	GoveiaCC2020::EC_tip_cell	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.133207082719828	False	False	34.97	stroma	True	68.5
+Catalog_460	GoveiaCC2020::EC_activated_capillary	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1109655379809257	False	False	26.81	epithelial	False	46.3
+Catalog_460	GoveiaCC2020::EC_capillary_type_I	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0868540520318534	False	False	29.74	stroma	True	59.3
+Catalog_460	GoveiaCC2020::EC_capillary_type_II	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0663291487294086	False	False	22.95	epithelial	False	33.3
+Catalog_460	GoveiaCC2020::EC_scavenging_capillary	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0471649463276886	False	False	14.46	myeloid	False	0.0
+Catalog_460	GoveiaCC2020::Congruent_tip_EC	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1346797559618283	False	False	23.67	epithelial	False	38.9
+Catalog_460	KiefferCD2020::CAF_S1	stroma	GRADE_A_BULK_READY	54	0.5017889980709338	True	True	53.81	stroma	True	79.6
+Catalog_460	KiefferCD2020::ecm_myCAF	stroma	GRADE_A_BULK_READY	54	0.7679232338149391	True	True	56.78	stroma	True	88.9
+Catalog_460	KiefferCD2020::detox_iCAF	stroma	GRADE_A_BULK_READY	54	0.5095416845206806	True	True	52.96	stroma	True	79.6
+Catalog_460	KiefferCD2020::IL_iCAF	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.2471360582128036	False	True	37.77	stroma	True	61.1
+Catalog_460	KiefferCD2020::TGFβ_myCAF	stroma	GRADE_A_BULK_READY	54	0.6517400016201852	True	True	52.08	stroma	True	88.9
+Catalog_460	KiefferCD2020::wound_myCAF	stroma	GRADE_A_BULK_READY	54	0.8580514941111479	True	True	61.31	stroma	True	90.7
+Catalog_460	KiefferCD2020::IFNγ_iCAF	stroma	GRADE_A_BULK_READY	54	0.2157836396574384	False	False	39.61	stroma	True	66.7
+Catalog_460	Charoentong2017::Activated B cell	B	GRADE_B_CAUTION_CONDITIONED	49	0.8739124066207705	True	True	30.29	B	True	55.1
+Catalog_460	Charoentong2017::Activated CD4 T cell	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.4016086367509477	False	True	31.12	T_NK	True	51.9
+Catalog_460	Charoentong2017::Activated CD8 T cell	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.5276197235928861	True	True	38.58	T_NK	True	66.7
+Catalog_460	Charoentong2017::Central memory CD4 T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0819123016833966	False	False	22.2	epithelial	False	29.6
+Catalog_460	Charoentong2017::Central memory CD8 T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0943476798914435	False	False	16.34	myeloid	False	3.7
+Catalog_460	Charoentong2017::Effector memeory CD4 T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1210374457069211	False	False	16.11	epithelial	False	5.6
+Catalog_460	Charoentong2017::Effector memeory CD8 T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0824615439973831	False	False	26.86	T_NK	True	38.9
+Catalog_460	Charoentong2017::Gamma delta T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.105083633456138	False	False	16.85	myeloid	False	3.7
+Catalog_460	Charoentong2017::Immature  B cell	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0323624595469255	False	False	22.64	myeloid	False	28.6
+Catalog_460	Charoentong2017::Memory B cell	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0118861808140232	False	False	6.24	epithelial	False	2.0
+Catalog_460	Charoentong2017::Regulatory T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0381963597804862	False	False	15.63	myeloid	False	0.0
+Catalog_460	Charoentong2017::T follicular helper cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0663242476357318	False	False	20.33	myeloid	False	9.3
+Catalog_460	Charoentong2017::Type 1 T helper cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1557775942429128	False	False	22.49	epithelial	False	18.5
+Catalog_460	Charoentong2017::Type 17 T helper cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0642727555613571	False	False	17.83	epithelial	False	7.4
+Catalog_460	Charoentong2017::Type 2 T helper cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1394237430140281	False	False	21.99	epithelial	False	13.0
+Catalog_460	Charoentong2017::Activated dendritic cell	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.438177780749569	False	True	32.94	myeloid	True	70.4
+Catalog_460	Charoentong2017::CD56bright natural killer cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0557772288170401	False	False	18.66	epithelial	False	9.3
+Catalog_460	Charoentong2017::CD56dim natural killer cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.11965808158408	False	False	17.91	epithelial	False	5.6
+Catalog_460	Charoentong2017::Eosinophil	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.3133296989455085	False	False	26.84	myeloid	True	38.9
+Catalog_460	Charoentong2017::Immature dendritic cell	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1720800967933547	False	False	26.9	epithelial	False	31.5
+Catalog_460	Charoentong2017::Macrophage	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2385886183951977	False	False	41.08	myeloid	True	79.6
+Catalog_460	Charoentong2017::Mast cell	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.5154654327793335	True	True	37.51	myeloid	True	77.8
+Catalog_460	Charoentong2017::MDSC	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.450820789771352	False	True	38.08	myeloid	True	90.7
+Catalog_460	Charoentong2017::Monocyte	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1602532951650328	False	False	26.1	epithelial	False	38.9
+Catalog_460	Charoentong2017::Natural killer cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0487125890077536	False	False	16.2	epithelial	False	3.7
+Catalog_460	Charoentong2017::Natural killer T cell	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1130784927110594	False	False	23.16	myeloid	False	20.4
+Catalog_460	Charoentong2017::Plasmacytoid dendritic cell	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2590631284210388	False	False	24.23	epithelial	False	27.8
+Catalog_460	Bindea2013::activated_Dendritic_cells	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.3713581950654053	False	True	37.7	myeloid	True	68.5
+Catalog_460	Bindea2013::B_cells	B	GRADE_B_CAUTION_CONDITIONED	49	0.7994234898702268	True	True	30.02	B	True	46.9
+Catalog_460	Bindea2013::CD8_T_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2625334191316204	False	False	28.27	T_NK	True	44.4
+Catalog_460	Bindea2013::Citotoxic_cells	T_NK	GRADE_A_BULK_READY	54	0.6431964909594813	True	True	46.91	T_NK	True	81.5
+Catalog_460	Bindea2013::Dendritic_cells	myeloid	GRADE_A_BULK_READY	54	0.5251506112183424	True	True	42.57	myeloid	True	75.9
+Catalog_460	Bindea2013::Eosinophils	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1040722532331055	False	False	23.25	epithelial	False	24.1
+Catalog_460	Bindea2013::immature_Dendritic_cells	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.3772269906145796	False	False	40.65	myeloid	True	77.8
+Catalog_460	Bindea2013::Macrophages	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.443197666312761	False	True	38.64	myeloid	True	74.1
+Catalog_460	Bindea2013::Mast_cells	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1544234154929577	False	False	24.98	epithelial	False	37.0
+Catalog_460	Bindea2013::NK_CD56bright_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.3871843538254739	False	True	29.73	epithelial	False	42.6
+Catalog_460	Bindea2013::NK_CD56dim_cells	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.4887769353943967	False	True	46.32	T_NK	True	83.3
+Catalog_460	Bindea2013::NK_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1572521637131975	False	False	20.19	epithelial	False	7.4
+Catalog_460	Bindea2013::T_cells	T_NK	GRADE_A_BULK_READY	54	0.836613479186741	True	True	52.8	T_NK	True	92.6
+Catalog_460	Bindea2013::T_helper_cells	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.2196796860410832	False	False	27.15	epithelial	False	40.7
+Catalog_460	Bindea2013::T_central_memory_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.203999098535071	False	False	23.62	epithelial	False	35.2
+Catalog_460	Bindea2013::T_effector_memory_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1342102529132831	False	False	20.69	epithelial	False	16.7
+Catalog_460	Bindea2013::T_follicular_helper_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.211779903483091	False	False	29.33	epithelial	False	38.9
+Catalog_460	Bindea2013::T_gamma_delta_cells	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.3154710458081244	False	True	47.73	T_NK	True	72.2
+Catalog_460	Bindea2013::Th1_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2003738292760135	False	False	29.33	T_NK	True	46.3
+Catalog_460	Bindea2013::Th17_cells	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0930008304072502	False	False	27.28	epithelial	False	31.5
+Catalog_460	Bindea2013::Th2_cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.141335556173011	False	False	25.12	epithelial	False	27.8
+Catalog_460	xCell::Adipocytes	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0650834096705844	False	False	26.89	epithelial	False	33.3
+Catalog_460	xCell::B-cells	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0570809541165512	False	False	19.64	epithelial	False	16.3
+Catalog_460	xCell::Basophils	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1598824710783019	False	False	20.91	epithelial	False	20.4
+Catalog_460	xCell::CD4+ T-cells	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.3867448330653519	False	True	35.86	T_NK	True	57.4
+Catalog_460	xCell::CD4+ Tcm	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2002391509445975	False	False	26.79	epithelial	False	42.6
+Catalog_460	xCell::CD4+ Tem	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.2024935208694325	False	False	36.52	T_NK	True	64.8
+Catalog_460	xCell::CD4+ memory T-cells	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.1459291876797003	False	False	23.5	epithelial	False	27.8
+Catalog_460	xCell::CD4+ naive T-cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1746129122490831	False	False	31.51	T_NK	True	51.9
+Catalog_460	xCell::CD8+ T-cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1691585003957106	False	False	25.87	epithelial	False	38.9
+Catalog_460	xCell::CD8+ Tcm	T_NK	GRADE_B_CAUTION_CONDITIONED	54	0.3618214805200384	False	True	38.65	T_NK	True	66.7
+Catalog_460	xCell::CD8+ Tem	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2684166824409464	False	False	32.36	T_NK	True	48.1
+Catalog_460	xCell::CD8+ naive T-cells	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.1467409193158572	False	False	25.05	epithelial	False	38.9
+Catalog_460	xCell::Class-switched memory B-cells	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0647118301314459	False	False	20.47	epithelial	False	18.4
+Catalog_460	xCell::DC	myeloid	GRADE_A_BULK_READY	54	0.8066262518258084	True	True	55.19	myeloid	True	100.0
+Catalog_460	xCell::Endothelial cells	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.171385464109409	False	False	38.1	stroma	True	66.7
+Catalog_460	xCell::Eosinophils	myeloid	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.1971425658724994	False	False	24.96	epithelial	False	27.8
+Catalog_460	xCell::Epithelial cells	epithelial	GRADE_A_BULK_READY	50	0.6997216219724749	True	True	53.92	epithelial	True	94.0
+Catalog_460	xCell::Fibroblasts	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0884604041823622	False	False	25.26	epithelial	False	33.3
+Catalog_460	xCell::Keratinocytes	epithelial	GRADE_A_BULK_READY	50	0.6562589608598544	True	True	51.72	epithelial	True	94.0
+Catalog_460	xCell::MSC	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.075891544219708	False	False	20.15	epithelial	False	27.8
+Catalog_460	xCell::Macrophages	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.3792311546616264	False	True	29.94	myeloid	True	42.6
+Catalog_460	xCell::Macrophages M1	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.488885154222885	False	True	38.32	myeloid	True	72.2
+Catalog_460	xCell::Macrophages M2	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2377864509448391	False	False	31.26	myeloid	True	48.1
+Catalog_460	xCell::Mast cells	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.1815964228676342	False	False	23.45	epithelial	False	29.6
+Catalog_460	xCell::Memory B-cells	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0744909112991376	False	False	19.36	epithelial	False	20.4
+Catalog_460	xCell::Mesangial cells	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.347049405428356	False	False	36.14	stroma	True	59.3
+Catalog_460	xCell::Monocytes	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2500770489029865	False	False	33.35	myeloid	True	55.6
+Catalog_460	xCell::NK cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.3548222647013545	False	True	35.01	T_NK	True	51.9
+Catalog_460	xCell::NKT	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.0662619410141602	False	False	14.44	myeloid	False	5.6
+Catalog_460	xCell::Pericytes	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.0887351373213736	False	False	20.9	epithelial	False	25.9
+Catalog_460	xCell::Plasma cells	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0500478599753863	False	False	13.66	epithelial	False	8.2
+Catalog_460	xCell::Preadipocytes	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0943413551895368	False	False	24.96	epithelial	False	33.3
+Catalog_460	xCell::Smooth muscle	stroma	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.0768956416375927	False	False	24.02	epithelial	False	31.5
+Catalog_460	xCell::Tgd cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2295738893679484	False	False	28.89	T_NK	True	40.7
+Catalog_460	xCell::Th1 cells	T_NK	GRADE_D_SCNA_DOSAGE_ARTIFACT	54	0.3784637494327771	False	True	27.99	epithelial	False	42.6
+Catalog_460	xCell::Th2 cells	T_NK	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2848940380079826	False	False	31.87	T_NK	True	40.7
+Catalog_460	xCell::Tregs	T_NK	GRADE_C_CROSS_LINEAGE_DOMINATED	54	0.3826073661166925	False	True	35.62	T_NK	True	59.3
+Catalog_460	xCell::aDC	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.3007480694926181	False	False	30.41	myeloid	True	46.3
+Catalog_460	xCell::cDC	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.2489053297247267	False	False	50.26	myeloid	True	100.0
+Catalog_460	xCell::iDC	myeloid	GRADE_A_BULK_READY	54	0.7481426755262537	True	True	51.38	myeloid	True	87.0
+Catalog_460	xCell::ly Endothelial cells	stroma	GRADE_A_BULK_READY	54	0.696527967035391	True	True	59.13	stroma	True	90.7
+Catalog_460	xCell::mv Endothelial cells	stroma	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.121948523444518	False	False	26.77	epithelial	False	38.9
+Catalog_460	xCell::naive B-cells	B	GRADE_C_CANCER_AUTONOMOUS_LEAK	49	0.0705202312138728	False	False	18.93	epithelial	False	16.3
+Catalog_460	xCell::pDC	myeloid	GRADE_A_BULK_READY	54	0.2645070868243094	False	True	38.71	myeloid	True	72.2
+Catalog_460	xCell::pro B-cells	B	GRADE_C_CROSS_LINEAGE_DOMINATED	49	0.0267430924029742	False	False	9.51	epithelial	False	4.1
+Catalog_460	Danaher2017::B_cells	B	GRADE_A_BULK_READY	49	0.731764705882353	True	True	51.62	B	True	87.8
+Catalog_460	Danaher2017::CD8_T_cells	T_NK	GRADE_A_BULK_READY	54	0.914156626506024	True	True	62.94	T_NK	True	94.4
+Catalog_460	Danaher2017::Cytotoxic_cells	T_NK	GRADE_A_BULK_READY	54	0.8965012089890769	True	True	57.52	T_NK	True	96.3
+Catalog_460	Danaher2017::DC	myeloid	GRADE_A_BULK_READY	53	0.6428571428571429	True	True	51.52	myeloid	True	77.4
+Catalog_460	Danaher2017::Exhausted_CD8	T_NK	GRADE_A_BULK_READY	54	0.4947188556900284	False	True	45.48	T_NK	True	83.3
+Catalog_460	Danaher2017::Macrophages	myeloid	GRADE_A_BULK_READY	54	0.8803744733464846	True	True	58.36	myeloid	True	100.0
+Catalog_460	Danaher2017::Mast_cells	myeloid	GRADE_B_CAUTION_CONDITIONED	53	0.7104711369763361	True	True	50.0	myeloid	True	60.4
+Catalog_460	Danaher2017::NK_CD56dim_cells	T_NK	GRADE_A_BULK_READY	54	0.7376278217248697	True	True	69.5	T_NK	True	88.9
+Catalog_460	Danaher2017::NK_cells	T_NK	GRADE_A_BULK_READY	54	0.938476409355144	True	True	70.57	T_NK	True	94.4
+Catalog_460	Danaher2017::T_cells	T_NK	GRADE_A_BULK_READY	54	0.9231712484081422	True	True	61.6	T_NK	True	98.1
+Catalog_460	Rooney_2015::B_cells_Rooney_et_al	B	GRADE_B_CAUTION_CONDITIONED	49	0.3847328244274809	False	True	32.92	B	True	59.2
+Catalog_460	Rooney_2015::CD8_Rooney_et_al	T_NK	GRADE_A_BULK_READY	54	0.8795666774281913	True	True	59.64	T_NK	True	98.1
+Catalog_460	Rooney_2015::Cytolytic_Activity_Rooney_et_al	T_NK	GRADE_A_BULK_READY	54	0.9319659046104806	True	True	61.87	T_NK	True	98.1
+Catalog_460	Rooney_2015::Macrophages_Rooney_et_al	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.7614338991641335	True	True	49.7	myeloid	True	100.0
+Catalog_460	Rooney_2015::NK_cells_Rooney_et_al	T_NK	GRADE_A_BULK_READY	54	0.9036602982766688	True	True	67.87	T_NK	True	87.0
+Catalog_460	Rooney_2015::Treg_Rooney_et_al	T_NK	GRADE_A_BULK_READY	54	0.5838450119504058	True	True	50.2	T_NK	True	87.0
+Catalog_460	Rooney_2015::pDCs_Rooney_et_al	myeloid	GRADE_A_BULK_READY	54	0.2811619236519619	False	False	40.13	myeloid	True	77.8
+Catalog_460	Clinical_ICB_IOBR::CAF_Peng_et_al	stroma	GRADE_B_CAUTION_CONDITIONED	54	0.6522300911095192	True	True	51.15	stroma	True	88.9
+Catalog_460	Clinical_ICB_IOBR::MDSC_Peng_et_al	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.0173660380455559	False	False	12.48	epithelial	False	0.0
+Catalog_460	Clinical_ICB_IOBR::TAM_Peng_et_al	myeloid	GRADE_C_CANCER_AUTONOMOUS_LEAK	54	0.2830838353972232	False	True	29.0	myeloid	True	40.7
+Catalog_460	Clinical_ICB_IOBR::MDSC_Wang_et_al	myeloid	GRADE_B_CAUTION_CONDITIONED	54	0.3618371067040268	False	True	35.17	myeloid	True	77.8
+Catalog_460	SalcherS5::NK cell	T_NK	GRADE_A_BULK_READY	54	0.8121323529411765	True	True	74.64	T_NK	True	83.3

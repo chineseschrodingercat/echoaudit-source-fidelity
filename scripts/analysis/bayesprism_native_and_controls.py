@@ -14,7 +14,6 @@ import shutil
 import subprocess
 import sys
 import time
-import warnings
 
 import numpy as np
 import pandas as pd
@@ -23,7 +22,6 @@ from scipy.special import logsumexp
 from scipy.stats import spearmanr
 from sklearn.cluster import AgglomerativeClustering
 
-warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -58,9 +56,8 @@ CT_TO_PAR = {
 }
 
 
-# ==============================================================================
 # Exact native BayesPrism (chu ET AL., nat. cancer 2022)
-# ==============================================================================
+
 def split_chain_rhat_ess(draws_2d):
     """Compute split-chain Gelman-Rubin R-hat and lag-1 ESS across K coordinates.
     draws_2d: shape (M, K) where M is number of retained draws (e.g. 250).
@@ -267,13 +264,10 @@ def run_bayesprism_cohort_native(names, X_list, phi, mal_idx, chain_len=1000, bu
     return Z1_map, th1_map, Z2_map, thf_map, psi_env, diag1, diag2
 
 
-# ==============================================================================
 # Part A0: end-to-end official R 4.6.2 parity (including cohort MAP psi_env)
-# ==============================================================================
+
 def verify_end_to_end_r_parity():
-    print("=" * 95, flush=True)
-    print("PART A0: END-TO-END OFFICIAL R 4.6.2 PARITY (GIBBS 1000/500/2 + COHORT MAP psi_env + STAGE-2 theta_f)", flush=True)
-    print("=" * 95, flush=True)
+    print("BayesPrism concordance with R on eight simulated mixtures", flush=True)
     from paths import get_rscript
     rscript_bin = get_rscript()
 
@@ -413,9 +407,8 @@ write.table(Z_gt_env, "{str(tmp / 'Z_gt_env_R.tsv').replace(chr(92), '/')}", sep
     return full_p
 
 
-# ==============================================================================
 # Part A1: native BayesPrism (46 LOCO tumors + 100 DepMap) + fixed-truth LOCO
-# ==============================================================================
+
 def strict_echopurge_genes(glist, par, ref_df, use_cn=False):
     """Strict fail-closed EchoPurge gene filter (matches echoaudit_pkg v1.0.0 fix)."""
     uniq = list(dict.fromkeys(str(g) for g in glist))
@@ -454,8 +447,7 @@ def strict_echopurge_genes(glist, par, ref_df, use_cn=False):
 def run_native_bayesprism_benchmark(samples_all, cat_df, meta_df, expr_dm, dm_train_ids, gene_cis_rho_train, ex):
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART A1: EXACT NATIVE BAYESPRISM (1000/500/2 + COHORT-SHARED MAP psi_env) ON 46 LOCO TUMORS & 100 DEPMAP", flush=True)
-    print("=" * 95, flush=True)
+    print("BayesPrism estimates for biopsies and cell lines", flush=True)
 
     mal_idx = LIN6.index("epithelial")
     common_g = sorted(set.intersection(*(set(v[0]) for v in samples_all.values())))
@@ -572,7 +564,7 @@ def run_native_bayesprism_benchmark(samples_all, cat_df, meta_df, expr_dm, dm_tr
         ))
     prop_df = pd.DataFrame(prop_rows)
     prop_df.to_csv(V2_DIR / "v13_bayesprism_native_coarse_proportions.tsv", sep="\t", index=False)
-    print("\n=== NATIVE BAYESPRISM COARSE LINEAGE PROPORTIONS (COHORT MAP psi_env + 1000/500/2) ===")
+    print("\nCoarse lineage proportions")
     print(prop_df.to_string(index=False), flush=True)
 
     # Build log2(CPM+1) matrices across 46 tumors for:
@@ -705,7 +697,7 @@ def run_native_bayesprism_benchmark(samples_all, cat_df, meta_df, expr_dm, dm_tr
     cs_df = pd.DataFrame(cs_rows)
     cs_df.to_csv(V2_DIR / "v13_bayesprism_native_fixed_truth_loco_442sigs.tsv", sep="\t", index=False)
 
-    print(f"\n=== NATIVE BAYESPRISM OFFICIAL get.exp (Z1) FIXED-TRUTH STRICT OUTER-FOLD LOCO ({time.time()-t0:.1f}s) ===")
+    print(f"\nNATIVE BAYESPRISM OFFICIAL get.exp (Z1) FIXED-TRUTH STRICT OUTER-FOLD LOCO ({time.time()-t0:.1f}s)")
     print(f"All n={len(cs_df)} non-epi signatures (Raw):")
     print(f"  Raw Bulk vs FixedOrigTruth:       med rho = {cs_df['rho_RawBulk_vs_FixedOrigTruth'].median():.3f} (within-cancer {cs_df['withinCancer_RawBulk_vs_FixedOrig'].median():.3f}, |rho_Epi|={cs_df['rho_RawBulk_vs_EpiFrac'].abs().median():.3f})")
     print(f"  Official BP Z1 vs FixedOrigTruth: med rho = {cs_df['rho_RawBP_Z1_vs_FixedOrigTruth'].median():.3f} (within-cancer {cs_df['withinCancer_RawBP_Z1_vs_FixedOrig'].median():.3f}, |rho_Epi|={cs_df['rho_RawBP_Z1_vs_EpiFrac'].abs().median():.3f})")
@@ -733,9 +725,8 @@ def run_native_bayesprism_benchmark(samples_all, cat_df, meta_df, expr_dm, dm_tr
     return prop_df, cs_df, fold_refs
 
 
-# ==============================================================================
 # Part B : PDX in-vivo + lineage-ablated real tumors + block-perm + spike-in
-# ==============================================================================
+
 def load_ecotyper69_specs(ref_df):
     """Load exact 69 published Carcinoma EcoTyper states (63 non-epi + 6 epi) & EchoPurge masks."""
     v1_df = pd.read_table(VER_DIR / "v1_ecotyper_recovery_significance_depmap.tsv")
@@ -870,8 +861,7 @@ def _nmf_30boot_flexible_worker(args):
 def run_negative_controls_and_spikein(samples_all, expr_dm, dm_train_ids, dm_test_ids, gene_cis_rho_train, ex):
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART B (): IN-VIVO PDX + LINEAGE-ABLATED REAL TUMORS + BLOCK-PERM NULL + SPIKE-IN TITRATION", flush=True)
-    print("=" * 95, flush=True)
+    print("Negative controls and titrations", flush=True)
 
     # Strict training reference (excluding CRC for out-of-sample purity; also build full-4-cancer ref? No — use CRC-heldout ref consistently)
     tr_no_crc = {k: v for k, v in samples_all.items() if k[0] != "CRC"}
@@ -880,7 +870,7 @@ def run_negative_controls_and_spikein(samples_all, expr_dm, dm_train_ids, dm_tes
     print(f"EcoTyper 69 specs loaded: non-epi states with >=4 EchoPurge markers = "
           f"{sum(int((sp['g_idx'][sp['keep_mask']] == sp['init_st'].index(ins)).sum() >= 4) for sp in specs if sp['par'] != 'epithelial' for _, ins in sp['mp_rows'])}/63", flush=True)
 
-    # ---- B1: in-vivo human PDX negative control (GSE183187, n=93 BCM Breast PDX) ----
+    # in-vivo human PDX negative control (GSE183187, n=93 BCM Breast PDX)
     pdx_raw = pd.read_table(PDX_PATH)
     gcol = pdx_raw.columns[0]
     pdx_raw = pdx_raw.dropna(subset=[gcol])
@@ -900,14 +890,14 @@ def run_negative_controls_and_spikein(samples_all, expr_dm, dm_train_ids, dm_tes
     df_pdx = pd.DataFrame([r for sub in ex.map(_nmf_30boot_flexible_worker, tasks_b1) for r in sub])
     df_pdx["is_non_epi"] = df_pdx["CellType"] != "Epithelial.cells"
     df_pdx.to_csv(V2_DIR / "v13_pdx_gse183187_ecotyper69_qc.tsv", sep="\t", index=False)
-    print("\n--- B1: IN-VIVO HUMAN PDX NEGATIVE CONTROL (GSE183187, n=93, ZERO HUMAN TME) ---")
+    print("\nHuman PDX samples from GSE183187")
     print(df_pdx.groupby(["Mode", "is_non_epi"]).agg(
         n_states=("ID", "count"), n_testable=("n_markers_kept", lambda x: int((x >= 4).sum())),
         n_pass=("Pass_QC", "sum"), pct_pass=("Pass_QC", lambda x: round(100.0 * x.mean(), 1)),
         med_Z=("Z", "median"),
     ).reset_index().to_string(index=False), flush=True)
 
-    # ---- B2: in-distribution lineage-ablated real primary human tumors (n=46) vs intact real 46 tumors ----
+    # in-distribution lineage-ablated real primary human tumors (n=46) vs intact real 46 tumors
     all_keys = sorted(samples_all.keys())
     common_g = sorted(set.intersection(*(set(v[0]) for v in samples_all.values())))
     gidx_c = pd.Index(common_g)
@@ -953,14 +943,14 @@ def run_negative_controls_and_spikein(samples_all, expr_dm, dm_train_ids, dm_tes
     df_ab = pd.DataFrame([r for sub in ex.map(_nmf_30boot_flexible_worker, tasks_b2) for r in sub])
     df_ab["is_non_epi"] = df_ab["CellType"] != "Epithelial.cells"
     df_ab.to_csv(V2_DIR / "v13_real46_lineage_ablated_vs_intact_ecotyper69.tsv", sep="\t", index=False)
-    print("\n--- B2: IN-DISTRIBUTION LINEAGE-ABLATED REAL 46 PRIMARY TUMORS vs INTACT 46 TUMORS ---")
+    print("\nIntact and lineage-depleted biopsies")
     print(df_ab.groupby(["Cohort", "Mode", "is_non_epi"]).agg(
         n_states=("ID", "count"), n_testable=("n_markers_kept", lambda x: int((x >= 4).sum())),
         n_pass=("Pass_QC", "sum"), pct_pass=("Pass_QC", lambda x: round(100.0 * x.mean(), 1)),
         med_Z=("Z", "median"),
     ).reset_index().to_string(index=False), flush=True)
 
-    # ---- B3: covariance-preserving block-permutation null on DepMap (n=899 pure carcinoma) ----
+    # covariance-preserving block-permutation null on DepMap (n=899 pure carcinoma)
     hgnc = pd.read_table(HGNC_PATH, usecols=["symbol", "location"], low_memory=False).dropna()
     gene_to_arm = {}
     for sym, loc in zip(hgnc["symbol"], hgnc["location"]):
@@ -1002,14 +992,14 @@ def run_negative_controls_and_spikein(samples_all, expr_dm, dm_train_ids, dm_tes
     df_blk = pd.DataFrame([r for sub in ex.map(_nmf_30boot_flexible_worker, tasks_b3) for r in sub])
     df_blk["is_non_epi"] = df_blk["CellType"] != "Epithelial.cells"
     df_blk.to_csv(V2_DIR / "v13_depmap899_block_permutation_null_comparison.tsv", sep="\t", index=False)
-    print("--- B3: COVARIANCE-PRESERVING BLOCK-PERMUTATION NULL ON DEPMAP (n=899) ---")
+    print("Block permutation control")
     print(df_blk.groupby(["Cohort", "Mode", "PermNull", "is_non_epi"]).agg(
         n_states=("ID", "count"), n_testable=("n_markers_kept", lambda x: int((x >= 4).sum())),
         n_pass=("Pass_QC", "sum"), pct_pass=("Pass_QC", lambda x: round(100.0 * x.mean(), 1)),
         med_Z=("Z", "median"),
     ).reset_index().to_string(index=False), flush=True)
 
-    # ---- B4: known-positive target-lineage spike-in titration (0%, 0.5%, 1%, 2%, 5%, 10%, 20%) ----
+    # known-positive target-lineage spike-in titration (0%, 0.5%, 1%, 2%, 5%, 10%, 20%)
     print("\nRunning Known-Positive Spike-In Titration (0% -> 20% target lineage into 46 ablated real tumors)...", flush=True)
     spike_fracs = [0.0, 0.005, 0.01, 0.02, 0.05, 0.10, 0.20]
     # For each non-epi lineage, get normalized real patient-specific target profiles (for tumors with >= 500 parent UMIs;
@@ -1114,7 +1104,7 @@ def main():
         run_native_bayesprism_benchmark(samples_all, cat_df, meta_df, expr_dm, dm_train_ids, gene_cis_rho_train, ex)
         run_negative_controls_and_spikein(samples_all, expr_dm, dm_train_ids, dm_test_ids, gene_cis_rho_train, ex)
 
-    print(f"\n[DONE] Completed in {time.time() - t_start:.1f}s -> {V2_DIR}", flush=True)
+    print(f"\nCompleted in {time.time() - t_start:.1f}s -> {V2_DIR}", flush=True)
 
 
 if __name__ == "__main__":

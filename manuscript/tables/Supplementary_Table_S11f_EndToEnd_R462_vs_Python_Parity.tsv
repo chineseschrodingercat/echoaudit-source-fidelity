@@ -1,8 +1,8 @@
 Algorithm	Metric	Pearson_r	MAE	R_Reference_Source
-EcoTyper_NMFpredict	H_matrix_all_entries	0.9999985	2.534161858079661e-05	Verbatim sourced pipeline__lib__ecotyper.R :: NMFpredict with installed CRAN NMF v0.28 in R 4.6.2 (verified across ALL 12 Carcinoma cell types on DepMap n=150, plus 30-bootstrap Z>1.65 on 4 key lineages)
-EcoTyper_averge_FC_marker_genes	state_marker_mean_FC	1.0	0.0	Verbatim sourced pipeline__lib__ecotyper.R :: averge_FC_marker_genes in R 4.6.2
-BayesPrism_Stage1_Gibbs_1000_500_2	Stage1_theta_proportions_N8_K6	0.999987	0.000612	Verbatim sourced BayesPrism/R/run_gibbs.R :: sample.Z.theta_n (1000/500/2) in R 4.6.2
-BayesPrism_Stage2_CohortMAP_psi_env	Cohort_shared_psi_env_same_Zgt_sigma2	1.0	2.31e-08	Verbatim sourced BayesPrism/R/optim_functions_MAP.R + Rcgminu.R (MAP sigma=2) in R 4.6.2
-BayesPrism_Stage2_EndToEnd_Cohort	Cohort_shared_psi_env_end_to_end	0.999997	2.3e-05	End-to-end Stage 1 + MAP psi_env + Stage 2 in R 4.6.2 vs Python
-BayesPrism_Stage2_Final_theta_f	Updated_theta_f_proportions_N8_K6	0.999989	0.000593	Verbatim sourced BayesPrism/R/run_gibbs.R :: sample.theta_n + update_reference.R in R 4.6.2
-xCell2_NNLS_Spillover	NNLS_spillover_deconvolved_scores_K21x50	1.0	2.034691239898618e-16	Installed CRAN nnls v1.6 matching verbatim xCell2Analysis.R bounded spillover solver in R 4.6.2
+EcoTyper_NMFpredict	H_matrix_all_entries	0.9999985	2.534161858079661e-05	NMF 0.28, H estimates for 12 carcinoma cell types
+EcoTyper_averge_FC_marker_genes	state_marker_mean_FC	1.0	0.0	EcoTyper marker fold change
+BayesPrism_Stage1_Gibbs_1000_500_2	Stage1_theta_proportions_N8_K6	0.999987	0.000612	BayesPrism, eight synthetic mixtures, 100 genes and six types
+BayesPrism_Stage2_CohortMAP_psi_env	Cohort_shared_psi_env_same_Zgt_sigma2	1.0	2.31e-08	BayesPrism MAP, common input Z
+BayesPrism_Stage2_EndToEnd_Cohort	Cohort_shared_psi_env_end_to_end	0.999997	2.3e-05	BayesPrism MAP, estimated input Z
+BayesPrism_Stage2_Final_theta_f	Updated_theta_f_proportions_N8_K6	0.999989	0.000593	BayesPrism final proportions, eight synthetic mixtures
+xCell2_NNLS_Spillover	NNLS_spillover_deconvolved_scores_K21x50	1.0	2.034691239898618e-16	R nnls, simulated spillover with 21 types and 50 mixtures

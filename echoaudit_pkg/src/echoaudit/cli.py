@@ -54,7 +54,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_purge.add_argument("--sc-ratio-min", type=float, default=2.0, help="Min symmetric lineage-vs-max-other ratio (default: 2.0)")
     p_purge.add_argument("--mol-share-min", type=float, default=0.25, help="Min expected bulk molecular share (default: 0.25)")
 
-    p_weight = sub.add_parser("weight", help="Compute discrete-threshold-free mass-action posterior gene weights (Coarse-6 or Hierarchical Fine-12)")
+    p_weight = sub.add_parser("weight", help="Compute mass-action gene weights (Coarse-6 or Hierarchical Fine-12)")
     p_weight.add_argument("--signatures", required=True, help="Input long-format TSV (sig_id, gene, named_parent); named_parent accepts Coarse-6 (T_NK, myeloid, stroma, B, Neutrophil) or Fine-12 (CD8_T, CD4_T, NK, Macrophage, DC, Mast, Fibroblast, Endothelial, B_cell, Plasma)")
     p_weight.add_argument("--reference", required=True, help="Gene-level reference TSV/TSV.GZ (e.g., echopurge_reference_table_loco.tsv.gz)")
     p_weight.add_argument("--out", required=True, help="Output gene-level posterior weights TSV")
@@ -69,15 +69,15 @@ def main(argv=None) -> int:
 
     if args.command == "demo":
         res = run_builtin_demo(seed=args.seed)
-        print("=== EchoAudit 4-Axis Grade Card (Built-in Demo) ===")
+        print("Source grades for the example panels")
         cols = ["sig_id", "named_parent", "med_parent_shap_pct", "top_med_lineage", "DepMap_899_med_log2TPM", "DepMap_med_cis_DNA_CN_rho", "EchoAudit_Grade"]
         print(res["grade_card"][cols].to_string(index=False))
-        print("\n=== EchoPurge Purification & Post-Purification Ownership ===")
+        print("\nGene retention and estimated parent share")
         print(res["echopurge_summary"][["sig_id", "EchoPurge_status", "n_raw", "n_purified", "post_EchoPurge_parent_shap_pct"]].to_string(index=False))
-        print("\n=== Floor-Aware NMF QC on Zero-TME Synthetic Matrix ===")
-        print("Original (No Floor):")
+        print("\nRecovery on simulated data with omitted populations")
+        print("Without a signal floor")
         print(res["orig_nmf_qc"].to_string(index=False))
-        print("Floor-Aware Gate:")
+        print("With a signal floor")
         print(res["floor_nmf_qc"].to_string(index=False))
         print(f"\nDemo completed in {time.perf_counter() - t0:.2f}s.")
         return 0
@@ -132,6 +132,10 @@ def main(argv=None) -> int:
 
     if args.command == "weight":
         import numpy as np
+        import warnings
+
+        if not np.isfinite(args.gamma) or args.gamma <= 0:
+            raise ValueError("--gamma must be finite and positive")
         sig_genes, sig_parents = load_signatures_tsv(args.signatures)
         ref_df = load_reference_table(args.reference)
         post_cache = {}
@@ -146,7 +150,15 @@ def main(argv=None) -> int:
             w_ser = post_cache[par]
             w_raw = np.array([float(w_ser.get(g, 0.0)) for g in genes], dtype=np.float64)
             w_pow = np.power(np.clip(w_raw, 0.0, 1.0), float(args.gamma))
-            w_norm = w_pow / w_pow.sum() if w_pow.sum() > 1e-12 else np.ones_like(w_pow) / max(len(w_pow), 1)
+            mass = w_pow.sum()
+            if not np.isfinite(mass):
+                raise ValueError(f"Nonfinite posterior mass for {sid}")
+            if mass <= 1e-12:
+                warnings.warn(f"{sid} has no usable posterior mass. Using uniform weights.",
+                              RuntimeWarning, stacklevel=2)
+                w_norm = np.ones_like(w_pow) / len(w_pow)
+            else:
+                w_norm = w_pow / mass
             for g, wr, wn in zip(genes, w_raw, w_norm):
                 rows.append({
                     "sig_id": sid,
@@ -158,7 +170,7 @@ def main(argv=None) -> int:
                 })
         out_df = pd.DataFrame(rows)
         out_df.to_csv(args.out, sep="\t", index=False)
-        print(f"Computed zero-threshold posterior weights for {len(sig_genes)} signatures ({len(out_df)} gene entries) in {time.perf_counter() - t0:.2f}s -> {args.out}")
+        print(f"Computed posterior weights for {len(sig_genes)} signatures ({len(out_df)} gene entries) in {time.perf_counter() - t0:.2f}s -> {args.out}")
         return 0
 
     return 1

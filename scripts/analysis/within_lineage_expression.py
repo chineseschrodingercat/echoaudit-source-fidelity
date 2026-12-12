@@ -1,6 +1,7 @@
 """Measure within-lineage expression and parent rank of Carcinoma EcoTyper
 cell-state markers across 46 human primary tumors (scRNA-seq pseudobulks).
 """
+
 from pathlib import Path
 import gzip
 import io
@@ -13,8 +14,10 @@ from scipy.io import mmread
 from scipy.sparse import csc_matrix
 
 import sys
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 DATA = ROOT / "data"
 ECO_DIR = DATA / "signatures" / "ecotyper_all12"
 SC_DIR = DATA / "sc_4cancer"
@@ -27,9 +30,25 @@ VHD_SAMPLES = {"P1CRC": "GSM8594567", "P2CRC": "GSM8594568", "P5CRC": "GSM859456
 
 # Fine 13-cell-type mapping in intact FFPE Visium hd 8 um singlets (exact DeconvolutionLabel1)
 VHD_FINE = {
-    "Epithelial": {"Tumor I", "Tumor II", "Tumor III", "Tumor IV", "Tumor V", "Epithelial", "Enterocyte", "Goblet", "Tuft"},
+    "Epithelial": {
+        "Tumor I",
+        "Tumor II",
+        "Tumor III",
+        "Tumor IV",
+        "Tumor V",
+        "Epithelial",
+        "Enterocyte",
+        "Goblet",
+        "Tuft",
+    },
     "Neuroendocrine": {"Neuroendocrine"},
-    "Fibroblast": {"CAF", "Fibroblast", "Myofibroblast", "Proliferating Fibroblast", "Vascular Fibroblast"},
+    "Fibroblast": {
+        "CAF",
+        "Fibroblast",
+        "Myofibroblast",
+        "Proliferating Fibroblast",
+        "Vascular Fibroblast",
+    },
     "Endothelial": {"Endothelial", "Lymphatic Endothelial"},
     "Macrophage": {"Macrophage", "Proliferating Macrophages"},
     "DC": {"cDC I", "mRegDC", "pDC"},
@@ -90,32 +109,134 @@ BLADDER_FINE_GATES = {
 
 # Representative gene-level systematic panels (named cell type vs suspected cross-lineage dominance source)
 FLAGSHIP_PANELS = [
-    ("CE1_Mac_S06_vs_Fibro", "Monocytes.and.Macrophages_S06", "Macrophage", "Fibroblast",
-     ["AEBP1", "CDH11", "FNDC1", "MMP14", "COL6A1", "BGN", "FBLN2", "FKBP10", "P3H1", "COL1A1", "LUM"]),
-    ("CE1_DC_S08_vs_Fibro", "Dendritic.cells_S08", "DC", "Fibroblast",
-     ["AXL", "GPR1", "INHBA", "LUM", "MMP13", "PDPN", "RUNX2", "POSTN", "FAP"]),
-    ("CE1_Mast_S05_vs_Fibro", "Mast.cells_S05", "Mast", "Fibroblast",
-     ["CCL11", "CHRD", "NTM", "OMD", "PRND", "TGFB3", "TMEM119", "TNN"]),
-    ("CE1_NK_S03_vs_Fibro", "NK.cells_S03", "NK", "Fibroblast",
-     ["C1R", "C1S", "EFEMP1", "SERPING1", "HAS1", "PRG4", "NNMT", "COL1A2", "DCN"]),
-    ("CE6_DC_S05_vs_Endo", "Dendritic.cells_S05", "DC", "Endothelial",
-     ["CLDN5", "CAV1", "AQP1", "S1PR1", "GNG11", "DLC1", "FMO2", "NDNF", "PECAM1"]),
-    ("CE6_PMN_S02_vs_Endo", "PMNs_S02", "Neutrophil", "Endothelial",
-     ["CLDN5", "AQP1", "CAV1", "RAMP2", "CALCRL", "HBA1", "HBA2"]),
-    ("CE3_CD8T_S02_vs_Mac", "CD8.T.cells_S02", "CD8_T", "Macrophage",
-     ["C1QA", "C1QB", "C1QC", "FCGR1A", "FCER1G", "CD86", "LAIR1", "LILRB1", "CD8A", "GZMB"]),
-    ("CE5_PC_S03_vs_NeuroEndo", "PCs_S03", "Plasma", "Neuroendocrine",
-     ["ASCL1", "DLL3", "INSM2", "SYT6", "NPTX1", "SCN3A", "KCNH7", "SLC18A1", "PENK", "MZB1"]),
-    ("CE7_PC_S06_vs_Epi", "PCs_S06", "Plasma", "Epithelial",
-     ["METTL1", "OS9", "TSPAN31", "CDK4", "YEATS4", "MARCH9", "MCCC1", "BRMS1L", "KATNBL1"]),
-    ("CE8_Fibro_S05_vs_Epi", "Fibroblasts_S05", "Fibroblast", "Epithelial",
-     ["EPCAM", "KRT8", "KRT18", "KRT19", "CDH1", "CLDN4", "CLDN7", "ESRP1"]),
-    ("Wu2024_HLADR_CD74_Neut_vs_MacEpi", "WuCell2024::HLA-DR+CD74+_top20", "Neutrophil", "Macrophage",
-     ["HLA-DRA", "HLA-DRB1", "HLA-DPA1", "HLA-DPB1", "CD74", "HLA-DQA1", "CSF3R", "FCGR3B", "CXCR2"]),
-    ("Wu2024_VEGFA_SPP1_Neut_vs_EpiMac", "WuCell2024::VEGFA+SPP1+_top20", "Neutrophil", "Epithelial",
-     ["VEGFA", "SPP1", "LDHA", "ENO1", "HILPDA", "BNIP3", "CSF3R", "FCGR3B", "CXCR2"]),
-    ("CTRL_Clean_States", "POSITIVE_CONTROLS", "Fibroblast", "Macrophage",
-     ["COL1A1", "COL1A2", "FAP", "POSTN", "C1QA", "CD68", "CD8A", "CD3D", "MS4A1", "MZB1", "CLDN5", "VWF", "CSF3R", "FCGR3B"]),
+    (
+        "CE1_Mac_S06_vs_Fibro",
+        "Monocytes.and.Macrophages_S06",
+        "Macrophage",
+        "Fibroblast",
+        [
+            "AEBP1",
+            "CDH11",
+            "FNDC1",
+            "MMP14",
+            "COL6A1",
+            "BGN",
+            "FBLN2",
+            "FKBP10",
+            "P3H1",
+            "COL1A1",
+            "LUM",
+        ],
+    ),
+    (
+        "CE1_DC_S08_vs_Fibro",
+        "Dendritic.cells_S08",
+        "DC",
+        "Fibroblast",
+        ["AXL", "GPR1", "INHBA", "LUM", "MMP13", "PDPN", "RUNX2", "POSTN", "FAP"],
+    ),
+    (
+        "CE1_Mast_S05_vs_Fibro",
+        "Mast.cells_S05",
+        "Mast",
+        "Fibroblast",
+        ["CCL11", "CHRD", "NTM", "OMD", "PRND", "TGFB3", "TMEM119", "TNN"],
+    ),
+    (
+        "CE1_NK_S03_vs_Fibro",
+        "NK.cells_S03",
+        "NK",
+        "Fibroblast",
+        ["C1R", "C1S", "EFEMP1", "SERPING1", "HAS1", "PRG4", "NNMT", "COL1A2", "DCN"],
+    ),
+    (
+        "CE6_DC_S05_vs_Endo",
+        "Dendritic.cells_S05",
+        "DC",
+        "Endothelial",
+        ["CLDN5", "CAV1", "AQP1", "S1PR1", "GNG11", "DLC1", "FMO2", "NDNF", "PECAM1"],
+    ),
+    (
+        "CE6_PMN_S02_vs_Endo",
+        "PMNs_S02",
+        "Neutrophil",
+        "Endothelial",
+        ["CLDN5", "AQP1", "CAV1", "RAMP2", "CALCRL", "HBA1", "HBA2"],
+    ),
+    (
+        "CE3_CD8T_S02_vs_Mac",
+        "CD8.T.cells_S02",
+        "CD8_T",
+        "Macrophage",
+        ["C1QA", "C1QB", "C1QC", "FCGR1A", "FCER1G", "CD86", "LAIR1", "LILRB1", "CD8A", "GZMB"],
+    ),
+    (
+        "CE5_PC_S03_vs_NeuroEndo",
+        "PCs_S03",
+        "Plasma",
+        "Neuroendocrine",
+        ["ASCL1", "DLL3", "INSM2", "SYT6", "NPTX1", "SCN3A", "KCNH7", "SLC18A1", "PENK", "MZB1"],
+    ),
+    (
+        "CE7_PC_S06_vs_Epi",
+        "PCs_S06",
+        "Plasma",
+        "Epithelial",
+        ["METTL1", "OS9", "TSPAN31", "CDK4", "YEATS4", "MARCH9", "MCCC1", "BRMS1L", "KATNBL1"],
+    ),
+    (
+        "CE8_Fibro_S05_vs_Epi",
+        "Fibroblasts_S05",
+        "Fibroblast",
+        "Epithelial",
+        ["EPCAM", "KRT8", "KRT18", "KRT19", "CDH1", "CLDN4", "CLDN7", "ESRP1"],
+    ),
+    (
+        "Wu2024_HLADR_CD74_Neut_vs_MacEpi",
+        "WuCell2024::HLA-DR+CD74+_top20",
+        "Neutrophil",
+        "Macrophage",
+        [
+            "HLA-DRA",
+            "HLA-DRB1",
+            "HLA-DPA1",
+            "HLA-DPB1",
+            "CD74",
+            "HLA-DQA1",
+            "CSF3R",
+            "FCGR3B",
+            "CXCR2",
+        ],
+    ),
+    (
+        "Wu2024_VEGFA_SPP1_Neut_vs_EpiMac",
+        "WuCell2024::VEGFA+SPP1+_top20",
+        "Neutrophil",
+        "Epithelial",
+        ["VEGFA", "SPP1", "LDHA", "ENO1", "HILPDA", "BNIP3", "CSF3R", "FCGR3B", "CXCR2"],
+    ),
+    (
+        "CTRL_Clean_States",
+        "POSITIVE_CONTROLS",
+        "Fibroblast",
+        "Macrophage",
+        [
+            "COL1A1",
+            "COL1A2",
+            "FAP",
+            "POSTN",
+            "C1QA",
+            "CD68",
+            "CD8A",
+            "CD3D",
+            "MS4A1",
+            "MZB1",
+            "CLDN5",
+            "VWF",
+            "CSF3R",
+            "FCGR3B",
+        ],
+    ),
 ]
 
 
@@ -148,7 +269,7 @@ def load_ecotyper_states():
 def run_platform_a_visium_hd(states: dict, state_meta: pd.DataFrame, all_audit_genes: set):
     """Exact fine-cell-type expression (mean CPM & % positive singlets) across 810,099 FFPE singlets."""
     t0 = time.time()
-    print("=== PLATFORM A: INTACT FFPE CRC VISIUM HD 8 um (3 sections, 810k singlets, 13 FINE CELL TYPES) ===")
+    print("Colorectal Visium HD sections")
     fine_names = list(VHD_FINE.keys())
 
     # Accumulate across all 3 CRC sections (and also store per-section for median robustness)
@@ -185,9 +306,16 @@ def run_platform_a_visium_hd(states: dict, state_meta: pd.DataFrame, all_audit_g
             n_bins = len(barcodes)
 
             tissue = meta.loc[meta.tissue.astype(int).eq(1)].set_index("barcode").loc[barcodes]
-            singlet = tissue.DeconvolutionClass.fillna("unclassified").astype(str).eq("singlet").to_numpy()
+            singlet = (
+                tissue.DeconvolutionClass.fillna("unclassified")
+                .astype(str)
+                .eq("singlet")
+                .to_numpy()
+            )
             label = tissue.DeconvolutionLabel1.fillna("unclassified").astype(str)
-            fine_masks = {c: (singlet & label.isin(lset)).to_numpy() for c, lset in VHD_FINE.items()}
+            fine_masks = {
+                c: (singlet & label.isin(lset)).to_numpy() for c, lset in VHD_FINE.items()
+            }
 
             n_g = len(sel_genes)
             umi_sum = {c: np.zeros(n_g, dtype=np.int64) for c in fine_names}
@@ -199,7 +327,7 @@ def run_platform_a_visium_hd(states: dict, state_meta: pd.DataFrame, all_audit_g
                 stop = min(start + 16384, n_bins)
                 sl = slice(indptr[start], indptr[stop])
                 sp = csc_matrix(
-                    (m["data"][sl], m["indices"][sl], indptr[start:stop + 1] - indptr[start]),
+                    (m["data"][sl], m["indices"][sl], indptr[start : stop + 1] - indptr[start]),
                     shape=(len(features), stop - start),
                 )
                 sub = sp[sel_fidx, :].toarray()  # (n_g, chunk)
@@ -213,7 +341,9 @@ def run_platform_a_visium_hd(states: dict, state_meta: pd.DataFrame, all_audit_g
                         lib_sum[c] += int(lib[cm].sum())
 
         sec_stats[patient] = (sel_genes, umi_sum, pos_cnt, lib_sum, cell_cnt)
-        print(f"  [{patient}] done in {time.time()-tp:.1f}s | fine counts: Mac={cell_cnt['Macrophage']}, DC={cell_cnt['DC']}, Mast={cell_cnt['Mast']}, Neut={cell_cnt['Neutrophil']}, CD8={cell_cnt['CD8_T']}, Plasma={cell_cnt['Plasma']}, Fibro={cell_cnt['Fibroblast']}, Endo={cell_cnt['Endothelial']}, NeuroEndo={cell_cnt['Neuroendocrine']}")
+        print(
+            f"  [{patient}] done in {time.time() - tp:.1f}s | fine counts: Mac={cell_cnt['Macrophage']}, DC={cell_cnt['DC']}, Mast={cell_cnt['Mast']}, Neut={cell_cnt['Neutrophil']}, CD8={cell_cnt['CD8_T']}, Plasma={cell_cnt['Plasma']}, Fibro={cell_cnt['Fibroblast']}, Endo={cell_cnt['Endothelial']}, NeuroEndo={cell_cnt['Neuroendocrine']}"
+        )
 
     # Pool exact UMI counts & positive singlet counts across all 3 intact CRC sections
     common_genes = sorted(set.intersection(*(set(sec_stats[p][0]) for p in VHD_SAMPLES)))
@@ -236,14 +366,14 @@ def run_platform_a_visium_hd(states: dict, state_meta: pd.DataFrame, all_audit_g
     pct_pos_df = pd.DataFrame(
         {c: (100.0 * pool_pos[c] / max(pool_nc[c], 1)) for c in fine_names}, index=common_genes
     )
-    print(f"  Pooled Visium HD singlets ({time.time()-t0:.1f}s): {pool_nc}")
+    print(f"  Pooled Visium HD singlets ({time.time() - t0:.1f}s): {pool_nc}")
     return cpm_df, pct_pos_df, pool_nc
 
 
 def run_platform_b_bladder_sc(all_audit_genes: set):
     """Strict singlet-gated dissociated 10x single-cell RNA-seq across 8 pretreatment Bladder tumors."""
     t0 = time.time()
-    print("\n=== PLATFORM B: DISSOCIATED 10x scRNA-seq (8 PRETREATMENT BLADDER TUMORS, ZERO SPATIAL DIFFUSION) ===")
+    print("\nDissociated bladder tumors")
     bl_dir = SC_DIR / "bladder_pre"
     fine_names = list(BLADDER_FINE_GATES.keys())
     all_gate_genes = sorted(set(sum(BLADDER_FINE_GATES.values(), [])))
@@ -270,6 +400,7 @@ def run_platform_b_bladder_sc(all_audit_genes: set):
         # Gate individual cells strictly (must express >=2 canonical markers of a single lineage,
         # Except CD8_T/CD4_T which share CD3D/CD3E -> disambiguate cleanly)
         n_cells = counts.shape[1]
+
         # Helper: check positive expression of gene list
         def expr_count(glist):
             hits = [g_idx.get_loc(g) for g in glist if g in g_idx]
@@ -282,23 +413,35 @@ def run_platform_b_bladder_sc(all_audit_genes: set):
         g_fib = expr_count(["COL1A1", "COL1A2", "DCN", "LUM"]) >= 2
         g_end = expr_count(["PECAM1", "VWF", "CLDN5", "CDH5"]) >= 2
         g_mac = expr_count(["CD68", "C1QA", "C1QB", "CD14", "CD163", "CSF1R"]) >= 2
-        g_dc = (expr_count(["CD1C", "FCER1A", "CLEC9A", "LAMP3"]) >= 1) & (expr_count(["HLA-DRA", "HLA-DPB1", "CD74"]) >= 2) & (~g_mac)
+        g_dc = (
+            (expr_count(["CD1C", "FCER1A", "CLEC9A", "LAMP3"]) >= 1)
+            & (expr_count(["HLA-DRA", "HLA-DPB1", "CD74"]) >= 2)
+            & (~g_mac)
+        )
         g_mast = expr_count(["TPSAB1", "TPSB2", "CPA3", "KIT"]) >= 2
         g_neut = expr_count(["FCGR3B", "CSF3R", "CXCR2", "CEACAM8"]) >= 2
         g_t_core = expr_count(["CD3D", "CD3E"]) >= 1
         g_cd8 = g_t_core & (expr_count(["CD8A", "CD8B"]) >= 1) & (expr_count(["CD4"]) == 0)
-        g_cd4 = g_t_core & (expr_count(["CD4", "IL7R", "FOXP3"]) >= 1) & (expr_count(["CD8A", "CD8B"]) == 0)
+        g_cd4 = (
+            g_t_core
+            & (expr_count(["CD4", "IL7R", "FOXP3"]) >= 1)
+            & (expr_count(["CD8A", "CD8B"]) == 0)
+        )
         g_nk = (~g_t_core) & (expr_count(["NKG7", "GNLY", "KLRD1", "KLRF1"]) >= 2)
         g_b = (expr_count(["MS4A1", "CD79A", "CD79B"]) >= 2) & (expr_count(["MZB1", "SDC1"]) == 0)
         g_pc = expr_count(["MZB1", "JCHAIN", "SDC1", "IGHG1", "IGKC"]) >= 2
 
         # Strict mutual-exclusion singlet check across major compartments (zero cross-lineage doublets)
-        comp_flags = np.column_stack([
-            g_epi, g_fib, g_end,
-            (g_mac | g_dc | g_mast | g_neut),
-            (g_cd8 | g_cd4 | g_nk),
-            (g_b | g_pc),
-        ])
+        comp_flags = np.column_stack(
+            [
+                g_epi,
+                g_fib,
+                g_end,
+                (g_mac | g_dc | g_mast | g_neut),
+                (g_cd8 | g_cd4 | g_nk),
+                (g_b | g_pc),
+            ]
+        )
         is_pure_singlet = comp_flags.sum(axis=1) == 1
 
         fine_masks = {
@@ -348,15 +491,19 @@ def run_platform_b_bladder_sc(all_audit_genes: set):
             pool_lib[c] += tl[c]
             pool_nc[c] += tnc[c]
 
-    cpm_df = pd.DataFrame({c: pool_umi[c] / max(pool_lib[c], 1) * 1e6 for c in fine_names}, index=common_g)
-    pct_pos_df = pd.DataFrame({c: 100.0 * pool_pos[c] / max(pool_nc[c], 1) for c in fine_names}, index=common_g)
-    print(f"  Pooled 8 Bladder scRNA-seq pure singlet cells ({time.time()-t0:.1f}s): {pool_nc}")
+    cpm_df = pd.DataFrame(
+        {c: pool_umi[c] / max(pool_lib[c], 1) * 1e6 for c in fine_names}, index=common_g
+    )
+    pct_pos_df = pd.DataFrame(
+        {c: 100.0 * pool_pos[c] / max(pool_nc[c], 1) for c in fine_names}, index=common_g
+    )
+    print(f"  Pooled 8 Bladder scRNA-seq pure singlet cells ({time.time() - t0:.1f}s): {pool_nc}")
     return cpm_df, pct_pos_df, pool_nc
 
 
 def run_platform_c_4cancer_46tumors():
     """Broad 7-lineage exact CPM across 11 Pelka CRC + 5 Zilionis NSCLC + 22 Melanoma (local files)."""
-    print("\n=== PLATFORM C: 4-CANCER scRNA-seq PSEUDOBULK CPM (11 Pelka CRC + 5 Zilionis NSCLC + 22 Melanoma) ===")
+    print("\nPseudobulk expression across four cancers")
     npz = np.load(SC_DIR / "lineage_profiles.npz", allow_pickle=True)
     genes = pd.Index(npz["genes"].astype(str))
     keys = pd.DataFrame(npz["keys"], columns=["cohort", "patient", "tissue", "lineage"])
@@ -379,8 +526,13 @@ def run_platform_c_4cancer_46tumors():
     # Melanoma 22 pretreatment
     mel = pd.read_table(SC_DIR / "melanoma_BT_lineage_pseudobulk.tsv.gz", index_col=0)
     mel_map = {
-        "Neutrophil": "Neutrophil", "Myeloid": "myeloid", "Malignant": "epithelial",
-        "T/NK": "T_NK", "B/plasma": "B", "Stromal": "stroma", "Endothelial": "stroma",
+        "Neutrophil": "Neutrophil",
+        "Myeloid": "myeloid",
+        "Malignant": "epithelial",
+        "T/NK": "T_NK",
+        "B/plasma": "B",
+        "Stromal": "stroma",
+        "Endothelial": "stroma",
     }
     mel_sums = {v: np.zeros(len(mel), dtype=np.float64) for v in set(mel_map.values())}
     for col in mel.columns:
@@ -400,7 +552,9 @@ def main():
     cat = pd.read_table(CAT_PATH)
     extra_sigs = {
         s: g["gene"].astype(str).tolist()
-        for s, g in cat[cat["sig_id"].isin(["WuCell2024::HLA-DR+CD74+_top20", "WuCell2024::VEGFA+SPP1+_top20"])].groupby("sig_id")
+        for s, g in cat[
+            cat["sig_id"].isin(["WuCell2024::HLA-DR+CD74+_top20", "WuCell2024::VEGFA+SPP1+_top20"])
+        ].groupby("sig_id")
     }
 
     all_genes = set()
@@ -415,9 +569,8 @@ def main():
     bl_cpm, bl_pct, bl_nc = run_platform_b_bladder_sc(all_genes)
     c4_cpms = run_platform_c_4cancer_46tumors()
 
-    # ------------------------------------------------------------------
-    # 1. all 69 EcoTyper states: Within-Named-Cell-Type Expression Audit
-    # ------------------------------------------------------------------
+    # all 69 EcoTyper states: Within-Named-Cell-Type Expression Audit
+
     fine_cols_vhd = list(vhd_cpm.columns)
     fine_cols_bl = list(bl_cpm.columns)
     st_rows = []
@@ -485,23 +638,28 @@ def main():
             )
         )
 
-    df_st = pd.DataFrame(st_rows).sort_values(["BladderSC_named_to_top_ratio", "VHD_named_to_top_ratio"])
+    df_st = pd.DataFrame(st_rows).sort_values(
+        ["BladderSC_named_to_top_ratio", "VHD_named_to_top_ratio"]
+    )
     df_st.to_csv(OUT_DIR / "v4_all69_ecotyper_within_lineage_expression.tsv", sep="\t", index=False)
 
-    # ------------------------------------------------------------------
-    # 2. representative gene-by-gene systematic table (Named Fine CT vs True Source CT)
-    # ------------------------------------------------------------------
+    # representative gene-by-gene systematic table (Named Fine CT vs True Source CT)
+
     gene_rows = []
     for panel_name, sig_ref, named_ct, source_ct, glist in FLAGSHIP_PANELS:
         for g in glist:
-            rec = dict(Panel=panel_name, RefState=sig_ref, Gene=g, NamedCT=named_ct, SourceCT=source_ct)
+            rec = dict(
+                Panel=panel_name, RefState=sig_ref, Gene=g, NamedCT=named_ct, SourceCT=source_ct
+            )
             # Visium hd fine
             if g in vhd_cpm.index:
                 rec["VHD_Named_pctPos"] = round(float(vhd_pct.loc[g, named_ct]), 2)
                 rec["VHD_Source_pctPos"] = round(float(vhd_pct.loc[g, source_ct]), 2)
                 rec["VHD_Named_CPM"] = round(float(vhd_cpm.loc[g, named_ct]), 1)
                 rec["VHD_Source_CPM"] = round(float(vhd_cpm.loc[g, source_ct]), 1)
-                rec["VHD_Source_over_Named_FC"] = round(float((vhd_cpm.loc[g, source_ct] + 0.1) / (vhd_cpm.loc[g, named_ct] + 0.1)), 1)
+                rec["VHD_Source_over_Named_FC"] = round(
+                    float((vhd_cpm.loc[g, source_ct] + 0.1) / (vhd_cpm.loc[g, named_ct] + 0.1)), 1
+                )
             # Bladder 10x single-cell (note Neuroendocrine not in Bladder gates -> fallback Epithelial)
             bl_src = source_ct if source_ct in bl_cpm.columns else "Epithelial"
             if g in bl_cpm.index and named_ct in bl_cpm.columns:
@@ -509,13 +667,31 @@ def main():
                 rec["BladderSC_Source_pctPos"] = round(float(bl_pct.loc[g, bl_src]), 2)
                 rec["BladderSC_Named_CPM"] = round(float(bl_cpm.loc[g, named_ct]), 1)
                 rec["BladderSC_Source_CPM"] = round(float(bl_cpm.loc[g, bl_src]), 1)
-                rec["BladderSC_Source_over_Named_FC"] = round(float((bl_cpm.loc[g, bl_src] + 0.1) / (bl_cpm.loc[g, named_ct] + 0.1)), 1)
+                rec["BladderSC_Source_over_Named_FC"] = round(
+                    float((bl_cpm.loc[g, bl_src] + 0.1) / (bl_cpm.loc[g, named_ct] + 0.1)), 1
+                )
             # Pelka CRC + Zilionis NSCLC broad
-            b_named = {"Macrophage": "myeloid", "DC": "myeloid", "Mast": "myeloid", "Neutrophil": "Neutrophil",
-                       "CD8_T": "T_NK", "CD4_T": "T_NK", "NK": "T_NK", "B_cell": "B", "Plasma": "B",
-                       "Fibroblast": "stroma", "Endothelial": "stroma", "Epithelial": "epithelial"}[named_ct]
-            b_src = {"Macrophage": "myeloid", "Fibroblast": "stroma", "Endothelial": "stroma",
-                     "Epithelial": "epithelial", "Neuroendocrine": "epithelial"}[source_ct]
+            b_named = {
+                "Macrophage": "myeloid",
+                "DC": "myeloid",
+                "Mast": "myeloid",
+                "Neutrophil": "Neutrophil",
+                "CD8_T": "T_NK",
+                "CD4_T": "T_NK",
+                "NK": "T_NK",
+                "B_cell": "B",
+                "Plasma": "B",
+                "Fibroblast": "stroma",
+                "Endothelial": "stroma",
+                "Epithelial": "epithelial",
+            }[named_ct]
+            b_src = {
+                "Macrophage": "myeloid",
+                "Fibroblast": "stroma",
+                "Endothelial": "stroma",
+                "Epithelial": "epithelial",
+                "Neuroendocrine": "epithelial",
+            }[source_ct]
             if g in c4_cpms["CRC"].index:
                 rec["PelkaCRC_Named_CPM"] = round(float(c4_cpms["CRC"].loc[g, b_named]), 1)
                 rec["PelkaCRC_Source_CPM"] = round(float(c4_cpms["CRC"].loc[g, b_src]), 1)
@@ -530,29 +706,56 @@ def main():
     pd.set_option("display.max_columns", 22)
     pd.set_option("display.max_rows", 120)
 
-    print("\n=== SUMMARY: ALL 69 ECOTYPER STATES — NAMED FINE CELL TYPE EXPRESSION vs TRUE TOP CELL TYPE ===")
+    print("\nFine-lineage expression for 69 EcoTyper states")
     n_vhd_match = int((df_st["VHD_top_fineCT"] == df_st["NamedFine"]).sum())
     n_bl_match = int((df_st["BladderSC_top_fineCT"] == df_st["NamedFine"]).sum())
     n_bl_lt20pct = int((df_st["BladderSC_named_to_top_ratio"] < 0.20).sum())
     n_vhd_lt20pct = int((df_st["VHD_named_to_top_ratio"] < 0.20).sum())
-    print(f"  Visium HD 8um (13 fine CTs): Named CT is #1 highest-expressing CT for ONLY {n_vhd_match}/69 ({100*n_vhd_match/69:.1f}%) states; {n_vhd_lt20pct}/69 have Named/Top CPM ratio < 0.20!")
-    print(f"  Bladder 10x scRNA-seq (12 fine CTs): Named CT is #1 highest-expressing CT for ONLY {n_bl_match}/69 ({100*n_bl_match/69:.1f}%) states; {n_bl_lt20pct}/69 have Named/Top CPM ratio < 0.20!")
+    print(
+        f"  Visium HD 8um (13 fine CTs): Named CT is #1 highest-expressing CT for ONLY {n_vhd_match}/69 ({100 * n_vhd_match / 69:.1f}%) states; {n_vhd_lt20pct}/69 have Named/Top CPM ratio < 0.20!"
+    )
+    print(
+        f"  Bladder 10x scRNA-seq (12 fine CTs): Named CT is #1 highest-expressing CT for ONLY {n_bl_match}/69 ({100 * n_bl_match / 69:.1f}%) states; {n_bl_lt20pct}/69 have Named/Top CPM ratio < 0.20!"
+    )
     show_st = [
-        "ID", "Ecotype", "NamedFine", "VHD_top_fineCT", "VHD_named_to_top_ratio", "VHD_named_med_pctPos",
-        "BladderSC_top_fineCT", "BladderSC_named_to_top_ratio", "BladderSC_named_med_pctPos",
-        "PelkaCRC_top_broad", "PelkaCRC_named_to_top", "ZilionisNSCLC_top_broad", "ZilionisNSCLC_named_to_top",
+        "ID",
+        "Ecotype",
+        "NamedFine",
+        "VHD_top_fineCT",
+        "VHD_named_to_top_ratio",
+        "VHD_named_med_pctPos",
+        "BladderSC_top_fineCT",
+        "BladderSC_named_to_top_ratio",
+        "BladderSC_named_med_pctPos",
+        "PelkaCRC_top_broad",
+        "PelkaCRC_named_to_top",
+        "ZilionisNSCLC_top_broad",
+        "ZilionisNSCLC_named_to_top",
     ]
     print(df_st[show_st].to_string(index=False))
 
-    print("\n=== Representative Gene-by-Gene Audit Inside Named vs Dominant Source Cell Type ===")
+    print("\nIndividual genes in the named population")
     show_g = [
-        "Panel", "Gene", "NamedCT", "SourceCT",
-        "BladderSC_Named_pctPos", "BladderSC_Source_pctPos", "BladderSC_Named_CPM", "BladderSC_Source_CPM", "BladderSC_Source_over_Named_FC",
-        "VHD_Named_pctPos", "VHD_Source_pctPos", "VHD_Named_CPM", "VHD_Source_CPM",
-        "PelkaCRC_Named_CPM", "PelkaCRC_Source_CPM", "ZilionisNSCLC_Named_CPM", "ZilionisNSCLC_Source_CPM",
+        "Panel",
+        "Gene",
+        "NamedCT",
+        "SourceCT",
+        "BladderSC_Named_pctPos",
+        "BladderSC_Source_pctPos",
+        "BladderSC_Named_CPM",
+        "BladderSC_Source_CPM",
+        "BladderSC_Source_over_Named_FC",
+        "VHD_Named_pctPos",
+        "VHD_Source_pctPos",
+        "VHD_Named_CPM",
+        "VHD_Source_CPM",
+        "PelkaCRC_Named_CPM",
+        "PelkaCRC_Source_CPM",
+        "ZilionisNSCLC_Named_CPM",
+        "ZilionisNSCLC_Source_CPM",
     ]
     print(df_fg[show_g].to_string(index=False))
-    print(f"\nTotal runtime: {time.time()-t0:.1f}s")
+    print(f"\nTotal runtime: {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

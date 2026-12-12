@@ -1,5 +1,5 @@
 """Assemble the unified 522-signature master catalog from local public
-signature tables and generate data/DATA_MANIFEST.tsv with SHA-256 checksums.
+signature tables and generate data/local_source_inventory.tsv with SHA-256 checksums.
 """
 from pathlib import Path
 import hashlib
@@ -169,8 +169,8 @@ def build_data_manifest():
             size_bytes=sz, sha256_or_count=chk, source_url=url, notes=notes,
         ))
     df_m = pd.DataFrame(rows)
-    df_m.to_csv(DATA / "DATA_MANIFEST.tsv", sep="\t", index=False)
-    print(f"Wrote DATA_MANIFEST.tsv ({len(df_m)} entries; LOCAL_VERIFIED={(df_m['status'].str.startswith('LOCAL_VERIFIED')).sum()}, transparent gaps={(~df_m['status'].str.startswith('LOCAL_VERIFIED')).sum()}).")
+    df_m.to_csv(DATA / "local_source_inventory.tsv", sep="\t", index=False)
+    print(f"Wrote local_source_inventory.tsv ({len(df_m)} entries; LOCAL_VERIFIED={(df_m['status'].str.startswith('LOCAL_VERIFIED')).sum()}, transparent gaps={(~df_m['status'].str.startswith('LOCAL_VERIFIED')).sum()}).")
     return df_m
 
 

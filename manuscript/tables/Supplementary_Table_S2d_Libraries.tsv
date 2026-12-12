@@ -1,0 +1,25 @@
+library	entries	graded	source	scoring	notes
+Bagaev_29_Fges	29	14	results/pilot_scan/catalog_all_sigs.tsv	ssGSEA	
+Bindea_2013_26	24	22	data/signatures/exported_from_r/bindea_immunity2013_24cells.tsv	ssGSEA	24 entries in the imported collection.
+Charoentong_2017_28	28	28	data/signatures/classic_bulk_immune/charoentong_celrep2017/charoentong_celrep2017_mmc3.xlsx	ssGSEA	
+Cheng_Cell2021_Myeloid15	15	14	data/signatures/cns_pancan_atlases/cheng_cell2021_myeloid/cheng_cell2021_myeloid_mmc2.xlsx | data/signatures/cns_pancan_atlases/cheng_cell2021_myeloid/cheng_cell2021_myeloid_mmc4.xlsx | data/signatures/cns_pancan_atlases/cheng_cell2021_myeloid/cheng_cell2021_myeloid_mmc5.xlsx	AddModuleScore_or_ssGSEA	
+Clinical_ICB_IOBR	8	4	data/signatures/exported_from_r/iobr_signature_collection.tsv	ssGSEA_or_PCA	
+Danaher_2017_14	11	11	data/signatures/exported_from_r/iobr_signature_collection.tsv	mean_log2	Original 14 types and 60 genes. IOBR subset of 11 types and 57 distinct genes.
+EcoTyper_69_States	69	69	results/pilot_scan/catalog_all_sigs.tsv	NMF_fixedW_posneg_rowZ	
+EcoTyper_Lymphoma_44	44	44	data/ecotyper_official/lymphoma/B.cells__k6__gene_info.txt | data/ecotyper_official/lymphoma/Dendritic.cells__k5__gene_info.txt | data/ecotyper_official/lymphoma/Endothelial.cells__k5__gene_info.txt | data/ecotyper_official/lymphoma/Fibroblasts__k7__gene_info.txt | data/ecotyper_official/lymphoma/Mast.cells__k3__gene_info.txt | data/ecotyper_official/lymphoma/Monocytes.and.Macrophages__k6__gene_info.txt | data/ecotyper_official/lymphoma/NK.cells__k4__gene_info.txt | data/ecotyper_official/lymphoma/Neutrophils__k4__gene_info.txt | data/ecotyper_official/lymphoma/Plasma.cells__k7__gene_info.txt | data/ecotyper_official/lymphoma/T.cells.CD4__k7__gene_info.txt | data/ecotyper_official/lymphoma/T.cells.CD8__k6__gene_info.txt | data/ecotyper_official/lymphoma/T.cells.follicular.helper__k5__gene_info.txt | data/ecotyper_official/lymphoma/Tregs__k7__gene_info.txt	NMF_fixedW_posneg_rowZ	44 states including B cells. The negative-control series uses 39 non-B states.
+EcoTyper_Sarcoma_23	23	23	data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/B.cells/3/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/CD8.T.cells/3/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/Dendritic.cells/3/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/Endothelial.cells/3/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/Epithelial.cells/4/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/Fibroblasts/5/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/Mast.cells/2/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/Monocytes.and.Macrophages/5/gene_info.txt | data/ecotyper_official/sarcoma_ecotyper_2024/SoftTissueSarcoma/Custom/Cell_States/discovery/PMNs/3/gene_info.txt	NMF_fixedW_posneg_rowZ	
+Goveia_CC2020_EC10	10	10	data/signatures/cns_pancan_atlases/goveia_cc2020_ec/goveia_cc2020_ec_mmc5.xlsx	GSVA_or_meanZ	
+Kieffer_CD2020_CAF7	7	7	data/signatures/exported_from_r/iobr_signature_collection.tsv	ssGSEA_or_PCA	
+Kotlov_LymphomaMap_27	27	16	data/signatures/non_stanford_ecosystems/BostonGene_LME/databases/signatures.gmt	ssGSEA	27 sets from the LME GMT release. The original report described 25 FGES.
+Leader_Merad_LCAM_2	2	0	data/signatures/salcher_luca/merad_lcam.xlsx	mean_z_ratio	
+Ma_PCTAM_7	7	7	data/signatures/exported_from_r/pctam_markers.tsv	ssGSEA_or_AUCell	
+PanCancer_Neutrophil_Atlases	35	35	results/pilot_scan/catalog_all_sigs.tsv	GSVA_or_AUCell	
+Published_Clinical_Benchmarks	11	11	results/pilot_scan/catalog_all_sigs.tsv	GSVA_or_meanZ	
+Rooney_2015	8	8	data/signatures/exported_from_r/iobr_signature_collection.tsv	ssGSEA_or_PCA	
+Salcher_TableS5_Controls	13	13	results/pilot_scan/catalog_all_sigs.tsv	MCP_mean_expr	
+SpatialEcoTyper_2026_SE9	9	0	data/ecotyper_official/spatial_ecotyper_2026/inst/extdata/SE_consensus_markers.rds	SpatialEcoTyper_NMF_ScaleData	
+Swarbrick_scSubtype_4	4	4	data/signatures/non_stanford_ecosystems/swarbrick_ng2021/scSubtype/NatGen_Supplementary_table_S4.csv	mean_z	
+Tang_Cell2023_NK14	14	14	data/signatures/cns_pancan_atlases/tang_cell2023_nk/tang_cell2023_nk_mmc2.xlsx	GSVA_or_AddModuleScore	
+Yang_Cell2024_B20	20	20	data/signatures/cns_pancan_atlases/yang_cell2024_bcell_taab/yang_cell2024_bcell_taab_mmc3.xlsx	ssGSEA_or_AddModuleScore	
+Zheng_Science2021_T40	40	40	data/signatures/exported_from_r/zheng_science2021_PCTIT.tsv	ssGSEA_or_AUCell	
+xCell_2017_64	64	46	data/signatures/classic_bulk_immune/bindea_consensustme/data-raw/xCell_genes.txt	ssGSEA_plus_spillover_K	Merged markers per population. 44 non-epithelial panels in the inclusive contrast.

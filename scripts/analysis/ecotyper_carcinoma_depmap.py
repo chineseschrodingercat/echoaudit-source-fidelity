@@ -2,6 +2,7 @@
 permutation significance) on microenvironment-free DepMap 24Q4 cancer cell lines
 and calibrate against Gaussian noise controls.
 """
+
 from pathlib import Path
 import time
 import numpy as np
@@ -10,8 +11,10 @@ from scipy.stats import spearmanr, ttest_ind
 from statsmodels.stats.multitest import multipletests
 
 import sys
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 DATA = ROOT / "data"
 W_DIR = DATA / "ecotyper_official" / "W_matrices"
 ECO_DIR = DATA / "signatures" / "ecotyper_all12"
@@ -49,12 +52,16 @@ NON_CARCINOMA_LINEAGES = {
 
 def load_depmap_24q4():
     models = pd.read_csv(DEPMAP_DIR / "Model.csv", index_col="ModelID")
-    expr = pd.read_csv(
-        DEPMAP_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", index_col=0
-    )
+    expr = pd.read_csv(DEPMAP_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", index_col=0)
     info = models.loc[
         expr.index,
-        ["CellLineName", "ModelType", "OncotreeLineage", "OncotreePrimaryDisease", "OncotreeSubtype"],
+        [
+            "CellLineName",
+            "ModelType",
+            "OncotreeLineage",
+            "OncotreePrimaryDisease",
+            "OncotreeSubtype",
+        ],
     ].copy()
     excl = (
         info.ModelType.ne("Cell Line")
@@ -262,7 +269,9 @@ def run_celltype_recovery_and_significance(
     return pd.DataFrame(sig_rows), H_fin, sample_fin_state
 
 
-def run_ecotypes_recovery(all_H_full: pd.DataFrame, sample_fin_states: dict, ecotypes_df: pd.DataFrame):
+def run_ecotypes_recovery(
+    all_H_full: pd.DataFrame, sample_fin_states: dict, ecotypes_df: pd.DataFrame
+):
     """Exact port of pipeline/ecotypes_recovery.R lines 44-101."""
     # Check AssignedToEcotypeStates (line 44-56 & line 99)
     assigned_any_ecotype_state = set()
@@ -303,7 +312,9 @@ def run_ecotypes_recovery(all_H_full: pd.DataFrame, sample_fin_states: dict, eco
 
 def load_table_s3d_s4a():
     # Parse EcoTyper Cell 2021 Table S3D (Meta-z score across 7 scRNA-seq cohorts)
-    s3d = pd.read_excel(DATA / "signatures" / "ecotyper_cell2021_tableS3.xlsx", sheet_name="S3D", skiprows=5)
+    s3d = pd.read_excel(
+        DATA / "signatures" / "ecotyper_cell2021_tableS3.xlsx", sheet_name="S3D", skiprows=5
+    )
     s3d = s3d.iloc[:, [0, 1, 9]].copy()
     s3d.columns = ["CT_pretty", "State", "Published_scRNA_MetaZ"]
     s3d = s3d.dropna(subset=["CT_pretty", "State"])
@@ -326,34 +337,56 @@ def load_table_s3d_s4a():
     s3d["ID"] = s3d["CellType"] + "_" + s3d["State"].astype(str).str.strip()
     s3d["Published_scRNA_MetaZ"] = pd.to_numeric(s3d["Published_scRNA_MetaZ"], errors="coerce")
 
-    s4a = pd.read_excel(DATA / "signatures" / "ecotyper_cell2021_tableS4.xlsx", sheet_name="S4A", skiprows=7)
+    s4a = pd.read_excel(
+        DATA / "signatures" / "ecotyper_cell2021_tableS4.xlsx", sheet_name="S4A", skiprows=7
+    )
     s4a = s4a.iloc[:, [0, 1, 3, 4, 6, 7, 9]].copy()
-    s4a.columns = ["CT_pretty", "State", "Annotation", "Ecotype_S4A", "OS_Z", "Jaccard_Lambrechts", "Jaccard_Zilionis"]
+    s4a.columns = [
+        "CT_pretty",
+        "State",
+        "Annotation",
+        "Ecotype_S4A",
+        "OS_Z",
+        "Jaccard_Lambrechts",
+        "Jaccard_Zilionis",
+    ]
     s4a = s4a.dropna(subset=["CT_pretty", "State"])
     s4a["CellType"] = s4a["CT_pretty"].astype(str).str.strip().map(ct_pretty_to_dir)
     s4a["ID"] = s4a["CellType"] + "_" + s4a["State"].astype(str).str.strip()
-    return s3d[["ID", "Published_scRNA_MetaZ"]], s4a[["ID", "Annotation", "Ecotype_S4A", "OS_Z", "Jaccard_Lambrechts", "Jaccard_Zilionis"]]
+    return s3d[["ID", "Published_scRNA_MetaZ"]], s4a[
+        ["ID", "Annotation", "Ecotype_S4A", "OS_Z", "Jaccard_Lambrechts", "Jaccard_Zilionis"]
+    ]
 
 
-def evaluate_cohort(name: str, expr_df: pd.DataFrame, ecotypes_df: pd.DataFrame, n_bootstraps: int = 30):
+def evaluate_cohort(
+    name: str, expr_df: pd.DataFrame, ecotypes_df: pd.DataFrame, n_bootstraps: int = 30
+):
     t0 = time.time()
-    print(f"\n{'='*80}\nRunning official EcoTyper recovery + {n_bootstraps}-bootstrap significance on: {name} (n={expr_df.shape[1]})\n{'='*80}")
+    print(
+        f"\n{'=' * 80}\nRunning official EcoTyper recovery + {n_bootstraps}-bootstrap significance on: {name} (n={expr_df.shape[1]})\n{'=' * 80}"
+    )
     sig_parts = []
     H_parts = []
     fin_states = {}
     for ct in CELL_TYPES:
         tct = time.time()
-        df_s, H_fin, st_ser = run_celltype_recovery_and_significance(ct, expr_df, n_bootstraps=n_bootstraps)
+        df_s, H_fin, st_ser = run_celltype_recovery_and_significance(
+            ct, expr_df, n_bootstraps=n_bootstraps
+        )
         sig_parts.append(df_s)
         H_parts.append(H_fin)
         fin_states[ct] = st_ser
         n_sig = int(df_s["Significant_Z_gt_1_65"].sum())
         med_z = float(df_s["Z"].median())
-        print(f"  [{ct:26s}] {n_sig:2d}/{len(df_s):2d} states Z>1.65 | median Z={med_z:6.2f} | max Z={df_s['Z'].max():6.2f} ({time.time()-tct:.1f}s)")
+        print(
+            f"  [{ct:26s}] {n_sig:2d}/{len(df_s):2d} states Z>1.65 | median Z={med_z:6.2f} | max Z={df_s['Z'].max():6.2f} ({time.time() - tct:.1f}s)"
+        )
 
     sig_all = pd.concat(sig_parts, ignore_index=True)
     all_H_full = pd.concat(H_parts, axis=0)
-    ce_H_norm, assigned_ce, assign_q, all_H_eco = run_ecotypes_recovery(all_H_full, fin_states, ecotypes_df)
+    ce_H_norm, assigned_ce, assign_q, all_H_eco = run_ecotypes_recovery(
+        all_H_full, fin_states, ecotypes_df
+    )
 
     # Within-Ecotype pairwise Spearman correlation of official NMF H
     ce_rows = []
@@ -373,7 +406,10 @@ def evaluate_cohort(name: str, expr_df: pd.DataFrame, ecotypes_df: pd.DataFrame,
                 n_states_Z_gt_1_65=int(sub_sig["Significant_Z_gt_1_65"].sum()),
                 n_nonEpi_states=int((sub_sig["CellType"] != "Epithelial.cells").sum()),
                 n_nonEpi_Z_gt_1_65=int(
-                    ((sub_sig["CellType"] != "Epithelial.cells") & sub_sig["Significant_Z_gt_1_65"]).sum()
+                    (
+                        (sub_sig["CellType"] != "Epithelial.cells")
+                        & sub_sig["Significant_Z_gt_1_65"]
+                    ).sum()
                 ),
                 median_Z=round(float(sub_sig["Z"].median()), 2),
                 min_Z=round(float(sub_sig["Z"].min()), 2),
@@ -390,10 +426,16 @@ def evaluate_cohort(name: str, expr_df: pd.DataFrame, ecotypes_df: pd.DataFrame,
     n_non_epi_sig = int(
         ((sig_all["CellType"] != "Epithelial.cells") & sig_all["Significant_Z_gt_1_65"]).sum()
     )
-    print(f"\nSUMMARY [{name}] ({time.time()-t0:.1f}s):")
-    print(f"  ALL 69 states passing Z > 1.65:          {sig_all['Significant_Z_gt_1_65'].sum()}/69 ({100*sig_all['Significant_Z_gt_1_65'].mean():.1f}%) | median Z = {sig_all['Z'].median():.2f}")
-    print(f"  63 NON-EPITHELIAL states passing Z>1.65: {n_non_epi_sig}/{n_non_epi_tot} ({100*n_non_epi_sig/n_non_epi_tot:.1f}%) | median Z = {sig_all.loc[sig_all['CellType']!='Epithelial.cells', 'Z'].median():.2f}")
-    print(f"  Samples assigned to CE1-CE10 (FDR<0.25): {n_assigned}/{len(assigned_ce)} ({100*n_assigned/len(assigned_ce):.1f}%)")
+    print(f"\nSUMMARY [{name}] ({time.time() - t0:.1f}s):")
+    print(
+        f"  ALL 69 states passing Z > 1.65:          {sig_all['Significant_Z_gt_1_65'].sum()}/69 ({100 * sig_all['Significant_Z_gt_1_65'].mean():.1f}%) | median Z = {sig_all['Z'].median():.2f}"
+    )
+    print(
+        f"  63 NON-EPITHELIAL states passing Z>1.65: {n_non_epi_sig}/{n_non_epi_tot} ({100 * n_non_epi_sig / n_non_epi_tot:.1f}%) | median Z = {sig_all.loc[sig_all['CellType'] != 'Epithelial.cells', 'Z'].median():.2f}"
+    )
+    print(
+        f"  Samples assigned to CE1-CE10 (FDR<0.25): {n_assigned}/{len(assigned_ce)} ({100 * n_assigned / len(assigned_ce):.1f}%)"
+    )
     return sig_all, ce_summary, assigned_ce
 
 
@@ -401,25 +443,35 @@ def main():
     t_start = time.time()
     ecotypes_df = pd.read_table(ECO_DIR / "ecotypes.txt")
     expr_all, info_all = load_depmap_24q4()
-    print(f"Loaded DepMap 24Q4 pure solid cancer lines: {expr_all.shape[0]} genes x {expr_all.shape[1]} lines")
+    print(
+        f"Loaded DepMap 24Q4 pure solid cancer lines: {expr_all.shape[0]} genes x {expr_all.shape[1]} lines"
+    )
     assert expr_all.shape[1] == 1329, f"Expected 1329, got {expr_all.shape[1]}"
 
     # Strict epithelial-organ carcinoma-only cohort
     is_carc = ~info_all["OncotreeLineage"].isin(NON_CARCINOMA_LINEAGES)
     expr_carc = expr_all.loc[:, is_carc]
-    print(f"Strict epithelial-organ CARCINOMA subset: {expr_carc.shape[1]} lines (lineages: {sorted(info_all.loc[is_carc, 'OncotreeLineage'].unique())})")
+    print(
+        f"Strict epithelial-organ CARCINOMA subset: {expr_carc.shape[1]} lines (lineages: {sorted(info_all.loc[is_carc, 'OncotreeLineage'].unique())})"
+    )
 
-    # 1. Full 1,329 pure solid cancer cell lines
-    sig_1329, ce_1329, assign_1329 = evaluate_cohort("DepMap_1329_SolidCancer", expr_all, ecotypes_df, n_bootstraps=30)
+    # Full 1,329 pure solid cancer cell lines
+    sig_1329, ce_1329, assign_1329 = evaluate_cohort(
+        "DepMap_1329_SolidCancer", expr_all, ecotypes_df, n_bootstraps=30
+    )
 
-    # 2. Strict 889 pure epithelial-organ carcinoma cell lines
-    sig_carc, ce_carc, assign_carc = evaluate_cohort(f"DepMap_{expr_carc.shape[1]}_PureCarcinoma", expr_carc, ecotypes_df, n_bootstraps=30)
+    # Strict 889 pure epithelial-organ carcinoma cell lines
+    sig_carc, ce_carc, assign_carc = evaluate_cohort(
+        f"DepMap_{expr_carc.shape[1]}_PureCarcinoma", expr_carc, ecotypes_df, n_bootstraps=30
+    )
 
-    # 3. Synthetic Gaussian independent-gene calibration control (same gene universe, n=1329)
+    # Synthetic Gaussian independent-gene calibration control (same gene universe, n=1329)
     rng_null = np.random.default_rng(2026)
     null_mat = rng_null.standard_normal(size=(expr_all.shape[0], expr_all.shape[1]))
     expr_null = pd.DataFrame(null_mat, index=expr_all.index, columns=expr_all.columns)
-    sig_null, ce_null, assign_null = evaluate_cohort("Calibration_GaussianNull_1329", expr_null, ecotypes_df, n_bootstraps=30)
+    sig_null, ce_null, assign_null = evaluate_cohort(
+        "Calibration_GaussianNull_1329", expr_null, ecotypes_df, n_bootstraps=30
+    )
 
     # Merge with published Table S3D & S4A + Ecotype mapping
     s3d, s4a = load_table_s3d_s4a()
@@ -457,16 +509,23 @@ def main():
     pd.set_option("display.width", 240)
     pd.set_option("display.max_columns", 25)
     pd.set_option("display.max_rows", 100)
-    print("\n=== ECOTYPE-LEVEL SUMMARY ACROSS ALL 3 COHORTS ===")
+    print("\nEcotype scores across cohorts")
     print(ce_all.to_string(index=False))
 
-    print("\n=== ALL 69 STATES: DepMap 1,329 Z vs Pure Carcinoma Z vs Gaussian Null Z vs Published scRNA Meta-Z ===")
+    print("\nRecovery statistics for the 69 carcinoma states")
     cols = [
-        "ID", "Ecotype", "n_state_markers", "Z", "Z_PureCarcinoma", "Z_GaussianNull",
-        "Published_scRNA_MetaZ", "OS_Z", "Annotation",
+        "ID",
+        "Ecotype",
+        "n_state_markers",
+        "Z",
+        "Z_PureCarcinoma",
+        "Z_GaussianNull",
+        "Published_scRNA_MetaZ",
+        "OS_Z",
+        "Annotation",
     ]
     print(merged.sort_values("Z", ascending=False)[cols].round(2).to_string(index=False))
-    print(f"\nTotal runtime: {time.time()-t_start:.1f}s")
+    print(f"\nTotal runtime: {time.time() - t_start:.1f}s")
 
 
 if __name__ == "__main__":

@@ -1,21 +1,11 @@
-"""Step 1B (v10 NM Analysis): Task 1 Physical Presence/Absence Benchmark on DREAM GSE199324
-Runs TRUE Official R CRAN NMF (v0.28) + verbatim digitalcytometry/ecotyper
-(`pipeline__lib__ecotyper.R`, 30-bootstrap recovery Z > 1.65) across all 12 Carcinoma EcoTyper
-cell types (69 states) on:
-  - BM_60_TumorLike (60 realistic tumor-like physical mixtures, 54-85% breast/CRC cancer RNA)
-  - ALL_96 (all 96 physical wet-lab mixtures, BM1-BM60 + RM1-RM36)
+"""Estimate cohort recovery in DREAM with the EcoTyper R functions.
 
-Exact physical ground truth from DREAM S7-S8 (13 physically pipetted populations):
-  - PHYSICALLY 0.0000% ABSENT in all 96 mixtures (3 cell types, 14 states):
-      PMNs (Neutrophils, 3 states), Mast.cells (6 states), PCs (Plasma cells, 5 states)
-  - PHYSICALLY PRESENT in BM_60 & ALL_96 (9 cell types, 55 states):
-      Epithelial.cells (6), Fibroblasts (8), Endothelial.cells (5), Monocytes.and.Macrophages (9),
-      Dendritic.cells (8), CD4.T.cells (7), CD8.T.cells (5), NK.cells (4), B.cells (3)
-
-Also evaluates EchoAudit frozen Grade-A/B source-fidelity gate (and mean posterior E[w] >= 0.40)
-on the exact same 69 Carcinoma EcoTyper states to report False-Positive Rate (on 0%-absent states),
-True-Positive Rate (on physically present states), and Abstention Rate side-by-side!
+Report the 69 catalog states, including 63 non-epithelial states. Keep
+two additional mapped states in the export for traceability. The omitted
+inputs are neutrophils, mast cells and plasma cells (3, 6 and 6 states).
+The script uses R's configured library directories and runs all 24 jobs.
 """
+
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -32,16 +22,26 @@ from paths import ROOT, get_rscript
 
 DATA_DIR = ROOT / "temp" / "data" / "dream_gse199324"
 ECO_W_DIR = ROOT / "data" / "ecotyper_official" / "W_matrices"
-ECO_LIB_R = (ROOT / "data" / "ecotyper_official" / "official_code" / "pipeline__lib__ecotyper.R").as_posix()
+ECO_LIB_R = (
+    ROOT / "data" / "ecotyper_official" / "official_code" / "pipeline__lib__ecotyper.R"
+).as_posix()
 OUT_DIR = ROOT / "results" / "v10_dream_gse199324"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 ABSENT_CTS = {"PMNs", "Mast.cells", "PCs"}
 ALL_CTS = [
-    "PMNs", "Mast.cells", "PCs",
-    "Epithelial.cells", "Fibroblasts", "Endothelial.cells",
-    "Monocytes.and.Macrophages", "Dendritic.cells",
-    "CD4.T.cells", "CD8.T.cells", "NK.cells", "B.cells",
+    "PMNs",
+    "Mast.cells",
+    "PCs",
+    "Epithelial.cells",
+    "Fibroblasts",
+    "Endothelial.cells",
+    "Monocytes.and.Macrophages",
+    "Dendritic.cells",
+    "CD4.T.cells",
+    "CD8.T.cells",
+    "NK.cells",
+    "B.cells",
 ]
 
 CT_TO_SIGPREFIX = {
@@ -62,15 +62,12 @@ CT_TO_SIGPREFIX = {
 
 def run_one_ct(td: Path, cache_dir: Path, cname: str, expr_path: Path, ct: str):
     z_out = cache_dir / f"Z_{cname}_{ct}.tsv"
-    if z_out.exists() and z_out.stat().st_size > 20:
-        return cname, ct, pd.read_table(z_out), 0.0, ""
     w_path = sorted(ECO_W_DIR.glob(f"{ct}__*__W.txt"))[0]
     gi_path = sorted(ECO_W_DIR.glob(f"{ct}__*__initial_gene_info.txt"))[0]
     map_path = sorted(ECO_W_DIR.glob(f"{ct}__*__mapping_to_initial_states.txt"))[0]
     r_script = td / f"run_{cname}_{ct}.R"
 
     r_code = f'''
-if (dir.exists("C:/R/library/4.6")) .libPaths(c("C:/R/library/4.6", .libPaths()))
 suppressPackageStartupMessages(library(NMF))
 source("{ECO_LIB_R}")
 W <- read.delim("{w_path.as_posix()}", check.names=FALSE)
@@ -116,7 +113,9 @@ write.table(df_out, "{z_out.as_posix()}", sep="\\t", row.names=FALSE, quote=FALS
 '''
     r_script.write_text(r_code, encoding="utf-8")
     t_r = time.time()
-    proc = subprocess.run([get_rscript(), str(r_script)], capture_output=True, text=True, check=False)
+    proc = subprocess.run(
+        [get_rscript(), str(r_script)], capture_output=True, text=True, check=False
+    )
     dt = time.time() - t_r
     if proc.returncode != 0:
         return cname, ct, None, dt, proc.stderr[:400]
@@ -125,9 +124,7 @@ write.table(df_out, "{z_out.as_posix()}", sep="\\t", row.names=FALSE, quote=FALS
 
 def main():
     t0 = time.time()
-    print("=" * 102)
-    print("V10 STEP 1B: OFFICIAL R CRAN NMF + VERBATIM ECOTYPER 30-BOOT RECOVERY ON DREAM GSE199324")
-    print("=" * 102, flush=True)
+    print("DREAM recovery, 30 permutations per cell type")
 
     tpm = pd.read_csv(DATA_DIR / "GSE199324_symbol_tpm.csv.gz", index_col=0)
     props = pd.read_table(DATA_DIR / "dream_props_S7_S8_13ct.tsv", index_col=0)
@@ -135,7 +132,7 @@ def main():
     bm60 = [s for s in admix if s.startswith("BM")]
     expr_log = np.log2(tpm[admix] + 1.0)
 
-    # Load frozen EchoAudit grades from pre-registered manifest (ZERO DREAM peeking!)
+    # Map states before evaluating recovery.
     man = pd.read_table(OUT_DIR / "dream_preregistered_signature_map.tsv").set_index("sig_id")
 
     rows = []
@@ -152,14 +149,20 @@ def main():
         jobs = [(cname, ct) for cname in ("BM_60_TumorLike", "ALL_96") for ct in ALL_CTS]
         results_map = {}
         with ThreadPoolExecutor(max_workers=4) as ex:
-            futs = {ex.submit(run_one_ct, td, cache_dir, cname, expr_paths[cname], ct): (cname, ct) for cname, ct in jobs}
+            futs = {
+                ex.submit(run_one_ct, td, cache_dir, cname, expr_paths[cname], ct): (cname, ct)
+                for cname, ct in jobs
+            }
             for fut in as_completed(futs):
                 cname, ct, z_df, dt, err = fut.result()
                 results_map[(cname, ct)] = (z_df, dt, err)
                 if z_df is not None:
                     n_pass = int((z_df["Z"] > 1.65).sum())
                     status = "0%_ABSENT" if ct in ABSENT_CTS else "PRESENT  "
-                    print(f"  [{cname:15s} | {status}] {ct:26s}: Official Z>1.65 = {n_pass:2d}/{len(z_df):2d} ({100*n_pass/len(z_df):5.1f}%) | maxZ={z_df['Z'].max():+6.2f} ({dt:.1f}s)", flush=True)
+                    print(
+                        f"  [{cname:15s} | {status}] {ct:26s}: Official Z>1.65 = {n_pass:2d}/{len(z_df):2d} ({100 * n_pass / len(z_df):5.1f}%) | maxZ={z_df['Z'].max():+6.2f} ({dt:.1f}s)",
+                        flush=True,
+                    )
                 else:
                     print(f"  [ERR {cname} {ct}]: {err}", flush=True)
 
@@ -167,59 +170,52 @@ def main():
             for ct in ALL_CTS:
                 z_df, _, _ = results_map[(cname, ct)]
                 if z_df is None:
-                    continue
+                    error = results_map[(cname, ct)][2]
+                    raise RuntimeError(f"Recovery failed for {cname}/{ct}: {error}")
                 is_absent = ct in ABSENT_CTS
                 for zr in z_df.itertuples():
                     sid = f"{CT_TO_SIGPREFIX[ct]} {zr.State}"
                     in_cat = sid in man.index
                     grade = str(man.loc[sid, "EchoAudit_Grade"]) if in_cat else "NOT_IN_69_CATALOG"
                     is_ab = grade.startswith("GRADE_A") or grade.startswith("GRADE_B")
-                    rows.append(dict(
-                        cohort=cname, CellType=ct, State=zr.State, sig_id=sid,
-                        in_69_catalog=in_cat,
-                        physically_absent=is_absent,
-                        Z_official=float(zr.Z), pass_official=bool(zr.Z > 1.65),
-                        EchoAudit_Grade=grade, echoaudit_eligible_AB=is_ab,
-                        pass_gradeAB_gated=bool((zr.Z > 1.65) and is_ab),
-                    ))
+                    rows.append(
+                        dict(
+                            cohort=cname,
+                            CellType=ct,
+                            State=zr.State,
+                            sig_id=sid,
+                            in_69_catalog=in_cat,
+                            physically_absent=is_absent,
+                            Z_official=float(zr.Z),
+                            pass_official=bool(zr.Z > 1.65),
+                            EchoAudit_Grade=grade,
+                            echoaudit_eligible_AB=is_ab,
+                            pass_gradeAB_gated=bool((zr.Z > 1.65) and is_ab),
+                        )
+                    )
 
     df = pd.DataFrame(rows)
+    if df.duplicated(["cohort", "sig_id"]).any():
+        raise ValueError("Duplicate cohort-state pair")
+    expected = {key for key in man.index if key.startswith("EcoTyper::")}
+    if len(expected) != 69:
+        raise ValueError(f"Expected 69 catalog states, found {len(expected)}")
+    reported = df.loc[df.in_69_catalog & df.CellType.ne("Epithelial.cells")]
+    for name in expr_paths:
+        found = set(df.loc[(df.cohort == name) & df.in_69_catalog, "sig_id"])
+        if found != expected:
+            raise ValueError(f"Incomplete recovery for {name}: {sorted(expected - found)}")
     df.to_csv(OUT_DIR / "dream_task1_official_ecotyper_69states.tsv", sep="\t", index=False)
-
-    print("\n" + "=" * 102)
-    print("TASK 1 SUMMARY ON PHYSICAL WET-LAB MIXTURES (OFFICIAL R CRAN NMF ECOTYPER 30-BOOT Z>1.65)")
-    print("=" * 102)
-    for cname in ["BM_60_TumorLike", "ALL_96"]:
-        sub = df[df["cohort"] == cname]
-        ab = sub[sub["physically_absent"]]
-        pr = sub[~sub["physically_absent"]]
-        pr_ne = pr[pr["CellType"] != "Epithelial.cells"]
-        print(f"\n--- {cname} ---")
-        print(
-            f"  Physically 0.00% ABSENT  (PMNs+Mast+PCs, n={len(ab):2d}): "
-            f"Official Z>1.65 = {ab.pass_official.sum():2d}/{len(ab)} ({100*ab.pass_official.mean():5.1f}%) | "
-            f"Grade-A/B gated = {ab.pass_gradeAB_gated.sum():2d}/{len(ab)} ({100*ab.pass_gradeAB_gated.mean():5.1f}%) "
-            f"[abstained={(~ab.echoaudit_eligible_AB).sum()}/{len(ab)}]"
-        )
-        for ct in ["PMNs", "Mast.cells", "PCs"]:
-            sc = ab[ab["CellType"] == ct]
-            print(f"    {ct:12s} (0%): Official={sc.pass_official.sum()}/{len(sc)} | GradeAB_gated={sc.pass_gradeAB_gated.sum()}/{len(sc)} | Zs={[round(x,2) for x in sc.Z_official]} | Grades={sc.EchoAudit_Grade.str[:7].tolist()}")
-        print(
-            f"  Physically PRESENT (all 9 cts,          n={len(pr):2d}): "
-            f"Official Z>1.65 = {pr.pass_official.sum():2d}/{len(pr)} ({100*pr.pass_official.mean():5.1f}%) | "
-            f"Grade-A/B gated = {pr.pass_gradeAB_gated.sum():2d}/{len(pr)} ({100*pr.pass_gradeAB_gated.mean():5.1f}%) "
-            f"[abstained={(~pr.echoaudit_eligible_AB).sum()}/{len(pr)}]"
-        )
-        print(
-            f"  Physically PRESENT (8 non-epi cts,      n={len(pr_ne):2d}): "
-            f"Official Z>1.65 = {pr_ne.pass_official.sum():2d}/{len(pr_ne)} ({100*pr_ne.pass_official.mean():5.1f}%) | "
-            f"Grade-A/B gated = {pr_ne.pass_gradeAB_gated.sum():2d}/{len(pr_ne)} ({100*pr_ne.pass_gradeAB_gated.mean():5.1f}%) "
-            f"[abstained={(~pr_ne.echoaudit_eligible_AB).sum()}/{len(pr_ne)}]"
-        )
-        print(f"  Among Grade-A/B eligible PRESENT non-epi ({pr_ne.echoaudit_eligible_AB.sum()}): recall = {pr_ne.loc[pr_ne.echoaudit_eligible_AB, 'pass_official'].sum()}/{pr_ne.echoaudit_eligible_AB.sum()} ({100*pr_ne.loc[pr_ne.echoaudit_eligible_AB, 'pass_official'].mean():.1f}%)")
-        if ab.echoaudit_eligible_AB.sum() > 0:
-            print(f"  Among Grade-A/B eligible ABSENT          ({ab.echoaudit_eligible_AB.sum()}): FPR    = {ab.loc[ab.echoaudit_eligible_AB, 'pass_official'].sum()}/{ab.echoaudit_eligible_AB.sum()} ({100*ab.loc[ab.echoaudit_eligible_AB, 'pass_official'].mean():.1f}%)")
-    print(f"\n[DONE] Task 1 Official R EcoTyper completed in {time.time()-t0:.1f}s.")
+    for (cohort, absent), group in reported.groupby(["cohort", "physically_absent"]):
+        label = "omitted" if absent else "represented"
+        for gate, rows in (("all", group), ("A/B", group[group.echoaudit_eligible_AB])):
+            finite = np.isfinite(rows.Z_official)
+            passed = (finite & rows.Z_official.gt(1.65)).sum()
+            print(
+                f"{cohort} {label} {gate}: candidates={len(group)} retained={len(rows)} "
+                f"finite={finite.sum()} passed={passed}"
+            )
+    print(f"Elapsed: {time.time() - t0:.1f} s")
 
 
 if __name__ == "__main__":

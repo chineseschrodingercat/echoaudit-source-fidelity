@@ -63,6 +63,23 @@ def get_rscript() -> str:
     )
 
 
+def literature_dir(root: Path) -> Path:
+    """Locate the source papers without guessing between multiple manifests."""
+    configured = os.environ.get("ECHOAUDIT_LITERATURE", "").strip() or _CFG.get("literature")
+    if configured:
+        path = Path(configured).expanduser()
+        return (path if path.is_absolute() else root / path).resolve()
+
+    folder = root / "data" / "signatures"
+    default = folder / "literature"
+    if (default / "MANIFEST.csv").is_file():
+        return default
+    sources = [item.parent for item in folder.glob("*/MANIFEST.csv") if item.is_file()]
+    if len(sources) > 1:
+        raise ValueError("Found multiple study manifests. Set ECHOAUDIT_LITERATURE to select one.")
+    return sources[0] if sources else default
+
+
 ROOT = get_root()
 DATA = ROOT / "data"
 RESULTS = ROOT / "results"

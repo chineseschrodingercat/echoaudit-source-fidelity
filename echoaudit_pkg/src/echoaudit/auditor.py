@@ -21,6 +21,19 @@ class EchoAuditThresholds:
     grade_a_shapley_min_pct: float = 30.0
 
 
+def _flag(value, name):
+    """Parse flags read from TSVs without relying on the truth of strings or NaN."""
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    if isinstance(value, (int, float, np.integer, np.floating)) and value in (0, 1):
+        return bool(value)
+    if isinstance(value, str):
+        token = value.strip().lower()
+        if token in {"true", "false", "0", "1"}:
+            return token in {"true", "1"}
+    raise ValueError(f"Expected a boolean for {name}, got {value!r}")
+
+
 def grade_signature_row(
     named_parent: str,
     strict_cell_type: bool,
@@ -51,12 +64,13 @@ def grade_signature_row(
       - GRADE_A_BULK_READY
     """
     valid_set = set(valid_lineages)
-    if (not bool(strict_cell_type)) or (named_parent not in valid_set):
+    if (not _flag(strict_cell_type, "strict_cell_type")) or (named_parent not in valid_set):
         return (
             "EXEMPT_FUNCTIONAL_OR_NONTME",
             "Multi-compartment functional/ecosystem or non-TME tissue module (audited descriptively)",
         )
 
+    dominated = _flag(cross_lineage_dominated, "cross_lineage_dominated")
     is_non_epi = named_parent != "epithelial"
     if not (np.isfinite(parent_shapley_pct) and np.isfinite(parent_R)):
         return (
@@ -82,13 +96,13 @@ def grade_signature_row(
             "GRADE_D_SCNA_DOSAGE_ARTIFACT",
             f"Copy-number-associated cis rho={cn_rho:.2f} & DepMap={dm_tpm:.2f} log2(TPM+1)",
         )
-    if bool(cross_lineage_dominated) and is_non_epi and dm_valid and dm_tpm >= thresholds.cancer_leak_depmap_tpm_min:
+    if dominated and is_non_epi and dm_valid and dm_tpm >= thresholds.cancer_leak_depmap_tpm_min:
         top_str = f"{top_sh:.1f}%" if np.isfinite(top_sh) else "NA"
         return (
             "GRADE_C_CANCER_AUTONOMOUS_LEAK",
             f"Non-parent dominated by {top_lineage} ({top_str}) + DepMap={dm_tpm:.2f} log2(TPM+1)",
         )
-    if bool(cross_lineage_dominated):
+    if dominated:
         top_str = f"{top_sh:.1f}%" if np.isfinite(top_sh) else "NA"
         return (
             "GRADE_C_CROSS_LINEAGE_DOMINATED",
@@ -151,8 +165,8 @@ def grade_signature_table(
     for _, row in out.iterrows():
         g, rsn = grade_signature_row(
             named_parent=str(row["named_parent"]),
-            strict_cell_type=bool(row["strict_cell_type"]),
-            cross_lineage_dominated=bool(row[dom_col]),
+            strict_cell_type=row["strict_cell_type"],
+            cross_lineage_dominated=row[dom_col],
             parent_shapley_pct=float(row.get("med_parent_shap_pct", np.nan)),
             parent_R=float(row.get("med_parent_R", np.nan)),
             top_lineage=str(row.get("top_med_lineage", "unknown")),

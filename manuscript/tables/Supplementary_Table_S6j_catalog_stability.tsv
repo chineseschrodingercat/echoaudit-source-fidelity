@@ -1,0 +1,461 @@
+sig_id	n_resamples	fail_proportion
+Bagaev::Effector_cells	2000	0.0
+Bagaev::NK_cells	2000	0.0
+Bagaev::T_cells	2000	0.0
+Bagaev::B_cells	2000	0.0
+Bagaev::M1_signatures	2000	0.0
+Bagaev::Th1_signature	2000	0.0
+Bagaev::Treg	2000	0.0
+Bagaev::Neutrophil_signature	2000	0.416
+Bagaev::MDSC	2000	0.0
+Bagaev::Macrophages	2000	0.0
+Bagaev::Th2_signature	2000	0.263
+Bagaev::CAF	2000	0.0
+Bagaev::Matrix	2000	0.0
+Bagaev::Endothelium	2000	0.0
+EcoTyper::B cells S01	2000	0.9975
+EcoTyper::B cells S02	2000	1.0
+EcoTyper::B cells S03	2000	1.0
+EcoTyper::B cells S04	2000	1.0
+EcoTyper::B cells S05	2000	1.0
+EcoTyper::CD4 T cells S01	2000	0.396
+EcoTyper::CD4 T cells S02	2000	0.0
+EcoTyper::CD4 T cells S03	2000	1.0
+EcoTyper::CD4 T cells S04	2000	1.0
+EcoTyper::CD4 T cells S05	2000	1.0
+EcoTyper::CD4 T cells S06	2000	1.0
+EcoTyper::CD4 T cells S07	2000	1.0
+EcoTyper::CD8 T cells S01	2000	0.0
+EcoTyper::CD8 T cells S02	2000	1.0
+EcoTyper::CD8 T cells S03	2000	0.0
+EcoTyper::Dendritic cells S01	2000	0.9825
+EcoTyper::Dendritic cells S02	2000	0.0
+EcoTyper::Dendritic cells S03	2000	1.0
+EcoTyper::Dendritic cells S04	2000	0.9205
+EcoTyper::Dendritic cells S05	2000	1.0
+EcoTyper::Dendritic cells S06	2000	0.0005
+EcoTyper::Dendritic cells S07	2000	0.832
+EcoTyper::Dendritic cells S08	2000	1.0
+EcoTyper::Endothelial cells S01	2000	0.644
+EcoTyper::Endothelial cells S02	2000	0.5965
+EcoTyper::Endothelial cells S04	2000	1.0
+EcoTyper::Endothelial cells S05	2000	1.0
+EcoTyper::Epithelial cells S01	2000	0.0
+EcoTyper::Epithelial cells S02	2000	0.008
+EcoTyper::Epithelial cells S03	2000	0.0225
+EcoTyper::Epithelial cells S04	2000	0.8015
+EcoTyper::Epithelial cells S05	2000	0.0
+EcoTyper::Epithelial cells S06	2000	0.0
+EcoTyper::Fibroblasts S01	2000	0.9915
+EcoTyper::Fibroblasts S02	2000	0.0235
+EcoTyper::Fibroblasts S03	2000	0.0
+EcoTyper::Fibroblasts S04	2000	1.0
+EcoTyper::Fibroblasts S05	2000	1.0
+EcoTyper::Fibroblasts S06	2000	1.0
+EcoTyper::Fibroblasts S08	2000	1.0
+EcoTyper::Mast cells S01	2000	1.0
+EcoTyper::Mast cells S02	2000	1.0
+EcoTyper::Mast cells S03	2000	1.0
+EcoTyper::Mast cells S04	2000	0.0
+EcoTyper::Mast cells S05	2000	1.0
+EcoTyper::Mast cells S06	2000	0.0
+EcoTyper::Monocytes/Macrophages S01	2000	0.0
+EcoTyper::Monocytes/Macrophages S02	2000	0.0
+EcoTyper::Monocytes/Macrophages S03	2000	0.0
+EcoTyper::Monocytes/Macrophages S04	2000	0.0
+EcoTyper::Monocytes/Macrophages S05	2000	1.0
+EcoTyper::Monocytes/Macrophages S06	2000	1.0
+EcoTyper::Monocytes/Macrophages S07	2000	1.0
+EcoTyper::Monocytes/Macrophages S08	2000	1.0
+EcoTyper::Monocytes/Macrophages S09	2000	1.0
+EcoTyper::Neutrophils S01	2000	1.0
+EcoTyper::Neutrophils S02	2000	1.0
+EcoTyper::Neutrophils S03	2000	1.0
+EcoTyper::NK cells S01	2000	0.061
+EcoTyper::NK cells S02	2000	1.0
+EcoTyper::NK cells S03	2000	1.0
+EcoTyper::NK cells S04	2000	1.0
+EcoTyper::NK cells S05	2000	1.0
+EcoTyper::Plasma cells S01	2000	0.2395
+EcoTyper::Plasma cells S02	2000	1.0
+EcoTyper::Plasma cells S03	2000	1.0
+EcoTyper::Plasma cells S04	2000	1.0
+EcoTyper::Plasma cells S05	2000	1.0
+EcoTyper::Plasma cells S06	2000	1.0
+Salcher::TRN_38 (Table S4)	2000	1.0
+Salcher::TAN_18 (Table S4)	2000	1.0
+Salcher::NAN_20 (Table S4)	2000	1.0
+SalcherS5::B cell	2000	0.0455
+SalcherS5::Endothelial cell	2000	0.0
+SalcherS5::Macrophage	2000	0.0075
+SalcherS5::Mast cell	2000	0.9985
+SalcherS5::Monocyte	2000	0.0
+SalcherS5::Neutrophils	2000	0.9975
+SalcherS5::Plasma cell	2000	0.7405
+SalcherS5::Stromal	2000	0.0
+SalcherS5::T cell CD4	2000	0.049
+SalcherS5::T cell CD8	2000	0.0
+SalcherS5::T cell regulatory	2000	0.0995
+SalcherS5::Tumor cells	2000	0.0
+WuCell2024::S100A12+_top20	2000	1.0
+WuCell2024::S100A12+_top50	2000	1.0
+WuCell2024::HLA-DR+CD74+_top20	2000	1.0
+WuCell2024::HLA-DR+CD74+_top50	2000	1.0
+WuCell2024::VEGFA+SPP1+_top20	2000	1.0
+WuCell2024::VEGFA+SPP1+_top50	2000	1.0
+WuCell2024::TXNIP+_top20	2000	1.0
+WuCell2024::TXNIP+_top50	2000	1.0
+WuCell2024::CXCL8+IL1B+_top20	2000	1.0
+WuCell2024::CXCL8+IL1B+_top50	2000	1.0
+WuCell2024::CXCR2+_top20	2000	1.0
+WuCell2024::CXCR2+_top50	2000	1.0
+WuCell2024::IFIT1+ISG15+_top20	2000	1.0
+WuCell2024::IFIT1+ISG15+_top50	2000	1.0
+WuCell2024::MMP9+_top20	2000	1.0
+WuCell2024::MMP9+_top50	2000	1.0
+WuCell2024::NFKBIZ+HIF1A+_top20	2000	1.0
+WuCell2024::NFKBIZ+HIF1A+_top50	2000	1.0
+WuCell2024::ARG1+_top20	2000	1.0
+WuCell2024::ARG1+_top50	2000	1.0
+VegliaJEM2021::Human_PMN_MDSC	2000	1.0
+Gungabeesoon2023::Immunosuppression	2000	1.0
+Gungabeesoon2023::ECM remodeling	2000	1.0
+Gungabeesoon2023::Tumor proliferation	2000	1.0
+Gungabeesoon2023::Myeloid cell recruitment	2000	1.0
+Gungabeesoon2023::Angiogenesis	2000	1.0
+Gungabeesoon2023::Neutrophil degranulation	2000	1.0
+Gungabeesoon2023::Neutrophil cytotoxicity	2000	1.0
+Gungabeesoon2023::Interferon signaling	2000	1.0
+Gungabeesoon2023::aCD40_N2_top25	2000	1.0
+Gungabeesoon2023::aCD40_N3_top25	2000	1.0
+Gungabeesoon2023::aCD40_N5_top25	2000	1.0
+PublishedBench::NeutIFN-15	2000	1.0
+PublishedBench::Neutrophil abundance	2000	1.0
+PublishedBench::IFN-gamma-6	2000	0.0
+PublishedBench::ISG.RS	2000	0.001
+PublishedBench::IMmotion150 Angio	2000	0.0
+PublishedBench::IMmotion150 Teff	2000	0.0
+PublishedBench::IMmotion150 Myeloid	2000	0.0
+PublishedBench::Ayers 18-gene GEP	2000	0.0485
+PublishedBench::CD8 exhaustion	2000	0.0
+PublishedBench::TLS / B-cell	2000	0.0
+PublishedBench::Pan-F-TBRS (CAF)	2000	0.013
+EcoTyperLymphoma::B.cells S01	2000	1.0
+EcoTyperLymphoma::B.cells S02	2000	1.0
+EcoTyperLymphoma::B.cells S03	2000	1.0
+EcoTyperLymphoma::B.cells S04	2000	1.0
+EcoTyperLymphoma::B.cells S05	2000	1.0
+EcoTyperLymphoma::Dendritic.cells S01	2000	1.0
+EcoTyperLymphoma::Dendritic.cells S02	2000	1.0
+EcoTyperLymphoma::Dendritic.cells S03	2000	0.9875
+EcoTyperLymphoma::Dendritic.cells S04	2000	1.0
+EcoTyperLymphoma::Endothelial.cells S01	2000	1.0
+EcoTyperLymphoma::Endothelial.cells S02	2000	0.9995
+EcoTyperLymphoma::Endothelial.cells S03	2000	1.0
+EcoTyperLymphoma::Fibroblasts S01	2000	1.0
+EcoTyperLymphoma::Fibroblasts S02	2000	1.0
+EcoTyperLymphoma::Fibroblasts S03	2000	0.9985
+EcoTyperLymphoma::Fibroblasts S04	2000	0.588
+EcoTyperLymphoma::Mast.cells S01	2000	1.0
+EcoTyperLymphoma::Mast.cells S02	2000	1.0
+EcoTyperLymphoma::Monocytes.and.Macrophages S01	2000	1.0
+EcoTyperLymphoma::Monocytes.and.Macrophages S02	2000	1.0
+EcoTyperLymphoma::Monocytes.and.Macrophages S03	2000	0.431
+EcoTyperLymphoma::Neutrophils S01	2000	1.0
+EcoTyperLymphoma::Neutrophils S02	2000	1.0
+EcoTyperLymphoma::NK.cells S01	2000	1.0
+EcoTyperLymphoma::NK.cells S02	2000	0.999
+EcoTyperLymphoma::Plasma.cells S01	2000	1.0
+EcoTyperLymphoma::Plasma.cells S02	2000	1.0
+EcoTyperLymphoma::Plasma.cells S03	2000	1.0
+EcoTyperLymphoma::T.cells.CD4 S01	2000	1.0
+EcoTyperLymphoma::T.cells.CD4 S02	2000	0.998
+EcoTyperLymphoma::T.cells.CD4 S03	2000	0.6865
+EcoTyperLymphoma::T.cells.CD4 S04	2000	1.0
+EcoTyperLymphoma::T.cells.CD8 S01	2000	1.0
+EcoTyperLymphoma::T.cells.CD8 S02	2000	0.998
+EcoTyperLymphoma::T.cells.CD8 S03	2000	1.0
+EcoTyperLymphoma::T.cells.CD8 S04	2000	0.9985
+EcoTyperLymphoma::T.cells.follicular.helper S01	2000	1.0
+EcoTyperLymphoma::T.cells.follicular.helper S02	2000	0.999
+EcoTyperLymphoma::T.cells.follicular.helper S03	2000	0.759
+EcoTyperLymphoma::Tregs S01	2000	1.0
+EcoTyperLymphoma::Tregs S02	2000	1.0
+EcoTyperLymphoma::Tregs S03	2000	1.0
+EcoTyperLymphoma::Tregs S04	2000	0.927
+EcoTyperLymphoma::Tregs S05	2000	1.0
+EcoTyperSarcoma::Epithelial.cells S01	2000	0.0
+EcoTyperSarcoma::Epithelial.cells S02	2000	0.0
+EcoTyperSarcoma::Epithelial.cells S03	2000	0.0
+EcoTyperSarcoma::Epithelial.cells S04	2000	0.0
+EcoTyperSarcoma::Fibroblasts S01	2000	0.81
+EcoTyperSarcoma::Fibroblasts S02	2000	0.8275
+EcoTyperSarcoma::Endothelial.cells S01	2000	1.0
+EcoTyperSarcoma::Endothelial.cells S02	2000	0.9965
+EcoTyperSarcoma::B.cells S01	2000	0.999
+EcoTyperSarcoma::B.cells S02	2000	1.0
+EcoTyperSarcoma::B.cells S03	2000	0.9995
+EcoTyperSarcoma::CD8.T.cells S01	2000	0.4655
+EcoTyperSarcoma::CD8.T.cells S02	2000	1.0
+EcoTyperSarcoma::CD8.T.cells S03	2000	0.9895
+EcoTyperSarcoma::Monocytes.and.Macrophages S01	2000	0.9995
+EcoTyperSarcoma::Monocytes.and.Macrophages S02	2000	0.999
+EcoTyperSarcoma::Monocytes.and.Macrophages S03	2000	0.0205
+EcoTyperSarcoma::Dendritic.cells S01	2000	1.0
+EcoTyperSarcoma::Dendritic.cells S02	2000	1.0
+EcoTyperSarcoma::Mast.cells S01	2000	0.856
+EcoTyperSarcoma::Mast.cells S02	2000	0.999
+EcoTyperSarcoma::PMNs S01	2000	1.0
+EcoTyperSarcoma::PMNs S02	2000	1.0
+KotlovLME::Lymphatic_endothelium	2000	0.144
+KotlovLME::CAF	2000	0.0
+KotlovLME::Fibroblastic_reticular_cells	2000	0.0
+KotlovLME::Matrix	2000	0.0
+KotlovLME::Follicular_dendritic_cells	2000	0.8275
+KotlovLME::Macrophages	2000	0.0
+KotlovLME::M1_signature	2000	0.0
+KotlovLME::Follicular_B_helper_T_cells	2000	0.002
+KotlovLME::Treg	2000	0.0
+KotlovLME::T_cells	2000	0.0
+KotlovLME::NK_cells	2000	0.0
+KotlovLME::B_cells	2000	0.0
+KotlovLME::Th2_signature	2000	0.0
+KotlovLME::Th1_signature	2000	0.0
+KotlovLME::Eosinophil_signature	2000	0.0
+KotlovLME::Neutrophil_signature	2000	0.416
+SwarbrickNG2021::Basal_SC	2000	0.0
+SwarbrickNG2021::Her2E_SC	2000	0.0
+SwarbrickNG2021::LumA_SC	2000	0.0
+SwarbrickNG2021::LumB_SC	2000	0.0
+ZhengSci2021::CD8+ Tn	2000	0.649
+ZhengSci2021::CD8+ IL7R+ Tm	2000	0.3035
+ZhengSci2021::CD8+ ZNF683+CXCR6- Tm	2000	0.0
+ZhengSci2021::CD8+ GZMK+ early Tem	2000	0.002
+ZhengSci2021::CD8+ GZMK+ Tem	2000	0.1
+ZhengSci2021::CD8+ Temra	2000	0.0
+ZhengSci2021::CD8+ KIR+EOMES+ NK-like	2000	0.0
+ZhengSci2021::CD8+ KIR+TXK+ NK-like	2000	0.003
+ZhengSci2021::CD8+ ZNF683+CXCR6+ Trm	2000	0.003
+ZhengSci2021::CD8+ GZMK+ Tex	2000	0.005
+ZhengSci2021::CD8+ terminal Tex	2000	0.0045
+ZhengSci2021::CD8+ OXPHOS- Tex	2000	0.0165
+ZhengSci2021::CD8+ TCF7+ Tex	2000	0.3705
+ZhengSci2021::ISG+ CD8+ T	2000	0.9985
+ZhengSci2021::CD8+ Tc17	2000	0.084
+ZhengSci2021::CD8+ NME1+ T	2000	0.982
+ZhengSci2021::CD4+ Tn	2000	0.624
+ZhengSci2021::CD4+ CXCR5+ pre-Tfh	2000	0.6785
+ZhengSci2021::CD4+ ADSL+ Tn	2000	0.7175
+ZhengSci2021::CD4+ IL7R- Tn	2000	0.9895
+ZhengSci2021::CD4+ TNF+ T	2000	0.0055
+ZhengSci2021::CD4+ AREG+ Tm	2000	0.5965
+ZhengSci2021::CD4+ TIMP1+ Tm	2000	0.8385
+ZhengSci2021::CD4+ CREM+ Tm	2000	0.591
+ZhengSci2021::CD4+ CCL5+ Tm	2000	0.0005
+ZhengSci2021::CD4+ CAPG+ Tm	2000	0.117
+ZhengSci2021::CD4+ CAPG+CREM- Tm	2000	0.001
+ZhengSci2021::CD4+ GZMK+ Tem	2000	0.0
+ZhengSci2021::CD4+ Temra	2000	0.0
+ZhengSci2021::CD4+ CCR6+ Th17	2000	0.2745
+ZhengSci2021::CD4+ IL26+ Th17	2000	0.2335
+ZhengSci2021::CD4+ IL21+ Tfh	2000	0.5625
+ZhengSci2021::CD4+ IFNG+ Tfh or Th1	2000	0.0405
+ZhengSci2021::CD4+ TNFRSF9- Treg	2000	0.305
+ZhengSci2021::CD4+ S1PR1+ Treg	2000	0.162
+ZhengSci2021::CD4+ TNFRSF9+ Treg	2000	0.002
+ZhengSci2021::CD4+ ISG+ Treg	2000	0.8275
+ZhengSci2021::CD4+ ISG+ Th	2000	1.0
+ZhengSci2021::CD4+ NME1+CCR4- T	2000	0.993
+ZhengSci2021::CD4+ NME1+CCR4+ T	2000	0.8665
+YangCell2024::c01_Bn_TCL1A	2000	0.9955
+YangCell2024::c02_Bn_NR4A2	2000	0.9995
+YangCell2024::c03_Bn_IFN-response	2000	1.0
+YangCell2024::c04_classical-Bm_TXNIP	2000	0.9985
+YangCell2024::c05_classical-Bm_GPR183	2000	0.9995
+YangCell2024::c06_Bm_stress-response	2000	1.0
+YangCell2024::c07_Bm_IFN-response	2000	1.0
+YangCell2024::c08_ABC_FCRL4	2000	1.0
+YangCell2024::c09_ABC_FGR	2000	0.999
+YangCell2024::c10_Bm_TCL1A	2000	0.9985
+YangCell2024::c11_pre-GC	2000	1.0
+YangCell2024::c12_Bgc_LZ-like	2000	1.0
+YangCell2024::c13_Bgc_DZ-like	2000	1.0
+YangCell2024::c14_Bm_activated-cycling	2000	1.0
+YangCell2024::c15_cycling_ASC	2000	1.0
+YangCell2024::c16_PC_IGHG	2000	1.0
+YangCell2024::c17_PC_IGHA	2000	1.0
+YangCell2024::c18_early-PC_MS4A1low	2000	1.0
+YangCell2024::c19_early-PC_LTB	2000	1.0
+YangCell2024::c20_early-PC_RGS13	2000	1.0
+TangCell2023::CD56dimCD16hi-c1-IL32_top50	2000	0.9995
+TangCell2023::CD56dimCD16hi-c2-CX3CR1_top50	2000	1.0
+TangCell2023::CD56dimCD16hi-c3-ZNF90_top50	2000	0.9975
+TangCell2023::CD56dimCD16hi-c4-NFKBIA_top50	2000	1.0
+TangCell2023::CD56dimCD16hi-c5-MKI67_top50	2000	1.0
+TangCell2023::CD56dimCD16hi-c6-DNAJB1_top50	2000	1.0
+TangCell2023::CD56dimCD16hi-c7-NR4A3_top50	2000	0.9985
+TangCell2023::CD56dimCD16hi-c8-KLRC2_top50	2000	0.726
+TangCell2023::CD56brightCD16lo-c1-GZMH_top50	2000	0.974
+TangCell2023::CD56brightCD16lo-c2-IL7R-RGS1lo_top50	2000	0.982
+TangCell2023::CD56brightCD16lo-c3-CCL3_top50	2000	1.0
+TangCell2023::CD56brightCD16lo-c4-IL7R_top50	2000	1.0
+TangCell2023::CD56brightCD16lo-c5-CREM_top50	2000	1.0
+TangCell2023::CD56brightCD16hi_top50	2000	1.0
+ChengCell2021::Activated DC	2000	0.936
+ChengCell2021::Migratory DC	2000	1.0
+ChengCell2021::cDC1.specific	2000	0.805
+ChengCell2021::cDC2.specific	2000	0.947
+ChengCell2021::shared	2000	0.838
+ChengCell2021::C01_cDC2_CXCR4hi	2000	0.7055
+ChengCell2021::C02_cDC2_CD1A	2000	0.5725
+ChengCell2021::C03_cDC2_IL1B	2000	0.022
+ChengCell2021::C04_cDC2_FCN1	2000	0.023
+ChengCell2021::C05_cDC2_ISG15	2000	0.6425
+ChengCell2021::C06_cDC2_CXCL9	2000	0.164
+ChengCell2021::M1	2000	0.0
+ChengCell2021::M2	2000	0.121
+ChengCell2021::Phagocytosis	2000	0.0
+MaPCTAM::IFN-TAMs	2000	0.0
+MaPCTAM::Reg-TAMs	2000	0.0
+MaPCTAM::Inflam-TAMs	2000	0.0
+MaPCTAM::Angio-TAMs	2000	0.017
+MaPCTAM::LA-TAMs	2000	0.0015
+MaPCTAM::RTM-TAMs	2000	0.0
+MaPCTAM::Prolif-TAMs	2000	1.0
+GoveiaCC2020::EC_artery	2000	0.7505
+GoveiaCC2020::EC_postcapillary_vein	2000	0.074
+GoveiaCC2020::EC_activated_pcv	2000	0.995
+GoveiaCC2020::EC_immature	2000	0.8055
+GoveiaCC2020::EC_tip_cell	2000	0.3675
+GoveiaCC2020::EC_activated_capillary	2000	0.9935
+GoveiaCC2020::EC_capillary_type_I	2000	0.968
+GoveiaCC2020::EC_capillary_type_II	2000	1.0
+GoveiaCC2020::EC_scavenging_capillary	2000	1.0
+GoveiaCC2020::Congruent_tip_EC	2000	0.999
+KiefferCD2020::CAF_S1	2000	0.0
+KiefferCD2020::ecm_myCAF	2000	0.0
+KiefferCD2020::detox_iCAF	2000	0.0
+KiefferCD2020::IL_iCAF	2000	0.0855
+KiefferCD2020::TGFβ_myCAF	2000	0.0
+KiefferCD2020::wound_myCAF	2000	0.0
+KiefferCD2020::IFNγ_iCAF	2000	0.016
+Charoentong2017::Activated B cell	2000	0.0055
+Charoentong2017::Activated CD4 T cell	2000	0.191
+Charoentong2017::Activated CD8 T cell	2000	0.019
+Charoentong2017::Central memory CD4 T cell	2000	0.9885
+Charoentong2017::Central memory CD8 T cell	2000	1.0
+Charoentong2017::Effector memeory CD4 T cell	2000	1.0
+Charoentong2017::Effector memeory CD8 T cell	2000	1.0
+Charoentong2017::Gamma delta T cell	2000	1.0
+Charoentong2017::Immature  B cell	2000	0.9795
+Charoentong2017::Memory B cell	2000	1.0
+Charoentong2017::Regulatory T cell	2000	1.0
+Charoentong2017::T follicular helper cell	2000	1.0
+Charoentong2017::Type 1 T helper cell	2000	0.983
+Charoentong2017::Type 17 T helper cell	2000	1.0
+Charoentong2017::Type 2 T helper cell	2000	1.0
+Charoentong2017::Activated dendritic cell	2000	0.1105
+Charoentong2017::CD56bright natural killer cell	2000	1.0
+Charoentong2017::CD56dim natural killer cell	2000	1.0
+Charoentong2017::Eosinophil	2000	0.7285
+Charoentong2017::Immature dendritic cell	2000	0.9955
+Charoentong2017::Macrophage	2000	0.003
+Charoentong2017::Mast cell	2000	0.0175
+Charoentong2017::MDSC	2000	0.0
+Charoentong2017::Monocyte	2000	0.856
+Charoentong2017::Natural killer cell	2000	1.0
+Charoentong2017::Natural killer T cell	2000	1.0
+Charoentong2017::Neutrophil	2000	1.0
+Charoentong2017::Plasmacytoid dendritic cell	2000	0.986
+Bindea2013::activated_Dendritic_cells	2000	0.472
+Bindea2013::B_cells	2000	0.063
+Bindea2013::CD8_T_cells	2000	0.863
+Bindea2013::Citotoxic_cells	2000	0.0
+Bindea2013::Dendritic_cells	2000	0.0145
+Bindea2013::Eosinophils	2000	0.999
+Bindea2013::immature_Dendritic_cells	2000	0.1295
+Bindea2013::Macrophages	2000	0.033
+Bindea2013::Mast_cells	2000	0.995
+Bindea2013::Neutrophils	2000	1.0
+Bindea2013::NK_CD56bright_cells	2000	0.977
+Bindea2013::NK_CD56dim_cells	2000	0.018
+Bindea2013::NK_cells	2000	0.999
+Bindea2013::T_cells	2000	0.0
+Bindea2013::T_helper_cells	2000	0.9675
+Bindea2013::T_central_memory_cells	2000	0.9925
+Bindea2013::T_effector_memory_cells	2000	0.998
+Bindea2013::T_follicular_helper_cells	2000	0.978
+Bindea2013::T_gamma_delta_cells	2000	0.519
+Bindea2013::Th1_cells	2000	0.8265
+Bindea2013::Th17_cells	2000	0.9645
+Bindea2013::Th2_cells	2000	1.0
+xCell::Adipocytes	2000	0.9885
+xCell::B-cells	2000	0.984
+xCell::Basophils	2000	0.999
+xCell::CD4+ T-cells	2000	0.1675
+xCell::CD4+ Tcm	2000	0.926
+xCell::CD4+ Tem	2000	0.164
+xCell::CD4+ memory T-cells	2000	0.998
+xCell::CD4+ naive T-cells	2000	0.673
+xCell::CD8+ T-cells	2000	0.9625
+xCell::CD8+ Tcm	2000	0.0845
+xCell::CD8+ Tem	2000	0.649
+xCell::CD8+ naive T-cells	2000	0.987
+xCell::Class-switched memory B-cells	2000	0.9855
+xCell::DC	2000	0.0
+xCell::Endothelial cells	2000	0.7915
+xCell::Eosinophils	2000	0.9835
+xCell::Epithelial cells	2000	0.0
+xCell::Fibroblasts	2000	1.0
+xCell::Keratinocytes	2000	0.0
+xCell::MSC	2000	1.0
+xCell::Macrophages	2000	0.758
+xCell::Macrophages M1	2000	0.071
+xCell::Macrophages M2	2000	0.661
+xCell::Mast cells	2000	0.996
+xCell::Memory B-cells	2000	0.9805
+xCell::Mesangial cells	2000	0.452
+xCell::Monocytes	2000	0.459
+xCell::NK cells	2000	0.7095
+xCell::NKT	2000	1.0
+xCell::Neutrophils	2000	1.0
+xCell::Pericytes	2000	1.0
+xCell::Plasma cells	2000	1.0
+xCell::Preadipocytes	2000	1.0
+xCell::Smooth muscle	2000	1.0
+xCell::Tgd cells	2000	0.931
+xCell::Th1 cells	2000	0.94
+xCell::Th2 cells	2000	0.9015
+xCell::Tregs	2000	0.6595
+xCell::aDC	2000	0.525
+xCell::cDC	2000	0.002
+xCell::iDC	2000	0.0
+xCell::ly Endothelial cells	2000	0.0
+xCell::mv Endothelial cells	2000	0.999
+xCell::naive B-cells	2000	0.996
+xCell::pDC	2000	0.023
+xCell::pro B-cells	2000	1.0
+Danaher2017::B_cells	2000	0.0
+Danaher2017::CD8_T_cells	2000	0.0
+Danaher2017::Cytotoxic_cells	2000	0.0
+Danaher2017::DC	2000	0.0
+Danaher2017::Exhausted_CD8	2000	0.0
+Danaher2017::Macrophages	2000	0.0
+Danaher2017::Mast_cells	2000	0.097
+Danaher2017::NK_CD56dim_cells	2000	0.0
+Danaher2017::NK_cells	2000	0.0
+Danaher2017::Neutrophils	2000	1.0
+Danaher2017::T_cells	2000	0.0
+Rooney_2015::B_cells_Rooney_et_al	2000	0.0155
+Rooney_2015::CD8_Rooney_et_al	2000	0.0
+Rooney_2015::Cytolytic_Activity_Rooney_et_al	2000	0.0
+Rooney_2015::Macrophages_Rooney_et_al	2000	0.0
+Rooney_2015::NK_cells_Rooney_et_al	2000	0.0
+Rooney_2015::Neutrophils_Rooney_et_al	2000	1.0
+Rooney_2015::Treg_Rooney_et_al	2000	0.0
+Rooney_2015::pDCs_Rooney_et_al	2000	0.0
+Clinical_ICB_IOBR::CAF_Peng_et_al	2000	0.0
+Clinical_ICB_IOBR::MDSC_Peng_et_al	2000	1.0
+Clinical_ICB_IOBR::TAM_Peng_et_al	2000	0.8015
+Clinical_ICB_IOBR::MDSC_Wang_et_al	2000	0.0
+SalcherS5::NK cell	2000	0.001

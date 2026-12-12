@@ -14,14 +14,12 @@ import re
 import shutil
 import subprocess
 import time
-import warnings
 import h5py
 import numpy as np
 import pandas as pd
 from scipy.sparse import csc_matrix
 from scipy.stats import spearmanr
 
-warnings.filterwarnings("ignore")
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -56,9 +54,8 @@ def _init_w(payload):
     _G.update(payload)
 
 
-# ==============================================================================
 # Part A: unmodified BayesPrism (Gibbs + malignant mle update) + R parity checks
-# ==============================================================================
+
 def bayesprism_gibbs_sample(X_n, phi, alpha=1.0, chain_len=120, burn_in=40, thin=2, seed=42):
     """Exact port of BayesPrism/R/run_gibbs.R :: sample.Z.theta_n.
     X_n: integer/float counts (G,)
@@ -138,13 +135,11 @@ def verify_r_parity_ecotyper_and_bayesprism(samples_all):
       1. EcoTyper `NMFpredict` / `posneg` / `scale` from `data/ecotyper_official/official_code/lib/ecotyper.R`
       2. BayesPrism `sample.Z.theta_n` from `data/deconvolution_tools/BayesPrism/BayesPrism/R/run_gibbs.R`
     """
-    print("=" * 95, flush=True)
-    print("PART A0: EXACT R-vs-PYTHON NUMERICAL PARITY VERIFICATION (OFFICIAL R SOURCE VIA RSCRIPT)", flush=True)
-    print("=" * 95, flush=True)
+    print("Numerical agreement between R and Python", flush=True)
     tmp_dir = ROOT / "results/echoaudit_benchmark/_r_parity_tmp"
     tmp_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. EcoTyper NMFpredict parity on real CD8.T.cells W matrix + 40 samples
+    # EcoTyper NMFpredict parity on real CD8.T.cells W matrix + 40 samples
     from paths import get_rscript
     rscript_bin = get_rscript()
     w_matches = sorted(ECO_W_DIR.glob("CD8.T.cells__*__W.txt"))
@@ -184,7 +179,7 @@ def verify_r_parity_ecotyper_and_bayesprism(samples_all):
     r_eco_corr = float(np.corrcoef(H_r.ravel(), H_py.ravel())[0, 1])
     eco_mae = float(np.mean(np.abs(H_r - H_py)))
 
-    # 2. BayesPrism unmodified `run_gibbs.R :: sample.Z.theta_n` parity
+    # BayesPrism unmodified `run_gibbs.R :: sample.Z.theta_n` parity
     G_bp, K_bp = 80, 6
     phi_t = rng.dirichlet(np.ones(G_bp) * 0.5, size=K_bp)
     th_true = np.array([0.05, 0.12, 0.45, 0.15, 0.08, 0.15])
@@ -234,8 +229,7 @@ def run_bayesprism_46tumors_and_depmap_benchmark(samples_all, cat_df, meta_df):
     """
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART A1: BAYESPRISM TWO-STAGE GIBBS BENCHMARK (46 TUMORS LOCO + 100 PURE CARCINOMA ZERO-TME)", flush=True)
-    print("=" * 95, flush=True)
+    print("BayesPrism two-stage estimates", flush=True)
 
     # Common gene universe across all 46 tumors & DepMap (all catalog genes + top variable genes, ~5,000 genes for fast exact Gibbs)
     cat_genes = set(cat_df["gene"].astype(str).unique())
@@ -314,7 +308,7 @@ def run_bayesprism_46tumors_and_depmap_benchmark(samples_all, cat_df, meta_df):
     with ProcessPoolExecutor(max_workers=N_WORKERS) as ex:
         res_bp = list(ex.map(bayesprism_two_stage_patient, tasks))
 
-    # 1. Proportion accuracy on 46 tumors & Zero-TME non-epithelial leakage on 100 DepMap lines
+    # Proportion accuracy on 46 tumors & Zero-TME non-epithelial leakage on 100 DepMap lines
     th_true_mat = np.vstack([truth_theta[nm] for nm, _, _, _ in res_bp if not nm.startswith("DepMap::")])
     th1_46 = np.vstack([th1 for nm, th1, _, _ in res_bp if not nm.startswith("DepMap::")])
     th2_46 = np.vstack([th2 for nm, _, th2, _ in res_bp if not nm.startswith("DepMap::")])
@@ -336,10 +330,10 @@ def run_bayesprism_46tumors_and_depmap_benchmark(samples_all, cat_df, meta_df):
         ))
     df_prop = pd.DataFrame(prop_rows)
     df_prop.to_csv(OUT_DIR / "v12_bayesprism_proportion_and_zerotme.tsv", sep="\t", index=False)
-    print("\n=== BAYESPRISM COARSE PROPORTION ACCURACY (46 TUMORS LOCO) & ZERO-TME DEPMAP (n=100) ===")
+    print("\nCoarse fractions in biopsies and cell lines")
     print(df_prop.to_string(index=False), flush=True)
 
-    # 2. Cell-state expression deconvolution Z_ngk fidelity across 46 tumors
+    # Cell-state expression deconvolution Z_ngk fidelity across 46 tumors
     # Compare across signatures: (a) Bulk score vs true parent cell-state expression vs true non-parent dominant non-parent lineage;
     # (b) BayesPrism deconvolved parent expression Z_ngk[:, parent] (normalized to log2(CPM+1)) vs true parent cell-state expression vs true non-parent dominant non-parent lineage
     # Load v11 EchoPurge surviving signatures too so we test BayesPrism on Raw vs EchoPurge
@@ -417,7 +411,7 @@ def run_bayesprism_46tumors_and_depmap_benchmark(samples_all, cat_df, meta_df):
 
     df_bp_sig = pd.DataFrame(bp_sig_rows)
     df_bp_sig.to_csv(OUT_DIR / "v12_bayesprism_cellstate_fidelity_442sigs.tsv", sep="\t", index=False)
-    print(f"\n=== BAYESPRISM CELL-STATE Z_ngk FIDELITY BY ECHOAUDIT GRADE (n={len(df_bp_sig)} non-epi sigs; {time.time()-t0:.1f}s) ===")
+    print(f"\nBAYESPRISM CELL-STATE Z_ngk FIDELITY BY ECHOAUDIT GRADE (n={len(df_bp_sig)} non-epi sigs; {time.time()-t0:.1f}s)")
     gsum = df_bp_sig.groupby("EchoAudit_Grade").agg(
         n=("sig_id", "count"),
         med_Bulk_vs_True=("rho_Bulk_vs_TrueParentState", "median"),
@@ -438,9 +432,8 @@ def run_bayesprism_46tumors_and_depmap_benchmark(samples_all, cat_df, meta_df):
     print(lsum_bp.to_string(index=False), flush=True)
 
 
-# ==============================================================================
 # Part B: true zero-RNA 3-covariate DNA model 2 cox (TCGA n=8,433)
-# ==============================================================================
+
 def _puredna_worker(task):
     sid, x = task
     if not np.isfinite(x).all() or np.std(x) < 1e-6:
@@ -455,8 +448,7 @@ def _puredna_worker(task):
 def run_puredna3_tcga_cox(cat_df):
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART B: TRUE ZERO-RNA 3-COVARIATE DNA MODEL 2 COX (STROMAL DNA + METHYL LEUKOCYTE + SNP6 SCNA ONLY)", flush=True)
-    print("=" * 95, flush=True)
+    print("Cox model with three DNA covariates", flush=True)
     sig_genes = {s: g["gene"].astype(str).unique().tolist() for s, g in cat_df.groupby("sig_id", sort=False)}
     surv = pd.read_table(TCGA_DIR / "Survival_SupplementalTable_S1_20171025_xena_sp.tsv")
     surv = surv[surv["sample"].astype(str).str.endswith("-01") & surv["OS"].notna() & surv["OS.time"].notna() & (surv["OS.time"] > 0)].drop_duplicates("_PATIENT", keep="first").set_index("sample")
@@ -470,7 +462,7 @@ def run_puredna3_tcga_cox(cat_df):
     tcga_s, surv_s = tcga.loc[:, sm], surv_m.loc[sm].copy()
 
     thor = pd.read_excel(THOR_PATH).drop_duplicates("TCGA Participant Barcode").set_index("TCGA Participant Barcode")
-    # Strictly 3 non-RNA DNA/methylation/SNP6 covariates — zero RNA proliferation
+    # 3 non-RNA DNA/methylation/SNP6 covariates — zero RNA proliferation
     c_str = surv_s["_PATIENT"].map(thor["Stromal Fraction"]).to_numpy(dtype=np.float64)
     c_leu = surv_s["_PATIENT"].map(thor["Leukocyte Fraction"]).to_numpy(dtype=np.float64)
     c_scn = surv_s["_PATIENT"].map(thor["Fraction Altered"]).to_numpy(dtype=np.float64)
@@ -514,14 +506,12 @@ def run_puredna3_tcga_cox(cat_df):
     print(v8[v8["sig_id"].isin(chk)][["sig_id", "OS_Z_uni", "OS_Z_nonParentAdj", "OS_Z_pureDNA3_Adj", "OS_Z_dnaSCNA_Adj"]].to_string(index=False), flush=True)
 
 
-# ==============================================================================
 # Part C: Visium hd strict zero-anchor-UMI empty-spot sensitivity test
-# ==============================================================================
+
 def run_visium_strict_zero_anchor_coloc(cat_df):
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART C: VISIUM HD 56um STRICT ZERO-ANCHOR-UMI EMPTY-SPOT CO-LOCALIZATION TEST", flush=True)
-    print("=" * 95, flush=True)
+    print("Visium HD tiles without anchor counts", flush=True)
     sig_genes = {s: g["gene"].astype(str).unique().tolist() for s, g in cat_df.groupby("sig_id", sort=False)}
     pairs = [
         ("CE1_Phantom", "EcoTyper::Monocytes/Macrophages S06", "myeloid", "EcoTyper::NK cells S03", "T_NK"),
@@ -624,13 +614,11 @@ def run_visium_strict_zero_anchor_coloc(cat_df):
     print(med.to_string(index=False), flush=True)
 
 
-# ==============================================================================
 # Part D: within-cancer-type stratified TIDE audit + exact Spearman P in table S4a
-# ==============================================================================
+
 def run_within_cancer_tide_and_fix_s4a_spearman(samples_all):
     print("\n" + "=" * 95, flush=True)
     print("Part D: Within-cancer-type TIDE audit and Spearman P-values for Table S4a", flush=True)
-    print("=" * 95, flush=True)
     lin6 = ["Neutrophil", "myeloid", "epithelial", "T_NK", "B", "stroma"]
     tide_rows = []
     for co in ["CRC", "NSCLC", "Melanoma", "Bladder"]:

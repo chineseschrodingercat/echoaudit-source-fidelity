@@ -1,10 +1,11 @@
-"""v8.0 Audit Fix (R1-1): TRUE Official Software Parity Verification in R 4.6.2
-Using installed CRAN `NMF` (v0.28) + verbatim `digitalcytometry/ecotyper` (`pipeline__lib__ecotyper.R`)
-AND installed CRAN `nnls` (v1.6) + verbatim `dviraran/xCell2` (`xCell2Analysis.R`)!
-"""
+"""Compare EcoTyper factors and NNLS solutions with their R implementations.
+
+The NNLS fixture exercises the solver only. It does not run xCell end to end."""
+
 from __future__ import annotations
 
 import os
+
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
@@ -19,8 +20,10 @@ import pandas as pd
 from scipy.stats import pearsonr
 
 import sys as _sys
+
 _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from paths import ROOT
+from paths import ROOT, get_rscript
+
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from echoaudit_benchmark import DEPMAP, ECO_W_DIR, _scale_rows_r, _nmf_predict_scaled
 from ecotyper_carcinoma_depmap import NON_CARCINOMA_LINEAGES
@@ -28,17 +31,23 @@ from ecotyper_carcinoma_depmap import NON_CARCINOMA_LINEAGES
 T = ROOT / "manuscript" / "tables"
 OUT = ROOT / "results" / "v8_audit"
 OUT.mkdir(parents=True, exist_ok=True)
-ECO_LIB_R = (ROOT / "data" / "ecotyper_official" / "official_code" / "pipeline__lib__ecotyper.R").as_posix()
+ECO_LIB_R = (
+    ROOT / "data" / "ecotyper_official" / "official_code" / "pipeline__lib__ecotyper.R"
+).as_posix()
 
 
 def load_carcinoma_depmap_subset(n_lines=150):
     mod = pd.read_csv(DEPMAP / "Model.csv")
     excl_t = {"Fibroblast", "Lymphoid", "Myeloid", "Normal"}
-    carc_ids = mod[
-        (~mod["OncotreeLineage"].isin(excl_t))
-        & (~mod["OncotreeLineage"].isin(NON_CARCINOMA_LINEAGES))
-        & (mod["OncotreePrimaryDisease"].astype(str).str.lower() != "non-cancerous")
-    ]["ModelID"].astype(str).tolist()
+    carc_ids = (
+        mod[
+            (~mod["OncotreeLineage"].isin(excl_t))
+            & (~mod["OncotreeLineage"].isin(NON_CARCINOMA_LINEAGES))
+            & (mod["OncotreePrimaryDisease"].astype(str).str.lower() != "non-cancerous")
+        ]["ModelID"]
+        .astype(str)
+        .tolist()
+    )
     expr = pd.read_csv(DEPMAP / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", index_col=0)
     expr.columns = [c.split(" (")[0].strip() for c in expr.columns]
     expr = expr.loc[:, ~expr.columns.duplicated()]
@@ -48,17 +57,24 @@ def load_carcinoma_depmap_subset(n_lines=150):
 
 
 def run_official_r_parity():
-    print("=" * 95)
-    print("PART 1 (R1-1): OFFICIAL CRAN NMF v0.28 + VERBATIM EcoTyper lib/ecotyper.R PARITY IN R 4.6.2")
-    print("=" * 95, flush=True)
+    print("NMF recovery with R")
 
     sub_expr = load_carcinoma_depmap_subset(n_lines=150)
     print(f"Loaded DepMap carcinoma subset: {sub_expr.shape} (genes x lines)", flush=True)
 
     test_cts = [
-        "B.cells", "CD4.T.cells", "CD8.T.cells", "Dendritic.cells",
-        "Endothelial.cells", "Epithelial.cells", "Fibroblasts", "Mast.cells",
-        "Monocytes.and.Macrophages", "NK.cells", "PCs", "PMNs",
+        "B.cells",
+        "CD4.T.cells",
+        "CD8.T.cells",
+        "Dendritic.cells",
+        "Endothelial.cells",
+        "Epithelial.cells",
+        "Fibroblasts",
+        "Mast.cells",
+        "Monocytes.and.Macrophages",
+        "NK.cells",
+        "PCs",
+        "PMNs",
     ]
     boot_cts = {"Fibroblasts", "Monocytes.and.Macrophages", "CD8.T.cells", "PCs"}
     parity_rows = []
@@ -82,15 +98,16 @@ def run_official_r_parity():
             mat_sc = _scale_rows_r(mat)
             W_genes = [g.replace("__pos", "") for g in W_df.index if str(g).endswith("__pos")]
             idx_w = [genes_init.index(g) for g in W_genes]
-            H_py = _nmf_predict_scaled(W_df.to_numpy(dtype=np.float64), mat_sc[idx_w, :], np.random.default_rng(1234))
+            H_py = _nmf_predict_scaled(
+                W_df.to_numpy(dtype=np.float64), mat_sc[idx_w, :], np.random.default_rng(1234)
+            )
             H_py_norm = H_py / np.maximum(H_py.sum(axis=0, keepdims=True), 1e-12)
 
-            # Official R script calling REAL CRAN library(NMF) + verbatim source(pipeline__lib__ecotyper.R)
+            # Official R script calling real CRAN library(NMF) + verbatim source(pipeline__lib__ecotyper.R)
             r_script = td / f"run_{ct}.R"
             h_out = td / f"H_r_{ct}.tsv"
             z_out = td / f"Z_r_{ct}.tsv"
             r_code = f'''
-.libPaths(c("C:/R/library/4.6", .libPaths()))
 suppressPackageStartupMessages(library(NMF))
 source("{ECO_LIB_R}")
 W <- read.delim("{w_path.as_posix()}", check.names=FALSE)
@@ -142,10 +159,11 @@ if (n_boot > 0) {{
 '''
             r_script.write_text(r_code, encoding="utf-8")
             t_r = time.time()
-            proc = subprocess.run(["Rscript", str(r_script)], capture_output=True, text=True, check=False)
+            proc = subprocess.run(
+                [get_rscript(), str(r_script)], capture_output=True, text=True, check=False
+            )
             if proc.returncode != 0:
-                print(f"[ERROR R {ct}]:\n{proc.stderr}")
-                continue
+                raise RuntimeError(f"R parity failed for {ct}: {proc.stderr}")
             H_r = pd.read_table(h_out, index_col=0).to_numpy(dtype=np.float64)
             z_df = pd.read_table(z_out)
             r_val = float(pearsonr(H_py_norm.ravel(), H_r.ravel()).statistic)
@@ -154,15 +172,27 @@ if (n_boot > 0) {{
             n_pass_r = int((z_df["Z"] > 1.65).sum()) if do_boot else -1
             n_tot = len(z_df)
             boot_str = f"{n_pass_r}/{n_tot}" if do_boot else "H_parity_only"
-            print(f"  [Official R CRAN NMF | {ct:26s}] H_norm r={r_val:.8f}, MAE={mae_val:.2e}, max_diff={max_diff:.2e} | 30-boot Z>1.65: {boot_str} ({time.time()-t_r:.1f}s)", flush=True)
-            parity_rows.append(dict(
-                CellType=ct, H_norm_Pearson_r=r_val, H_norm_MAE=mae_val, H_norm_MaxAbsDiff=max_diff,
-                Official_R_30Boot_Pass=boot_str,
-                States_Passing=",".join(z_df.loc[z_df["Z"] > 1.65, "State"].astype(str).tolist()) if do_boot else "",
-            ))
+            print(
+                f"  [Official R CRAN NMF | {ct:26s}] H_norm r={r_val:.8f}, MAE={mae_val:.2e}, max_diff={max_diff:.2e} | 30-boot Z>1.65: {boot_str} ({time.time() - t_r:.1f}s)",
+                flush=True,
+            )
+            parity_rows.append(
+                dict(
+                    CellType=ct,
+                    H_norm_Pearson_r=r_val,
+                    H_norm_MAE=mae_val,
+                    H_norm_MaxAbsDiff=max_diff,
+                    Official_R_30Boot_Pass=boot_str,
+                    States_Passing=",".join(
+                        z_df.loc[z_df["Z"] > 1.65, "State"].astype(str).tolist()
+                    )
+                    if do_boot
+                    else "",
+                )
+            )
 
-        # PART 2: Verbatim CRAN nnls parity for xCell 2.0 bounded spillover compensation!
-        print("\n=== PART 2 (R1-1): OFFICIAL CRAN nnls v1.6 (xCell 2.0 SPILLOVER) PARITY IN R 4.6.2 ===", flush=True)
+        # Verbatim CRAN nnls parity for xCell 2.0 bounded spillover compensation
+        print("\nR and Python NNLS solver comparison", flush=True)
         x2_script = td / "run_xcell2_nnls.R"
         rng = np.random.default_rng(42)
         K = 21
@@ -173,22 +203,25 @@ if (n_boot > 0) {{
         pd.DataFrame(Y).to_csv(td / "Y.tsv", sep="\t", index=False)
 
         from scipy.optimize import nnls as py_nnls
+
         X_py = np.column_stack([py_nnls(A, Y[:, j])[0] for j in range(Y.shape[1])])
 
         x2_code = f'''
-.libPaths(c("C:/R/library/4.6", .libPaths()))
 library(nnls)
-A <- as.matrix(read.delim("{ (td / "A.tsv").as_posix() }"))
-Y <- as.matrix(read.delim("{ (td / "Y.tsv").as_posix() }"))
+A <- as.matrix(read.delim("{(td / "A.tsv").as_posix()}"))
+Y <- as.matrix(read.delim("{(td / "Y.tsv").as_posix()}"))
 X <- apply(Y, 2, function(y) nnls(A, y)$x)
-write.table(X, "{ (td / "X_r.tsv").as_posix() }", sep="\\t", row.names=FALSE, col.names=FALSE)
+write.table(X, "{(td / "X_r.tsv").as_posix()}", sep="\\t", row.names=FALSE, col.names=FALSE)
 '''
         x2_script.write_text(x2_code, encoding="utf-8")
-        subprocess.run(["Rscript", str(x2_script)], capture_output=True, text=True, check=True)
+        subprocess.run([get_rscript(), str(x2_script)], capture_output=True, text=True, check=True)
         X_r = pd.read_table(td / "X_r.tsv", header=None).to_numpy(dtype=np.float64)
         r_nnls = float(pearsonr(X_py.ravel(), X_r.ravel()).statistic)
         mae_nnls = float(np.mean(np.abs(X_py - X_r)))
-        print(f"  [Official R CRAN nnls (xCell 2.0 spillover)] r={r_nnls:.10f}, MAE={mae_nnls:.2e}", flush=True)
+        print(
+            f"  [Official R CRAN nnls (xCell 2.0 spillover)] r={r_nnls:.10f}, MAE={mae_nnls:.2e}",
+            flush=True,
+        )
 
     df_eco_r = pd.DataFrame(parity_rows)
     df_eco_r.to_csv(OUT / "v8_official_r_ecotyper_cran_nmf_parity.tsv", sep="\t", index=False)
@@ -205,15 +238,25 @@ write.table(X, "{ (td / "X_r.tsv").as_posix() }", sep="\\t", row.names=FALSE, co
             "(verified across ALL 12 Carcinoma cell types on DepMap n=150, plus 30-bootstrap Z>1.65 on 4 key lineages)"
         )
     if "xCell2_NNLS_Spillover" not in s11f["Algorithm"].values:
-        s11f = pd.concat([s11f, pd.DataFrame([dict(
-            Algorithm="xCell2_NNLS_Spillover",
-            Metric="NNLS_spillover_deconvolved_scores_K21x50",
-            Pearson_r=round(r_nnls, 10),
-            MAE=mae_nnls,
-            R_Reference_Source="Installed CRAN nnls v1.6 matching verbatim xCell2Analysis.R bounded spillover solver in R 4.6.2",
-        )])], ignore_index=True)
+        s11f = pd.concat(
+            [
+                s11f,
+                pd.DataFrame(
+                    [
+                        dict(
+                            Algorithm="xCell2_NNLS_Spillover",
+                            Metric="NNLS_spillover_deconvolved_scores_K21x50",
+                            Pearson_r=round(r_nnls, 10),
+                            MAE=mae_nnls,
+                            R_Reference_Source="Installed CRAN nnls v1.6 matching verbatim xCell2Analysis.R bounded spillover solver in R 4.6.2",
+                        )
+                    ]
+                ),
+            ],
+            ignore_index=True,
+        )
     s11f.to_csv(s11f_path, sep="\t", index=False)
-    print("\n=== UPDATED S11f TABLE ===")
+    print("\nAgreement measurements for S11f")
     print(s11f.to_string(index=False))
 
 

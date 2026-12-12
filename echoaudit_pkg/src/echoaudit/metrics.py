@@ -88,7 +88,13 @@ def exact_shapley_shares(counts: np.ndarray, gene_indices: Sequence[int]) -> np.
     if arr.ndim != 2:
         raise ValueError("counts must be a 2D array of shape (n_lineages, n_genes)")
     n_lin, n_genes = arr.shape
-    idx = np.asarray(sorted(set(int(i) for i in gene_indices)), dtype=np.int64)
+    if not np.isfinite(arr).all() or np.any(arr < 0):
+        raise ValueError("Counts must be finite and nonnegative")
+    indices = list(gene_indices)
+    if any(isinstance(i, (bool, np.bool_)) or not isinstance(i, (int, np.integer))
+           or i < 0 or i >= n_genes for i in indices):
+        raise ValueError("Signature indices must be integers in [0, n_genes)")
+    idx = np.asarray(sorted(set(indices)), dtype=np.int64)
     if idx.size == 0:
         return np.full(n_lin, np.nan, dtype=np.float64)
 

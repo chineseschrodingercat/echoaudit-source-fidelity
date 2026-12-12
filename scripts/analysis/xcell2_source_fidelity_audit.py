@@ -1,22 +1,7 @@
-"""Comprehensive Source-Fidelity & Algorithm Audit of official xCell 2.0
-(Angel, Naom, Nabet-Levy & Aran, Genome Biol. 26, 335, 2025) across its
-flagship tumor references:
-  - PanCancer.xCell2Ref (scRNA-derived, 25 cell types, 5,342 sub-signatures)
-  - TMECompendium.xCell2Ref (bulk TME compendium, 25 cell types, 4,669 sub-signatures)
-  - BlueprintEncode.xCell2Ref (reference TME subset, 43 cell types, 14,265 sub-signatures)
+"""Calculate xCell reference scores before and after spillover compensation."""
 
-Evaluates BOTH:
-  (1) Four-axis EchoAudit Source-Fidelity Grading of xCell 2.0 cell-type gene sets
-      (46 discovery tumors Shapley + molecular majority, DepMap 899 pure carcinoma,
-       cis DNA-CN), contrasted directly against xCell 1.0 (2017).
-  (2) Exact official xCell2Analysis algorithm (singscore rank average + power-law
-      linear transform + NNLS spillover correction alpha=0.5, ported line-for-line
-      from AlmogAngel/xCell2 R/xCell2Analysis.R) across 46 discovery tumors,
-      IMvigor210 pathologist CD8 IHC (n=284), and DepMap 899 carcinoma lines.
-
-Produces Supplementary Tables S8d-S8g (Supplementary Data 6).
-"""
 import os
+
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
@@ -24,7 +9,6 @@ os.environ["MKL_NUM_THREADS"] = "1"
 import gzip
 import sys
 import time
-import warnings
 from pathlib import Path
 
 import numpy as np
@@ -33,10 +17,10 @@ from scipy.optimize import nnls
 from scipy.stats import rankdata, spearmanr
 from sklearn.metrics import roc_auc_score
 
-warnings.filterwarnings("ignore")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT, DATA, RESULTS
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 EXP_DIR = DATA / "deconvolution_tools" / "xcell2_exported"
@@ -44,7 +28,12 @@ OUT = RESULTS / "v6_2_final"
 OUT.mkdir(parents=True, exist_ok=True)
 
 from echoaudit_benchmark import (
-    DATA, DEPMAP, NON_CARC, LINEAGES, shapley_shares_fast, load_46_tumors,
+    DATA,
+    DEPMAP,
+    NON_CARC,
+    LINEAGES,
+    shapley_shares_fast,
+    load_46_tumors,
 )
 from echopurge_loco_ablation import load_depmap_split
 
@@ -106,23 +95,41 @@ CT_MAP_TMECOMP = {
 }
 
 CT_MAP_BP = {
-    "naive B cell": "B", "memory B cell": "B", "class switched memory B cell": "B", "plasma cell": "B",
-    "CD4-positive, alpha-beta T cell": "T_NK", "regulatory T cell": "T_NK",
-    "central memory CD4-positive, alpha-beta T cell": "T_NK", "effector memory CD4-positive, alpha-beta T cell": "T_NK",
-    "CD8-positive, alpha-beta T cell": "T_NK", "central memory CD8-positive, alpha-beta T cell": "T_NK",
-    "effector memory CD8-positive, alpha-beta T cell": "T_NK", "natural killer cell": "T_NK",
-    "monocyte": "myeloid", "macrophage": "myeloid", "inflammatory macrophage": "myeloid",
-    "alternatively activated macrophage": "myeloid", "dendritic cell": "myeloid", "eosinophil": "myeloid",
+    "naive B cell": "B",
+    "memory B cell": "B",
+    "class switched memory B cell": "B",
+    "plasma cell": "B",
+    "CD4-positive, alpha-beta T cell": "T_NK",
+    "regulatory T cell": "T_NK",
+    "central memory CD4-positive, alpha-beta T cell": "T_NK",
+    "effector memory CD4-positive, alpha-beta T cell": "T_NK",
+    "CD8-positive, alpha-beta T cell": "T_NK",
+    "central memory CD8-positive, alpha-beta T cell": "T_NK",
+    "effector memory CD8-positive, alpha-beta T cell": "T_NK",
+    "natural killer cell": "T_NK",
+    "monocyte": "myeloid",
+    "macrophage": "myeloid",
+    "inflammatory macrophage": "myeloid",
+    "alternatively activated macrophage": "myeloid",
+    "dendritic cell": "myeloid",
+    "eosinophil": "myeloid",
     "neutrophil": "Neutrophil",
-    "endothelial cell": "stroma", "microvascular endothelial cell": "stroma",
-    "fibroblast": "stroma", "pericyte": "stroma", "smooth muscle cell": "stroma",
+    "endothelial cell": "stroma",
+    "microvascular endothelial cell": "stroma",
+    "fibroblast": "stroma",
+    "pericyte": "stroma",
+    "smooth muscle cell": "stroma",
     "epithelial cell": "epithelial",
 }
 
 
 def load_xcell2_ref(ref_name):
     sig_df = pd.read_table(EXP_DIR / f"{ref_name}_signatures.tsv")
-    genes_used = [line.strip() for line in open(EXP_DIR / f"{ref_name}_genes_used.txt", encoding="utf-8") if line.strip()]
+    genes_used = [
+        line.strip()
+        for line in open(EXP_DIR / f"{ref_name}_genes_used.txt", encoding="utf-8")
+        if line.strip()
+    ]
     params = pd.read_table(EXP_DIR / f"{ref_name}_params.tsv").set_index("celltype")
     spill = pd.read_table(EXP_DIR / f"{ref_name}_spill_mat.tsv", index_col=0)
     # Build subsig dict: ct -> list of gene arrays
@@ -139,13 +146,24 @@ def load_xcell2_ref(ref_name):
             for g in set(gs):
                 freq[g] = freq.get(g, 0) + 1
         union_g = sorted(freq.keys())
-        core_g = [g for g, c in sorted(freq.items(), key=lambda x: (-x[1], x[0])) if c >= max(2, int(0.25 * n_s))]
+        core_g = [
+            g
+            for g, c in sorted(freq.items(), key=lambda x: (-x[1], x[0]))
+            if c >= max(2, int(0.25 * n_s))
+        ]
         if len(core_g) < 10:
             core_g = [g for g, _ in sorted(freq.items(), key=lambda x: (-x[1], x[0]))[:50]]
         ct_union[ct] = union_g
         ct_core[ct] = core_g
-    return dict(name=ref_name, subsigs=ct_subsigs, core=ct_core, union=ct_union,
-                genes_used=genes_used, params=params, spill=spill)
+    return dict(
+        name=ref_name,
+        subsigs=ct_subsigs,
+        core=ct_core,
+        union=ct_union,
+        genes_used=genes_used,
+        params=params,
+        spill=spill,
+    )
 
 
 def run_xcell2_analysis(mix_df, ref_obj, spillover=True, spillover_alpha=0.5):
@@ -218,8 +236,16 @@ def run_xcell2_analysis(mix_df, ref_obj, spillover=True, spillover_alpha=0.5):
     return raw_df, trans_df, corr_df
 
 
-def audit_ref_gene_sets(ref_obj, ct_map, samples_46, expr_dm, dm_carc899_ids, gene_cis_rho_all,
-                        unseen54_cache, xenium_df_map=None):
+def audit_ref_gene_sets(
+    ref_obj,
+    ct_map,
+    samples_46,
+    expr_dm,
+    dm_carc899_ids,
+    gene_cis_rho_all,
+    unseen54_cache,
+    xenium_df_map=None,
+):
     """Run exact EchoAudit 4-axis gene-set source-fidelity audit on each xCell 2.0 cell type
     (evaluating BOTH core consensus gene sets [>=25% subsig freq] and full union gene sets).
     """
@@ -235,7 +261,10 @@ def audit_ref_gene_sets(ref_obj, ct_map, samples_46, expr_dm, dm_carc899_ids, ge
     for ct, par in ct_map.items():
         if ct not in ref_obj["subsigs"]:
             continue
-        for set_type, glist in [("Core_25pct", ref_obj["core"][ct]), ("Union_All", ref_obj["union"][ct])]:
+        for set_type, glist in [
+            ("Core_25pct", ref_obj["core"][ct]),
+            ("Union_All", ref_obj["union"][ct]),
+        ]:
             if par == "EXEMPT":
                 continue
             pi = LINEAGES.index(par)
@@ -260,7 +289,11 @@ def audit_ref_gene_sets(ref_obj, ct_map, samples_46, expr_dm, dm_carc899_ids, ge
             # DepMap 899 pure carcinoma expression & cis DNA-CN
             dm_vals = [dm899_med[g] for g in glist if g in dm899_med]
             dm_med = float(np.median(dm_vals)) if dm_vals else np.nan
-            cn_vals = [gene_cis_rho_all[g] for g in glist if g in gene_cis_rho_all and np.isfinite(gene_cis_rho_all[g])]
+            cn_vals = [
+                gene_cis_rho_all[g]
+                for g in glist
+                if g in gene_cis_rho_all and np.isfinite(gene_cis_rho_all[g])
+            ]
             cn_med = float(np.median(cn_vals)) if cn_vals else np.nan
 
             med_sh = float(np.median(shaps)) if shaps else np.nan
@@ -278,7 +311,7 @@ def audit_ref_gene_sets(ref_obj, ct_map, samples_46, expr_dm, dm_carc899_ids, ge
                     comp_sh[ln].append(100.0 * sh[li])
             med_by_c = {ln: float(np.median(v)) for ln, v in comp_sh.items() if v}
             top_c = max(med_by_c, key=med_by_c.get) if med_by_c else "NA"
-            dom = (top_c != par)
+            dom = top_c != par
 
             # Deterministic EchoAudit Grade
             if np.isfinite(cn_med) and cn_med >= 0.35:
@@ -287,28 +320,38 @@ def audit_ref_gene_sets(ref_obj, ct_map, samples_46, expr_dm, dm_carc899_ids, ge
                 grade = "C_cancer"
             elif dom:
                 grade = "C_cross"
-            elif (par != "epithelial") and ((med_sh < 40.0) or (med_R < 10.0) or (np.isfinite(dm_med) and dm_med >= 1.0)):
+            elif (par != "epithelial") and (
+                (med_sh < 40.0) or (med_R < 10.0) or (np.isfinite(dm_med) and dm_med >= 1.0)
+            ):
                 grade = "B"
             else:
                 grade = "A"
 
-            rows.append(dict(
-                Ref=ref_obj["name"], SetType=set_type, CellType=ct, NamedParent=par,
-                N_Genes=len(glist), Med_Shapley_pct=round(med_sh, 1),
-                Top_Shapley_Comp=top_c, Top_Comp_Shapley_pct=round(med_by_c.get(top_c, np.nan), 1),
-                CrossLineage_Dom=dom, Parent_Lead_Tumors_pct=round(lead_pct, 1),
-                Med_R=round(med_R, 2), Med_MolShare_pct=round(med_mol, 1),
-                DepMap899_Med_log2TPM=round(dm_med, 2), Cis_DNACN_Med_rho=round(cn_med, 3),
-                EchoAudit_Grade=grade,
-            ))
+            rows.append(
+                dict(
+                    Ref=ref_obj["name"],
+                    SetType=set_type,
+                    CellType=ct,
+                    NamedParent=par,
+                    N_Genes=len(glist),
+                    Med_Shapley_pct=round(med_sh, 1),
+                    Top_Shapley_Comp=top_c,
+                    Top_Comp_Shapley_pct=round(med_by_c.get(top_c, np.nan), 1),
+                    CrossLineage_Dom=dom,
+                    Parent_Lead_Tumors_pct=round(lead_pct, 1),
+                    Med_R=round(med_R, 2),
+                    Med_MolShare_pct=round(med_mol, 1),
+                    DepMap899_Med_log2TPM=round(dm_med, 2),
+                    Cis_DNACN_Med_rho=round(cn_med, 3),
+                    EchoAudit_Grade=grade,
+                )
+            )
     return pd.DataFrame(rows)
 
 
 def main():
     t0 = time.time()
-    print("=" * 95)
-    print("EXPERIMENT 2: OFFICIAL xCell 2.0 (Genome Biol. 2025) SOURCE-FIDELITY & ALGORITHM AUDIT")
-    print("=" * 95, flush=True)
+    print("xCell 2.0 source assessment")
 
     refs = {
         "PanCancer": (load_xcell2_ref("PanCancer"), CT_MAP_PANCANCER),
@@ -326,19 +369,25 @@ def main():
     samples_46 = load_46_tumors()
     expr_dm, dm_train_ids, dm_test_ids, _, gene_cis_rho_all = load_depmap_split(all_genes, seed=42)
     models = pd.read_csv(DEPMAP / "Model.csv", index_col="ModelID")
-    carc899_ids = [c for c in expr_dm.columns if c in models.index and models.loc[c, "OncotreeLineage"] not in NON_CARC]
+    carc899_ids = [
+        c
+        for c in expr_dm.columns
+        if c in models.index and models.loc[c, "OncotreeLineage"] not in NON_CARC
+    ]
 
-    # ---- PART 1: Four-Axis EchoAudit Source-Fidelity Grading of xCell 2.0 Gene Sets ----
-    print("\n--- PART 1: EchoAudit 4-Axis Source-Fidelity Audit of xCell 2.0 Gene Sets (46 Primary Tumors + DepMap 899) ---", flush=True)
+    # Four-Axis EchoAudit Source-Fidelity Grading of xCell 2.0 Gene Sets
+    print("\nReference grades", flush=True)
     audit_dfs = []
     for rname, (robj, cmap) in refs.items():
-        df_a = audit_ref_gene_sets(robj, cmap, samples_46, expr_dm, carc899_ids, gene_cis_rho_all, None)
+        df_a = audit_ref_gene_sets(
+            robj, cmap, samples_46, expr_dm, carc899_ids, gene_cis_rho_all, None
+        )
         audit_dfs.append(df_a)
     df_audit = pd.concat(audit_dfs, ignore_index=True)
     df_audit.to_csv(OUT / "xcell2_4axis_source_fidelity_audit.tsv", sep="\t", index=False)
 
     for stype in ["Core_25pct", "Union_All"]:
-        print(f"\n=== SUMMARY BY REFERENCE ({stype}, Non-Epithelial Strict TME Cell Types) ===")
+        print(f"\nSUMMARY BY REFERENCE ({stype}, Non-Epithelial Strict TME Cell Types)")
         sub = df_audit[(df_audit["SetType"] == stype) & (df_audit["NamedParent"] != "epithelial")]
         for rname, grp in sub.groupby("Ref", sort=False):
             n = len(grp)
@@ -347,18 +396,36 @@ def main():
             n_B = int((grp["EchoAudit_Grade"] == "B").sum())
             n_C = int(grp["EchoAudit_Grade"].str.startswith("C").sum())
             n_D = int((grp["EchoAudit_Grade"] == "D").sum())
-            print(f"  {rname:16s} (n={n:2d}): Fail(C/D)={n_fail}/{n} ({100*n_fail/n:4.1f}%) | "
-                  f"Grades A={n_A} B={n_B} C={n_C} D={n_D} | "
-                  f"Med Shapley={grp['Med_Shapley_pct'].median():.1f}% | Med R={grp['Med_R'].median():.2f}x | "
-                  f"DepMap899 med={grp['DepMap899_Med_log2TPM'].median():.2f}")
+            print(
+                f"  {rname:16s} (n={n:2d}): Fail(C/D)={n_fail}/{n} ({100 * n_fail / n:4.1f}%) | "
+                f"Grades A={n_A} B={n_B} C={n_C} D={n_D} | "
+                f"Med Shapley={grp['Med_Shapley_pct'].median():.1f}% | Med R={grp['Med_R'].median():.2f}x | "
+                f"DepMap899 med={grp['DepMap899_Med_log2TPM'].median():.2f}"
+            )
 
-    print("\n=== DETAILED PER-CELL-TYPE TABLE: PanCancer & TMECompendium (Core_25pct) ===")
-    sub_show = df_audit[(df_audit["SetType"] == "Core_25pct") & (df_audit["Ref"].isin(["PanCancer", "TMECompendium"]))]
-    print(sub_show[["Ref", "CellType", "NamedParent", "N_Genes", "Med_Shapley_pct", "Top_Shapley_Comp",
-                    "Med_R", "DepMap899_Med_log2TPM", "EchoAudit_Grade"]].to_string(index=False))
+    print("\nPanCancer and TME estimates by cell type")
+    sub_show = df_audit[
+        (df_audit["SetType"] == "Core_25pct")
+        & (df_audit["Ref"].isin(["PanCancer", "TMECompendium"]))
+    ]
+    print(
+        sub_show[
+            [
+                "Ref",
+                "CellType",
+                "NamedParent",
+                "N_Genes",
+                "Med_Shapley_pct",
+                "Top_Shapley_Comp",
+                "Med_R",
+                "DepMap899_Med_log2TPM",
+                "EchoAudit_Grade",
+            ]
+        ].to_string(index=False)
+    )
 
-    # ---- PART 2: Exact xCell2Analysis Algorithm Benchmark across Real Cohorts & Negative Controls ----
-    print("\n--- PART 2: Exact Official xCell2Analysis Algorithm Benchmark (Raw vs Full Spillover-Corrected) ---", flush=True)
+    # Exact xCell2Analysis Algorithm Benchmark across Real Cohorts & Negative Controls
+    print("\nScores and spillover correction", flush=True)
 
     # 2A: 46 Discovery Primary Tumors (bulk pseudobulk TPM/CPM)
     common_46 = sorted(set.intersection(*(set(v[0]) for v in samples_46.values())))
@@ -377,37 +444,67 @@ def main():
             true_frac46[ln][ti] = lsum[li] / max(tot6, 1.0)
     mix46_df = pd.DataFrame(bulk46_cpm, index=common_46, columns=cols_46)
 
-    # 2B: Wu 2021 Breast 24 REAL Matched Bulk RNA-seq (zero pseudobulk!)
-    wu_bulk_path = DATA / "unseen_scrna" / "wu_breast_gse176078" / "wu_breast_24_real_bulk_tpm.tsv.gz"
+    # 2B: Wu 2021 Breast 24 real Matched Bulk RNA-seq (zero pseudobulk!)
+    wu_bulk_path = (
+        DATA / "unseen_scrna" / "wu_breast_gse176078" / "wu_breast_24_real_bulk_tpm.tsv.gz"
+    )
     wu_frac_path = DATA / "unseen_scrna" / "wu_breast_gse176078" / "wu_breast_26_sc_fractions.tsv"
-    # Check actual local path for Wu 24 real bulk!
-    wu_files = list(ROOT.rglob("*Wu*bulk*")) + list(ROOT.rglob("*wu*bulk*")) + list(ROOT.rglob("*GSE176078*"))
+    # Check actual local path for Wu 24 real bulk
+    wu_files = (
+        list(ROOT.rglob("*Wu*bulk*"))
+        + list(ROOT.rglob("*wu*bulk*"))
+        + list(ROOT.rglob("*GSE176078*"))
+    )
     print("Local Wu24 files found:", [str(p.relative_to(ROOT)) for p in wu_files[:10]], flush=True)
 
     # 2C: IMvigor210 (n=348, CD8 IHC n=284)
-    imv_raw = pd.read_table(DATA / "clinical_bulk" / "IMvigor_package_counts.tsv.gz").dropna(subset=["symbol"]).drop_duplicates("symbol").set_index("symbol")
+    imv_raw = (
+        pd.read_table(DATA / "clinical_bulk" / "IMvigor_package_counts.tsv.gz")
+        .dropna(subset=["symbol"])
+        .drop_duplicates("symbol")
+        .set_index("symbol")
+    )
     imv_cnt = imv_raw.drop(columns=["length"], errors="ignore").astype(np.float64)
     imv_cpm = imv_cnt.div(imv_cnt.sum(axis=0), axis=1) * 1e6
     imv_clin = pd.read_table(DATA / "clinical_bulk" / "imvigor_cds_clinical.tsv")
-    id_col = [c for c in imv_clin.columns if "sample" in c.lower() or "id" in c.lower() or c == imv_clin.columns[0]][0]
+    id_col = [
+        c
+        for c in imv_clin.columns
+        if "sample" in c.lower() or "id" in c.lower() or c == imv_clin.columns[0]
+    ][0]
     imv_clin = imv_clin.set_index(id_col)
     imm_col = [c for c in imv_clin.columns if "phenotype" in c.lower() or "immune" in c.lower()][0]
 
     # 2D: Zero-TME Negative Controls: DepMap 899 pure carcinoma (TPM) + Lee 2018 28 passaged PDOs + 8 parental bladder tumors
     dm899_tpm = np.maximum(np.power(2.0, expr_dm.loc[:, carc899_ids]) - 1.0, 0.0)
-    pdo_df = pd.read_table(DATA / "pdo_real_bulk" / "Lee2018_GSE103990_normcounts.txt.gz", index_col=0)
+    pdo_df = pd.read_table(
+        DATA / "pdo_real_bulk" / "Lee2018_GSE103990_normcounts.txt.gz", index_col=0
+    )
     # Identify passaged PDOs vs parental tumors (same logic as pdo_real_bulk_negative_control.py)
-    pdo_cols = [c for c in pdo_df.columns if "P" in str(c) and not str(c).endswith("P0") and "T" not in str(c).split("_")[-1]]
-    par_cols = [c for c in pdo_df.columns if str(c).endswith("Tumor") or "primary" in str(c).lower() or "_T" in str(c)]
-    print(f"PDO table shape: {pdo_df.shape}, sample cols preview: {list(pdo_df.columns[:12])}", flush=True)
+    pdo_cols = [
+        c
+        for c in pdo_df.columns
+        if "P" in str(c) and not str(c).endswith("P0") and "T" not in str(c).split("_")[-1]
+    ]
+    par_cols = [
+        c
+        for c in pdo_df.columns
+        if str(c).endswith("Tumor") or "primary" in str(c).lower() or "_T" in str(c)
+    ]
+    print(
+        f"PDO table shape: {pdo_df.shape}, sample cols preview: {list(pdo_df.columns[:12])}",
+        flush=True,
+    )
 
-    # Run xCell2Analysis on 46 primary tumors, IMvigor210, DepMap 899, and PDO+Parental combined!
+    # Run xCell2Analysis on 46 primary tumors, IMvigor210, DepMap 899, and PDO+Parental combined
     bench_46_rows = []
     ihc_rows = []
     neg_rows = []
     for rname, (robj, cmap) in refs.items():
         # 46 tumors
-        raw46, tr46, cor46 = run_xcell2_analysis(mix46_df, robj, spillover=True, spillover_alpha=0.5)
+        raw46, tr46, cor46 = run_xcell2_analysis(
+            mix46_df, robj, spillover=True, spillover_alpha=0.5
+        )
         for ct, par in cmap.items():
             if par in ("EXEMPT", "epithelial") or ct not in cor46.index:
                 continue
@@ -417,12 +514,22 @@ def main():
                 v = df_m.loc[ct].to_numpy(dtype=np.float64)
                 r_par = float(spearmanr(v, y_par).statistic) if np.std(v) > 1e-9 else np.nan
                 r_epi = float(spearmanr(v, y_epi).statistic) if np.std(v) > 1e-9 else np.nan
-                bench_46_rows.append(dict(Ref=rname, Mode=mode_lbl, CellType=ct, NamedParent=par,
-                                          Parent_Frac_rho=round(r_par, 4), Epi_Leak_rho=round(r_epi, 4),
-                                          Abs_Epi_Leak=round(abs(r_epi), 4)))
+                bench_46_rows.append(
+                    dict(
+                        Ref=rname,
+                        Mode=mode_lbl,
+                        CellType=ct,
+                        NamedParent=par,
+                        Parent_Frac_rho=round(r_par, 4),
+                        Epi_Leak_rho=round(r_epi, 4),
+                        Abs_Epi_Leak=round(abs(r_epi), 4),
+                    )
+                )
 
         # IMvigor210 CD8 IHC
-        raw_imv, _, cor_imv = run_xcell2_analysis(imv_cpm, robj, spillover=True, spillover_alpha=0.5)
+        raw_imv, _, cor_imv = run_xcell2_analysis(
+            imv_cpm, robj, spillover=True, spillover_alpha=0.5
+        )
         common_imv = [c for c in imv_cpm.columns if c in imv_clin.index]
         phen = imv_clin.loc[common_imv, imm_col].astype(str)
         m_ivd = phen.isin(["inflamed", "desert"])
@@ -432,21 +539,39 @@ def main():
         y_ivn = (phen[m_ivn] == "inflamed").astype(int).to_numpy()
         s_ivn = phen[m_ivn].index.tolist()
         for ct in cor_imv.index:
-            if "cd8" in ct.lower() or "t cell" in ct.lower() or "exhausted" in ct.lower() or "killer" in ct.lower():
-                for mode_lbl, df_m in [("xCell2_RawSingscore", raw_imv), ("xCell2_FullSpillover", cor_imv)]:
+            if (
+                "cd8" in ct.lower()
+                or "t cell" in ct.lower()
+                or "exhausted" in ct.lower()
+                or "killer" in ct.lower()
+            ):
+                for mode_lbl, df_m in [
+                    ("xCell2_RawSingscore", raw_imv),
+                    ("xCell2_FullSpillover", cor_imv),
+                ]:
                     auc_d = roc_auc_score(y_ivd, df_m.loc[ct, s_ivd].to_numpy())
                     auc_n = roc_auc_score(y_ivn, df_m.loc[ct, s_ivn].to_numpy())
-                    ihc_rows.append(dict(Ref=rname, Mode=mode_lbl, CellType=ct,
-                                         CD8_IHC_InfVsDes_AUROC=round(float(auc_d), 4),
-                                         CD8_IHC_InfVsNonInf_AUROC=round(float(auc_n), 4)))
+                    ihc_rows.append(
+                        dict(
+                            Ref=rname,
+                            Mode=mode_lbl,
+                            CellType=ct,
+                            CD8_IHC_InfVsDes_AUROC=round(float(auc_d), 4),
+                            CD8_IHC_InfVsNonInf_AUROC=round(float(auc_n), 4),
+                        )
+                    )
 
         # DepMap 899 zero-TME negative control (evaluate BOTH DepMap-only AND DepMap+IMvigor210 pooled so min-shift is fair!)
-        raw_dm, tr_dm, cor_dm = run_xcell2_analysis(dm899_tpm, robj, spillover=True, spillover_alpha=0.5)
-        # Also pooled DepMap(100) + IMvigor210(100) so min-shift has true positive & negative dynamic range!
+        raw_dm, tr_dm, cor_dm = run_xcell2_analysis(
+            dm899_tpm, robj, spillover=True, spillover_alpha=0.5
+        )
+        # Also pooled DepMap(100) + IMvigor210(100) so min-shift has true positive & negative dynamic range
         comb_genes = dm899_tpm.index.intersection(imv_cpm.index)
         dm100_c = list(dm899_tpm.columns[:100])
         imv100_c = list(imv_cpm.columns[:100])
-        comb_df = pd.concat([dm899_tpm.loc[comb_genes, dm100_c], imv_cpm.loc[comb_genes, imv100_c]], axis=1)
+        comb_df = pd.concat(
+            [dm899_tpm.loc[comb_genes, dm100_c], imv_cpm.loc[comb_genes, imv100_c]], axis=1
+        )
         _, _, cor_comb = run_xcell2_analysis(comb_df, robj, spillover=True, spillover_alpha=0.5)
         for ct, par in cmap.items():
             if par in ("EXEMPT", "epithelial") or ct not in cor_dm.index:
@@ -454,18 +579,27 @@ def main():
             v_dm_only = cor_dm.loc[ct].to_numpy()
             v_dm_pool = cor_comb.loc[ct, dm100_c].to_numpy()
             v_imv_pool = cor_comb.loc[ct, imv100_c].to_numpy()
-            neg_rows.append(dict(
-                Ref=rname, CellType=ct, NamedParent=par,
-                DepMap899_RawSingscore_Med=round(float(raw_dm.loc[ct].median()), 4),
-                DepMap899_Alone_Full_Med=round(float(np.median(v_dm_only)), 4),
-                DepMap899_Alone_Pct_GT005=round(100.0 * float((v_dm_only > 0.05).mean()), 1),
-                Pooled_DepMap100_Med=round(float(np.median(v_dm_pool)), 4),
-                Pooled_IMvigor100_Med=round(float(np.median(v_imv_pool)), 4),
-                Pooled_AUROC_IMv_vs_DepMap=round(float(roc_auc_score(
-                    np.r_[np.zeros(len(dm100_c)), np.ones(len(imv100_c))],
-                    np.r_[v_dm_pool, v_imv_pool]
-                )), 4),
-            ))
+            neg_rows.append(
+                dict(
+                    Ref=rname,
+                    CellType=ct,
+                    NamedParent=par,
+                    DepMap899_RawSingscore_Med=round(float(raw_dm.loc[ct].median()), 4),
+                    DepMap899_Alone_Full_Med=round(float(np.median(v_dm_only)), 4),
+                    DepMap899_Alone_Pct_GT005=round(100.0 * float((v_dm_only > 0.05).mean()), 1),
+                    Pooled_DepMap100_Med=round(float(np.median(v_dm_pool)), 4),
+                    Pooled_IMvigor100_Med=round(float(np.median(v_imv_pool)), 4),
+                    Pooled_AUROC_IMv_vs_DepMap=round(
+                        float(
+                            roc_auc_score(
+                                np.r_[np.zeros(len(dm100_c)), np.ones(len(imv100_c))],
+                                np.r_[v_dm_pool, v_imv_pool],
+                            )
+                        ),
+                        4,
+                    ),
+                )
+            )
 
     df_b46 = pd.DataFrame(bench_46_rows)
     df_ihc = pd.DataFrame(ihc_rows)
@@ -474,17 +608,38 @@ def main():
     df_ihc.to_csv(OUT / "xcell2_imvigor210_cd8_ihc.tsv", sep="\t", index=False)
     df_neg.to_csv(OUT / "xcell2_depmap_negative_control.tsv", sep="\t", index=False)
 
-    print("\n=== 46 PRIMARY TUMORS: xCell 2.0 PARENT-FRACTION RHO & EPITHELIAL LEAKAGE ===")
-    print(df_b46.groupby(["Ref", "Mode"])[["Parent_Frac_rho", "Abs_Epi_Leak"]].median().round(3).to_string())
+    print("\nParent fractions across biopsies")
+    print(
+        df_b46.groupby(["Ref", "Mode"])[["Parent_Frac_rho", "Abs_Epi_Leak"]]
+        .median()
+        .round(3)
+        .to_string()
+    )
 
-    print("\n=== IMVIGOR210 PATHOLOGIST CD8 IHC AUROC (CD8+ T & Exhausted CD8+ T) ===")
+    print("\nCD8 immunohistochemistry in IMvigor210")
     cd8_sub = df_ihc[df_ihc["CellType"].str.lower().str.contains("cd8")]
-    print(cd8_sub.sort_values(["Ref", "Mode", "CD8_IHC_InfVsDes_AUROC"], ascending=[True, True, False]).to_string(index=False))
+    print(
+        cd8_sub.sort_values(
+            ["Ref", "Mode", "CD8_IHC_InfVsDes_AUROC"], ascending=[True, True, False]
+        ).to_string(index=False)
+    )
 
-    print("\n=== ZERO-TME DEPMAP NEGATIVE CONTROL SUMMARY (NON-EPITHELIAL CELL TYPES) ===")
-    print(df_neg.groupby("Ref")[["DepMap899_RawSingscore_Med", "DepMap899_Alone_Full_Med",
-                                 "DepMap899_Alone_Pct_GT005", "Pooled_DepMap100_Med",
-                                 "Pooled_IMvigor100_Med", "Pooled_AUROC_IMv_vs_DepMap"]].median().round(3).to_string())
+    print("\nDepMap cell lines as negative controls")
+    print(
+        df_neg.groupby("Ref")[
+            [
+                "DepMap899_RawSingscore_Med",
+                "DepMap899_Alone_Full_Med",
+                "DepMap899_Alone_Pct_GT005",
+                "Pooled_DepMap100_Med",
+                "Pooled_IMvigor100_Med",
+                "Pooled_AUROC_IMv_vs_DepMap",
+            ]
+        ]
+        .median()
+        .round(3)
+        .to_string()
+    )
 
     print(f"\nDONE EXP2 PART 1-2 in {time.time() - t0:.1f}s", flush=True)
 

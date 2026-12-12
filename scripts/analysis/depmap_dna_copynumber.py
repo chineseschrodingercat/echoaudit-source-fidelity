@@ -1,6 +1,7 @@
 """Test cis DNA copy-number dosage correlations of Carcinoma EcoTyper states
 across matched DepMap 24Q4 expression and gene-level copy-number profiles.
 """
+
 from pathlib import Path
 import time
 import numpy as np
@@ -8,8 +9,10 @@ import pandas as pd
 from scipy.stats import spearmanr, pearsonr, mannwhitneyu
 
 import sys
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 DATA = ROOT / "data"
 DEPMAP = DATA / "depmap_24q4"
 ECO_CARC = DATA / "signatures" / "ecotyper_all12"
@@ -18,11 +21,29 @@ OUT_DIR = ROOT / "results" / "verifications"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 NON_CARCINOMA_LINEAGES = {
-    "Soft Tissue", "Bone", "CNS/Brain", "Peripheral Nervous System",
-    "Skin", "Eye", "Pleura", "Other",
+    "Soft Tissue",
+    "Bone",
+    "CNS/Brain",
+    "Peripheral Nervous System",
+    "Skin",
+    "Eye",
+    "Pleura",
+    "Other",
 }
 
-CE7_AMPLICON_BANDS = {"7q21", "13q34", "12q13", "12q14", "12q15", "5q31", "8p11", "8p23", "17q23", "3q26", "11q13"}
+CE7_AMPLICON_BANDS = {
+    "7q21",
+    "13q34",
+    "12q13",
+    "12q14",
+    "12q15",
+    "5q31",
+    "8p11",
+    "8p23",
+    "17q23",
+    "3q26",
+    "11q13",
+}
 
 
 def clean_depmap_matrix(csv_path: Path, model_ids: pd.Index, genes_needed: set = None):
@@ -84,15 +105,20 @@ def nmf_predict_fast(W_df, expr_df):
                 H = H_new
                 break
         H = H_new
-    H /= (H.sum(axis=0, keepdims=True) + eps)
+    H /= H.sum(axis=0, keepdims=True) + eps
     return pd.DataFrame(H, index=W_df.columns, columns=expr_df.columns)
 
 
 def main():
     t0 = time.time()
     models = pd.read_csv(DEPMAP / "Model.csv", index_col="ModelID")
-    expr_ids = pd.read_csv(DEPMAP / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", usecols=[0], index_col=0).index
-    info = models.loc[models.index.intersection(expr_ids), ["CellLineName", "ModelType", "OncotreeLineage", "OncotreePrimaryDisease"]].copy()
+    expr_ids = pd.read_csv(
+        DEPMAP / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", usecols=[0], index_col=0
+    ).index
+    info = models.loc[
+        models.index.intersection(expr_ids),
+        ["CellLineName", "ModelType", "OncotreeLineage", "OncotreePrimaryDisease"],
+    ].copy()
     excl = (
         info.ModelType.ne("Cell Line")
         | info.OncotreeLineage.isin(["Lymphoid", "Myeloid", "B lymphoblast", "Fibroblast"])
@@ -107,11 +133,28 @@ def main():
     ecotypes = pd.read_table(ECO_CARC / "ecotypes.txt")
     eco_map = ecotypes.set_index("ID")["Ecotype"].to_dict()
     cyto_df = pd.read_table(OUT_DIR / "v2_ecotyper_69states_gene_cytobands.tsv")
-    gene_band = cyto_df.dropna(subset=["band"]).drop_duplicates("Gene").set_index("Gene")["band"].to_dict()
+    gene_band = (
+        cyto_df.dropna(subset=["band"]).drop_duplicates("Gene").set_index("Gene")["band"].to_dict()
+    )
 
     # Collect all genes across W_matrices & gene_info + canonical oncogene amplicon anchors
     state_genes = {}
-    all_needed = {"CDK4", "MDM2", "CDK6", "CUL4A", "TFDP1", "PAK1", "RSF1", "CCND1", "PIK3CA", "DCUN1D1", "RPS6KB1", "PPM1D", "MYC", "EGFR"}
+    all_needed = {
+        "CDK4",
+        "MDM2",
+        "CDK6",
+        "CUL4A",
+        "TFDP1",
+        "PAK1",
+        "RSF1",
+        "CCND1",
+        "PIK3CA",
+        "DCUN1D1",
+        "RPS6KB1",
+        "PPM1D",
+        "MYC",
+        "EGFR",
+    }
     for f in sorted(ECO_CARC.glob("*__gene_info.txt")):
         ct = f.name.split("__")[0]
         df = pd.read_table(f)
@@ -123,15 +166,23 @@ def main():
         W = pd.read_table(wf, index_col=0)
         all_needed.update(r[:-5] for r in W.index if r.endswith("__pos"))
 
-    print(f"Loading DepMap 24Q4 Expression + Relative Log2 CN + Absolute CN for {len(all_needed)} needed genes...", flush=True)
-    expr = clean_depmap_matrix(DEPMAP / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", info.index, all_needed)
+    print(
+        f"Loading DepMap 24Q4 Expression + Relative Log2 CN + Absolute CN for {len(all_needed)} needed genes...",
+        flush=True,
+    )
+    expr = clean_depmap_matrix(
+        DEPMAP / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", info.index, all_needed
+    )
     cn_rel = clean_depmap_matrix(DEPMAP / "OmicsCNGene.csv", info.index, all_needed)
     cn_abs = clean_depmap_matrix(DEPMAP / "OmicsAbsoluteCNGene.csv", info.index, all_needed)
 
     common_rel = expr.columns.intersection(cn_rel.columns)
     common_abs = expr.columns.intersection(cn_abs.columns)
     common_carc = common_rel.intersection(carc_ids)
-    print(f"Matched DepMap lines: Expr∩RelCN = {len(common_rel)} (strict pure carcinoma = {len(common_carc)}), Expr∩AbsCN = {len(common_abs)} ({time.time()-t0:.1f}s)", flush=True)
+    print(
+        f"Matched DepMap lines: Expr∩RelCN = {len(common_rel)} (strict pure carcinoma = {len(common_carc)}), Expr∩AbsCN = {len(common_abs)} ({time.time() - t0:.1f}s)",
+        flush=True,
+    )
 
     expr_m = expr[common_rel]
     cn_m = cn_rel[common_rel]
@@ -153,9 +204,8 @@ def main():
         H_parts.append(H_f)
     H_all = pd.concat(H_parts, axis=0)
 
-    # ------------------------------------------------------------------
-    # 1. all 69 states: Direct RNA <-> DNA Copy Number Dosage & NMF H <-> DNA CN
-    # ------------------------------------------------------------------
+    # all 69 states: Direct RNA <-> DNA Copy Number Dosage & NMF H <-> DNA CN
+
     st_rows = []
     gene_dosage_rows = []
     for sid, glist in sorted(state_genes.items()):
@@ -181,13 +231,20 @@ def main():
                     r_abs = spearmanr(eva[oka], cva[oka]).statistic
                     g_abs_rhos.append(r_abs)
             if ce == "CE7" or (ce == "CE8" and gene_band.get(g) == "7q21"):
-                gene_dosage_rows.append(dict(
-                    State=sid, Ecotype=ce, Gene=g, Band=gene_band.get(g, ""),
-                    In_CE7_Amplicons=gene_band.get(g, "") in CE7_AMPLICON_BANDS,
-                    cis_rho_RNA_vs_RelCN=round(float(r_g), 3) if np.isfinite(r_g) else np.nan,
-                    cis_rho_RNA_vs_AbsCN=round(float(r_abs), 3) if np.isfinite(r_abs) else np.nan,
-                    mean_log2TPM=round(float(np.nanmean(ev)), 2),
-                ))
+                gene_dosage_rows.append(
+                    dict(
+                        State=sid,
+                        Ecotype=ce,
+                        Gene=g,
+                        Band=gene_band.get(g, ""),
+                        In_CE7_Amplicons=gene_band.get(g, "") in CE7_AMPLICON_BANDS,
+                        cis_rho_RNA_vs_RelCN=round(float(r_g), 3) if np.isfinite(r_g) else np.nan,
+                        cis_rho_RNA_vs_AbsCN=round(float(r_abs), 3)
+                        if np.isfinite(r_abs)
+                        else np.nan,
+                        mean_log2TPM=round(float(np.nanmean(ev)), 2),
+                    )
+                )
 
         # State-level RNA score vs State-level mean DNA CN (Relative & Absolute)
         rna_sc = expr_m.loc[hits].mean(axis=0).to_numpy(dtype=float)
@@ -221,34 +278,60 @@ def main():
         # Correlation with global CN instability
         rho_H_instab = spearmanr(h_vec, global_cn_sd).statistic
 
-        st_rows.append(dict(
-            ID=sid, Ecotype=ce, n_genes_matched=len(hits),
-            med_gene_cis_RNA_CN_rho=round(float(np.nanmedian(g_rhos)), 3),
-            pct_genes_cis_rho_gt_0_4=round(100.0 * np.nanmean(np.array(g_rhos) > 0.4), 1),
-            state_RNA_vs_RelCN_rho=round(float(rho_rna_cn), 3),
-            state_RNA_vs_RelCN_R2=round(float(r_rna_cn**2), 3),
-            state_RNA_vs_RelCN_carcinoma_rho=round(float(rho_carc_cn), 3),
-            official_NMF_H_vs_RelCN_rho=round(float(rho_H_cn), 3),
-            official_NMF_H_vs_RelCN_p=float(p_H_cn),
-            official_NMF_H_vs_RelCN_carcinoma_rho=round(float(rho_H_carc_cn), 3),
-            official_NMF_H_vs_AbsCN_rho=round(float(rho_H_abscn), 3) if np.isfinite(rho_H_abscn) else np.nan,
-            official_NMF_H_vs_GlobalCN_SD_rho=round(float(rho_H_instab), 3),
-        ))
+        st_rows.append(
+            dict(
+                ID=sid,
+                Ecotype=ce,
+                n_genes_matched=len(hits),
+                med_gene_cis_RNA_CN_rho=round(float(np.nanmedian(g_rhos)), 3),
+                pct_genes_cis_rho_gt_0_4=round(100.0 * np.nanmean(np.array(g_rhos) > 0.4), 1),
+                state_RNA_vs_RelCN_rho=round(float(rho_rna_cn), 3),
+                state_RNA_vs_RelCN_R2=round(float(r_rna_cn**2), 3),
+                state_RNA_vs_RelCN_carcinoma_rho=round(float(rho_carc_cn), 3),
+                official_NMF_H_vs_RelCN_rho=round(float(rho_H_cn), 3),
+                official_NMF_H_vs_RelCN_p=float(p_H_cn),
+                official_NMF_H_vs_RelCN_carcinoma_rho=round(float(rho_H_carc_cn), 3),
+                official_NMF_H_vs_AbsCN_rho=round(float(rho_H_abscn), 3)
+                if np.isfinite(rho_H_abscn)
+                else np.nan,
+                official_NMF_H_vs_GlobalCN_SD_rho=round(float(rho_H_instab), 3),
+            )
+        )
 
     df_st = pd.DataFrame(st_rows).sort_values("med_gene_cis_RNA_CN_rho", ascending=False)
     df_st.to_csv(OUT_DIR / "v5_depmap_all69states_dna_cn_causality.tsv", sep="\t", index=False)
     df_gd = pd.DataFrame(gene_dosage_rows).sort_values("cis_rho_RNA_vs_RelCN", ascending=False)
     df_gd.to_csv(OUT_DIR / "v5_ce7_gene_level_dna_cn_dosage.tsv", sep="\t", index=False)
 
-    # ------------------------------------------------------------------
-    # 2. CE7 specific focal amplicon DNA CN causality matrix & partial correlations
-    # ------------------------------------------------------------------
+    # CE7 specific focal amplicon DNA CN causality matrix & partial correlations
+
     ce7_states = ["CD4.T.cells_S06", "Fibroblasts_S04", "Monocytes.and.Macrophages_S08", "PCs_S06"]
     # Build focal locus DNA CN matrix from canonical amplicon loci in CE7
     locus_genes = {
-        "CN_7q21_CDK6": ["CDK6", "KRIT1", "ANKIB1", "VPS50", "RBM48", "PEX1", "GATAD1", "FAM133B", "LMTK2", "BAIAP2L1"],
+        "CN_7q21_CDK6": [
+            "CDK6",
+            "KRIT1",
+            "ANKIB1",
+            "VPS50",
+            "RBM48",
+            "PEX1",
+            "GATAD1",
+            "FAM133B",
+            "LMTK2",
+            "BAIAP2L1",
+        ],
         "CN_13q34_CUL4A": ["CUL4A", "TFDP1", "PCID2", "LAMP1", "ING1", "TMCO3"],
-        "CN_12q14_15_CDK4": ["CDK4", "OS9", "METTL1", "TSPAN31", "MARCH9", "YEATS4", "FRS2", "RAB3IP", "MDM2"],
+        "CN_12q14_15_CDK4": [
+            "CDK4",
+            "OS9",
+            "METTL1",
+            "TSPAN31",
+            "MARCH9",
+            "YEATS4",
+            "FRS2",
+            "RAB3IP",
+            "MDM2",
+        ],
         "CN_5q31": ["ANKHD1", "HARS2", "KDM3B", "MATR3", "PAIP2", "TAF7", "YIPF5", "ZMAT2"],
         "CN_8p11_KAT6A": ["KAT6A", "AP3M2", "GPAT4", "POLB"],
         "CN_17q23_RPS6KB1": ["RPS6KB1", "PPM1D", "TUBD1", "USP32"],
@@ -298,15 +381,20 @@ def main():
             c1 = cn_m.loc[g1].mean(axis=0).to_numpy()[ok_all]
             c2 = cn_m.loc[g2].mean(axis=0).to_numpy()[ok_all]
             r_rna_raw = spearmanr(sc1, sc2).statistic
-            r_rna_adj = spearmanr(residualize(sc1, np.column_stack([c1, c2, X_all_ce7_cn[ok_all]])),
-                                  residualize(sc2, np.column_stack([c1, c2, X_all_ce7_cn[ok_all]]))).statistic
-            pair_rows.append(dict(
-                State1=s1, State2=s2,
-                NMF_H_raw_rho=round(float(r_raw), 3),
-                NMF_H_after_DNA_CN_adj_rho=round(float(r_adj), 3),
-                RNA_score_raw_rho=round(float(r_rna_raw), 3),
-                RNA_score_after_DNA_CN_adj_rho=round(float(r_rna_adj), 3),
-            ))
+            r_rna_adj = spearmanr(
+                residualize(sc1, np.column_stack([c1, c2, X_all_ce7_cn[ok_all]])),
+                residualize(sc2, np.column_stack([c1, c2, X_all_ce7_cn[ok_all]])),
+            ).statistic
+            pair_rows.append(
+                dict(
+                    State1=s1,
+                    State2=s2,
+                    NMF_H_raw_rho=round(float(r_raw), 3),
+                    NMF_H_after_DNA_CN_adj_rho=round(float(r_adj), 3),
+                    RNA_score_raw_rho=round(float(r_rna_raw), 3),
+                    RNA_score_after_DNA_CN_adj_rho=round(float(r_rna_adj), 3),
+                )
+            )
     df_pairs = pd.DataFrame(pair_rows)
     df_pairs.to_csv(OUT_DIR / "v5_ce7_partial_corr_after_dna_cn.tsv", sep="\t", index=False)
 
@@ -319,25 +407,37 @@ def main():
     pd.set_option("display.max_columns", 20)
     pd.set_option("display.max_rows", 80)
 
-    print("\n=== TOP 20 ECOTYPER CARCINOMA STATES RANKED BY MEDIAN GENE-LEVEL CIS DNA COPY-NUMBER DOSAGE (DepMap 24Q4) ===")
+    print("\nTwenty states with the largest cis correlations")
     print(df_st.head(20).to_string(index=False))
-    print(f"\nCE7 (4 states) median gene cis RNA<->DNA-CN rho = {ce7_meds.median():.3f} (range {ce7_meds.min():.3f}-{ce7_meds.max():.3f}) vs other 65 states = {oth_meds.median():.3f} (Mann-Whitney P = {p_mwu:.2e})!")
+    print(
+        f"\nCE7 (4 states) median gene cis RNA<->DNA-CN rho = {ce7_meds.median():.3f} (range {ce7_meds.min():.3f}-{ce7_meds.max():.3f}) vs other 65 states = {oth_meds.median():.3f} (Mann-Whitney P = {p_mwu:.2e})!"
+    )
 
-    print("\n=== ECOTYPE-LEVEL MEDIAN GENE CIS DNA-CN DOSAGE & NMF H <-> DNA CN CORRELATION ===")
-    ec_agg = df_st.groupby("Ecotype", as_index=False)[
-        ["med_gene_cis_RNA_CN_rho", "pct_genes_cis_rho_gt_0_4", "state_RNA_vs_RelCN_rho", "official_NMF_H_vs_RelCN_rho", "official_NMF_H_vs_AbsCN_rho"]
-    ].median().sort_values("med_gene_cis_RNA_CN_rho", ascending=False)
+    print("\nCis correlations by ecotype")
+    ec_agg = (
+        df_st.groupby("Ecotype", as_index=False)[
+            [
+                "med_gene_cis_RNA_CN_rho",
+                "pct_genes_cis_rho_gt_0_4",
+                "state_RNA_vs_RelCN_rho",
+                "official_NMF_H_vs_RelCN_rho",
+                "official_NMF_H_vs_AbsCN_rho",
+            ]
+        ]
+        .median()
+        .sort_values("med_gene_cis_RNA_CN_rho", ascending=False)
+    )
     print(ec_agg.round(3).to_string(index=False))
 
-    print("\n=== CE7 STATES vs 8 FOCAL AMPLICON DNA COPY NUMBER LOCI ===")
+    print("\nCE7 states and eight focal amplicons")
     print(df_ce7_cn.to_string(index=False))
 
-    print("\n=== CE7 WITHIN-ECOTYPE PAIRWISE CORRELATION BEFORE vs AFTER REGRESSING OUT DNA COPY NUMBER ===")
+    print("\nPairwise CE7 correlations before and after adjustment")
     print(df_pairs.to_string(index=False))
 
-    print("\n=== TOP 25 CE7 GENES BY DIRECT CIS RNA <-> DNA COPY NUMBER CORRELATION ===")
+    print("\nTwenty-five CE7 genes with the largest cis correlations")
     print(df_gd.head(25).to_string(index=False))
-    print(f"\nTotal runtime: {time.time()-t0:.1f}s")
+    print(f"\nTotal runtime: {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

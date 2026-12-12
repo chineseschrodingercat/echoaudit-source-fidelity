@@ -1,0 +1,224 @@
+id	workbook	source	availability	related_code	input_or_scope
+S1	1	Supplementary_Table_S1_Data_Manifest.tsv	Source register		Deposited file inventory and GEO series metadata
+S1c	1	Supplementary_Table_S1c_GEO_Series.tsv	Source register		Deposited file inventory and GEO series metadata
+S1a	1	Supplementary_Table_S1a_EcoTyper_Quartet_Audit_Summary.tsv	Combined results	scripts/analysis/ecotyper_carcinoma_depmap.py, scripts/analysis/ecotyper_lymphoma_depmap.py, scripts/analysis/ecotyper_sarcoma_depmap.py, scripts/analysis/ecotyper_spatial2026_depmap.py	Reference matrices, DepMap counts and model annotations
+S1b	1	Supplementary_Table_S1b_PanAtlas_522Sigs_Library_Benchmark.tsv	External inputs	scripts/analysis/pan_atlas_46tumors_audit.py, scripts/analysis/echoaudit_benchmark.py	S2 catalog, four discovery cohorts, DepMap and endpoint caches
+S6	4	Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv	External inputs	scripts/analysis/pan_atlas_46tumors_audit.py, scripts/analysis/echoaudit_benchmark.py	S2 catalog, four discovery cohorts, DepMap and endpoint caches
+S2a	1	Supplementary_Table_S2a_Master_Catalog_522_Signatures_Summary.tsv	External inputs	scripts/download/build_catalog_and_manifest.py	Source marker releases and identifier mapping
+S2b	1	Supplementary_Table_S2b_Master_Catalog_522_Signatures_Genes.tsv	External inputs	scripts/download/build_catalog_and_manifest.py	Source marker releases and identifier mapping
+S2c	1	Supplementary_Table_S2c_Gene_Set_Identity.tsv	Derived register		Harmonized S2b, S12i and cortical marker sets. Unique membership and release annotations.
+S2d	1	Supplementary_Table_S2d_Libraries.tsv	Derived register		Harmonized S2b, S12i and cortical marker sets. Unique membership and release annotations.
+S3a	2	Supplementary_Table_S3a_EcoTyper_Quartet_DepMap_Recovery_States.tsv	External inputs	scripts/analysis/ecotyper_carcinoma_depmap.py, scripts/analysis/ecotyper_lymphoma_depmap.py, scripts/analysis/ecotyper_sarcoma_depmap.py	DepMap and lineage-specific state matrices
+S3b	2	Supplementary_Table_S3b_SpatialEcoTyper2026_DepMap_NMF_Correlations.tsv	External inputs	scripts/analysis/ecotyper_spatial2026_depmap.py	DepMap and Spatial EcoTyper reference
+S3c	2	Supplementary_Table_S3c_InVivo_PDX_GSE183187_EcoTyper69_QC.tsv	External inputs	scripts/analysis/bayesprism_native_and_controls.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	PDX, reference profiles and DepMap control series
+S3d	2	Supplementary_Table_S3d_Real46_LineageAblated_vs_Intact_EcoTyper69.tsv	External inputs	scripts/analysis/bayesprism_native_and_controls.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	PDX, reference profiles and DepMap control series
+S3g	2	Supplementary_Table_S3g_DepMap899_BlockPermutation_Null.tsv	External inputs	scripts/analysis/bayesprism_native_and_controls.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	PDX, reference profiles and DepMap control series
+S3h	2	Supplementary_Table_S3h_SpikeIn_Titration_4Endpoints_Summary.tsv	External inputs	scripts/analysis/bayesprism_native_and_controls.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	PDX, reference profiles and DepMap control series
+S3e	2	Supplementary_Table_S3e_DualGated_EchoPurgeNMF_5Cohorts_Summary.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Reference weights, deconvolution matrices and control series
+S3f	2	Supplementary_Table_S3f_Stage1_LineageAnchor_and_BayesPrism_Gates.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Reference weights, deconvolution matrices and control series
+S3i	2	Supplementary_Table_S3i_StrictLOCO_LineageAblated_Recovery.tsv	External inputs	scripts/analysis/state_titration_and_residual_baseline.py	Four discovery cohorts and withheld cancer references
+S3j	2	Supplementary_Table_S3j_RealBulk_Human_Bladder_PDO_NegativeControl_GSE103990.tsv	External inputs	scripts/analysis/pdo_real_bulk_negative_control.py	GSE103990 and fixed NMF matrices
+S3k	2	Supplementary_Table_S3k_RealBulk_Bladder_PDO_PerState_Recovery.tsv	External inputs	scripts/analysis/pdo_real_bulk_negative_control.py	GSE103990 and fixed NMF matrices
+S3l	2	Supplementary_Table_S3l_LOCO_3Tier_Ambient_Decontam_Summary.tsv	External inputs	scripts/analysis/loco_ambient_decontamination_audit.py	Discovery cohort singlets and background estimates
+S3m	2	Supplementary_Table_S3m_LOCO_3Tier_Stage1_Gates.tsv	External inputs	scripts/analysis/loco_ambient_decontamination_audit.py	Discovery cohort singlets and background estimates
+S3n	2	Supplementary_Table_S3n_Bladder8_SingleCell_Ambient_Decomposition.tsv	External inputs	scripts/analysis/loco_ambient_decontamination_audit.py	Discovery cohort singlets and background estimates
+S3o	2	Supplementary_Table_S3o_All46_Doublet_and_Ambient_Rho.tsv	External inputs	scripts/analysis/loco_ambient_decontamination_audit.py	Discovery cohort singlets and background estimates
+S4a	3	Supplementary_Table_S4a_Carcinoma69_DepMap_CopyNumber.tsv	External inputs	scripts/analysis/depmap_dna_copynumber.py	DepMap expression and DNA copy number
+S4b	3	Supplementary_Table_S4b_CE7_Amplicon_Enrichment.tsv	External inputs	scripts/analysis/cytoband_scna_enrichment.py, scripts/analysis/lymphoma_cytoband_enrichment.py, scripts/analysis/ecotyper_sarcoma_depmap.py	HGNC bands and state markers
+S4c	3	Supplementary_Table_S4c_Sarcoma_Cytoband_Enrichment.tsv	External inputs	scripts/analysis/cytoband_scna_enrichment.py, scripts/analysis/lymphoma_cytoband_enrichment.py, scripts/analysis/ecotyper_sarcoma_depmap.py	HGNC bands and state markers
+S4d	3	Supplementary_Table_S4d_Lymphoma_Cytoband_Enrichment.tsv	External inputs	scripts/analysis/cytoband_scna_enrichment.py, scripts/analysis/lymphoma_cytoband_enrichment.py, scripts/analysis/ecotyper_sarcoma_depmap.py	HGNC bands and state markers
+S4e	3	Supplementary_Table_S4e_Simulated_SCNA_Amplicon_Intervention_HiRes_Sim.tsv	External inputs	scripts/analysis/scna_causal_intervention_sim.py	Simulated mixtures and fitted reference parameters
+S4j	3	Supplementary_Table_S4j_Simulated_SCNA_MixedNative30_StressTest.tsv	External inputs	scripts/analysis/scna_causal_intervention_sim.py	Simulated mixtures and fitted reference parameters
+S4f	3	Supplementary_Table_S4f_Simulated_SCNA_Official_EcoTyper_NMF_5Seed.tsv	External inputs	scripts/analysis/scna_ecotyper_nmf_closed_loop.py, scripts/analysis/v7_m04_scna_independent_5seed.py	Simulated input and NMF estimation, five seeds
+S4g	3	Supplementary_Table_S4g_Simulated_SCNA_Official_EcoTyper_NMF_States.tsv	External inputs	scripts/analysis/scna_ecotyper_nmf_closed_loop.py, scripts/analysis/v7_m04_scna_independent_5seed.py	Simulated input and NMF estimation, five seeds
+S4h	3	Supplementary_Table_S4h_Gavish2023_41MPs_460Strict_Decomposition.tsv	External inputs	scripts/analysis/gavish_mp41_mechanistic_decomp.py	Gavish marker lists, carcinoma expression and state catalogs
+S4i	3	Supplementary_Table_S4i_SpatialEcoTyper2026_Gavish41MPs.tsv	External inputs	scripts/analysis/gavish_mp41_mechanistic_decomp.py	Gavish marker lists, carcinoma expression and state catalogs
+S4n	3	Supplementary_Table_S4n_Gavish_Enrichments.tsv	External inputs	scripts/analysis/gavish_mp41_mechanistic_decomp.py	Gavish marker lists, carcinoma expression and state catalogs
+S4k	3	Supplementary_Table_S4k_CE7_stress.tsv	External inputs	scripts/analysis/copy_number_subsets.py	S15g and S2b, TCGA matched matrices, discovery identifiers and clinical data
+S4l	3	Supplementary_Table_S4l_CE7_by_type.tsv	External inputs	scripts/analysis/copy_number_subsets.py	S15g and S2b, TCGA matched matrices, discovery identifiers and clinical data
+S4m	3	Supplementary_Table_S4m_Gavish_disjoint.tsv	External inputs	scripts/analysis/program_sensitivity.py	S4h, S6, Gavish and DepMap inputs
+S5a	4	Supplementary_Table_S5a_WithinLineage_All69States.tsv	External inputs	scripts/analysis/within_lineage_expression.py	State markers and discovery reference
+S5b	4	Supplementary_Table_S5b_Flagship_GeneLevel_WithinLineage.tsv	External inputs	scripts/analysis/within_lineage_expression.py	State markers and discovery reference
+S6b	4	Supplementary_Table_S6b_EqualWeight_4Cancer_ExactShapley_Robustness.tsv	External inputs	scripts/nm_analysis/task_pairs.py, scripts/analysis/rank_resampling.py	S6 plus per-tumor shares, or the 46 tumor matrices
+S6c	4	Supplementary_Table_S6c_EqualWeight_7Cancer_100Tumors_Robustness.tsv	External inputs	scripts/analysis/v5_unified_gamma2_and_equalweight_audit.py	Seven tumor types with broad annotations
+S6d	4	Supplementary_Table_S6d_GeneOverlapAware_Robustness_6Contrasts.tsv	External inputs	scripts/analysis/gene_overlap_aware_inference.py	Catalog memberships and endpoint tables
+S6e	4	Supplementary_Table_S6e_460Strict_GeneOverlap_Clusters.tsv	External inputs	scripts/analysis/gene_overlap_aware_inference.py	Catalog memberships and endpoint tables
+S6f	4	Supplementary_Table_S6f_Frozen_vs_StrictTier_Grade_Sensitivity.tsv	External inputs	scripts/analysis/v8_dissociation_and_prisma_audit.py, scripts/analysis/pan_atlas_46tumors_audit.py	Tumor profiles and marker references
+S6g	4	Supplementary_Table_S6g_Discovery46_SameUniverse6_UMI_vs_Shapley.tsv	External inputs	scripts/analysis/v8_dissociation_and_prisma_audit.py, scripts/analysis/pan_atlas_46tumors_audit.py	Tumor profiles and marker references
+S6h	4	Supplementary_Table_S6h_Dissociation_Bias_Sensitivity.tsv	External inputs	scripts/analysis/v8_dissociation_and_prisma_audit.py, scripts/analysis/pan_atlas_46tumors_audit.py	Tumor profiles and marker references
+S6i	4	Supplementary_Table_S6i_catalog_bootstrap.tsv	External inputs	scripts/analysis/rank_resampling.py	Discovery tumor matrices and S2b, S6, S12b, S12i
+S6j	4	Supplementary_Table_S6j_catalog_stability.tsv	External inputs	scripts/analysis/rank_resampling.py	Discovery tumor matrices and S2b, S6, S12b, S12i
+S7a	5	Supplementary_Table_S7a_VisiumHD_8um_POU_and_55um_522Sigs.tsv	External inputs	scripts/analysis/visium_hd_spatial_audit.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	Visium HD counts, RCTD annotations and spatial coordinates
+S7b	5	Supplementary_Table_S7b_VisiumHD_Disjoint_ZeroAnchor_PerPatient.tsv	External inputs	scripts/analysis/visium_hd_spatial_audit.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	Visium HD counts, RCTD annotations and spatial coordinates
+S7c	5	Supplementary_Table_S7c_VisiumHD_Disjoint_ZeroAnchor_Summary.tsv	External inputs	scripts/analysis/visium_hd_spatial_audit.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	Visium HD counts, RCTD annotations and spatial coordinates
+S7k	5	Supplementary_Table_S7k_P1CRC_Singlets.tsv	External inputs	scripts/analysis/visium_hd_spatial_audit.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	Visium HD counts, RCTD annotations and spatial coordinates
+S7l	5	Supplementary_Table_S7l_P1CRC_Tiles.tsv	External inputs	scripts/analysis/visium_hd_spatial_audit.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	Visium HD counts, RCTD annotations and spatial coordinates
+S7d	5	Supplementary_Table_S7d_Xenium5K_4Cancers_SingleCell_Audit.tsv	External inputs	scripts/analysis/xenium5k_4cancers_spatial.py	Xenium counts, cell locations and gates
+S7e	5	Supplementary_Table_S7e_Xenium5K_4Cancers_56um_EmptyTile_Colocalization.tsv	External inputs	scripts/analysis/xenium5k_4cancers_spatial.py	Xenium counts, cell locations and gates
+S7f	5	Supplementary_Table_S7f_Xenium5K_4Cancers_Slide_Metadata.tsv	External inputs	scripts/analysis/xenium5k_4cancers_spatial.py	Xenium counts, cell locations and gates
+S7g	5	Supplementary_Table_S7g_Xenium5K_SameSlide_Resolution_Coarsening.tsv	External inputs	scripts/analysis/v7_m06_xenium_same_slide_resolution.py	Four Xenium sections
+S7h	5	Supplementary_Table_S7h_Xenium5K_56um_ZeroAnchor_MissRate.tsv	External inputs	scripts/analysis/v7_m06_xenium_same_slide_resolution.py	Four Xenium sections
+S7i	5	Supplementary_Table_S7i_Xenium5K_NonCircular_ZeroOverlap_Audit.tsv	External inputs	scripts/analysis/v8_xenium5k_noncircular_audit.py	Four Xenium sections, disjoint markers
+S7j	5	Supplementary_Table_S7j_Xenium5K_NonCircular_Resolution_Coarsening.tsv	External inputs	scripts/analysis/v8_xenium5k_noncircular_audit.py	Four Xenium sections, disjoint markers
+S8a	6	Supplementary_Table_S8a_TIDE_Official_DepMap_Audit.tsv	External inputs	scripts/analysis/tide_stratified_and_r_parity.py	TIDE reference weights, DepMap and tumor profiles
+S8b	6	Supplementary_Table_S8b_TIDE_WithinCancer_Stratified_46Tumors.tsv	External inputs	scripts/analysis/tide_stratified_and_r_parity.py	TIDE reference weights, DepMap and tumor profiles
+S8c	6	Supplementary_Table_S8c_xCell_Spillover_Compensated_Benchmark.tsv	External inputs	scripts/analysis/fixed_truth_baselines_spatial_cox.py	xCell enrichment and spillover reference
+S8d	6	Supplementary_Table_S8d_xCell2_4Axis_SourceFidelity_Audit.tsv	External inputs	scripts/analysis/xcell2_source_fidelity_audit.py	xCell 2.0 references, tumor, IHC and expression matrices
+S8e	6	Supplementary_Table_S8e_xCell2_46Tumors_Parent_and_Leakage.tsv	External inputs	scripts/analysis/xcell2_source_fidelity_audit.py	xCell 2.0 references, tumor, IHC and expression matrices
+S8g	6	Supplementary_Table_S8g_xCell2_IMvigor210_CD8_IHC.tsv	External inputs	scripts/analysis/xcell2_source_fidelity_audit.py	xCell 2.0 references, tumor, IHC and expression matrices
+S8f	6	Supplementary_Table_S8f_xCell2_DepMap_and_PDO_NegativeControls.tsv	External inputs	scripts/analysis/xcell2_realbulk_cptac_pdo_audit.py	xCell 2.0, PDO, breast bulk and CPTAC inputs
+S8h	6	Supplementary_Table_S8h_xCell2_Wu24_RealMatchedBulk.tsv	External inputs	scripts/analysis/xcell2_realbulk_cptac_pdo_audit.py	xCell 2.0, PDO, breast bulk and CPTAC inputs
+S8i	6	Supplementary_Table_S8i_xCell2_CPTAC7_Proteomics.tsv	External inputs	scripts/analysis/xcell2_realbulk_cptac_pdo_audit.py	xCell 2.0, PDO, breast bulk and CPTAC inputs
+S9a	7	Supplementary_Table_S9a_TCGA_Unified_CompleteCase_Cox_HR_95CI_527Sigs.tsv	External inputs	scripts/analysis/fixed_truth_baselines_spatial_cox.py, scripts/analysis/ph_diagnostic.py, scripts/analysis/survival_inputs.py, scripts/analysis/survival_check.R	TCGA, TIDE, clinical and Thorsson files. The R script checks M0/M1 and additional event-time diagnostics.
+S9b	7	Supplementary_Table_S9b_IMvigor210_Disaggregated_IHC3Class_BOR_TMBOS.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	IMvigor210 clinical and expression data
+S9c	7	Supplementary_Table_S9c_IMvigor210_Disaggregated_Sublineage_Summary.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	IMvigor210 clinical and expression data
+S9d	7	Supplementary_Table_S9d_IMvigor210_Top20_Raw_BOR_Artifact_Audit.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	IMvigor210 clinical and expression data
+S9e	7	Supplementary_Table_S9e_IMvigor210_Donor_Correlations_527Sigs.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	IMvigor210 clinical and expression data
+S9f	7	Supplementary_Table_S9f_IMvigor210_CD8_Residual_vs_Purify.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py, scripts/analysis/fixed_truth_baselines_spatial_cox.py	IMvigor210 clinical and expression data
+S9g	7	Supplementary_Table_S9g_ICB_6Cohorts_CrossTrial_Reproducibility_442Sigs.tsv	External inputs	scripts/analysis/icb_6cohort_reproducibility.py	Clinical and expression inputs from six studies
+S9h	7	Supplementary_Table_S9h_IMvigor210_to_5External_ICB_Replication.tsv	External inputs	scripts/analysis/icb_6cohort_reproducibility.py	Clinical and expression inputs from six studies
+S9i	8	Supplementary_Table_S9i_CPTAC_7Cohorts_770Tumors_Proteomics_Audit.tsv	External inputs	scripts/analysis/cptac_7cohorts_proteomics.py	Seven CPTAC expression and proteomic cohorts
+S9j	7	Supplementary_Table_S9j_ICB_6Trials_StrictLOCO_LeaveOneOut_Sensitivity.tsv	External inputs	scripts/analysis/v7_m08_m11_icb_strict_loco_and_bootstrap.py	Immunotherapy outcomes and scores
+S9k	7	Supplementary_Table_S9k_IMvigor210_Top20_CompleteCase_n272_OS.tsv	External inputs	scripts/analysis/v7_m08_m11_icb_strict_loco_and_bootstrap.py	Immunotherapy outcomes and scores
+S9l	7	Supplementary_Table_S9l_Paired_PatientLevel_Bootstrap_1000.tsv	External inputs	scripts/analysis/v7_m08_m11_icb_strict_loco_and_bootstrap.py	Immunotherapy outcomes and scores
+S9m	8	Supplementary_Table_S9m_GenericParent_Baseline_and_Neff_Collapse_Audit.tsv	External inputs	scripts/analysis/v8_generic_baseline_and_graded_audit.py	Cohort-specific marker scores
+S10a	9	Supplementary_Table_S10a_EchoAudit_HeadToHead_Baselines_StrictLOCO.tsv	External inputs	scripts/analysis/echopurge_loco_ablation.py, scripts/analysis/noncircular_state_titration_and_controls.py	Four discovery cohorts, DepMap training split and anchor sets
+S10b	9	Supplementary_Table_S10b_EchoAudit_StrictOuterFold_PerSignature.tsv	External inputs	scripts/analysis/echopurge_loco_ablation.py, scripts/analysis/noncircular_state_titration_and_controls.py	Four discovery cohorts, DepMap training split and anchor sets
+S10c	9	Supplementary_Table_S10c_EchoAudit_Threshold_Pareto_60Configs.tsv	External inputs	scripts/analysis/echopurge_loco_ablation.py, scripts/analysis/noncircular_state_titration_and_controls.py	Four discovery cohorts, DepMap training split and anchor sets
+S10d	9	Supplementary_Table_S10d_EchoAudit_6Way_Ablation.tsv	External inputs	scripts/analysis/echopurge_loco_ablation.py, scripts/analysis/noncircular_state_titration_and_controls.py	Four discovery cohorts, DepMap training split and anchor sets
+S10e	9	Supplementary_Table_S10e_EchoAudit_4Fold_LOCO_CV.tsv	External inputs	scripts/analysis/echopurge_loco_ablation.py, scripts/analysis/noncircular_state_titration_and_controls.py	Four discovery cohorts, DepMap training split and anchor sets
+S10f	9	Supplementary_Table_S10f_WithinLineage_ScoreCorrelation_and_Collapse.tsv	External inputs	scripts/analysis/fixed_truth_baselines_spatial_cox.py, scripts/analysis/echoaudit_benchmark.py	Fixed expression targets and labeled singlets
+S10g	9	Supplementary_Table_S10g_VisiumHD_11FineSublineage_Fidelity_171Sigs.tsv	External inputs	scripts/analysis/fixed_truth_baselines_spatial_cox.py, scripts/analysis/echoaudit_benchmark.py	Fixed expression targets and labeled singlets
+S10h	9	Supplementary_Table_S10h_FixedProportion_State_Titration_157Sigs.tsv	External inputs	scripts/analysis/noncircular_state_titration_and_controls.py, scripts/analysis/state_titration_and_residual_baseline.py	Tumor backgrounds and bladder singlets
+S10i	9	Supplementary_Table_S10i_FixedProportion_State_Titration_Summary.tsv	External inputs	scripts/analysis/noncircular_state_titration_and_controls.py, scripts/analysis/state_titration_and_residual_baseline.py	Tumor backgrounds and bladder singlets
+S10j	9	Supplementary_Table_S10j_ZeroThreshold_PosteriorWeighting_LOCO_460Sigs.tsv	External inputs	scripts/analysis/probabilistic_source_weighting.py	Withheld cancer panels and trial measurements
+S10k	9	Supplementary_Table_S10k_ZeroThreshold_PosteriorWeighting_IMvigor210_CD8.tsv	External inputs	scripts/analysis/probabilistic_source_weighting.py	Withheld cancer panels and trial measurements
+S10l	9	Supplementary_Table_S10l_ZeroThreshold_PosteriorWeighting_NonCircular_Titration.tsv	External inputs	scripts/analysis/probabilistic_source_weighting.py	Withheld cancer panels and trial measurements
+S10m	9	Supplementary_Table_S10m_Unseen54_4Cohorts_ZeroShot_Audit.tsv	External inputs	scripts/analysis/unseen54_zeroshot_and_realbulk.py	External reference cache and breast bulk
+S10n	9	Supplementary_Table_S10n_Wu2021_Breast24_RealMatchedBulk_Audit.tsv	External inputs	scripts/analysis/unseen54_zeroshot_and_realbulk.py	External reference cache and breast bulk
+S10r	9	Supplementary_Table_S10r_Unseen54_RealBulk_Abundance_vs_State_by_MP.tsv	External inputs	scripts/analysis/unseen54_zeroshot_and_realbulk.py	External reference cache and breast bulk
+S10o	9	Supplementary_Table_S10o_MultiCancer_45Tumors_Hierarchical_Fine12_Audit.tsv	External inputs	scripts/analysis/hierarchical_fine12_posterior.py	Breast, lung and bladder sublineage inputs
+S10p	9	Supplementary_Table_S10p_Unseen54_Catalog_True64Shapley.tsv	External inputs	scripts/analysis/v7_m02_unseen_true_shapley.py	External cache, original and literature markers. Separate cohort and pooled estimates.
+S10s	9	Supplementary_Table_S10s_S10p_pooled_signatures.tsv	External inputs	scripts/analysis/v7_m02_unseen_true_shapley.py	External cache, original and literature markers. Separate cohort and pooled estimates.
+S12j	11	Supplementary_Table_S12j_HeldOut_13Papers_Unseen54_True64Shapley.tsv	External inputs	scripts/analysis/v7_m02_unseen_true_shapley.py	External cache, original and literature markers. Separate cohort and pooled estimates.
+S12n	11	Supplementary_Table_S12n_S12j_pooled_signatures.tsv	External inputs	scripts/analysis/v7_m02_unseen_true_shapley.py	External cache, original and literature markers. Separate cohort and pooled estimates.
+S10q	9	Supplementary_Table_S10q_Bladder_DonorSplit_State_Titration_157Sigs.tsv	External inputs	scripts/analysis/v7_m05_donor_split_state_validation.py	Eight bladder matrices and disjoint gene sets
+S10t	9	Supplementary_Table_S10t_partition_summary.tsv	External inputs	scripts/analysis/bladder_partitions.py, scripts/analysis/summarize_partitions.py	Bladder inputs, S10h,l,q and training references. S10w corresponds to f0246.csv.
+S10u	9	Supplementary_Table_S10u_partition_results.tsv	External inputs	scripts/analysis/bladder_partitions.py, scripts/analysis/summarize_partitions.py	Bladder inputs, S10h,l,q and training references. S10w corresponds to f0246.csv.
+S10w	9	Supplementary_Table_S10w_Fold_Estimates.tsv	External inputs	scripts/analysis/bladder_partitions.py, scripts/analysis/summarize_partitions.py	Bladder inputs, S10h,l,q and training references. S10w corresponds to f0246.csv.
+S10v	9	Supplementary_Table_S10v_sibling_errors.tsv	Bundled calculation	scripts/nm_analysis/task_pairs.py	S10o, S14c and S14e
+S14h	13	Supplementary_Table_S14h_paired_changes.tsv	Bundled calculation	scripts/nm_analysis/task_pairs.py	S10o, S14c and S14e
+S14j	13	Supplementary_Table_S14j_paired_correlations.tsv	Bundled calculation	scripts/nm_analysis/task_pairs.py	S10o, S14c and S14e
+S11a	10	Supplementary_Table_S11a_BayesPrism_Coarse_Proportions.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Tumor counts, bladder matrices and held-out training profiles
+S11c	10	Supplementary_Table_S11c_BayesPrism_6000_MCMC_Rhat_ESS.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Tumor counts, bladder matrices and held-out training profiles
+S11d	10	Supplementary_Table_S11d_Fine12_Bladder_LOPO_BayesPrism_Proportions.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Tumor counts, bladder matrices and held-out training profiles
+S11e	10	Supplementary_Table_S11e_Fine12_Bladder_LOPO_BayesPrism_Z1_StateFidelity.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Tumor counts, bladder matrices and held-out training profiles
+S11g	10	Supplementary_Table_S11g_Fine12_Diagnostics.tsv	External inputs	scripts/analysis/dual_gated_nmf_fine_subtypes_ihc.py	Tumor counts, bladder matrices and held-out training profiles
+S11b	10	Supplementary_Table_S11b_Native_BayesPrism_Z1_FixedTruth_LOCO_442Sigs.tsv	External inputs	scripts/analysis/bayesprism_native_and_controls.py	Inferred expression and fixed targets
+S11f	10	Supplementary_Table_S11f_EndToEnd_R462_vs_Python_Parity.tsv	External inputs	scripts/analysis/bayesprism_native_and_controls.py, scripts/analysis/v8_official_r_ecotyper_xcell2_parity.py	R NMF, BayesPrism code and nnls comparisons
+S12a	11	Supplementary_Table_S12a_HeldOut_13Papers_140Sigs_Provenance.tsv	Source register	scripts/analysis/heldout_lit_2020_2026_extract.py, scripts/analysis/v8_heldout_prisma_exact.py	Article manifest and individual paper supplements. S12a also records membership and physical sheet names.
+S12i	11	Supplementary_Table_S12i_HeldOut_140Sigs_Verbatim_Genes.tsv	Source register	scripts/analysis/heldout_lit_2020_2026_extract.py, scripts/analysis/v8_heldout_prisma_exact.py	Article manifest and individual paper supplements. S12a also records membership and physical sheet names.
+S12k	11	Supplementary_Table_S12k_HeldOut_39to13_Screening_Audit.tsv	Source register	scripts/analysis/heldout_lit_2020_2026_extract.py, scripts/analysis/v8_heldout_prisma_exact.py	Article manifest and individual paper supplements. S12a also records membership and physical sheet names.
+S12b	11	Supplementary_Table_S12b_HeldOut_140Sigs_Frozen_GradeCard.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12c	11	Supplementary_Table_S12c_HeldOut_Landmark_Spotlights.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12d	11	Supplementary_Table_S12d_HeldOut_Unseen54_ZeroShot.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12e	11	Supplementary_Table_S12e_HeldOut_Wu24_RealBulk_ZeroShot.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12f	11	Supplementary_Table_S12f_HeldOut_CPTAC7_Proteomics_ZeroShot.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12g	11	Supplementary_Table_S12g_HeldOut_Xenium5K_4Organs_ZeroShot.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12h	11	Supplementary_Table_S12h_HeldOut_ICB6_ZeroShot.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12l	11	Supplementary_Table_S12l_Reference_Sensitivity.tsv	External inputs	scripts/analysis/heldout_lit_2020_2026_stress_test.py	S12a,i and external caches. S12l joins the restricted and common reference runs by signature.
+S12m	11	Supplementary_Table_S12m_external_rules.tsv	Bundled calculation	scripts/nm_analysis/comparisons.py	S6e, S12a,l and S14j
+S14i	13	Supplementary_Table_S14i_joint_directions.tsv	Bundled calculation	scripts/nm_analysis/comparisons.py	S6e, S12a,l and S14j
+S13a	12	Supplementary_Table_S13a_Brain_DLPFC_215Sigs_Shapley_Grades_and_Provenance.tsv	External inputs	scripts/analysis/v9_curate_brain_signatures.py, scripts/analysis/v9_brain_dlpfc_source_fidelity.py	Cortex marker lists, processed DLPFC counts and microscopy
+S13b	12	Supplementary_Table_S13b_Brain_DLPFC_RealBulk_snRNA_and_RNAScope_DonorCV.tsv	External inputs	scripts/analysis/v9_curate_brain_signatures.py, scripts/analysis/v9_brain_dlpfc_source_fidelity.py	Cortex marker lists, processed DLPFC counts and microscopy
+S13c	12	Supplementary_Table_S13c_Brain_DLPFC_Summary_and_DonorBootstrap_Stats.tsv	External inputs	scripts/analysis/v9_curate_brain_signatures.py, scripts/analysis/v9_brain_dlpfc_source_fidelity.py	Cortex marker lists, processed DLPFC counts and microscopy
+S13d	12	Supplementary_Table_S13d_Shapley_Algorithm_and_BiopsySite_Sensitivity.tsv	External inputs	scripts/analysis/v10_shapley_and_biopsy_sensitivity.py	Cortex and cancer counts
+S13e	12	Supplementary_Table_S13e_DLPFC_ranks.tsv	Bundled calculation	scripts/nm_analysis/cortex_ranks.py	S13a,b. Protocol means and within-parent ranks
+S13g	12	Supplementary_Table_S13g_DLPFC_families.tsv	Bundled calculation	scripts/nm_analysis/cortex_ranks.py	S13a,b. Protocol means and within-parent ranks
+S13f	12	Supplementary_Table_S13f_DLPFC_enumerated.tsv	External inputs	scripts/analysis/v9_brain_dlpfc_source_fidelity.py, scripts/analysis/cortex_donor_intervals.py	Nuclear protocols with donor IDs and microscopy
+S14a	13	Supplementary_Table_S14a_DREAM_GSE199324_TargetMapping_Manifest.tsv	External inputs	scripts/analysis/v10_dream_preregister_map.py	Source labels, purified expression and recipes
+S14a2	13	Supplementary_Table_S14a2_DREAM_GSE199324_Purified22_SanityCheck.tsv	External inputs	scripts/analysis/v10_dream_preregister_map.py	Source labels, purified expression and recipes
+S14b	13	Supplementary_Table_S14b_DREAM_GSE199324_Task1_OfficialEcoTyper_69States.tsv	External inputs	scripts/analysis/v10_dream_task1_official_ecotyper.py, scripts/nm_analysis/recovery_counts.py	R, EcoTyper and physical mixture profiles. Counts can be calculated offline from S14b.
+S14c	13	Supplementary_Table_S14c_DREAM_GSE199324_Task2_ParentAbundance_390Sigs.tsv	External inputs	scripts/analysis/v10_dream_gse199324_validation.py	GSE199324, final recipes and marker weights
+S14d	13	Supplementary_Table_S14d_DREAM_GSE199324_Task3A_IntraCD4_31Sigs.tsv	External inputs	scripts/analysis/v10_dream_gse199324_validation.py	GSE199324, final recipes and marker weights
+S14e	13	Supplementary_Table_S14e_DREAM_GSE199324_Task3B_FineSublineages_277Sigs.tsv	External inputs	scripts/analysis/v10_dream_gse199324_validation.py	GSE199324, final recipes and marker weights
+S14f	13	Supplementary_Table_S14f_FullGrading_vs_SimpleR_HeadToHead.tsv	Partial calculation	scripts/nm_analysis/external_comparisons.py	Updates literature rows only from S12b,e,f,g. Remaining rows summarize original endpoints.
+S14g	13	Supplementary_Table_S14g_ThreeTask_EqualDenominator_Master_Summary.tsv	Combined results		Tabulation of the task comparisons and cohort denominators
+S15a	14	Supplementary_Table_S15a_CrossSample_Variance_Decomposition_46t_100t.tsv	External inputs	scripts/analysis/v11_m1_variance_and_m3_intact_shapley.py	Discovery and external expression matrices
+S15b	14	Supplementary_Table_S15b_IntactTissue_Prior_Exact_Canonical_Shapley.tsv	External inputs	scripts/analysis/v11_m1_variance_and_m3_intact_shapley.py	Discovery and external expression matrices
+S15c	14	Supplementary_Table_S15c_DREAM_OmittedLineage_Marker_TPM_Verification.tsv	External inputs	scripts/analysis/v11_m5_m6_dream_purity_lod_and_cohorts.py	DREAM marker profiles and discovery tumor profiles
+S15d	14	Supplementary_Table_S15d_Task1_LimitOfDetection_46t_SpikeIn.tsv	External inputs	scripts/analysis/v11_m5_m6_dream_purity_lod_and_cohorts.py	DREAM marker profiles and discovery tumor profiles
+S15e	14	Supplementary_Table_S15e_Task1_LimitOfDetection_DREAM_PhysicalMix.tsv	External inputs	scripts/analysis/v11_m5_m6_dream_purity_lod_and_cohorts.py	DREAM marker profiles and discovery tumor profiles
+S15f	14	Supplementary_Table_S15f_All10_Carcinoma_Ecotypes_CE1_to_CE10_Audit.tsv	External inputs	scripts/analysis/v11_m7_all10_ecotypes_tcga_depmap_vhd.py	Expression, DNA copy number, CPTAC and spatial data
+S15g	14	Supplementary_Table_S15g_All69_Carcinoma_States_DepMap_TCGA_CPTAC_Xenium.tsv	External inputs	scripts/analysis/v11_m7_all10_ecotypes_tcga_depmap_vhd.py	Expression, DNA copy number, CPTAC and spatial data
+S15h	14	Supplementary_Table_S15h_TCGA_CE7_PerCancer_FocalAmplicon_CN.tsv	External inputs	scripts/analysis/v11_m7_all10_ecotypes_tcga_depmap_vhd.py	Expression, DNA copy number, CPTAC and spatial data
+S15i	14	Supplementary_Table_S15i_VisiumHD_ZeroAnchor_TotalUMI_DepthControl.tsv	External inputs	scripts/analysis/v11_m7_all10_ecotypes_tcga_depmap_vhd.py	Expression, DNA copy number, CPTAC and spatial data
+S15j	14	Supplementary_Table_S15j_NonCircular_scRNAOnly_GavishMP_R2_Audit.tsv	External inputs	scripts/analysis/v11_m8_noncircular_and_m11_xenium_binprop.py	Gavish profiles and four Xenium sections
+S15l	14	Supplementary_Table_S15l_Xenium5K_BinScore_vs_TrueCellProp_GeneThresh.tsv	External inputs	scripts/analysis/v11_m8_noncircular_and_m11_xenium_binprop.py	Gavish profiles and four Xenium sections
+S15m	14	Supplementary_Table_S15m_Xenium5K_Classified_Bin_Coverage_by_Scale.tsv	External inputs	scripts/analysis/v11_m8_noncircular_and_m11_xenium_binprop.py	Gavish profiles and four Xenium sections
+S15k	14	Supplementary_Table_S15k_Complete_Dataset_Role_and_Leakage_Matrix.tsv	Source register		Cohort roles and study-specific overlap
+S15n	14	Supplementary_Table_S15n_DesignClass_Labels_and_Provenance_22Libs_13Studies.tsv	Bundled calculation	scripts/nm_analysis/build_design_class_tables_s15n_s15o.py	S6, S12b and S15a with literature-based groups
+S15o	14	Supplementary_Table_S15o_DesignClass_Pooled_Failure_and_WilsonCI.tsv	Bundled calculation	scripts/nm_analysis/build_design_class_tables_s15n_s15o.py	S6, S12b and S15a with literature-based groups
+S15p	14	Supplementary_Table_S15p_protein_by_grade.tsv	Bundled calculation	scripts/nm_analysis/summary_tables.py	S9i, S12b and S15a
+S15q	14	Supplementary_Table_S15q_Caronni_pairs.tsv	Bundled calculation	scripts/nm_analysis/summary_tables.py	S9i, S12b and S15a
+S15r	14	Supplementary_Table_S15r_variance_denominators.tsv	Bundled calculation	scripts/nm_analysis/summary_tables.py	S9i, S12b and S15a
+S16a	15	Supplementary_Table_S16a_raw_counts.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16b	15	Supplementary_Table_S16b_state_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16c	15	Supplementary_Table_S16c_state_intervals.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16d	15	Supplementary_Table_S16d_state_tests.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16e	15	Supplementary_Table_S16e_state_trials.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16f	15	Supplementary_Table_S16f_weight_diagnostics.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16g	15	Supplementary_Table_S16g_state_selected_genes.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16h	15	Supplementary_Table_S16h_factorial_trials.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16i	15	Supplementary_Table_S16i_factorial_overall.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16j	15	Supplementary_Table_S16j_challenge_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16k	15	Supplementary_Table_S16k_challenges.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16l	15	Supplementary_Table_S16l_challenge_genes.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16m	15	Supplementary_Table_S16m_calibration_actual.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16n	15	Supplementary_Table_S16n_detection_rates.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16o	15	Supplementary_Table_S16o_detection_scores.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16p	15	Supplementary_Table_S16p_dream_scores.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16q	15	Supplementary_Table_S16q_dream_zero.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16r	15	Supplementary_Table_S16r_physical_trials.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16s	15	Supplementary_Table_S16s_stroma_pairs.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16t	15	Supplementary_Table_S16t_stroma_followup.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16u	15	Supplementary_Table_S16u_lung_contributions.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16v	15	Supplementary_Table_S16v_training_sensitivity.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16w	15	Supplementary_Table_S16w_DREAM_vials.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16x	15	Supplementary_Table_S16x_profile_metadata.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16y	15	Supplementary_Table_S16y_extension_metadata.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16z	15	Supplementary_Table_S16z_detection_exploratory.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16aa	15	Supplementary_Table_S16aa_T_share.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16ab	15	Supplementary_Table_S16ab_paired_signatures.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16ac	15	Supplementary_Table_S16ac_paired_donors.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16ad	15	Supplementary_Table_S16ad_change_counts.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16ae	15	Supplementary_Table_S16ae_signature_omissions.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S16af	15	Supplementary_Table_S16af_paired_intervals.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_1.zip	Processed treatment profiles, expression and marker inputs
+S17a	16	Supplementary_Table_S17a_physical_trials.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17b	16	Supplementary_Table_S17b_physical_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17c	16	Supplementary_Table_S17c_GeoMx_cross_plate.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17d	16	Supplementary_Table_S17d_catalogue_by_source.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17e	16	Supplementary_Table_S17e_decision_intervals.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17f	16	Supplementary_Table_S17f_decision_bound.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17g	16	Supplementary_Table_S17g_bridge_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17h	16	Supplementary_Table_S17h_original_signatures.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17i	16	Supplementary_Table_S17i_cv_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17j	16	Supplementary_Table_S17j_ablation_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17k	16	Supplementary_Table_S17k_study_differences.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17l	16	Supplementary_Table_S17l_study_influence.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17m	16	Supplementary_Table_S17m_transport_donors.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17n	16	Supplementary_Table_S17n_time_winners.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17o	16	Supplementary_Table_S17o_cell_bootstrap.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17p	16	Supplementary_Table_S17p_time_check_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17q	16	Supplementary_Table_S17q_localization_summary.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17r	16	Supplementary_Table_S17r_cv_donors.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17s	16	Supplementary_Table_S17s_pooled_coefficients.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17u	16	Supplementary_Table_S17u_bridge_lineages.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17v	16	Supplementary_Table_S17v_fixed_coefficients.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17y	16	Supplementary_Table_S17y_IFN_threshold.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17z	16	Supplementary_Table_S17z_IFN_matched.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17aa	16	Supplementary_Table_S17aa_Wood_donor_thresholds.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17ab	16	Supplementary_Table_S17ab_IFN_score_gaps.tsv	Offline replay	manuscript/supplementary_code/Supplementary_Code_2.zip	Processed controls and perturbation data. See the Code 2 README for trained models.
+S17t	16	Supplementary_Table_S17t_study_key.tsv	Source register	manuscript/supplementary_code/Supplementary_Code_2.zip	Source register checked separately from the calculated tables
+S17w	16	Supplementary_Table_S17w_threshold_loo.tsv	External inputs	scripts/analysis/physical_controls.py	PaMIX, GeoMx and DREAM source matrices
+S17x	16	Supplementary_Table_S17x_physical_scope.tsv	Combined results		Physical series inventory, including exploratory HEK/Jurkat and Sweetwater analyses

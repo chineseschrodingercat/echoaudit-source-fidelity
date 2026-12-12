@@ -1,6 +1,7 @@
 """Evaluate Lymphoma EcoTyper cell-state recovery, ecotype assignment, and
 within-ecotype co-variation on DepMap 24Q4 pure B-cell lymphoma lines.
 """
+
 from pathlib import Path
 import json
 import time
@@ -11,8 +12,10 @@ from scipy.stats import spearmanr, ttest_ind, fisher_exact
 from statsmodels.stats.multitest import multipletests
 
 import sys
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 DATA = ROOT / "data"
 LYMPH_DIR = DATA / "ecotyper_official" / "lymphoma"
 LYMPH_DIR.mkdir(parents=True, exist_ok=True)
@@ -30,7 +33,9 @@ def fetch_lymphoma_official():
     eco_out = LYMPH_DIR / "ecotypes.txt"
     if not eco_out.exists():
         url = f"https://raw.githubusercontent.com/digitalcytometry/ecotyper/{rev}/EcoTyper/Lymphoma/Lymphoma_Fractions/Ecotypes/discovery/ecotypes.txt"
-        eco_out.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=30).read())
+        eco_out.write_bytes(
+            urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=30).read()
+        )
 
     lymph_dirs = sorted(
         set(
@@ -45,12 +50,23 @@ def fetch_lymphoma_official():
         ct = d.split("/")[-2]
         k = d.split("/")[-1]
         ct_info.append((ct, k))
-        for fn in ["W.txt", "gene_info.txt", "initial_gene_info.txt", "mapping_to_initial_states.txt"]:
+        for fn in [
+            "W.txt",
+            "gene_info.txt",
+            "initial_gene_info.txt",
+            "mapping_to_initial_states.txt",
+        ]:
             out_p = LYMPH_DIR / f"{ct}__k{k}__{fn}"
             if not out_p.exists():
                 url = f"https://raw.githubusercontent.com/digitalcytometry/ecotyper/{rev}/{d}/{fn}"
-                out_p.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=30).read())
-    print(f"Cached all {len(ct_info)} Lymphoma EcoTyper cell types + ecotypes.txt at commit {rev[:8]}.")
+                out_p.write_bytes(
+                    urllib.request.urlopen(
+                        urllib.request.Request(url, headers=HEADERS), timeout=30
+                    ).read()
+                )
+    print(
+        f"Cached all {len(ct_info)} Lymphoma EcoTyper cell types + ecotypes.txt at commit {rev[:8]}."
+    )
     return ct_info
 
 
@@ -83,7 +99,9 @@ def nmf_predict_from_scaled(W_full, scaled_data, rng, max_iter=1000, tol=1e-6):
             rel = np.max(np.abs(H_new - H)) / (np.max(H) + eps)
             H = H_new
             cur = np.argmax(H, axis=0)
-            stable = stable + 1 if (prev_assign is not None and np.array_equal(cur, prev_assign)) else 0
+            stable = (
+                stable + 1 if (prev_assign is not None and np.array_equal(cur, prev_assign)) else 0
+            )
             prev_assign = cur
             if rel < tol or (stable >= 40 and rel < 1e-4):
                 break
@@ -110,7 +128,9 @@ def average_fc_marker_genes(scaled_data, gene_state_idx, sample_assign_idx, n_st
 
 def run_lymphoma_recovery(ct_info, ecotypes_df, expr_df, cohort_name, n_bootstraps=30):
     t0 = time.time()
-    print(f"\n{'='*80}\nRunning OFFICIAL Lymphoma EcoTyper recovery ({n_bootstraps} bootstraps) on: {cohort_name} (n={expr_df.shape[1]})\n{'='*80}")
+    print(
+        f"\n{'=' * 80}\nRunning OFFICIAL Lymphoma EcoTyper recovery ({n_bootstraps} bootstraps) on: {cohort_name} (n={expr_df.shape[1]})\n{'=' * 80}"
+    )
     sig_parts = []
     H_parts = []
     fin_states = {}
@@ -194,7 +214,9 @@ def run_lymphoma_recovery(ct_info, ecotypes_df, expr_df, cohort_name, n_bootstra
         inc = ecotypes_df.loc[ecotypes_df["Ecotype"] == le, "ID"].tolist()
         mask = all_H.index.isin(inc)
         le_H.loc[le] = all_H.loc[mask].mean(axis=0)
-        _, pvals = ttest_ind(all_H.loc[mask].to_numpy(), all_H.loc[~mask].to_numpy(), axis=0, equal_var=False)
+        _, pvals = ttest_ind(
+            all_H.loc[mask].to_numpy(), all_H.loc[~mask].to_numpy(), axis=0, equal_var=False
+        )
         le_P.loc[le] = np.nan_to_num(pvals, nan=1.0)
     le_H_norm = le_H.div(le_H.sum(axis=0), axis=1)
     max_le = le_H_norm.idxmax(axis=0)
@@ -202,7 +224,9 @@ def run_lymphoma_recovery(ct_info, ecotypes_df, expr_df, cohort_name, n_bootstra
     _, aq, _, _ = multipletests(ap.to_numpy(), method="fdr_bh")
     aq = pd.Series(aq, index=le_H_norm.columns)
     in_st = pd.Series([s in assigned_any for s in le_H_norm.columns], index=le_H_norm.columns)
-    assigned_le = pd.Series(np.where((aq < 0.25) & in_st, max_le, "Unassigned"), index=le_H_norm.columns)
+    assigned_le = pd.Series(
+        np.where((aq < 0.25) & in_st, max_le, "Unassigned"), index=le_H_norm.columns
+    )
 
     le_rows = []
     for le in le_levels:
@@ -243,10 +267,16 @@ def run_lymphoma_recovery(ct_info, ecotypes_df, expr_df, cohort_name, n_bootstra
     n_nonb_st = int((sig_df["CellType"] != "B.cells").sum())
     n_nonb_sig = int(((sig_df["CellType"] != "B.cells") & sig_df["Sig_Z_gt_1_65"]).sum())
     n_ass = int((assigned_le != "Unassigned").sum())
-    print(f"DONE [{cohort_name}] in {time.time()-t0:.1f}s:")
-    print(f"  ALL {n_tot_st} Lymphoma states Z>1.65:        {sig_df['Sig_Z_gt_1_65'].sum()}/{n_tot_st} ({100*sig_df['Sig_Z_gt_1_65'].mean():.1f}%) | median Z={sig_df['Z'].median():.2f}")
-    print(f"  {n_nonb_st} NON-B-CELL states Z>1.65:       {n_nonb_sig}/{n_nonb_st} ({100*n_nonb_sig/n_nonb_st:.1f}%) | median Z={sig_df.loc[sig_df['CellType']!='B.cells','Z'].median():.2f}")
-    print(f"  Pure cell lines assigned to LE1-LE9:    {n_ass}/{len(assigned_le)} ({100*n_ass/len(assigned_le):.1f}%)")
+    print(f"DONE [{cohort_name}] in {time.time() - t0:.1f}s:")
+    print(
+        f"  ALL {n_tot_st} Lymphoma states Z>1.65:        {sig_df['Sig_Z_gt_1_65'].sum()}/{n_tot_st} ({100 * sig_df['Sig_Z_gt_1_65'].mean():.1f}%) | median Z={sig_df['Z'].median():.2f}"
+    )
+    print(
+        f"  {n_nonb_st} NON-B-CELL states Z>1.65:       {n_nonb_sig}/{n_nonb_st} ({100 * n_nonb_sig / n_nonb_st:.1f}%) | median Z={sig_df.loc[sig_df['CellType'] != 'B.cells', 'Z'].median():.2f}"
+    )
+    print(
+        f"  Pure cell lines assigned to LE1-LE9:    {n_ass}/{len(assigned_le)} ({100 * n_ass / len(assigned_le):.1f}%)"
+    )
     print(f"  Cross-LE background official H rho:     median={np.median(bg_rhos):.3f}")
     return sig_df, pd.DataFrame(le_rows), assigned_le
 
@@ -255,11 +285,12 @@ def main():
     t0 = time.time()
     ct_info = fetch_lymphoma_official()
     ecotypes_df = pd.read_table(LYMPH_DIR / "ecotypes.txt")
-    print(f"Lymphoma ecotypes.txt: {len(ecotypes_df)} states across {ecotypes_df['Ecotype'].nunique()} ecotypes: {sorted(ecotypes_df['Ecotype'].unique())}")
+    print(
+        f"Lymphoma ecotypes.txt: {len(ecotypes_df)} states across {ecotypes_df['Ecotype'].nunique()} ecotypes: {sorted(ecotypes_df['Ecotype'].unique())}"
+    )
 
-    # ------------------------------------------------------------------
-    # Part 1: exact literal cross-cell-type gene overlap in lymphoma EcoTyper
-    # ------------------------------------------------------------------
+    # exact literal cross-cell-type gene overlap in lymphoma EcoTyper
+
     eco_map = ecotypes_df.set_index("ID")["Ecotype"].to_dict()
     state_genes = {}
     state_ct = {}
@@ -272,9 +303,13 @@ def main():
             state_genes[sid] = gs
             state_ct[sid] = ct
             for g in gs:
-                all_gene_rows.append(dict(ID=sid, CellType=ct, State=st, Ecotype=eco_map.get(sid, ""), Gene=g))
+                all_gene_rows.append(
+                    dict(ID=sid, CellType=ct, State=st, Ecotype=eco_map.get(sid, ""), Gene=g)
+                )
 
-    print(f"Total final Lymphoma EcoTyper cell states: {len(state_genes)} across {len(ct_info)} cell types.")
+    print(
+        f"Total final Lymphoma EcoTyper cell states: {len(state_genes)} across {len(ct_info)} cell types."
+    )
     sids = sorted(state_genes.keys())
     ov_rows = []
     for i in range(len(sids)):
@@ -285,38 +320,60 @@ def main():
             inter = state_genes[s1] & state_genes[s2]
             if inter:
                 le1, le2 = eco_map.get(s1, ""), eco_map.get(s2, "")
-                same_le = (le1 != "" and le1 == le2)
+                same_le = le1 != "" and le1 == le2
                 ov_rows.append(
                     dict(
-                        state1=s1, le1=le1, n1=len(state_genes[s1]),
-                        state2=s2, le2=le2, n2=len(state_genes[s2]),
+                        state1=s1,
+                        le1=le1,
+                        n1=len(state_genes[s1]),
+                        state2=s2,
+                        le2=le2,
+                        n2=len(state_genes[s2]),
                         same_ecotype=same_le,
                         n_shared=len(inter),
-                        min_pct=round(100.0 * len(inter) / min(len(state_genes[s1]), len(state_genes[s2])), 1),
+                        min_pct=round(
+                            100.0 * len(inter) / min(len(state_genes[s1]), len(state_genes[s2])), 1
+                        ),
                         shared_genes=", ".join(sorted(inter)[:12]),
                     )
                 )
-    df_ov = pd.DataFrame(ov_rows).sort_values(["same_ecotype", "min_pct", "n_shared"], ascending=[False, False, False])
+    df_ov = pd.DataFrame(ov_rows).sort_values(
+        ["same_ecotype", "min_pct", "n_shared"], ascending=[False, False, False]
+    )
     df_ov.to_csv(OUT_DIR / "v3_lymphoma_literal_gene_overlap.tsv", sep="\t", index=False)
 
-    print(f"\n=== PART 1: LYMPHOMA ECOTYPER LITERAL CROSS-CELL-TYPE GENE OVERLAP ===")
+    print(f"\nPART 1: LYMPHOMA ECOTYPER LITERAL CROSS-CELL-TYPE GENE OVERLAP")
     print(f"Total cross-cell-type state pairs sharing >=1 exact gene: {len(df_ov)}")
     print(f"  Within SAME Lymphoma Ecotype (LE1-LE9): {int(df_ov['same_ecotype'].sum())}")
-    print(f"  Pairs sharing >=20% of smaller state within SAME LE: {int(((df_ov['same_ecotype']) & (df_ov['min_pct']>=20)).sum())}")
+    print(
+        f"  Pairs sharing >=20% of smaller state within SAME LE: {int(((df_ov['same_ecotype']) & (df_ov['min_pct'] >= 20)).sum())}"
+    )
     pd.set_option("display.width", 240)
     pd.set_option("display.max_columns", 15)
     pd.set_option("display.max_rows", 80)
     print(df_ov[df_ov["same_ecotype"]].head(35).to_string(index=False))
 
-    # ------------------------------------------------------------------
-    # Part 2: official lymphoma EcoTyper on pure DepMap cancer cell lines
-    # ------------------------------------------------------------------
+    # official lymphoma EcoTyper on pure DepMap cancer cell lines
+
     models = pd.read_csv(DEPMAP_DIR / "Model.csv", index_col="ModelID")
-    expr_raw = pd.read_csv(DEPMAP_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", index_col=0)
-    info = models.loc[expr_raw.index, ["CellLineName", "ModelType", "OncotreeLineage", "OncotreePrimaryDisease", "OncotreeSubtype"]].copy()
+    expr_raw = pd.read_csv(
+        DEPMAP_DIR / "OmicsExpressionProteinCodingGenesTPMLogp1.csv", index_col=0
+    )
+    info = models.loc[
+        expr_raw.index,
+        [
+            "CellLineName",
+            "ModelType",
+            "OncotreeLineage",
+            "OncotreePrimaryDisease",
+            "OncotreeSubtype",
+        ],
+    ].copy()
 
     # Cohort A: Pure Mature B-Cell Neoplasms (incl. DLBCL, Burkitt, Follicular, mcl, Myeloma — zero T/NK/Macrophage/Fibro/Endo/DC/Neut)
-    b_mask = (info["ModelType"] == "Cell Line") & (info["OncotreePrimaryDisease"] == "Mature B-Cell Neoplasms")
+    b_mask = (info["ModelType"] == "Cell Line") & (
+        info["OncotreePrimaryDisease"] == "Mature B-Cell Neoplasms"
+    )
     # Also check specifically DLBCL + B-cell Lymphoma (excluding Plasma Cell Myeloma if present)
     print("\nMature B-Cell Neoplasms subtypes in DepMap 24Q4:")
     print(info.loc[b_mask, "OncotreeSubtype"].value_counts().to_string())
@@ -339,21 +396,35 @@ def main():
     expr_b = expr_all.loc[:, info.index[b_mask]]
     expr_solid = expr_all.loc[:, info.index[solid_mask]]
 
-    sig_b, le_b, assign_b = run_lymphoma_recovery(ct_info, ecotypes_df, expr_b, f"DepMap_{expr_b.shape[1]}_PureMatureBCellNeoplasms", n_bootstraps=30)
-    sig_s, le_s, assign_s = run_lymphoma_recovery(ct_info, ecotypes_df, expr_solid, f"DepMap_{expr_solid.shape[1]}_PureSolidCancer", n_bootstraps=30)
+    sig_b, le_b, assign_b = run_lymphoma_recovery(
+        ct_info,
+        ecotypes_df,
+        expr_b,
+        f"DepMap_{expr_b.shape[1]}_PureMatureBCellNeoplasms",
+        n_bootstraps=30,
+    )
+    sig_s, le_s, assign_s = run_lymphoma_recovery(
+        ct_info,
+        ecotypes_df,
+        expr_solid,
+        f"DepMap_{expr_solid.shape[1]}_PureSolidCancer",
+        n_bootstraps=30,
+    )
 
-    pd.concat([sig_b, sig_s], ignore_index=True).to_csv(OUT_DIR / "v3_lymphoma_recovery_significance_depmap.tsv", sep="\t", index=False)
+    pd.concat([sig_b, sig_s], ignore_index=True).to_csv(
+        OUT_DIR / "v3_lymphoma_recovery_significance_depmap.tsv", sep="\t", index=False
+    )
     le_both = pd.concat([le_b, le_s], ignore_index=True)
     le_both.to_csv(OUT_DIR / "v3_lymphoma_ecotype_summary_depmap.tsv", sep="\t", index=False)
 
-    print("\n=== LYMPHOMA ECOTYPE SUMMARY IN PURE CELL LINES ===")
+    print("\nLymphoma ecotypes in cell lines")
     print(le_both.to_string(index=False))
 
-    print("\n=== TOP NON-B LYMPHOMA STATES PASSING Z > 1.65 INSIDE 108 PURE B-CELL LYMPHOMA/MYELOMA LINES ===")
+    print("\nNon-B states with Z above 1.65")
     non_b_b = sig_b[sig_b["CellType"] != "B.cells"].sort_values("Z", ascending=False)
     print(non_b_b.head(30).round(2).to_string(index=False))
 
-    print(f"\nTotal runtime: {time.time()-t0:.1f}s")
+    print(f"\nTotal runtime: {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

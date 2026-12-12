@@ -162,6 +162,12 @@ def compute_mass_action_posterior(
         if compartment_fractions is not None
         else infer_compartment_fractions(df, lineages=lins)
     )
+    if any(not np.isfinite(v) or v < 0 for v in f_map.values()):
+        raise ValueError("Compartment fractions must be finite and nonnegative")
+    if not np.isfinite(pseudocount_cpm) or pseudocount_cpm < 0:
+        raise ValueError("pseudocount_cpm must be finite and nonnegative")
+    if not np.isfinite(detection_scale_cpm) or detection_scale_cpm < 0:
+        raise ValueError("detection_scale_cpm must be finite and nonnegative")
     f_tot = sum(f_map.values())
     if f_tot <= 0:
         raise ValueError("compartment_fractions must sum to a positive value.")
@@ -192,7 +198,8 @@ def compute_mass_action_posterior(
     else:
         num = f_map[parent_lineage] * (cpm_p + eps)
 
-    p_det = cpm_p / (cpm_p + float(detection_scale_cpm))
+    p_det = np.divide(cpm_p, cpm_p + detection_scale_cpm,
+                      out=np.zeros_like(cpm_p), where=cpm_p > 0)
     w = np.clip((num / np.maximum(denom, 1e-12)) * p_det, 0.0, 1.0)
     return pd.Series(w, index=df.index.astype(str), name=f"w_{parent_lineage}")
 
@@ -229,8 +236,14 @@ def score_probabilistic_signature(
         nan=0.0,
     )
     w_raw = np.clip(w_raw, 0.0, 1.0)
+    if not np.isfinite(gamma) or gamma <= 0:
+        raise ValueError("gamma must be finite and positive")
     w_pow = np.power(w_raw, float(gamma))
     if w_pow.sum() <= 1e-12:
+        # Keep v1.3.0 scores, but disclose unsupported uniform weighting.
+        import warnings
+        warnings.warn("No usable posterior mass. Returning the unweighted mean.",
+                      RuntimeWarning, stacklevel=2)
         w_norm = np.ones_like(w_pow) / float(len(w_pow))
     else:
         w_norm = w_pow / w_pow.sum()

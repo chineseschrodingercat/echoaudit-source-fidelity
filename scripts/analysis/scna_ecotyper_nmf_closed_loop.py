@@ -1,38 +1,13 @@
-"""Experiment E3 (v6_sandbox): End-to-End Causal SCNA Amplicon Intervention Closed Loop
-through Sliding-Window NNLS Imputation -> Official EcoTyper KL-NMF State Discovery ->
-Official 30-Bootstrap Recovery QC (Z > 1.65) -> Official Cross-Lineage Jaccard Ecotype Clustering.
+"""Recover simulated states after epithelial amplification and NNLS imputation."""
 
-Realistic 160-tumor Discovery + 120-tumor Independent Validation mixture design built from the exact
-empirical compartment CPM distributions of our 46 primary scRNA-seq tumors (without 7x whole-patient
-cloning artifacts):
-  - Each of the 4 non-epithelial compartments (T_NK, myeloid, B, stroma) contains:
-      * 2 genuine compartment-native biological states (25 real lineage-enriched genes each,
-        modulated 2.5x in independent ~35% tumor subsets per compartment -> positive-control
-        native states that EcoTyper should recover, with ZERO cross-compartment synchronization)
-      * 100 real unamplified background genes (drawn from exact empirical 46-tumor CPM distributions)
-      * 30 real shared Epithelial+Immune genes (exact criteria from scna_causal_intervention_sim.py)
-  - CAUSAL INTERVENTION: Focal DNA amplification (CN = 3..7 in 35% of tumors; CN = 2 otherwise)
-    injected STRICTLY inside malignant epithelial cells ONLY. All 4 non-epithelial compartments
-    remain 100.00% invariant (true non-epithelial cis-CN rho ~ 0.000; true cross-lineage rho ~ 0.000).
-
-Four causal arms tested at BOTH SD = 0.00 (exact oracle fractions) and SD = 0.06 (realistic noise):
-  Arm 1 (CAUSAL_AMPLICON): Focal malignant-only CN=3..7 amplification on the 30 shared genes.
-  Arm 2 (NO_AMPLICON_NULL): Identical mixtures & genes with ZERO focal amplification.
-  Arm 3 (GRADE_A_AMPLICON_CTRL): Identical malignant-only CN=3..7 amplification on Grade A
-        lineage-exclusive genes (epithelial < 1 CPM).
-  Arm 4 (ECHOAUDIT_PURIFIED_CAUSAL): Exact Arm 1 (WITH full malignant amplification!) filtered
-        by blind out-of-sample EchoAudit purification (DepMap + scRNA specificity, zero knowledge
-        of amplified genes) prior to official EcoTyper NMF discovery, 30-bootstrap recovery QC,
-        and cross-lineage Jaccard/hypergeometric ecotype clustering.
-"""
 import os
+
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 
 import sys
 import time
-import warnings
 from pathlib import Path
 
 import numpy as np
@@ -42,11 +17,12 @@ from scipy.spatial.distance import squareform
 from scipy.stats import fisher_exact, hypergeom, spearmanr
 from sklearn.metrics import roc_auc_score, silhouette_score
 
-warnings.filterwarnings("ignore")
 
 import sys as _sys
+
 _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 V6_OUT = ROOT / "results" / "v6_final"
 OUT_RES = V6_OUT
 OUT_RES.mkdir(parents=True, exist_ok=True)
@@ -151,9 +127,17 @@ def ecotyper_discover_and_recover_celltype(
         for s in range(rank)
     }
     return dict(
-        W=W, H_disc=H_d, assign_disc=assign_d, H_val=H_val, assign_val=ass_val,
-        z_disc=z_disc, z_val=z_val, pos_ratio=pos_ratio, n_markers=n_markers,
-        keep_states=keep_states, state_markers=state_markers,
+        W=W,
+        H_disc=H_d,
+        assign_disc=assign_d,
+        H_val=H_val,
+        assign_val=ass_val,
+        z_disc=z_disc,
+        z_val=z_val,
+        pos_ratio=pos_ratio,
+        n_markers=n_markers,
+        keep_states=keep_states,
+        state_markers=state_markers,
     )
 
 
@@ -201,9 +185,11 @@ def ecotyper_jaccard_ecotypes(state_binaries: dict, min_states: int = 3):
     for cl_id, grp in df.groupby("Cluster"):
         if grp["CellType"].nunique() >= min_states:
             ixs = [ids.index(x) for x in grp["ID"]]
-            off = [jac[a, b] for ai, a in enumerate(ixs) for b in ixs[ai + 1:]]
+            off = [jac[a, b] for ai, a in enumerate(ixs) for b in ixs[ai + 1 :]]
             if off and float(np.mean(off)) > 0.05:
-                ecotypes.append((cl_id, grp["ID"].tolist(), float(np.mean(off)), float(np.max(off))))
+                ecotypes.append(
+                    (cl_id, grp["ID"].tolist(), float(np.mean(off)), float(np.max(off)))
+                )
     return df, jac, ecotypes
 
 
@@ -215,16 +201,22 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
     imm_m = mean_cpm[[1, 3, 4]].mean(axis=0)
     str_m = mean_cpm[5]
 
-    # 1. Shared epi+immune amplicon candidates (exact criteria from scna_causal_intervention_sim.py)
+    # Shared epi+immune amplicon candidates (exact criteria from scna_causal_intervention_sim.py)
     idx_ubiq = np.where((epi_m >= 25) & (epi_m <= 250) & (imm_m >= 10) & (imm_m <= 100))[0]
-    # 2. Genuine lineage-exclusive Grade A genes per non-epithelial compartment (for 2 native states per cell type!)
-    #    Use out-of-sample EchoAudit criteria so Arm 4 (blind purification) naturally retains these genuine native markers!
+
+    # Genuine lineage-exclusive Grade A genes per non-epithelial compartment (for 2 native states per cell type!)
+    #    Use out-of-sample EchoAudit criteria so Arm 4 (blind purification) naturally retains these genuine native markers
     def _pick_native(ct_name, ct_idx, n_need=36):
         cands = []
         for gi, g in enumerate(common_g):
             if mean_cpm[ct_idx, gi] >= 15.0 and epi_m[gi] < 1.5 and g in ref_df.index:
                 r = ref_df.loc[g]
-                if r["DepMapTrain_med_log2TPM"] < 0.8 and r["DepMapTrain_q90_log2TPM"] < 2.5 and r[f"R_{ct_name}"] >= 2.5 and r[f"MolShare_{ct_name}"] >= 0.30:
+                if (
+                    r["DepMapTrain_med_log2TPM"] < 0.8
+                    and r["DepMapTrain_q90_log2TPM"] < 2.5
+                    and r[f"R_{ct_name}"] >= 2.5
+                    and r[f"MolShare_{ct_name}"] >= 0.30
+                ):
                     cands.append(gi)
         cands = np.array(cands, dtype=int)
         return rng.choice(cands, size=min(n_need, len(cands)), replace=False)
@@ -237,9 +229,15 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
     }
     sel_ubiq = rng.choice(idx_ubiq, size=30, replace=False)
 
-    # 3. 100 real unamplified background genes
+    # 100 real unamplified background genes
     used = set(sel_ubiq) | set().union(*(set(v) for v in nat_pools.values()))
-    pool_bg = np.array([i for i in np.where((mean_cpm.max(axis=0) >= 15) & (mean_cpm.max(axis=0) <= 350))[0] if i not in used])
+    pool_bg = np.array(
+        [
+            i
+            for i in np.where((mean_cpm.max(axis=0) >= 15) & (mean_cpm.max(axis=0) <= 350))[0]
+            if i not in used
+        ]
+    )
     sel_bg = rng.choice(pool_bg, size=100, replace=False)
 
     # Build unified panel
@@ -262,11 +260,11 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
     for ct_name, arr in nat_pools.items():
         half = len(arr) // 2
         native_state_pos[(ct_name, 0)] = [g2pos[common_g[i]] for i in arr[:half]]
-        native_state_pos[(ct_name, 1)] = [g2pos[common_g[i]] for i in arr[half:2 * half]]
+        native_state_pos[(ct_name, 1)] = [g2pos[common_g[i]] for i in arr[half : 2 * half]]
 
     # Exact empirical median & lognormal variability per (gene, compartment) from the 46 real tumors
     sub_cpm = comp_cpm[:, :, gene_panel_idx]  # (46, 6, G_p)
-    base_med = np.median(sub_cpm, axis=0).T   # (G_p, 6)
+    base_med = np.median(sub_cpm, axis=0).T  # (G_p, 6)
 
     def _sim_cohort(N_coh, rng_c):
         alpha = np.array([1.0, 4.0, 22.0, 5.0, 2.0, 6.0])
@@ -283,7 +281,7 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
         E_true = np.zeros((G_p, 6, N_coh), dtype=np.float64)
         for k in range(6):
             # Mild realistic biological noise (SD=0.25 log-normal) around exact real empirical compartment CPM
-            E_true[:, k, :] = base_med[:, k:k+1] * rng_c.lognormal(0.0, 0.25, size=(G_p, N_coh))
+            E_true[:, k, :] = base_med[:, k : k + 1] * rng_c.lognormal(0.0, 0.25, size=(G_p, N_coh))
 
         # Inject 2 genuine independent native cell states inside each non-epithelial compartment (positive controls!)
         native_truth = {}
@@ -297,8 +295,8 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
             E_true[np.ix_(native_state_pos[(ct_name, 0)], [ct_idx], np.flatnonzero(m0))] *= 2.8
             E_true[np.ix_(native_state_pos[(ct_name, 1)], [ct_idx], np.flatnonzero(m1))] *= 2.8
 
-        # CAUSAL INTERVENTION STRICTLY INSIDE MALIGNANT EPITHELIAL CELLS (index 2) ONLY!
-        # ALL 4 NON-EPITHELIAL COMPARTMENTS REMAIN 100.000% UNCHANGED!
+        # CAUSAL INTERVENTION strictly INSIDE MALIGNANT EPITHELIAL CELLS (index 2) ONLY
+        # ALL 4 NON-EPITHELIAL COMPARTMENTS REMAIN 100.000% UNCHANGED
         if arm_name != "NO_AMPLICON_NULL":
             E_true[is_amp_gene, 2, :] *= cn_fold[None, :]
 
@@ -325,10 +323,11 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
     native_recovered_disc, native_recovered_val = 0, 0
 
     for ct_name, ct_idx in NON_EPI_CTS:
-        # In Arm 4, apply blind out-of-sample EchoAudit gene purification for this compartment!
+        # In Arm 4, apply blind out-of-sample EchoAudit gene purification for this compartment
         if arm_name == "ECHOAUDIT_PURIFIED_CAUSAL":
             keep_gi = [
-                gi for gi, g in enumerate(panel_genes)
+                gi
+                for gi, g in enumerate(panel_genes)
                 if g in ref_df.index
                 and ref_df.loc[g, "DepMapTrain_med_log2TPM"] < 1.0
                 and ref_df.loc[g, "DepMapTrain_q90_log2TPM"] < 3.0
@@ -356,22 +355,39 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
 
         # Check positive-control native biological states recovery (AUROC >= 0.80 & Z > 1.65)
         for ns_i in (0, 1):
-            best_d = max((roc_auc_score(nat_d[(ct_name, ns_i)].astype(int), res["H_disc"][s]) for s in res["keep_states"] if np.isfinite(res["z_disc"][s]) and res["z_disc"][s] > 1.65), default=0.5)
-            best_v = max((roc_auc_score(nat_v[(ct_name, ns_i)].astype(int), res["H_val"][s]) for s in res["keep_states"] if np.isfinite(res["z_val"][s]) and res["z_val"][s] > 1.65), default=0.5)
+            best_d = max(
+                (
+                    roc_auc_score(nat_d[(ct_name, ns_i)].astype(int), res["H_disc"][s])
+                    for s in res["keep_states"]
+                    if np.isfinite(res["z_disc"][s]) and res["z_disc"][s] > 1.65
+                ),
+                default=0.5,
+            )
+            best_v = max(
+                (
+                    roc_auc_score(nat_v[(ct_name, ns_i)].astype(int), res["H_val"][s])
+                    for s in res["keep_states"]
+                    if np.isfinite(res["z_val"][s]) and res["z_val"][s] > 1.65
+                ),
+                default=0.5,
+            )
             if best_d >= 0.80:
                 native_recovered_disc += 1
             if best_v >= 0.80:
                 native_recovered_val += 1
 
         for s in res["keep_states"]:
-            sid = f"{ct_name}_S{s+1:02d}"
+            sid = f"{ct_name}_S{s + 1:02d}"
             mk = res["state_markers"][s]
             k_amp = sum(1 for g in mk if g in amp_gene_set)
             n_bg_ct = len(ct_genes)
             n_amp_ct = sum(1 for g in ct_genes if g in amp_gene_set)
             if k_amp > 0 and n_amp_ct > 0:
                 _, p_amp_fish = fisher_exact(
-                    [[k_amp, len(mk) - k_amp], [n_amp_ct - k_amp, n_bg_ct - n_amp_ct - (len(mk) - k_amp)]],
+                    [
+                        [k_amp, len(mk) - k_amp],
+                        [n_amp_ct - k_amp, n_bg_ct - n_amp_ct - (len(mk) - k_amp)],
+                    ],
                     alternative="greater",
                 )
             else:
@@ -384,27 +400,44 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
             z_v = float(res["z_val"][s])
             pass_d = bool(np.isfinite(z_d) and z_d > 1.65)
             pass_v = bool(np.isfinite(z_v) and z_v > 1.65)
-            is_phantom_d = bool(pass_d and auc_cn_d >= 0.75 and rho_cn_d >= 0.30 and p_amp_fish < 0.01)
-            is_phantom_v = bool(pass_v and auc_cn_v >= 0.75 and rho_cn_v >= 0.30 and p_amp_fish < 0.01)
+            is_phantom_d = bool(
+                pass_d and auc_cn_d >= 0.75 and rho_cn_d >= 0.30 and p_amp_fish < 0.01
+            )
+            is_phantom_v = bool(
+                pass_v and auc_cn_v >= 0.75 and rho_cn_v >= 0.30 and p_amp_fish < 0.01
+            )
             if is_phantom_d:
                 amp_state_ids_disc.add(sid)
             if is_phantom_v:
                 amp_state_ids_val.add(sid)
             if pass_d:
-                disc_binaries_all[sid] = (res["assign_disc"] == s)
+                disc_binaries_all[sid] = res["assign_disc"] == s
             if pass_v:
-                val_binaries_all[sid] = (res["assign_val"] == s)
+                val_binaries_all[sid] = res["assign_val"] == s
 
-            state_rows.append(dict(
-                Arm=arm_name, Noise_SD=noise_sd, CellType=ct_name, StateID=sid,
-                n_genes_input=len(ct_genes), n_amp_genes_input=n_amp_kept,
-                n_markers=len(mk), k_amp_markers=k_amp, amp_fisher_p=p_amp_fish,
-                Z_disc=round(z_d, 2) if np.isfinite(z_d) else np.nan, pass_Z_disc=pass_d,
-                Z_val=round(z_v, 2) if np.isfinite(z_v) else np.nan, pass_Z_val=pass_v,
-                H_cisCN_rho_disc=round(rho_cn_d, 3), H_amp_AUROC_disc=round(auc_cn_d, 3),
-                H_cisCN_rho_val=round(rho_cn_v, 3), H_amp_AUROC_val=round(auc_cn_v, 3),
-                is_phantom_state_disc=is_phantom_d, is_phantom_state_val=is_phantom_v,
-            ))
+            state_rows.append(
+                dict(
+                    Arm=arm_name,
+                    Noise_SD=noise_sd,
+                    CellType=ct_name,
+                    StateID=sid,
+                    n_genes_input=len(ct_genes),
+                    n_amp_genes_input=n_amp_kept,
+                    n_markers=len(mk),
+                    k_amp_markers=k_amp,
+                    amp_fisher_p=p_amp_fish,
+                    Z_disc=round(z_d, 2) if np.isfinite(z_d) else np.nan,
+                    pass_Z_disc=pass_d,
+                    Z_val=round(z_v, 2) if np.isfinite(z_v) else np.nan,
+                    pass_Z_val=pass_v,
+                    H_cisCN_rho_disc=round(rho_cn_d, 3),
+                    H_amp_AUROC_disc=round(auc_cn_d, 3),
+                    H_cisCN_rho_val=round(rho_cn_v, 3),
+                    H_amp_AUROC_val=round(auc_cn_v, 3),
+                    is_phantom_state_disc=is_phantom_d,
+                    is_phantom_state_val=is_phantom_v,
+                )
+            )
 
     _, _, ecos_d = ecotyper_jaccard_ecotypes(disc_binaries_all, min_states=3)
     _, _, ecos_v = ecotyper_jaccard_ecotypes(val_binaries_all, min_states=3)
@@ -430,7 +463,8 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
     mj_v, mp_v = _mean_jac_set(val_binaries_all, amp_state_ids_val)
 
     summary = dict(
-        Arm=arm_name, Noise_SD=noise_sd,
+        Arm=arm_name,
+        Noise_SD=noise_sd,
         True_TNK_cisCN_rho=round(gt_tnk_cn, 3),
         Imputed_TNK_cisCN_rho=round(imp_tnk_cn, 3),
         Imputed_Mye_cisCN_rho=round(imp_mye_cn, 3),
@@ -454,9 +488,7 @@ def run_arm(arm_name, comp_cpm, common_g, ref_df, noise_sd, seed=42):
 
 def main():
     t0 = time.time()
-    print("=" * 98)
-    print("EXPERIMENT E3: CAUSAL SCNA AMPLICON -> SLIDING-WINDOW NNLS -> OFFICIAL ECOTYPER NMF + RECOVERY + ECOTYPE LOOP")
-    print("=" * 98, flush=True)
+    print("Simulated amplification, imputation and state discovery")
 
     samples_46 = load_46_tumors()
     all_keys = sorted(samples_46.keys())
@@ -472,24 +504,39 @@ def main():
                 comp_cpm[ti, li] = m6[li] / libs[li] * 1e6
 
     expr_dm, dm_train_ids, _, gene_cis_rho_train, _ = load_depmap_split(common_g, seed=42)
-    ref_df, _, _ = build_training_posterior_table(samples_46, expr_dm, dm_train_ids, gene_cis_rho_train)
+    ref_df, _, _ = build_training_posterior_table(
+        samples_46, expr_dm, dm_train_ids, gene_cis_rho_train
+    )
 
     summaries, all_states = [], []
     for noise_sd in [0.00, 0.06]:
-        for arm in ["CAUSAL_AMPLICON", "NO_AMPLICON_NULL", "GRADE_A_AMPLICON_CTRL", "ECHOAUDIT_PURIFIED_CAUSAL"]:
+        for arm in [
+            "CAUSAL_AMPLICON",
+            "NO_AMPLICON_NULL",
+            "GRADE_A_AMPLICON_CTRL",
+            "ECHOAUDIT_PURIFIED_CAUSAL",
+        ]:
             ta = time.time()
             srow, sdf = run_arm(arm, comp_cpm, common_g, ref_df, noise_sd=noise_sd, seed=42)
             summaries.append(srow)
             all_states.append(sdf)
-            p_str = f"{srow['PhantomCE7_MaxHyperP_Disc']:.2e}" if pd.notna(srow["PhantomCE7_MaxHyperP_Disc"]) else "NA"
-            pv_str = f"{srow['PhantomCE7_MaxHyperP_Val']:.2e}" if pd.notna(srow["PhantomCE7_MaxHyperP_Val"]) else "NA"
+            p_str = (
+                f"{srow['PhantomCE7_MaxHyperP_Disc']:.2e}"
+                if pd.notna(srow["PhantomCE7_MaxHyperP_Disc"])
+                else "NA"
+            )
+            pv_str = (
+                f"{srow['PhantomCE7_MaxHyperP_Val']:.2e}"
+                if pd.notna(srow["PhantomCE7_MaxHyperP_Val"])
+                else "NA"
+            )
             print(
                 f"  [SD={noise_sd:.2f} | {arm:25s}] "
                 f"ImpTNK_CN={srow['Imputed_TNK_cisCN_rho']:+.3f} | "
                 f"NativeRec(D/V)={srow['NativeStates_Recovered_Disc']},{srow['NativeStates_Recovered_Val']} | "
                 f"PhantomStates(D/V)={srow['PhantomStates_Disc']}/4,{srow['PhantomStates_Val']}/4 | "
                 f"PhantomCE7(D/V)={srow['PhantomCE7_Ecotypes_Disc']},{srow['PhantomCE7_Ecotypes_Val']} | "
-                f"Jac={srow['PhantomCE7_MeanJac_Disc']}/{srow['PhantomCE7_MeanJac_Val']} | P={p_str}/{pv_str} ({time.time()-ta:.1f}s)",
+                f"Jac={srow['PhantomCE7_MeanJac_Disc']}/{srow['PhantomCE7_MeanJac_Val']} | P={p_str}/{pv_str} ({time.time() - ta:.1f}s)",
                 flush=True,
             )
 
@@ -498,14 +545,31 @@ def main():
     df_sum.to_csv(OUT_RES / "e3_scna_ecotyper_nmf_closed_loop_summary.tsv", sep="\t", index=False)
     df_st.to_csv(OUT_RES / "e3_scna_ecotyper_nmf_closed_loop_states.tsv", sep="\t", index=False)
 
-    print("\n=== E3 DISCOVERED PHANTOM AMPLICON STATES DETAIL (CAUSAL_AMPLICON) ===")
-    ph = df_st[(df_st["Arm"] == "CAUSAL_AMPLICON") & (df_st["is_phantom_state_disc"] | df_st["is_phantom_state_val"])]
-    print(ph[[
-        "Noise_SD", "CellType", "StateID", "n_markers", "k_amp_markers", "amp_fisher_p",
-        "Z_disc", "Z_val", "H_cisCN_rho_disc", "H_amp_AUROC_disc", "H_cisCN_rho_val", "H_amp_AUROC_val",
-    ]].to_string(index=False))
+    print("\nStates associated with the simulated amplicon")
+    ph = df_st[
+        (df_st["Arm"] == "CAUSAL_AMPLICON")
+        & (df_st["is_phantom_state_disc"] | df_st["is_phantom_state_val"])
+    ]
+    print(
+        ph[
+            [
+                "Noise_SD",
+                "CellType",
+                "StateID",
+                "n_markers",
+                "k_amp_markers",
+                "amp_fisher_p",
+                "Z_disc",
+                "Z_val",
+                "H_cisCN_rho_disc",
+                "H_amp_AUROC_disc",
+                "H_cisCN_rho_val",
+                "H_amp_AUROC_val",
+            ]
+        ].to_string(index=False)
+    )
 
-    print(f"\n[DONE E3] Completed in {time.time() - t0:.1f}s")
+    print(f"\nCompleted in {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

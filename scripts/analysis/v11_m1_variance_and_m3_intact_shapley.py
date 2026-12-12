@@ -1,14 +1,5 @@
-"""v11 Analysis 1 (M1 & M3):
-Part A (M1): Exact cross-sample variance decomposition of standardized bulk signature scores
-             across 46 discovery tumors (4 cancers) and 100 pan-cancer tumors (7 cancers).
-             Decomposes cross-tumor variance of z-scored bulk log2(CPM+1) scores into:
-               (i)  2-way LMG/Shapley R^2: Parent vs Non-Parent (pooled & within-cancer);
-               (ii) 3-way LMG/Shapley R^2: Parent Abundance (f_p) vs Within-Parent State (mu_p) vs Non-Parent;
-               (iii) Direct patient-ranking fidelity: rho(S_bulk, S_par_only) vs rho(S_bulk, S_nonpar_only).
-Part B (M3): Exact canonical fixed-background Shapley ownership under the 3 intact-tissue
-             dissociation-corrected compartment priors (Moderate, StromaRich, HighImmune),
-             reporting exact failure rates and signature-level grade stability vs empirical scRNA.
-"""
+"""Decompose between-tumor variation and test three reference compositions."""
+
 from __future__ import annotations
 
 import sys
@@ -20,7 +11,11 @@ from scipy.stats import spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
-for _cand in (ROOT / "echoaudit_pkg" / "src", ROOT / "_github_repo_echoaudit" / "echoaudit_pkg" / "src"):
+
+for _cand in (
+    ROOT / "echoaudit_pkg" / "src",
+    Path(__file__).resolve().parents[2] / "echoaudit_pkg" / "src",
+):
     if _cand.exists():
         sys.path.insert(0, str(_cand))
         break
@@ -29,7 +24,11 @@ sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from echoaudit.metrics import exact_shapley_shares
 from pan_atlas_46tumors_audit import load_46_tumors
 
-T_NM = (ROOT / "manuscript_NM" / "tables") if (ROOT / "manuscript_NM" / "tables").exists() else (ROOT / "manuscript" / "tables")
+T_NM = (
+    (ROOT / "manuscript_NM" / "tables")
+    if (ROOT / "manuscript_NM" / "tables").exists()
+    else (ROOT / "manuscript" / "tables")
+)
 OUT_DIR = ROOT / "results" / "v11_nm2_audit"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -74,7 +73,9 @@ def ols_r2(y: np.ndarray, X: np.ndarray) -> float:
     return float(np.clip(1.0 - ss_res / max(ss_tot, 1e-14), 0.0, 1.0))
 
 
-def lmg_2way(y: np.ndarray, x1: np.ndarray, x2: np.ndarray) -> tuple[float, float, float, float, float]:
+def lmg_2way(
+    y: np.ndarray, x1: np.ndarray, x2: np.ndarray
+) -> tuple[float, float, float, float, float]:
     """Exact 2-predictor LMG/Shapley R^2 decomposition."""
     r1 = ols_r2(y, x1)
     r2 = ols_r2(y, x2)
@@ -87,7 +88,9 @@ def lmg_2way(y: np.ndarray, x1: np.ndarray, x2: np.ndarray) -> tuple[float, floa
     return r1, r2, r12, sh1, sh2
 
 
-def lmg_3way(y: np.ndarray, x1: np.ndarray, x2: np.ndarray, x3: np.ndarray) -> tuple[float, float, float, float]:
+def lmg_3way(
+    y: np.ndarray, x1: np.ndarray, x2: np.ndarray, x3: np.ndarray
+) -> tuple[float, float, float, float]:
     """Exact 3-predictor LMG/Shapley R^2 shares (f_p, mu_p, nonpar)."""
     xs = [x1, x2, x3]
     r2_cache = {0: 0.0}
@@ -152,12 +155,14 @@ def run_variance_decomposition(genes, mat6_counts, cancers, strict, sig2g, label
     bulk_tot = mat6_counts.sum(axis=1)  # (n_t, G)
     lib_tot = np.maximum(bulk_tot.sum(axis=1, keepdims=True), 1.0)
     bulk_cpm = bulk_tot / lib_tot * 1e6  # (n_t, G)
-    # Compartment contributions in bulk-CPM units: sum_k contrib_cpm[t, k, g] == bulk_cpm[t, g] EXACTLY!
+    # Compartment contributions in bulk-CPM units: sum_k contrib_cpm[t, k, g] == bulk_cpm[t, g] EXACTLY
     contrib_cpm = mat6_counts / lib_tot[:, None, :] * 1e6  # (n_t, 6, G)
     # Compartment transcript fraction f[t, k] and within-compartment CPM mu[t, k, g]
     comp_libs = mat6_counts.sum(axis=2)  # (n_t, 6)
     f_tk = comp_libs / np.maximum(comp_libs.sum(axis=1, keepdims=True), 1.0)
-    mu_cpm = np.where(comp_libs[:, :, None] > 0, mat6_counts / np.maximum(comp_libs[:, :, None], 1.0) * 1e6, 0.0)
+    mu_cpm = np.where(
+        comp_libs[:, :, None] > 0, mat6_counts / np.maximum(comp_libs[:, :, None], 1.0) * 1e6, 0.0
+    )
 
     # Precompute log2(CPM+1) and pooled/within-cancer z-scores for bulk
     log_bulk = np.log2(bulk_cpm + 1.0)
@@ -205,9 +210,21 @@ def run_variance_decomposition(genes, mat6_counts, cancers, strict, sig2g, label
 
         r2_par_p, r2_non_p, r2_tot_p, sh_par_p, sh_non_p = lmg_2way(sb_p, sp_p, sn_p)
         v_fp_p, v_mu_p, v_non_p, r2_3_p = lmg_3way(sb_p, fp_p, sm_p, sn_p)
-        rho_par_p = float(spearmanr(sb_p, sp_p).statistic) if np.std(sb_p) > 1e-12 and np.std(sp_p) > 1e-12 else np.nan
-        rho_non_p = float(spearmanr(sb_p, sn_p).statistic) if np.std(sb_p) > 1e-12 and np.std(sn_p) > 1e-12 else np.nan
-        rho_fp_p = float(spearmanr(sb_p, f_tk[:, pk]).statistic) if np.std(sb_p) > 1e-12 and np.std(f_tk[:, pk]) > 1e-12 else np.nan
+        rho_par_p = (
+            float(spearmanr(sb_p, sp_p).statistic)
+            if np.std(sb_p) > 1e-12 and np.std(sp_p) > 1e-12
+            else np.nan
+        )
+        rho_non_p = (
+            float(spearmanr(sb_p, sn_p).statistic)
+            if np.std(sb_p) > 1e-12 and np.std(sn_p) > 1e-12
+            else np.nan
+        )
+        rho_fp_p = (
+            float(spearmanr(sb_p, f_tk[:, pk]).statistic)
+            if np.std(sb_p) > 1e-12 and np.std(f_tk[:, pk]) > 1e-12
+            else np.nan
+        )
 
         # Within-cancer standardized bulk score (eliminates cross-cancer-type confounding!)
         sb_w = z_bulk_wc[:, ix].mean(axis=1)
@@ -218,9 +235,21 @@ def run_variance_decomposition(genes, mat6_counts, cancers, strict, sig2g, label
 
         r2_par_w, r2_non_w, r2_tot_w, sh_par_w, sh_non_w = lmg_2way(sb_w, sp_w, sn_w)
         v_fp_w, v_mu_w, v_non_w, r2_3_w = lmg_3way(sb_w, fp_w, sm_w, sn_w)
-        rho_par_w = float(spearmanr(sb_w, sp_w).statistic) if np.std(sb_w) > 1e-12 and np.std(sp_w) > 1e-12 else np.nan
-        rho_non_w = float(spearmanr(sb_w, sn_w).statistic) if np.std(sb_w) > 1e-12 and np.std(sn_w) > 1e-12 else np.nan
-        rho_fp_w = float(spearmanr(sb_w, fp_w).statistic) if np.std(sb_w) > 1e-12 and np.std(fp_w) > 1e-12 else np.nan
+        rho_par_w = (
+            float(spearmanr(sb_w, sp_w).statistic)
+            if np.std(sb_w) > 1e-12 and np.std(sp_w) > 1e-12
+            else np.nan
+        )
+        rho_non_w = (
+            float(spearmanr(sb_w, sn_w).statistic)
+            if np.std(sb_w) > 1e-12 and np.std(sn_w) > 1e-12
+            else np.nan
+        )
+        rho_fp_w = (
+            float(spearmanr(sb_w, fp_w).statistic)
+            if np.std(sb_w) > 1e-12 and np.std(fp_w) > 1e-12
+            else np.nan
+        )
 
         # Exact linear bulk-CPM variance attribution (C_tot = C_par + C_nonpar)
         c_par = contrib_cpm[:, pk, :][:, ix].mean(axis=1)
@@ -232,42 +261,48 @@ def run_variance_decomposition(genes, mat6_counts, cancers, strict, sig2g, label
         lin_sh_non = float(np.cov(c_tot, c_non, ddof=1)[0, 1] / v_tot) if v_tot > 1e-14 else np.nan
 
         orig_fail = str(r["EchoAudit_Grade"]).startswith(("GRADE_C", "GRADE_D"))
-        rows.append({
-            "cohort": label,
-            "sig_id": sid,
-            "library": r["library"],
-            "named_parent": par,
-            "EchoAudit_Grade": r["EchoAudit_Grade"],
-            "mean_Shapley_fail": orig_fail,
-            "n_genes": len(ix),
-            "pooled_R2_par": r2_par_p,
-            "pooled_R2_nonpar": r2_non_p,
-            "pooled_R2_joint": r2_tot_p,
-            "pooled_VarShare_par": sh_par_p,
-            "pooled_VarShare_nonpar": sh_non_p,
-            "pooled_Var_fail": bool(sh_non_p > sh_par_p) if np.isfinite(sh_non_p) else False,
-            "pooled_3way_fp": v_fp_p,
-            "pooled_3way_mu": v_mu_p,
-            "pooled_3way_nonpar": v_non_p,
-            "pooled_rho_par": rho_par_p,
-            "pooled_rho_nonpar": rho_non_p,
-            "pooled_rho_fp": rho_fp_p,
-            "withinCancer_R2_par": r2_par_w,
-            "withinCancer_R2_nonpar": r2_non_w,
-            "withinCancer_R2_joint": r2_tot_w,
-            "withinCancer_VarShare_par": sh_par_w,
-            "withinCancer_VarShare_nonpar": sh_non_w,
-            "withinCancer_Var_fail": bool(sh_non_w > sh_par_w) if np.isfinite(sh_non_w) else False,
-            "withinCancer_3way_fp": v_fp_w,
-            "withinCancer_3way_mu": v_mu_w,
-            "withinCancer_3way_nonpar": v_non_w,
-            "withinCancer_rho_par": rho_par_w,
-            "withinCancer_rho_nonpar": rho_non_w,
-            "withinCancer_rho_fp": rho_fp_w,
-            "linear_CovShare_par": lin_sh_par,
-            "linear_CovShare_nonpar": lin_sh_non,
-            "linear_Var_fail": bool(lin_sh_non > lin_sh_par) if np.isfinite(lin_sh_non) else False,
-        })
+        rows.append(
+            {
+                "cohort": label,
+                "sig_id": sid,
+                "library": r["library"],
+                "named_parent": par,
+                "EchoAudit_Grade": r["EchoAudit_Grade"],
+                "mean_Shapley_fail": orig_fail,
+                "n_genes": len(ix),
+                "pooled_R2_par": r2_par_p,
+                "pooled_R2_nonpar": r2_non_p,
+                "pooled_R2_joint": r2_tot_p,
+                "pooled_VarShare_par": sh_par_p,
+                "pooled_VarShare_nonpar": sh_non_p,
+                "pooled_Var_fail": bool(sh_non_p > sh_par_p) if np.isfinite(sh_non_p) else False,
+                "pooled_3way_fp": v_fp_p,
+                "pooled_3way_mu": v_mu_p,
+                "pooled_3way_nonpar": v_non_p,
+                "pooled_rho_par": rho_par_p,
+                "pooled_rho_nonpar": rho_non_p,
+                "pooled_rho_fp": rho_fp_p,
+                "withinCancer_R2_par": r2_par_w,
+                "withinCancer_R2_nonpar": r2_non_w,
+                "withinCancer_R2_joint": r2_tot_w,
+                "withinCancer_VarShare_par": sh_par_w,
+                "withinCancer_VarShare_nonpar": sh_non_w,
+                "withinCancer_Var_fail": bool(sh_non_w > sh_par_w)
+                if np.isfinite(sh_non_w)
+                else False,
+                "withinCancer_3way_fp": v_fp_w,
+                "withinCancer_3way_mu": v_mu_w,
+                "withinCancer_3way_nonpar": v_non_w,
+                "withinCancer_rho_par": rho_par_w,
+                "withinCancer_rho_nonpar": rho_non_w,
+                "withinCancer_rho_fp": rho_fp_w,
+                "linear_CovShare_par": lin_sh_par,
+                "linear_CovShare_nonpar": lin_sh_non,
+                "linear_Var_fail": bool(lin_sh_non > lin_sh_par)
+                if np.isfinite(lin_sh_non)
+                else False,
+            }
+        )
     return pd.DataFrame(rows)
 
 
@@ -277,7 +312,9 @@ def run_intact_prior_shapley(genes46, m46_full, strict, sig2g):
     n_t = m46_full.shape[0]
     comp_libs = m46_full.sum(axis=2)  # (n_t, 6)
     tot_libs = comp_libs.sum(axis=1)  # (n_t,)
-    cpm6 = np.where(comp_libs[:, :, None] > 0, m46_full / np.maximum(comp_libs[:, :, None], 1.0) * 1e6, 0.0)
+    cpm6 = np.where(
+        comp_libs[:, :, None] > 0, m46_full / np.maximum(comp_libs[:, :, None], 1.0) * 1e6, 0.0
+    )
 
     scenarios = {
         "Empirical_scRNA_46t": None,
@@ -292,7 +329,9 @@ def run_intact_prior_shapley(genes46, m46_full, strict, sig2g):
     ix_list = []
     for sid in sig_ids:
         ix = sorted(set(g2i[g] for g in sig2g.get(sid, []) if g in g2i))
-        ix_list.append(np.array(ix, dtype=np.int64) if len(ix) >= 2 else np.array([], dtype=np.int64))
+        ix_list.append(
+            np.array(ix, dtype=np.int64) if len(ix) >= 2 else np.array([], dtype=np.int64)
+        )
 
     res_fail = {}
     res_med_par = {}
@@ -345,17 +384,25 @@ def run_intact_prior_shapley(genes46, m46_full, strict, sig2g):
 
 def main():
     t0 = time.time()
-    s6 = pd.read_table(T_NM / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv")
+    s6 = pd.read_table(
+        T_NM / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
+    )
     s2b = pd.read_table(T_NM / "Supplementary_Table_S2b_Master_Catalog_522_Signatures_Genes.tsv")
     strict = s6[s6["strict_cell_type"].astype(bool)].copy().reset_index(drop=True)
     sig2g = s2b.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
 
     genes46, m46_full, c46, genes100, m100, c100 = load_100_tumors()
-    print(f"Loaded 46 tumors (G={len(genes46)}) and 100 tumors (G={len(genes100)}, cancers={dict(zip(*np.unique(c100, return_counts=True)))})")
+    print(
+        f"Loaded 46 tumors (G={len(genes46)}) and 100 tumors (G={len(genes100)}, cancers={dict(zip(*np.unique(c100, return_counts=True)))})"
+    )
 
-    print("\n=== PART A (M1): CROSS-SAMPLE VARIANCE DECOMPOSITION ===")
-    df46 = run_variance_decomposition(genes46, m46_full, c46, strict, sig2g, "Discovery_46t_4Cancers")
-    df100 = run_variance_decomposition(genes100, m100, c100, strict, sig2g, "PanCancer_100t_7Cancers")
+    print("\nBetween-sample variance decomposition")
+    df46 = run_variance_decomposition(
+        genes46, m46_full, c46, strict, sig2g, "Discovery_46t_4Cancers"
+    )
+    df100 = run_variance_decomposition(
+        genes100, m100, c100, strict, sig2g, "PanCancer_100t_7Cancers"
+    )
     df_all = pd.concat([df46, df100], ignore_index=True)
     df_all.to_csv(OUT_DIR / "M1_cross_sample_variance_decomposition.tsv", sep="\t", index=False)
 
@@ -365,32 +412,57 @@ def main():
         vp = df["pooled_Var_fail"]
         vw = df["withinCancer_Var_fail"]
         vl = df["linear_Var_fail"]
-        print(f"  Mean Shapley fail:         {mf.sum()}/{len(df)} ({100*mf.mean():.1f}%)")
-        print(f"  Pooled z-score Var fail:   {vp.sum()}/{len(df)} ({100*vp.mean():.1f}%) | agreement vs Mean: {100*(vp==mf).mean():.1f}%")
-        print(f"  Within-cancer z Var fail:  {vw.sum()}/{len(df)} ({100*vw.mean():.1f}%) | agreement vs Mean: {100*(vw==mf).mean():.1f}%")
-        print(f"  Linear CPM Cov-Var fail:   {vl.sum()}/{len(df)} ({100*vl.mean():.1f}%) | agreement vs Mean: {100*(vl==mf).mean():.1f}%")
-        print(f"  By EchoAudit Grade (Within-cancer VarShare_nonpar | pooled VarShare_nonpar | 3-way fp/mu/nonpar | within-cancer Var fail%):")
-        for g in ["GRADE_A_BULK_READY", "GRADE_B_CAUTION_CONDITIONED", "GRADE_C_CROSS_LINEAGE_DOMINATED", "GRADE_C_CANCER_AUTONOMOUS_LEAK", "GRADE_D_SCNA_DOSAGE_ARTIFACT"]:
+        print(f"  Mean Shapley fail:         {mf.sum()}/{len(df)} ({100 * mf.mean():.1f}%)")
+        print(
+            f"  Pooled z-score Var fail:   {vp.sum()}/{len(df)} ({100 * vp.mean():.1f}%) | agreement vs Mean: {100 * (vp == mf).mean():.1f}%"
+        )
+        print(
+            f"  Within-cancer z Var fail:  {vw.sum()}/{len(df)} ({100 * vw.mean():.1f}%) | agreement vs Mean: {100 * (vw == mf).mean():.1f}%"
+        )
+        print(
+            f"  Linear CPM Cov-Var fail:   {vl.sum()}/{len(df)} ({100 * vl.mean():.1f}%) | agreement vs Mean: {100 * (vl == mf).mean():.1f}%"
+        )
+        print(
+            f"  By EchoAudit Grade (Within-cancer VarShare_nonpar | pooled VarShare_nonpar | 3-way fp/mu/nonpar | within-cancer Var fail%):"
+        )
+        for g in [
+            "GRADE_A_BULK_READY",
+            "GRADE_B_CAUTION_CONDITIONED",
+            "GRADE_C_CROSS_LINEAGE_DOMINATED",
+            "GRADE_C_CANCER_AUTONOMOUS_LEAK",
+            "GRADE_D_SCNA_DOSAGE_ARTIFACT",
+        ]:
             sub = df[df["EchoAudit_Grade"] == g]
             if len(sub) == 0:
                 continue
-            print(f"    {g:34s} (n={len(sub):3d}): wc_VarNon={sub['withinCancer_VarShare_nonpar'].median()*100:5.1f}% | "
-                  f"pool_VarNon={sub['pooled_VarShare_nonpar'].median()*100:5.1f}% | "
-                  f"3way(fp/mu/non)={sub['withinCancer_3way_fp'].median()*100:4.1f}/{sub['withinCancer_3way_mu'].median()*100:4.1f}/{sub['withinCancer_3way_nonpar'].median()*100:4.1f}% | "
-                  f"wc_VarFail={100*sub['withinCancer_Var_fail'].mean():5.1f}% | "
-                  f"wc_rho(par/non)={sub['withinCancer_rho_par'].median():+.2f}/{sub['withinCancer_rho_nonpar'].median():+.2f}")
-        # Negative-selected vs unscreened check!
-        neg_libs = {"Bagaev2021_MFP", "Danaher2017_TIL", "Rooney2015_Immune", "Kotlov2021_LymphomaMap", "Salcher2022_NSCLC", "Kieffer2020_CAF"}
+            print(
+                f"    {g:34s} (n={len(sub):3d}): wc_VarNon={sub['withinCancer_VarShare_nonpar'].median() * 100:5.1f}% | "
+                f"pool_VarNon={sub['pooled_VarShare_nonpar'].median() * 100:5.1f}% | "
+                f"3way(fp/mu/non)={sub['withinCancer_3way_fp'].median() * 100:4.1f}/{sub['withinCancer_3way_mu'].median() * 100:4.1f}/{sub['withinCancer_3way_nonpar'].median() * 100:4.1f}% | "
+                f"wc_VarFail={100 * sub['withinCancer_Var_fail'].mean():5.1f}% | "
+                f"wc_rho(par/non)={sub['withinCancer_rho_par'].median():+.2f}/{sub['withinCancer_rho_nonpar'].median():+.2f}"
+            )
+        # Negative-selected vs unscreened check
+        neg_libs = {
+            "Bagaev2021_MFP",
+            "Danaher2017_TIL",
+            "Rooney2015_Immune",
+            "Kotlov2021_LymphomaMap",
+            "Salcher2022_NSCLC",
+            "Kieffer2020_CAF",
+        }
         # Check exact library names
         print("  Library breakdown (Within-cancer VarFail% vs Mean Shapley Fail%):")
         for lib, gdf in df.groupby("library"):
-            print(f"    {lib:35s} (n={len(gdf):2d}): MeanFail={100*gdf['mean_Shapley_fail'].mean():5.1f}% | wcVarFail={100*gdf['withinCancer_Var_fail'].mean():5.1f}% | poolVarFail={100*gdf['pooled_Var_fail'].mean():5.1f}%")
+            print(
+                f"    {lib:35s} (n={len(gdf):2d}): MeanFail={100 * gdf['mean_Shapley_fail'].mean():5.1f}% | wcVarFail={100 * gdf['withinCancer_Var_fail'].mean():5.1f}% | poolVarFail={100 * gdf['pooled_Var_fail'].mean():5.1f}%"
+            )
 
-    print("\n=== PART B (M3): EXACT CANONICAL SHAPLEY UNDER INTACT-TISSUE PRIORS ===")
+    print("\nAttribution under alternative tissue compositions")
     df_intact = run_intact_prior_shapley(genes46, m46_full, strict, sig2g)
     df_intact.to_csv(OUT_DIR / "M3_intact_prior_exact_shapley.tsv", sep="\t", index=False)
     print(df_intact.to_string(index=False))
-    print(f"\n[DONE] Elapsed {time.time()-t0:.1f}s")
+    print(f"\nElapsed {time.time() - t0:.1f}s")
 
 
 if __name__ == "__main__":

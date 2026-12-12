@@ -1,6 +1,6 @@
 """EchoAudit: Source-fidelity auditing, hierarchical probabilistic weighting, purification, and searchable grading catalog for bulk and spatial TME signatures."""
 
-__version__ = "1.3.0"
+__version__ = "1.3.2"
 
 from .metrics import (
     DEFAULT_LINEAGES,

@@ -1,7 +1,8 @@
 """Build lightweight harmonized cache of 54 unseen/external primary human solid tumors
 across 4 cohorts (Breast n=26 + real matched bulk, HCC Liver n=10, Kidney ccRCC n=7, External LUAD n=11)
 at BOTH 6-broad-compartment AND 12-fine-cell-type resolution."""
-import gzip, io, tarfile, time, warnings
+
+import gzip, io, tarfile, time
 from pathlib import Path
 import h5py
 import numpy as np
@@ -9,18 +10,28 @@ import pandas as pd
 from scipy.io import mmread
 from scipy.sparse import csc_matrix
 
-warnings.filterwarnings("ignore")
 import sys as _sys
+
 _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 SC_DIR = ROOT / "temp" / "data" / "scrna_unseen"
 OUT_CACHE = SC_DIR / "unseen54_cache.npz"
 
 LIN6 = ["Neutrophil", "myeloid", "epithelial", "T_NK", "B", "stroma"]
 FINE12 = [
-    "Epithelial", "Fibroblast", "Endothelial",
-    "Macrophage", "DC", "Mast", "Neutrophil",
-    "CD8_T", "CD4_T", "NK", "B_cell", "Plasma",
+    "Epithelial",
+    "Fibroblast",
+    "Endothelial",
+    "Macrophage",
+    "DC",
+    "Mast",
+    "Neutrophil",
+    "CD8_T",
+    "CD4_T",
+    "NK",
+    "B_cell",
+    "Plasma",
 ]
 L6_IDX = {k: i for i, k in enumerate(LIN6)}
 F12_IDX = {k: i for i, k in enumerate(FINE12)}
@@ -57,9 +68,23 @@ def _map_brca_minor(major: str, minor: str):
 def _map_luad_sub(ct: str, sub: str):
     s = str(sub).lower()
     c = str(ct).lower()
-    if "epithel" in c or "malignant" in s or "at1" in s or "at2" in s or "club" in s or "ciliated" in s:
+    if (
+        "epithel" in c
+        or "malignant" in s
+        or "at1" in s
+        or "at2" in s
+        or "club" in s
+        or "ciliated" in s
+    ):
         return "epithelial", "Epithelial"
-    if "fibro" in c or "fibro" in s or "myofibro" in s or "pericyte" in s or "smooth" in s or "mesothe" in s:
+    if (
+        "fibro" in c
+        or "fibro" in s
+        or "myofibro" in s
+        or "pericyte" in s
+        or "smooth" in s
+        or "mesothe" in s
+    ):
         return "stroma", "Fibroblast"
     if "endothel" in c or "endothel" in s:
         return "stroma", "Endothelial"
@@ -128,14 +153,25 @@ def _map_ccrcc(anno: str):
 
 def load_brca():
     t0 = time.time()
-    print("[1/4] Loading Wu 2021 Breast (GSE176078, n=26 primary tumors + matched bulk)...", flush=True)
+    print(
+        "[1/4] Loading Wu 2021 Breast (GSE176078, n=26 primary tumors + matched bulk)...",
+        flush=True,
+    )
     with tarfile.open(SC_DIR / "GSE176078_BRCA_scRNA.tar.gz", "r:gz") as tar:
         m_mtx = [x for x in tar.getmembers() if x.name.endswith("count_matrix_sparse.mtx")][0]
         m_gen = [x for x in tar.getmembers() if x.name.endswith("count_matrix_genes.tsv")][0]
         m_bc = [x for x in tar.getmembers() if x.name.endswith("count_matrix_barcodes.tsv")][0]
         m_met = [x for x in tar.getmembers() if x.name.endswith("metadata.csv")][0]
-        genes = pd.read_table(io.BytesIO(tar.extractfile(m_gen).read()), header=None)[0].astype(str).to_numpy()
-        bcs = pd.read_table(io.BytesIO(tar.extractfile(m_bc).read()), header=None)[0].astype(str).to_numpy()
+        genes = (
+            pd.read_table(io.BytesIO(tar.extractfile(m_gen).read()), header=None)[0]
+            .astype(str)
+            .to_numpy()
+        )
+        bcs = (
+            pd.read_table(io.BytesIO(tar.extractfile(m_bc).read()), header=None)[0]
+            .astype(str)
+            .to_numpy()
+        )
         meta = pd.read_csv(io.BytesIO(tar.extractfile(m_met).read()), index_col=0).reindex(bcs)
         mtx = mmread(io.BytesIO(tar.extractfile(m_mtx).read())).tocsc()
 
@@ -157,7 +193,7 @@ def load_brca():
     pats = sorted(meta["orig.ident"].dropna().unique())
     res6, res12 = {}, {}
     for pat in pats:
-        pm = (meta["orig.ident"].to_numpy() == pat)
+        pm = meta["orig.ident"].to_numpy() == pat
         m6 = np.zeros((6, G), dtype=np.float64)
         for k in range(6):
             idx = np.flatnonzero(pm & (l6_arr == k))
@@ -177,7 +213,10 @@ def load_brca():
         bulk_df = pd.read_table(io.BytesIO(tar.extractfile(mb).read()), index_col=0)
     bulk_df = bulk_df.apply(pd.to_numeric, errors="coerce").fillna(0.0)
     bulk_df = bulk_df.groupby(bulk_df.index).sum()
-    print(f"  Breast done: {len(res6)} tumors, G={G}, matched bulk={bulk_df.shape} ({time.time()-t0:.1f}s)", flush=True)
+    print(
+        f"  Breast done: {len(res6)} tumors, G={G}, matched bulk={bulk_df.shape} ({time.time() - t0:.1f}s)",
+        flush=True,
+    )
     return res6, res12, bulk_df
 
 
@@ -203,7 +242,9 @@ def load_ccrcc():
             with h5py.File(io.BytesIO(raw_bytes), "r") as f:
                 k0 = list(f.keys())[0]
                 g = f[k0]
-                data = g["data"][:]; indices = g["indices"][:]; indptr = g["indptr"][:]
+                data = g["data"][:]
+                indices = g["indices"][:]
+                indptr = g["indptr"][:]
                 shape = tuple(int(x) for x in g["shape"][:])
                 bcs = np.array([x.decode("utf-8") for x in g["barcodes"][:]])
                 if "gene_names" in g:
@@ -212,7 +253,9 @@ def load_ccrcc():
                     genes = np.array([x.decode("utf-8") for x in g["features"]["name"][:]])
             mtx = csc_matrix((data, indices, indptr), shape=shape)
             _, fi = np.unique(genes, return_index=True)
-            fi = np.sort(fi); genes = genes[fi]; mtx = mtx[fi, :]
+            fi = np.sort(fi)
+            genes = genes[fi]
+            mtx = mtx[fi, :]
             G = len(genes)
 
             sdf = samp_map[matched_s].set_index("bc_clean")
@@ -232,7 +275,7 @@ def load_ccrcc():
                     m6[k] = np.asarray(mtx[:, col_by_k[k]].sum(axis=1)).ravel()
             if m6.sum() > 1e5:
                 res6[("ccRCC", matched_s)] = (genes, m6)
-    print(f"  ccRCC done: {len(res6)} tumors ({time.time()-t0:.1f}s)", flush=True)
+    print(f"  ccRCC done: {len(res6)} tumors ({time.time() - t0:.1f}s)", flush=True)
     return res6
 
 
@@ -263,7 +306,8 @@ def load_hcc():
             if c_clean in cell2pk:
                 keep_cols.append(idx + 1)
                 pi, ki = cell2pk[c_clean]
-                keep_p.append(pi); keep_k.append(ki)
+                keep_p.append(pi)
+                keep_k.append(ki)
         keep_cols = np.array(keep_cols, dtype=np.int32)
         group_ids = np.array(keep_p, dtype=np.int32) * 6 + np.array(keep_k, dtype=np.int32)
         n_groups = n_p * 6
@@ -271,29 +315,38 @@ def load_hcc():
         for ln in f:
             parts = ln.rstrip("\n").split("\t")
             genes.append(parts[0].strip('"'))
-            vals = np.fromiter((float(parts[c]) for c in keep_cols), dtype=np.float64, count=len(keep_cols))
+            vals = np.fromiter(
+                (float(parts[c]) for c in keep_cols), dtype=np.float64, count=len(keep_cols)
+            )
             agg_rows.append(np.bincount(group_ids, weights=vals, minlength=n_groups))
 
     genes = np.array(genes, dtype=object)
     mat_all = np.vstack(agg_rows).T  # (n_p*6, G)
     _, fi = np.unique(genes, return_index=True)
-    fi = np.sort(fi); genes = genes[fi]; mat_all = mat_all[:, fi]
+    fi = np.sort(fi)
+    genes = genes[fi]
+    mat_all = mat_all[:, fi]
     res6 = {}
     for pi, pat in enumerate(pats):
-        res6[("HCC", str(pat))] = (genes, mat_all[pi * 6:(pi + 1) * 6])
-    print(f"  HCC done: {len(res6)} tumors, G={len(genes)} ({time.time()-t0:.1f}s)", flush=True)
+        res6[("HCC", str(pat))] = (genes, mat_all[pi * 6 : (pi + 1) * 6])
+    print(f"  HCC done: {len(res6)} tumors, G={len(genes)} ({time.time() - t0:.1f}s)", flush=True)
     return res6
 
 
 def load_luad():
     t0 = time.time()
-    print("[4/4] Streaming Kim 2020 External LUAD (GSE131907, n=11 primary tLung tumors)...", flush=True)
+    print(
+        "[4/4] Streaming Kim 2020 External LUAD (GSE131907, n=11 primary tLung tumors)...",
+        flush=True,
+    )
     meta = pd.read_table(SC_DIR / "GSE131907_LUAD_meta.txt.gz")
     tum = meta[meta["Sample_Origin"] == "tLung"].copy()
     pats = sorted(tum["Sample"].unique())
     p2i = {p: i for i, p in enumerate(pats)}
     cell2pk6, cell2pk12 = {}, {}
-    for idx_cell, samp, ct, sub in zip(tum["Index"], tum["Sample"], tum["Cell_type"], tum["Cell_subtype"]):
+    for idx_cell, samp, ct, sub in zip(
+        tum["Index"], tum["Sample"], tum["Cell_type"], tum["Cell_subtype"]
+    ):
         l6, f12 = _map_luad_sub(ct, sub)
         if l6 is not None:
             cell2pk6[str(idx_cell)] = (p2i[samp], L6_IDX[l6])
@@ -320,9 +373,11 @@ def load_luad():
                 cols12.append(ci)
                 pi, ki = cell2pk12[cc]
                 g12.append(pi * 12 + ki)
-        cols6 = np.array(cols6, dtype=np.int32); g6 = np.array(g6, dtype=np.int32)
-        cols12 = np.array(cols12, dtype=np.int32); g12 = np.array(g12, dtype=np.int32)
-        # Note cols12 is subset of cols6; read only unique union once per line!
+        cols6 = np.array(cols6, dtype=np.int32)
+        g6 = np.array(g6, dtype=np.int32)
+        cols12 = np.array(cols12, dtype=np.int32)
+        g12 = np.array(g12, dtype=np.int32)
+        # Note cols12 is subset of cols6; read only unique union once per line
         all_c = np.union1d(cols6, cols12)
         pos6 = np.searchsorted(all_c, cols6)
         pos12 = np.searchsorted(all_c, cols12)
@@ -330,7 +385,9 @@ def load_luad():
         for ln in f:
             parts = ln.rstrip("\n").split("\t")
             genes.append(parts[0].strip('"'))
-            vals_u = np.fromiter((float(parts[c]) for c in all_c), dtype=np.float64, count=len(all_c))
+            vals_u = np.fromiter(
+                (float(parts[c]) for c in all_c), dtype=np.float64, count=len(all_c)
+            )
             agg6_rows.append(np.bincount(g6, weights=vals_u[pos6], minlength=n_p * 6))
             agg12_rows.append(np.bincount(g12, weights=vals_u[pos12], minlength=n_p * 12))
 
@@ -338,12 +395,18 @@ def load_luad():
     m6_all = np.vstack(agg6_rows).T
     m12_all = np.vstack(agg12_rows).T
     _, fi = np.unique(genes, return_index=True)
-    fi = np.sort(fi); genes = genes[fi]; m6_all = m6_all[:, fi]; m12_all = m12_all[:, fi]
+    fi = np.sort(fi)
+    genes = genes[fi]
+    m6_all = m6_all[:, fi]
+    m12_all = m12_all[:, fi]
     res6, res12 = {}, {}
     for pi, pat in enumerate(pats):
-        res6[("LUAD_Ext", str(pat))] = (genes, m6_all[pi * 6:(pi + 1) * 6])
-        res12[("LUAD_Ext", str(pat))] = (genes, m12_all[pi * 12:(pi + 1) * 12])
-    print(f"  External LUAD done: {len(res6)} tumors, G={len(genes)} ({time.time()-t0:.1f}s)", flush=True)
+        res6[("LUAD_Ext", str(pat))] = (genes, m6_all[pi * 6 : (pi + 1) * 6])
+        res12[("LUAD_Ext", str(pat))] = (genes, m12_all[pi * 12 : (pi + 1) * 12])
+    print(
+        f"  External LUAD done: {len(res6)} tumors, G={len(genes)} ({time.time() - t0:.1f}s)",
+        flush=True,
+    )
     return res6, res12
 
 
@@ -355,9 +418,13 @@ def main():
     l6, l12 = load_luad()
 
     all6 = {}
-    all6.update(b6); all6.update(r6); all6.update(h6); all6.update(l6)
+    all6.update(b6)
+    all6.update(r6)
+    all6.update(h6)
+    all6.update(l6)
     all12 = {}
-    all12.update(b12); all12.update(l12)
+    all12.update(b12)
+    all12.update(l12)
 
     # Intersect genes across all 54 tumors cleanly
     common_g = sorted(set.intersection(*(set(v[0]) for v in all6.values())))
@@ -383,7 +450,9 @@ def main():
         keys12=np.array([f"{c}|{p}" for c, p in keys12], dtype=object),
         mat12=mat12,
     )
-    print(f"\n[SAVED CACHE] {OUT_CACHE.name}: {len(keys6)} tumors (6-comp) + {len(keys12)} tumors (12-fine), G={len(common_g)} in {time.time()-t0:.1f}s")
+    print(
+        f"\n[SAVED CACHE] {OUT_CACHE.name}: {len(keys6)} tumors (6-comp) + {len(keys12)} tumors (12-fine), G={len(common_g)} in {time.time() - t0:.1f}s"
+    )
 
 
 if __name__ == "__main__":

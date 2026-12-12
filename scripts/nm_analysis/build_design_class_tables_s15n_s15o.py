@@ -1,12 +1,5 @@
-"""Build official Supplementary Tables S15n and S15o:
-  - S15n: 4-attribute primary-source design-class labels, verified Methods provenance (including Aran et al.
-          2017 CCLE 634-line filter for xCell 1.0), and failure counts across all 22 catalog libraries (460
-          lineage-specific signatures) and 13 held-out 2020-2026 studies (124 signatures, 14 panels).
-  - S15o: Pooled failure rates, exact 95% Wilson CIs, inclusive xCell 1.0 CCLE-filtered sensitivity,
-          leave-one-library-out sensitivity, and library/study-clustered bootstrap 95% CIs (B = 2,000).
+"""Count source and variance outcomes by library design for S15n and S15o."""
 
-Every count is computed programmatically from S6, S15a, and S12b in manuscript_NM/tables/ (or manuscript/tables/).
-"""
 from __future__ import annotations
 
 import math
@@ -46,25 +39,75 @@ BULK_LIBS_CATALOG = {
 # (cross_celltype_screen, cancer_cellline_or_malignant_filter, pan_tme_multi_compartment_filter, scoring_mode_in_catalog)
 ATTRS_CATALOG = {
     "Bagaev_29_Fges": ("Yes", "Yes_sorted_and_malignant", "Yes", "Verbatim_geneset_projection"),
-    "Kieffer_CD2020_CAF7": ("Yes", "Yes_tumor_scRNA_3cancers", "Yes", "Verbatim_geneset_projection"),
-    "Kotlov_LymphomaMap_27": ("Yes", "Yes_malignant_B_and_TME", "Yes", "Verbatim_geneset_projection"),
+    "Kieffer_CD2020_CAF7": (
+        "Yes",
+        "Yes_tumor_scRNA_3cancers",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
+    "Kotlov_LymphomaMap_27": (
+        "Yes",
+        "Yes_malignant_B_and_TME",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
     "Danaher_2017_14": ("Yes", "Yes_panTCGA_coexpression", "Yes", "Verbatim_geneset_projection"),
     "Rooney_2015": ("Yes", "Yes_FANTOM5_DMAP_2x_vs_all", "Yes", "Verbatim_geneset_projection"),
-    "Salcher_TableS5_Controls": ("Yes", "Yes_pseudobulk_all_compartments", "Yes", "Verbatim_geneset_projection"),
-    "xCell_2017_64": ("Yes_purified_refs", "Yes_CCLE_634_44nonEpi_2exempt", "No_in_vivo_panTME", "Merged_consensus_geneset_native_spillover_ED9a"),
+    "Salcher_TableS5_Controls": (
+        "Yes",
+        "Yes_pseudobulk_all_compartments",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
+    "xCell_2017_64": (
+        "Yes_purified_refs",
+        "Yes_CCLE_634_44nonEpi_2exempt",
+        "No_in_vivo_panTME",
+        "Merged_consensus_geneset_native_spillover_ED9a",
+    ),
     "Swarbrick_scSubtype_4": ("Within_malignant_only", "No", "No", "Verbatim_geneset_projection"),
     "Ma_PCTAM_7": ("Within_myeloid_literature", "No", "No", "Verbatim_geneset_projection"),
-    "Published_Clinical_Benchmarks": ("Mixed_clinical_panels", "Partial_panel_specific", "No_uniform", "Verbatim_geneset_projection"),
+    "Published_Clinical_Benchmarks": (
+        "Mixed_clinical_panels",
+        "Partial_panel_specific",
+        "No_uniform",
+        "Verbatim_geneset_projection",
+    ),
     "Zheng_Science2021_T40": ("Within_T_only", "No", "No", "Verbatim_geneset_projection"),
-    "Clinical_ICB_IOBR": ("Mixed_clinical_panels", "No_uniform", "No", "Verbatim_geneset_projection"),
+    "Clinical_ICB_IOBR": (
+        "Mixed_clinical_panels",
+        "No_uniform",
+        "No",
+        "Verbatim_geneset_projection",
+    ),
     "Cheng_Cell2021_Myeloid15": ("Within_myeloid_only", "No", "No", "Verbatim_geneset_projection"),
     "Bindea_2013_26": ("Purified_immune_only", "No", "No", "Verbatim_geneset_projection"),
-    "EcoTyper_69_States": ("Within_imputed_CT_NMF", "No", "No", "Verbatim_geneset_plus_native_NMF_Fig2"),
+    "EcoTyper_69_States": (
+        "Within_imputed_CT_NMF",
+        "No",
+        "No",
+        "Verbatim_geneset_plus_native_NMF_Fig2",
+    ),
     "Charoentong_2017_28": ("Purified_immune_only", "No", "No", "Verbatim_geneset_projection"),
-    "EcoTyper_Sarcoma_23": ("Within_imputed_CT_NMF", "No", "No", "Verbatim_geneset_plus_native_NMF_ED1"),
+    "EcoTyper_Sarcoma_23": (
+        "Within_imputed_CT_NMF",
+        "No",
+        "No",
+        "Verbatim_geneset_plus_native_NMF_ED1",
+    ),
     "Goveia_CC2020_EC10": ("Within_endothelial_only", "No", "No", "Verbatim_geneset_projection"),
-    "EcoTyper_Lymphoma_44": ("Within_imputed_CT_NMF", "No", "No", "Verbatim_geneset_plus_native_NMF_ED1"),
-    "PanCancer_Neutrophil_Atlases": ("Within_neutrophil_only", "No", "No", "Verbatim_geneset_projection"),
+    "EcoTyper_Lymphoma_44": (
+        "Within_imputed_CT_NMF",
+        "No",
+        "No",
+        "Verbatim_geneset_plus_native_NMF_ED1",
+    ),
+    "PanCancer_Neutrophil_Atlases": (
+        "Within_neutrophil_only",
+        "No",
+        "No",
+        "Verbatim_geneset_projection",
+    ),
     "Tang_Cell2023_NK14": ("Within_NK_only", "No", "No", "Verbatim_geneset_projection"),
     "Yang_Cell2024_B20": ("Within_B_only", "No", "No", "Verbatim_geneset_projection"),
 }
@@ -172,17 +215,57 @@ HELDOUT_NEG_PANELS = {
 }
 
 ATTRS_HELDOUT = {
-    "Caronni_Nature2023 (author-filtered)": ("Yes", "Yes_nonMNP_filtered", "Yes", "Verbatim_geneset_projection"),
-    "Dominguez_CancerDiscov2020": ("Yes", "Yes_lt10pct_all_other_PDAC_and_tumor", "Yes", "Verbatim_geneset_projection"),
-    "NalioRamos_Cell2022": ("Yes", "Yes_curated_nonLeuk_nonEndo_excl", "Yes", "Verbatim_geneset_projection"),
-    "Bill_Science2023 (Table S2 dominant bulk markers)": ("Yes", "Yes_ge3x_vs_all_other_celltypes", "Yes", "Verbatim_geneset_projection"),
-    "Bill_Science2023 (Tables S5-S6 macrophage polarity)": ("Within_myeloid_only", "No", "No", "Verbatim_geneset_projection"),
-    "Caronni_Nature2023 (raw scRNA)": ("Within_TAM_only", "No", "No", "Verbatim_geneset_projection"),
-    "Simkin_NatGenet2026": ("Whole_tissue_spatial_NMF", "No_explicit_filter", "No_explicit_filter", "Verbatim_geneset_projection"),
+    "Caronni_Nature2023 (author-filtered)": (
+        "Yes",
+        "Yes_nonMNP_filtered",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
+    "Dominguez_CancerDiscov2020": (
+        "Yes",
+        "Yes_lt10pct_all_other_PDAC_and_tumor",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
+    "NalioRamos_Cell2022": (
+        "Yes",
+        "Yes_curated_nonLeuk_nonEndo_excl",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
+    "Bill_Science2023 (Table S2 dominant bulk markers)": (
+        "Yes",
+        "Yes_ge3x_vs_all_other_celltypes",
+        "Yes",
+        "Verbatim_geneset_projection",
+    ),
+    "Bill_Science2023 (Tables S5-S6 macrophage polarity)": (
+        "Within_myeloid_only",
+        "No",
+        "No",
+        "Verbatim_geneset_projection",
+    ),
+    "Caronni_Nature2023 (raw scRNA)": (
+        "Within_TAM_only",
+        "No",
+        "No",
+        "Verbatim_geneset_projection",
+    ),
+    "Simkin_NatGenet2026": (
+        "Whole_tissue_spatial_NMF",
+        "No_explicit_filter",
+        "No_explicit_filter",
+        "Verbatim_geneset_projection",
+    ),
     "Zhang_Cell2020": ("Within_myeloid_only", "No", "No", "Verbatim_geneset_projection"),
     "Mulder_Immunity2021": ("Within_MNP_only", "No", "No", "Verbatim_geneset_projection"),
     "Chu_NatMed2023": ("Within_T_only", "No", "No", "Verbatim_geneset_projection"),
-    "Tang_CancerCell2025": ("Curated_and_scRNA_mixed", "No_uniform", "No", "Verbatim_geneset_projection"),
+    "Tang_CancerCell2025": (
+        "Curated_and_scRNA_mixed",
+        "No_uniform",
+        "No",
+        "Verbatim_geneset_projection",
+    ),
     "Xue_Nature2022": ("Within_neutrophil_only", "No", "No", "Verbatim_geneset_projection"),
     "Ma_Science2024": ("Within_B_only", "No", "No", "Verbatim_geneset_projection"),
     "Ng_Science2024": ("Within_neutrophil_only", "No", "No", "Verbatim_geneset_projection"),
@@ -206,7 +289,7 @@ PROVENANCE_HELDOUT = {
     "Bill_Science2023 (Table S2 dominant bulk markers)": (
         "Bill et al., Science 381, 515-524 (2023), Supplementary Methods p. 5 ('Dominant marker genes analysis') & Table S2: "
         "bootstrap FWER p < 0.05 and >=3-fold expression in the target cell type relative to EVERY other cell type across the "
-        "entire tumor scRNA-seq dataset (8 lineage panels; 1/8 failed: Mast cells)."
+        "entire tumor scRNA-seq dataset (eight lineage panels)."
     ),
     "Bill_Science2023 (Tables S5-S6 macrophage polarity)": (
         "Bill et al., Science 381, 515-524 (2023), Tables S5-S6: macrophage-only CXCL9:SPP1 polarity correlates and ligand-receptor "
@@ -219,7 +302,7 @@ PROVENANCE_HELDOUT = {
     "Simkin_NatGenet2026": (
         "Simkin et al., Nat. Genet. 58, 2240-2253 (2026), Methods p. 16 & Table S2: whole-tissue Visium NMF and Leiden consensus "
         "metaprograms (top-50 recurrent genes per spatial MP); not explicitly negatively selected against other compartments "
-        "(6 broad compartment MPs pass 0/6 because whole-tissue spatial NMF concentrates major lineage-defining factors)."
+        "(six compartment programs derived from spatial NMF)."
     ),
     "Zhang_Cell2020": (
         "Zhang et al., Cell 181, 442-459 (2020), Tables S2 & S3B: within-myeloid CRC scRNA-seq top-13 AUC cluster markers and "
@@ -259,7 +342,9 @@ def wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, floa
     return round(p * 100.0, 1), round(max(0.0, c - h) * 100.0, 1), round(min(1.0, c + h) * 100.0, 1)
 
 
-def cluster_boot_ci(df: pd.DataFrame, fail_col: str, cluster_col: str, B: int = 2000, seed: int = 42) -> tuple[float, float]:
+def cluster_boot_ci(
+    df: pd.DataFrame, fail_col: str, cluster_col: str, B: int = 2000, seed: int = 42
+) -> tuple[float, float]:
     """Bootstrap 95% CI resampling whole libraries/panels (handling within-library correlation)."""
     rng = np.random.default_rng(seed)
     grp = df.groupby(cluster_col)[fail_col].agg(["sum", "count"])
@@ -290,11 +375,15 @@ def lolo_range(df: pd.DataFrame, fail_col: str, cluster_col: str) -> str:
 
 
 def main():
-    s6 = pd.read_table(T / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv")
+    s6 = pd.read_table(
+        T / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
+    )
     s6 = s6[s6["strict_cell_type"].astype(bool)].copy()
     assert len(s6) == 460
 
-    s15a = pd.read_table(T / "Supplementary_Table_S15a_CrossSample_Variance_Decomposition_46t_100t.tsv")
+    s15a = pd.read_table(
+        T / "Supplementary_Table_S15a_CrossSample_Variance_Decomposition_46t_100t.tsv"
+    )
     c100 = [c for c in s15a["cohort"].unique() if "100" in str(c)][0]
     var100 = s15a[s15a["cohort"] == c100].copy()
     var_fail_map = dict(zip(var100["sig_id"], var100["withinCancer_Var_fail"].astype(bool)))
@@ -320,81 +409,119 @@ def main():
 
     s12b["panel"] = s12b.apply(heldout_panel, axis=1)
 
-    # ---- Build S15n ----
+    # Build S15n
     rows_n = []
     for lib, grp in s6.groupby("library", sort=False):
         n_s = len(grp)
         n_f = int(grp["cross_lineage_dominated_in_46t"].astype(bool).sum())
         n_v = int(grp["var_fail_100t"].sum())
-        dc = "pan_TME_negatively_selected" if lib in NEG_LIBS_CATALOG else ("CCLE_cellline_filtered_only" if lib == "xCell_2017_64" else "unscreened")
+        dc = (
+            "screened_group"
+            if lib in NEG_LIBS_CATALOG
+            else ("CCLE_cellline_filtered_only" if lib == "xCell_2017_64" else "comparison")
+        )
         dd = "bulk_designed" if lib in BULK_LIBS_CATALOG else "single_cell_atlas"
-        pctags = sorted({t for t in grp["fairness_tag"].dropna().unique() if str(t).startswith("PositiveControl_")})
+        pctags = sorted(
+            {
+                t
+                for t in grp["fairness_tag"].dropna().unique()
+                if str(t).startswith("PositiveControl_")
+            }
+        )
         a_ct, a_cc, a_tme, a_sc = ATTRS_CATALOG[lib]
-        rows_n.append({
-            "scope": "catalog_22_libraries",
-            "library_or_study": lib,
-            "design_class": dc,
-            "discovery_data": dd,
-            "cross_celltype_screen": a_ct,
-            "cancer_cellline_or_malignant_filter": a_cc,
-            "pan_tme_multi_compartment_filter": a_tme,
-            "scoring_mode_in_catalog": a_sc,
-            "catalog_positive_control_tag": ";".join(pctags),
-            "n_signatures": n_s,
-            "n_fail_mean_ownership": n_f,
-            "fail_pct": round(100.0 * n_f / n_s, 1),
-            "n_fail_variance_100_tumors": n_v,
-            "variance_fail_pct_100_tumors": round(100.0 * n_v / n_s, 1),
-            "source_statement_for_design_class": PROVENANCE_CATALOG[lib],
-        })
+        rows_n.append(
+            {
+                "scope": "catalog_22_libraries",
+                "library_or_study": lib,
+                "design_class": dc,
+                "discovery_data": dd,
+                "cross_celltype_screen": a_ct,
+                "cancer_cellline_or_malignant_filter": a_cc,
+                "pan_tme_multi_compartment_filter": a_tme,
+                "scoring_mode_in_catalog": a_sc,
+                "catalog_positive_control_tag": ";".join(pctags),
+                "n_signatures": n_s,
+                "n_fail_mean_ownership": n_f,
+                "fail_pct": round(100.0 * n_f / n_s, 1),
+                "n_fail_variance_100_tumors": n_v,
+                "variance_fail_pct_100_tumors": round(100.0 * n_v / n_s, 1),
+                "source_statement_for_design_class": PROVENANCE_CATALOG[lib],
+            }
+        )
 
-    order_dc = {"pan_TME_negatively_selected": 0, "CCLE_cellline_filtered_only": 1, "unscreened": 2}
+    order_dc = {"screened_group": 0, "CCLE_cellline_filtered_only": 1, "comparison": 2}
     rows_n.sort(key=lambda r: (order_dc[r["design_class"]], r["fail_pct"], r["library_or_study"]))
 
     rows_h = []
     for panel, grp in s12b.groupby("panel", sort=False):
         n_s = len(grp)
         n_f = int(grp["cross_lineage_dominated"].astype(bool).sum())
-        dc = "pan_TME_negatively_selected" if panel in HELDOUT_NEG_PANELS else "unscreened"
+        dc = "screened_group" if panel in HELDOUT_NEG_PANELS else "comparison"
         a_ct, a_cc, a_tme, a_sc = ATTRS_HELDOUT[panel]
-        rows_h.append({
-            "scope": "heldout_13_studies",
-            "library_or_study": panel,
-            "design_class": dc,
-            "discovery_data": "",
-            "cross_celltype_screen": a_ct,
-            "cancer_cellline_or_malignant_filter": a_cc,
-            "pan_tme_multi_compartment_filter": a_tme,
-            "scoring_mode_in_catalog": a_sc,
-            "catalog_positive_control_tag": "",
-            "n_signatures": n_s,
-            "n_fail_mean_ownership": n_f,
-            "fail_pct": round(100.0 * n_f / n_s, 1),
-            "n_fail_variance_100_tumors": "",
-            "variance_fail_pct_100_tumors": "",
-            "source_statement_for_design_class": PROVENANCE_HELDOUT[panel],
-        })
-    rows_h.sort(key=lambda r: (0 if r["design_class"] == "pan_TME_negatively_selected" else 1, r["fail_pct"], r["library_or_study"]))
+        rows_h.append(
+            {
+                "scope": "heldout_13_studies",
+                "library_or_study": panel,
+                "design_class": dc,
+                "discovery_data": "",
+                "cross_celltype_screen": a_ct,
+                "cancer_cellline_or_malignant_filter": a_cc,
+                "pan_tme_multi_compartment_filter": a_tme,
+                "scoring_mode_in_catalog": a_sc,
+                "catalog_positive_control_tag": "",
+                "n_signatures": n_s,
+                "n_fail_mean_ownership": n_f,
+                "fail_pct": round(100.0 * n_f / n_s, 1),
+                "n_fail_variance_100_tumors": "",
+                "variance_fail_pct_100_tumors": "",
+                "source_statement_for_design_class": PROVENANCE_HELDOUT[panel],
+            }
+        )
+    rows_h.sort(
+        key=lambda r: (
+            0 if r["design_class"] == "screened_group" else 1,
+            r["fail_pct"],
+            r["library_or_study"],
+        )
+    )
 
     df_n = pd.DataFrame(rows_n + rows_h)
     out_n = T / "Supplementary_Table_S15n_DesignClass_Labels_and_Provenance_22Libs_13Studies.tsv"
+    evidence = {
+        "NalioRamos_Cell2022": "The article describes the exclusion of LYVE1 from the FOLR2 panel. The 19-panel classification is indirect. See S12m for a narrower definition.",
+        "Kotlov_LymphomaMap_27": "The LME release contains 27 sets, 16 of them lineage-specific. The paper reports 25 FGES. The panel-level designation is a study classification.",
+        "Danaher_2017_14": "TCGA coexpression screen in 9,986 samples. Eleven panels in the IOBR import, compared with 14 populations in the original study.",
+    }
+    for panel, note in evidence.items():
+        df_n.loc[df_n.library_or_study.eq(panel), "source_statement_for_design_class"] = note
+    df_n["classification_basis"] = (
+        "Literature coding at the source or panel level. Membership does not establish that every gene was screened."
+    )
     df_n.to_csv(out_n, sep="\t", index=False)
 
-    # ---- Build S15o ----
+    # Build S15o
     def add_pool(rows, scope, grouping, group, sub_df, fail_col, cluster_col):
         k = int(sub_df[fail_col].astype(bool).sum())
         n = len(sub_df)
         pct, lo, hi = wilson_ci(k, n)
         c_lo, c_hi = cluster_boot_ci(sub_df, fail_col, cluster_col)
         lolo = lolo_range(sub_df, fail_col, cluster_col)
-        rows.append({
-            "scope": scope, "grouping": grouping, "group": group,
-            "n_clusters": int(sub_df[cluster_col].nunique()),
-            "n_fail": k, "n_signatures": n, "fail_pct": pct,
-            "wilson95_low": lo, "wilson95_high": hi,
-            "cluster_boot95_low": c_lo, "cluster_boot95_high": c_hi,
-            "leave_one_cluster_out_range": lolo,
-        })
+        rows.append(
+            {
+                "scope": scope,
+                "grouping": grouping,
+                "group": group,
+                "n_clusters": int(sub_df[cluster_col].nunique()),
+                "n_fail": k,
+                "n_signatures": n,
+                "fail_pct": pct,
+                "wilson95_low": lo,
+                "wilson95_high": hi,
+                "cluster_boot95_low": c_lo,
+                "cluster_boot95_high": c_hi,
+                "leave_one_cluster_out_range": lolo,
+            }
+        )
 
     rows_o = []
     s6["fail_mean"] = s6["cross_lineage_dominated_in_46t"].astype(bool)
@@ -406,38 +533,180 @@ def main():
     s6_pc = s6["fairness_tag"].astype(str).str.startswith("PositiveControl_")
 
     add_pool(rows_o, "catalog", "all", "all 460", s6, "fail_mean", "library")
-    add_pool(rows_o, "catalog", "discovery_data", "bulk_designed", s6[s6_bulk], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "discovery_data", "single_cell_atlas", s6[~s6_bulk], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "design_class_panTME (6 libraries)", "pan_TME_negatively_selected", s6[s6_neg], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "design_class_panTME (6 libraries)", "other_16_libraries", s6[~s6_neg], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "design_class_inclusive_xCell_CCLE44", "panTME_plus_xCell44_CCLE", s6[s6_inc], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "design_class_inclusive_xCell_CCLE44", "other_unscreened", s6[~s6_inc], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "catalog_positive_control_tag", "PositiveControl_*", s6[s6_pc], "fail_mean", "library")
-    add_pool(rows_o, "catalog", "catalog_positive_control_tag", "other", s6[~s6_pc], "fail_mean", "library")
+    add_pool(
+        rows_o, "catalog", "discovery_data", "bulk_designed", s6[s6_bulk], "fail_mean", "library"
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "discovery_data",
+        "single_cell_atlas",
+        s6[~s6_bulk],
+        "fail_mean",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "design_class_panTME (6 libraries)",
+        "screened_group",
+        s6[s6_neg],
+        "fail_mean",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "design_class_panTME (6 libraries)",
+        "other_16_libraries",
+        s6[~s6_neg],
+        "fail_mean",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "design_class_inclusive_xCell_CCLE44",
+        "panTME_plus_xCell44_CCLE",
+        s6[s6_inc],
+        "fail_mean",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "design_class_inclusive_xCell_CCLE44",
+        "other_comparison",
+        s6[~s6_inc],
+        "fail_mean",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "catalog_positive_control_tag",
+        "PositiveControl_*",
+        s6[s6_pc],
+        "fail_mean",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog",
+        "catalog_positive_control_tag",
+        "other",
+        s6[~s6_pc],
+        "fail_mean",
+        "library",
+    )
 
     add_pool(rows_o, "catalog_variance_100_tumors", "all", "all 460", s6, "fail_var", "library")
-    add_pool(rows_o, "catalog_variance_100_tumors", "design_class_panTME (6 libraries)", "pan_TME_negatively_selected", s6[s6_neg], "fail_var", "library")
-    add_pool(rows_o, "catalog_variance_100_tumors", "design_class_panTME (6 libraries)", "other_16_libraries", s6[~s6_neg], "fail_var", "library")
-    add_pool(rows_o, "catalog_variance_100_tumors", "design_class_inclusive_xCell_CCLE44", "panTME_plus_xCell44_CCLE", s6[s6_inc], "fail_var", "library")
-    add_pool(rows_o, "catalog_variance_100_tumors", "design_class_inclusive_xCell_CCLE44", "other_unscreened", s6[~s6_inc], "fail_var", "library")
+    add_pool(
+        rows_o,
+        "catalog_variance_100_tumors",
+        "design_class_panTME (6 libraries)",
+        "screened_group",
+        s6[s6_neg],
+        "fail_var",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog_variance_100_tumors",
+        "design_class_panTME (6 libraries)",
+        "other_16_libraries",
+        s6[~s6_neg],
+        "fail_var",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog_variance_100_tumors",
+        "design_class_inclusive_xCell_CCLE44",
+        "panTME_plus_xCell44_CCLE",
+        s6[s6_inc],
+        "fail_var",
+        "library",
+    )
+    add_pool(
+        rows_o,
+        "catalog_variance_100_tumors",
+        "design_class_inclusive_xCell_CCLE44",
+        "other_comparison",
+        s6[~s6_inc],
+        "fail_var",
+        "library",
+    )
 
     s12b["fail_mean"] = s12b["cross_lineage_dominated"].astype(bool)
     h_neg = s12b["panel"].isin(HELDOUT_NEG_PANELS)
     add_pool(rows_o, "heldout", "all", "all 124", s12b, "fail_mean", "panel")
-    add_pool(rows_o, "heldout", "design_class_panTME (4 panels)", "pan_TME_negatively_selected", s12b[h_neg], "fail_mean", "panel")
-    add_pool(rows_o, "heldout", "design_class_panTME (4 panels)", "other_10_panels", s12b[~h_neg], "fail_mean", "panel")
+    add_pool(
+        rows_o,
+        "heldout",
+        "design_class_panTME (4 panels)",
+        "screened_group",
+        s12b[h_neg],
+        "fail_mean",
+        "panel",
+    )
+    add_pool(
+        rows_o,
+        "heldout",
+        "design_class_panTME (4 panels)",
+        "other_10_panels",
+        s12b[~h_neg],
+        "fail_mean",
+        "panel",
+    )
     # Held-out sensitivity dropping largest negatively selected panel (NalioRamos_Cell2022, n=19)
     h_neg_no_nr = h_neg & (s12b["panel"] != "NalioRamos_Cell2022")
-    add_pool(rows_o, "heldout", "design_class_panTME_excl_NalioRamos", "pan_TME_3_panels", s12b[h_neg_no_nr], "fail_mean", "panel")
+    add_pool(
+        rows_o,
+        "heldout",
+        "design_class_panTME_excl_NalioRamos",
+        "pan_TME_3_panels",
+        s12b[h_neg_no_nr],
+        "fail_mean",
+        "panel",
+    )
 
-    add_pool(rows_o, "heldout_within_study", "Caronni_Nature2023", "author_filtered_MNP",
-             s12b[s12b["panel"] == "Caronni_Nature2023 (author-filtered)"], "fail_mean", "panel")
-    add_pool(rows_o, "heldout_within_study", "Caronni_Nature2023", "unfiltered_scRNA",
-             s12b[s12b["panel"] == "Caronni_Nature2023 (raw scRNA)"], "fail_mean", "panel")
-    add_pool(rows_o, "heldout_within_study", "Bill_Science2023", "TableS2_dominant_bulk_3x",
-             s12b[s12b["panel"] == "Bill_Science2023 (Table S2 dominant bulk markers)"], "fail_mean", "panel")
-    add_pool(rows_o, "heldout_within_study", "Bill_Science2023", "TablesS5S6_macrophage_only",
-             s12b[s12b["panel"] == "Bill_Science2023 (Tables S5-S6 macrophage polarity)"], "fail_mean", "panel")
+    add_pool(
+        rows_o,
+        "heldout_within_study",
+        "Caronni_Nature2023",
+        "author_filtered_MNP",
+        s12b[s12b["panel"] == "Caronni_Nature2023 (author-filtered)"],
+        "fail_mean",
+        "panel",
+    )
+    add_pool(
+        rows_o,
+        "heldout_within_study",
+        "Caronni_Nature2023",
+        "unfiltered_scRNA",
+        s12b[s12b["panel"] == "Caronni_Nature2023 (raw scRNA)"],
+        "fail_mean",
+        "panel",
+    )
+    add_pool(
+        rows_o,
+        "heldout_within_study",
+        "Bill_Science2023",
+        "TableS2_dominant_bulk_3x",
+        s12b[s12b["panel"] == "Bill_Science2023 (Table S2 dominant bulk markers)"],
+        "fail_mean",
+        "panel",
+    )
+    add_pool(
+        rows_o,
+        "heldout_within_study",
+        "Bill_Science2023",
+        "TablesS5S6_macrophage_only",
+        s12b[s12b["panel"] == "Bill_Science2023 (Tables S5-S6 macrophage polarity)"],
+        "fail_mean",
+        "panel",
+    )
 
     df_o = pd.DataFrame(rows_o)
     out_o = T / "Supplementary_Table_S15o_DesignClass_Pooled_Failure_and_WilsonCI.tsv"
@@ -445,8 +714,6 @@ def main():
 
     print(f"Wrote {out_n.name} ({len(df_n)} rows, {df_n.shape[1]} cols)")
     print(f"Wrote {out_o.name} ({len(df_o)} rows, {df_o.shape[1]} cols)")
-    print("\n--- S15o ---")
-    print(df_o.to_string(index=False))
 
 
 if __name__ == "__main__":

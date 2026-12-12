@@ -1,13 +1,8 @@
-"""Verify TCGA within-cancer cis-CN correlations across all 69 carcinoma EcoTyper states
-on BOTH:
-  1. Full pan-TCGA primary solid tumor cohort (n = 9,234 across 28 cancers; exact match to S15g)
-  2. Exact overlapping EcoTyper published discovery samples (n = 5,804 primary tumors across 15/16 cancers, CHOL absent)
+"""Compare all eligible TCGA tumors with the overlap of EcoTyper discovery samples.
 
-Uses cached PanCanAtlas RNA-seq and GISTIC2 gene-level CNA matrices alongside the
-official EcoTyper carcinoma discovery sample barcode list from GitHub:
-  digitalcytometry/ecotyper @ 11408e71900e15829cf4f33e1331ce47c053472d
-  EcoTyper/Carcinoma/Carcinoma_Fractions/Cell_States/discovery/B.cells/9/initial_state_assignment.txt
-"""
+The discovery barcode source is pinned in DISC_URL. The optional update
+adds discovery-subset columns to S15g in the selected workspace."""
+
 from __future__ import annotations
 
 import argparse
@@ -22,7 +17,11 @@ from scipy.stats import spearmanr
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
 
-T_NM = (ROOT / "manuscript_NM" / "tables") if (ROOT / "manuscript_NM" / "tables").exists() else (ROOT / "manuscript" / "tables")
+T_NM = (
+    (ROOT / "manuscript_NM" / "tables")
+    if (ROOT / "manuscript_NM" / "tables").exists()
+    else (ROOT / "manuscript" / "tables")
+)
 TCGA_DIR = ROOT / "data" / "tcga_pancan"
 DISC_URL = (
     "https://raw.githubusercontent.com/digitalcytometry/ecotyper/"
@@ -49,7 +48,10 @@ def fetch_discovery_barcodes() -> set[str]:
             norm.add(h[:15])
         else:
             norm.add(h)
-    print(f"Loaded {len(raw_ids):,} EcoTyper discovery rows -> {len(norm):,} unique normalized 15-char TCGA barcodes", flush=True)
+    print(
+        f"Loaded {len(raw_ids):,} EcoTyper discovery rows -> {len(norm):,} unique normalized 15-char TCGA barcodes",
+        flush=True,
+    )
     return norm
 
 
@@ -97,12 +99,14 @@ def compute_within_cancer_cis_cn(
             mm = m & np.isfinite(r_sc) & np.isfinite(c_sc)
             if mm.sum() >= min_valid_n:
                 cis_rhos.append(float(spearmanr(r_sc[mm], c_sc[mm]).statistic))
-        rows.append({
-            "sig_id": sid,
-            "cisCN_med": float(np.median(cis_rhos)),
-            "cisCN_pctPos": round(100.0 * float(np.mean(np.array(cis_rhos) > 0)), 1),
-            "n_cancers": len(cis_rhos),
-        })
+        rows.append(
+            {
+                "sig_id": sid,
+                "cisCN_med": float(np.median(cis_rhos)),
+                "cisCN_pctPos": round(100.0 * float(np.mean(np.array(cis_rhos) > 0)), 1),
+                "n_cancers": len(cis_rhos),
+            }
+        )
     df = pd.DataFrame(rows).sort_values("cisCN_med", ascending=False).reset_index(drop=True)
     df["rank"] = np.arange(1, len(df) + 1)
     ct_counts = {ct: int(m.sum()) for ct, m in c_masks.items()}
@@ -111,60 +115,96 @@ def compute_within_cancer_cis_cn(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--update-s15g", action="store_true", help="Write verified TCGA_Disc5804_* columns into S15g.")
+    ap.add_argument(
+        "--update-s15g",
+        action="store_true",
+        help="Write verified TCGA_Disc5804_* columns into S15g.",
+    )
     args = ap.parse_args()
 
-    s15g_path = T_NM / "Supplementary_Table_S15g_All69_Carcinoma_States_DepMap_TCGA_CPTAC_Xenium.tsv"
+    s15g_path = (
+        T_NM / "Supplementary_Table_S15g_All69_Carcinoma_States_DepMap_TCGA_CPTAC_Xenium.tsv"
+    )
     s15g = pd.read_table(s15g_path)
     s2b = pd.read_table(T_NM / "Supplementary_Table_S2b_Master_Catalog_522_Signatures_Genes.tsv")
     sig_genes = s2b.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
     eco69_ids = s15g["sig_id"].tolist()
 
-    gistic = pd.read_table(TCGA_DIR / "TCGA_PANCAN_Gistic2_EcoTyper69_and_Amplicons.tsv.gz", index_col=0)
+    gistic = pd.read_table(
+        TCGA_DIR / "TCGA_PANCAN_Gistic2_EcoTyper69_and_Amplicons.tsv.gz", index_col=0
+    )
     rna = pd.read_table(TCGA_DIR / "TCGA_PANCAN_RNA_EcoTyper69_and_Amplicons.tsv.gz", index_col=0)
     surv = pd.read_table(TCGA_DIR / "Survival_SupplementalTable_S1_20171025_xena_sp.tsv")
-    samp2cancer = dict(zip(surv["sample"].astype(str), surv["cancer type abbreviation"].astype(str)))
+    samp2cancer = dict(
+        zip(surv["sample"].astype(str), surv["cancer type abbreviation"].astype(str))
+    )
 
-    gistic = gistic.loc[~gistic.index.duplicated(keep="first"), ~gistic.columns.duplicated(keep="first")]
+    gistic = gistic.loc[
+        ~gistic.index.duplicated(keep="first"), ~gistic.columns.duplicated(keep="first")
+    ]
     rna = rna.loc[~rna.index.duplicated(keep="first"), ~rna.columns.duplicated(keep="first")]
 
-    # 1. Exact reproduction of full pan-TCGA (n = 9,234, 28 cancers)
+    # Exact reproduction of full pan-TCGA (n = 9,234, 28 cancers)
     full_s = [
-        s for s in gistic.columns
-        if s in rna.columns and s in samp2cancer and s.endswith("-01")
+        s
+        for s in gistic.columns
+        if s in rna.columns
+        and s in samp2cancer
+        and s.endswith("-01")
         and samp2cancer[s] not in ("LAML", "DLBC", "THYM")
     ]
-    df_full, ct_full = compute_within_cancer_cis_cn(rna, gistic, full_s, samp2cancer, sig_genes, eco69_ids, min_cancer_n=50, min_valid_n=30)
-    print(f"\n[1] Full pan-TCGA solid primary tumors: n = {sum(ct_full.values()):,} across {len(ct_full)} cancers")
+    df_full, ct_full = compute_within_cancer_cis_cn(
+        rna, gistic, full_s, samp2cancer, sig_genes, eco69_ids, min_cancer_n=50, min_valid_n=30
+    )
+    print(
+        f"\n[1] Full pan-TCGA solid primary tumors: n = {sum(ct_full.values()):,} across {len(ct_full)} cancers"
+    )
     chk = s15g[["sig_id", "TCGA_withinCancer_cisCN_med", "TCGA_cisCN_rank"]].merge(
         df_full[["sig_id", "cisCN_med", "rank"]], on="sig_id"
     )
     max_diff = float(np.max(np.abs(chk["TCGA_withinCancer_cisCN_med"] - chk["cisCN_med"])))
     exact_rank = int((chk["TCGA_cisCN_rank"] == chk["rank"]).sum())
-    print(f"    Exact match vs S15g: max |delta rho| = {max_diff:.2e}, exact rank matches = {exact_rank}/69")
+    print(
+        f"    Exact match vs S15g: max |delta rho| = {max_diff:.2e}, exact rank matches = {exact_rank}/69"
+    )
 
-    # 2. Exact overlap with official EcoTyper carcinoma discovery barcodes
+    # Exact overlap with official EcoTyper carcinoma discovery barcodes
     disc_barcodes = fetch_discovery_barcodes()
     disc_s = [
-        s for s in gistic.columns
+        s
+        for s in gistic.columns
         if s in rna.columns and s in samp2cancer and s in disc_barcodes and s.endswith("-01")
     ]
     # Check cancer distribution before min_cancer_n filter
     disc_ct_all = pd.Series([samp2cancer[s] for s in disc_s]).value_counts()
-    print(f"\n[2] Exact EcoTyper discovery overlap (RNA + GISTIC2 + clinical primary -01): n = {len(disc_s):,} across {len(disc_ct_all)} cancers")
+    print(
+        f"\n[2] Exact EcoTyper discovery overlap (RNA + GISTIC2 + clinical primary -01): n = {len(disc_s):,} across {len(disc_ct_all)} cancers"
+    )
     print("    Per-cancer counts:", dict(disc_ct_all.sort_index()))
 
     # Recompute on exact subset of 9,234 pan-TCGA (min_cancer_n=50 -> n=5,804, 15/16 cancers, CHOL n=36 excluded)
-    df_disc50, ct_disc50 = compute_within_cancer_cis_cn(rna, gistic, disc_s, samp2cancer, sig_genes, eco69_ids, min_cancer_n=50, min_valid_n=30)
-    print(f"    [A] Exact subset of 9,234 pan-TCGA (n >= 50/cancer): {len(ct_disc50)} cancers | n = {sum(ct_disc50.values()):,} tumors (CHOL n=36 below cutoff)")
-    m50 = df_disc50.merge(s15g[["sig_id", "Ecotype", "TCGA_withinCancer_cisCN_med", "TCGA_cisCN_rank"]], on="sig_id")
+    df_disc50, ct_disc50 = compute_within_cancer_cis_cn(
+        rna, gistic, disc_s, samp2cancer, sig_genes, eco69_ids, min_cancer_n=50, min_valid_n=30
+    )
+    print(
+        f"    [A] Exact subset of 9,234 pan-TCGA (n >= 50/cancer): {len(ct_disc50)} cancers | n = {sum(ct_disc50.values()):,} tumors (CHOL n=36 below cutoff)"
+    )
+    m50 = df_disc50.merge(
+        s15g[["sig_id", "Ecotype", "TCGA_withinCancer_cisCN_med", "TCGA_cisCN_rank"]], on="sig_id"
+    )
     print("        CE7 4 states (n = 5,804, 15 cancers):")
     print(m50[m50["Ecotype"] == "CE7"].to_string(index=False))
 
     # Also check including CHOL (n >= 30/cancer -> n=5,840, all 16/16 discovery cancers)
-    df_disc16, ct_disc16 = compute_within_cancer_cis_cn(rna, gistic, disc_s, samp2cancer, sig_genes, eco69_ids, min_cancer_n=1, min_valid_n=30)
-    print(f"    [B] Including CHOL (n >= 30/cancer): {len(ct_disc16)} cancers | n = {sum(ct_disc16.values()):,} tumors")
-    m16 = df_disc16.merge(s15g[["sig_id", "Ecotype", "TCGA_withinCancer_cisCN_med", "TCGA_cisCN_rank"]], on="sig_id")
+    df_disc16, ct_disc16 = compute_within_cancer_cis_cn(
+        rna, gistic, disc_s, samp2cancer, sig_genes, eco69_ids, min_cancer_n=1, min_valid_n=30
+    )
+    print(
+        f"    [B] Including CHOL (n >= 30/cancer): {len(ct_disc16)} cancers | n = {sum(ct_disc16.values()):,} tumors"
+    )
+    m16 = df_disc16.merge(
+        s15g[["sig_id", "Ecotype", "TCGA_withinCancer_cisCN_med", "TCGA_cisCN_rank"]], on="sig_id"
+    )
     print("        CE7 4 states (n = 5,840, 16 cancers):")
     print(m16[m16["Ecotype"] == "CE7"].to_string(index=False))
 
@@ -182,7 +222,9 @@ def main():
         out.insert(pos, "TCGA_Disc5804_cisCN_pctPos", out["sig_id"].map(dmap_pct))
         out.insert(pos, "TCGA_Disc5804_cisCN_med", out["sig_id"].map(dmap_med))
         out.to_csv(s15g_path, sep="\t", index=False)
-        print(f"\n[UPDATED] Wrote TCGA_Disc5804_* columns to {s15g_path.name} ({len(out)} rows, {len(out.columns)} cols)")
+        print(
+            f"\n[UPDATED] Wrote TCGA_Disc5804_* columns to {s15g_path.name} ({len(out)} rows, {len(out.columns)} cols)"
+        )
 
 
 if __name__ == "__main__":

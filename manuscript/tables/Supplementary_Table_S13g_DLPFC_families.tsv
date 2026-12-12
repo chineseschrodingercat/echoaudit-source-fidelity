@@ -1,0 +1,14 @@
+named_parent	micro_target	Brain_Grade	size	median
+Astro	Astro	Grade_B	1	-0.10303030303
+Astro	Astro	Grade_C	33	-0.193939393939
+EndoMural	EndoMural	Grade_A	1	0.024242424242
+EndoMural	EndoMural	Grade_C	48	-0.4272727272725
+Excit	Excit	Grade_A	26	0.3117132867135
+Inhib	Inhib	Grade_A	8	0.3515151515155
+Inhib	Inhib	Grade_B	1	0.466666666667
+Inhib	Inhib	Grade_C	22	0.22424242424250002
+Micro	Micro	Grade_C	48	-0.1776223776225
+OPC	OligoOPC	Grade_C	12	-0.008041958041999996
+Oligo	OligoOPC	Grade_A	1	0.259440559441
+Oligo	OligoOPC	Grade_B	1	0.157692307692
+Oligo	OligoOPC	Grade_C	13	0.151748251748

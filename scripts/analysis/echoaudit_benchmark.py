@@ -13,7 +13,6 @@ import gzip
 import io
 import re
 import time
-import warnings
 import h5py
 import numpy as np
 import pandas as pd
@@ -22,7 +21,6 @@ from scipy.sparse import csc_matrix, csr_matrix
 from scipy.stats import spearmanr, ttest_ind
 from statsmodels.stats.multitest import multipletests
 
-warnings.filterwarnings("ignore")
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -188,7 +186,7 @@ def build_echoaudit_grade_cards():
     m["mass_action_margin_log2"] = np.where((m["med_parent_R"] > 0) & (m["R_star_50pct"] > 0), np.log2(m["med_parent_R"] / m["R_star_50pct"]), np.nan)
 
     # 4-Axis EchoAudit Grade Assignment (single source of truth via echoaudit.auditor.grade_signature_table)
-    _pkg_src = ROOT / "_github_repo_echoaudit" / "echoaudit_pkg" / "src"
+    _pkg_src = Path(__file__).resolve().parents[2] / "echoaudit_pkg" / "src"
     if _pkg_src.exists() and str(_pkg_src) not in sys.path:
         sys.path.insert(0, str(_pkg_src))
     from echoaudit.auditor import grade_signature_table
@@ -199,9 +197,7 @@ def build_echoaudit_grade_cards():
     m.to_csv(OUT_DIR / "echoaudit_522sigs_master_grade_card.tsv", sep="\t", index=False)
 
     strict = m[m["EchoAudit_Grade"] != "EXEMPT_FUNCTIONAL_OR_NONTME"]
-    print("=" * 95, flush=True)
     print(f"PART 1: ECHOAUDIT 4-AXIS DEPLOYMENT GRADE CARD ACROSS ALL {len(strict)} STRICT CELL-TYPE SIGNATURES", flush=True)
-    print("=" * 95, flush=True)
     print(strict["EchoAudit_Grade"].value_counts().to_string(), flush=True)
     ctab = pd.crosstab(strict["library"], strict["EchoAudit_Grade"])
     ctab["Total"] = ctab.sum(axis=1)
@@ -263,13 +259,12 @@ def compute_training_gene_specificity(samples_train, expr_depmap, carc_mask, gen
 
 
 def run_deleak_out_of_sample_benchmark(cat_df, meta_df, samples_all, expr_dm, carc_mask, gene_cis_rho):
-    """part 2: Strictly Out-of-Sample Leave-One-Cancer-Out (Train: NSCLC+Mel+Bladder+DepMap;
+    """part 2: Out-of-Sample Leave-One-Cancer-Out (Train: NSCLC+Mel+Bladder+DepMap;
     Test: Held-out 11 CRC scRNA-seq tumors + Independent Intact FFPE CRC Visium HD 8 um & 56 um)
     """
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART 2: DELEAK SIGNATURE PURIFICATION — STRICT OUT-OF-SAMPLE BENCHMARK (HELD-OUT CRC + VISIUM HD)", flush=True)
-    print("=" * 95, flush=True)
+    print("Marker filtering on held-out samples", flush=True)
     samples_train = {k: v for k, v in samples_all.items() if k[0] != "CRC"}
     samples_crc = {k: v for k, v in samples_all.items() if k[0] == "CRC"}
 
@@ -444,7 +439,7 @@ def run_deleak_out_of_sample_benchmark(cat_df, meta_df, samples_all, expr_dm, ca
     return df_crc, med_R, med_cpm, dm899_med, dm899_q90
 
 
-# ---- Part 3: Floor-Aware + EchoPurge-NMF EcoTyper Recovery Significance Benchmark (12-worker parallel) ----
+# Floor-Aware + EchoPurge-NMF EcoTyper Recovery Significance Benchmark (12-worker parallel)
 def _scale_rows_r(mat):
     means = mat.mean(axis=1, keepdims=True)
     stds = mat.std(axis=1, ddof=1, keepdims=True)
@@ -578,8 +573,7 @@ def run_ecotyper_nmf_deleak_benchmark(expr_dm, carc_mask, med_R, med_cpm, dm899_
     """
     t0 = time.time()
     print("\n" + "=" * 95, flush=True)
-    print("PART 3: ECOTYPER RECOVERY BENCHMARK — ORIGINAL vs FLOOR-AWARE QC vs DELEAK-NMF (12 WORKERS)", flush=True)
-    print("=" * 95, flush=True)
+    print("EcoTyper recovery before and after gating", flush=True)
 
     # Load IMvigor210 real tumors (n=348, log2(CPM+1))
     imv = pd.read_table(IMV_PATH).dropna(subset=["symbol"]).drop_duplicates("symbol").set_index("symbol")
@@ -645,7 +639,7 @@ def run_ecotyper_nmf_deleak_benchmark(expr_dm, carc_mask, med_R, med_cpm, dm899_
         med_Z=("Z", "median"),
         med_expr=("state_med_expr", "median"),
     ).reset_index()
-    print("\n=== ECOTYPER 69-STATE RECOVERY BENCHMARK: PURE CARCINOMA (FALSE POSITIVES) vs REAL TUMORS (TRUE SENSITIVITY) ===")
+    print("\nCarcinoma states in cell lines and tumor samples")
     print(summ.to_string(index=False), flush=True)
     return df_nmf
 
@@ -655,7 +649,7 @@ def main():
     cat_df = pd.read_table(CAT_DIR / "master_catalog_expanded.tsv")
     meta_df = pd.read_table(CAT_DIR / "master_catalog_summary.tsv").set_index("sig_id")
 
-    # 1. EchoAudit 4-axis grade card for all 522 signatures
+    # EchoAudit 4-axis grade card for all 522 signatures
     build_echoaudit_grade_cards()
 
     # Load DepMap RNA + DNA CN cis rho
@@ -698,11 +692,11 @@ def main():
     den = np.sqrt((Rm ** 2).sum(axis=1) * (Cm ** 2).sum(axis=1))
     gene_cis_rho = dict(zip(cg, np.where(den > 0, (Rm * Cm).sum(axis=1) / den, np.nan)))
 
-    # 2. Out-of-sample LOCO EchoPurge signature purification benchmark (Held-out CRC + Independent Visium hd)
+    # Out-of-sample LOCO EchoPurge signature purification benchmark (Held-out CRC + Independent Visium hd)
     samples_all = load_46_tumors()
     _, med_R, med_cpm, dm899_med, dm899_q90 = run_deleak_out_of_sample_benchmark(cat_df, meta_df, samples_all, expr, carc_mask, gene_cis_rho)
 
-    # 3. EcoTyper NMF + Floor-Aware QC benchmark on DepMap 899 vs IMvigor210 348
+    # EcoTyper NMF + Floor-Aware QC benchmark on DepMap 899 vs IMvigor210 348
     run_ecotyper_nmf_deleak_benchmark(expr, carc_mask, med_R, med_cpm, dm899_med, dm899_q90, gene_cis_rho)
     print(f"\nTotal EchoAudit/EchoPurge benchmark runtime: {time.time()-t0:.1f}s", flush=True)
 

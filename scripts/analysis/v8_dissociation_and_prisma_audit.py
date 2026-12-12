@@ -1,10 +1,5 @@
-"""v8.0 Audit Fix (R3-1 & R2-4):
-  Part A: Dissociation-Bias Sensitivity Analysis across 460 strict signatures
-          (recomputing failure rates when replacing dissociated scRNA stroma=3.0%/neutrophil=0.3%
-           with intact-tissue & real-bulk BayesPrism prior compartment fractions!).
-  Part B: Complete 39 -> 13 PRISMA-style Held-Out Literature Screening Audit Table
-          across all 39 directories in data/signatures/codex_downloads/.
-"""
+"""Summarize the sensitivity to RNA composition and the literature selection log."""
+
 from __future__ import annotations
 
 import os, sys, glob
@@ -13,8 +8,10 @@ import numpy as np
 import pandas as pd
 
 import sys as _sys
+
 _sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from paths import ROOT
+from paths import ROOT, literature_dir
+
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 from echoaudit_benchmark import CAT_DIR, load_46_tumors
 
@@ -24,9 +21,7 @@ L6_IDX = {k: i for i, k in enumerate(LIN6)}
 
 
 def run_dissociation_sensitivity():
-    print("=" * 95)
-    print("PART A (R3-1): DISSOCIATION-BIAS SENSITIVITY ANALYSIS (460 STRICT SIGNATURES)")
-    print("=" * 95)
+    print("Sensitivity to tissue composition")
 
     samples_all = load_46_tumors()
     all_keys = sorted(samples_all.keys())
@@ -49,18 +44,22 @@ def run_dissociation_sensitivity():
 
     print("Empirical 46-tumor median compartment transcript fractions:")
     for li, ln in enumerate(LIN6):
-        print(f"  {ln:12s}: median={np.median(emp_f[:, li])*100:.2f}%, mean={np.mean(emp_f[:, li])*100:.2f}%")
+        print(
+            f"  {ln:12s}: median={np.median(emp_f[:, li]) * 100:.2f}%, mean={np.mean(emp_f[:, li]) * 100:.2f}%"
+        )
 
-    s6 = pd.read_table(T / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv").set_index("sig_id")
+    s6 = pd.read_table(
+        T / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
+    ).set_index("sig_id")
     cat_df = pd.read_table(CAT_DIR / "master_catalog_expanded.tsv")
     sig2g = cat_df.groupby("sig_id")["gene"].apply(lambda s: sorted(set(s.astype(str)))).to_dict()
     strict = s6[s6["strict_cell_type"].astype(bool)].copy()
 
     # Compartment fraction scenarios (Neutrophil, myeloid, epithelial, T_NK, B, stroma)
-    # 1. Empirical_scRNA_46t (per-tumor observed fractions)
-    # 2. Intact_Moderate_Prior: epi=55%, stroma=15%, myeloid=12%, T_NK=12%, B=5%, Neutrophil=1%
-    # 3. Intact_StromaRich_Prior: epi=45%, stroma=25%, myeloid=12%, T_NK=10%, B=5%, Neutrophil=3%
-    # 4. Intact_HighImmune_Prior: epi=40%, stroma=20%, myeloid=15%, T_NK=15%, B=5%, Neutrophil=5%
+    # Empirical_scRNA_46t (per-tumor observed fractions)
+    # Intact_Moderate_Prior: epi=55%, stroma=15%, myeloid=12%, T_NK=12%, B=5%, Neutrophil=1%
+    # Intact_StromaRich_Prior: epi=45%, stroma=25%, myeloid=12%, T_NK=10%, B=5%, Neutrophil=3%
+    # Intact_HighImmune_Prior: epi=40%, stroma=20%, myeloid=15%, T_NK=15%, B=5%, Neutrophil=5%
     scenarios = {
         "1_Empirical_Dissociated_scRNA_46t": None,
         "2_Intact_Moderate (Str15%_Neu1%_Epi55%)": np.array([0.01, 0.12, 0.55, 0.12, 0.05, 0.15]),
@@ -129,36 +128,76 @@ def run_dissociation_sensitivity():
         rows.append(row_d)
 
     df_out = pd.DataFrame(rows)
-    df_out.to_csv(T / "Supplementary_Table_S6h_Dissociation_Bias_Sensitivity.tsv", sep="\t", index=False)
+    df_out.to_csv(
+        T / "Supplementary_Table_S6h_Dissociation_Bias_Sensitivity.tsv", sep="\t", index=False
+    )
     print(df_out.to_string(index=False))
 
 
 def run_heldout_prisma_audit():
     print("\n" + "=" * 95)
-    print("PART B (R2-4): COMPLETE 39 -> 13 HELD-OUT LITERATURE SCREENING AUDIT (PRISMA FLOW)")
-    print("=" * 95)
+    print("Inventory of the literature folders")
 
-    base = ROOT / "data" / "signatures" / "codex_downloads"
+    base = literature_dir(ROOT)
     s12a = pd.read_table(T / "Supplementary_Table_S12a_HeldOut_13Papers_140Sigs_Provenance.tsv")
     inc_pids = set(s12a["paper_id"].astype(str).unique())
 
-    # Exact classification of all 39 directories in codex_downloads/
+    # This inventory is separate from the manifest-based table S12k.
     CATALOG_ALREADY = {
-        "P0-01_Zheng_Science2021": ("Excluded_Already_In_522_Catalog", "Zheng et al. Science 2021 (40 T-cell states) already included in discovery 522-signature catalog"),
-        "P1-01_Kieffer_CancerDiscov2020": ("Excluded_Already_In_522_Catalog", "Kieffer et al. Cancer Discov 2020 (7 CAF clusters) already included in discovery 522-signature catalog"),
-        "P1-03_Cheng_Cell2021": ("Excluded_Already_In_522_Catalog", "Cheng et al. Cell 2021 (15 myeloid states) already included in discovery 522-signature catalog"),
-        "P1-04_Tang_Cell2023": ("Excluded_Already_In_522_Catalog", "Tang et al. Cell 2023 (14 NK states) already included in discovery 522-signature catalog"),
-        "P1-05_Yang_Cell2024": ("Excluded_Already_In_522_Catalog", "Yang et al. Cell 2024 (20 B-cell states) already included in discovery 522-signature catalog"),
-        "P1-06_Goveia_CancerCell2020": ("Excluded_Already_In_522_Catalog", "Goveia et al. Cancer Cell 2020 (10 endothelial states) already included in discovery 522-signature catalog"),
-        "P1-14_Zaitsev_CancerCell2022": ("Excluded_Already_In_522_Catalog", "Zaitsev/Bagaev Kassandra framework (Bagaev MFP 29 Fges already in 522 catalog; ML proportion model)"),
-        "P2-11_SpatialEcoTyper_Nature2026": ("Excluded_Already_In_522_Catalog", "Spatial EcoTyper 2026 (Zhang et al. Nature 2026) already audited in main four-release EcoTyper catalog"),
-        "P2-12_Wu_NatGenet2021": ("Excluded_Already_In_522_Catalog", "Wu et al. Nat Genet 2021 (Swarbrick scSubtype already in catalog; dataset used as external scRNA + real-bulk test cohort)"),
-        "P0-09_Gavish_Nature2023": ("Excluded_Used_As_MP_Reference", "Gavish et al. Nature 2023 41 Cancer MPs used as malignant meta-program mechanistic reference (not TME cell-state audit target)"),
+        "P0-01_Zheng_Science2021": (
+            "Excluded_Already_In_522_Catalog",
+            "Zheng et al. Science 2021 (40 T-cell states) already included in discovery 522-signature catalog",
+        ),
+        "P1-01_Kieffer_CancerDiscov2020": (
+            "Excluded_Already_In_522_Catalog",
+            "Kieffer et al. Cancer Discov 2020 (7 CAF clusters) already included in discovery 522-signature catalog",
+        ),
+        "P1-03_Cheng_Cell2021": (
+            "Excluded_Already_In_522_Catalog",
+            "Cheng et al. Cell 2021 (15 myeloid states) already included in discovery 522-signature catalog",
+        ),
+        "P1-04_Tang_Cell2023": (
+            "Excluded_Already_In_522_Catalog",
+            "Tang et al. Cell 2023 (14 NK states) already included in discovery 522-signature catalog",
+        ),
+        "P1-05_Yang_Cell2024": (
+            "Excluded_Already_In_522_Catalog",
+            "Yang et al. Cell 2024 (20 B-cell states) already included in discovery 522-signature catalog",
+        ),
+        "P1-06_Goveia_CancerCell2020": (
+            "Excluded_Already_In_522_Catalog",
+            "Goveia et al. Cancer Cell 2020 (10 endothelial states) already included in discovery 522-signature catalog",
+        ),
+        "P1-14_Zaitsev_CancerCell2022": (
+            "Excluded_Already_In_522_Catalog",
+            "Zaitsev/Bagaev Kassandra framework (Bagaev MFP 29 Fges already in 522 catalog; ML proportion model)",
+        ),
+        "P2-11_SpatialEcoTyper_Nature2026": (
+            "Excluded_Already_In_522_Catalog",
+            "Spatial EcoTyper 2026 (Zhang et al. Nature 2026) already audited in main four-release EcoTyper catalog",
+        ),
+        "P2-12_Wu_NatGenet2021": (
+            "Excluded_Already_In_522_Catalog",
+            "Wu et al. Nat Genet 2021 (Swarbrick scSubtype already in catalog; dataset used as external scRNA + real-bulk test cohort)",
+        ),
+        "P0-09_Gavish_Nature2023": (
+            "Excluded_Used_As_MP_Reference",
+            "Gavish et al. Nature 2023 41 Cancer MPs used as malignant meta-program mechanistic reference (not TME cell-state audit target)",
+        ),
     }
     PRE_2020 = {
-        "P0-05_Lambrechts_NatMed2018": ("Excluded_Pre2020_Window", "Published 2018 (outside 2020-2026 held-out window)"),
-        "P1-02_Costa_CancerCell2018": ("Excluded_Pre2020_Window", "Published 2018 (outside 2020-2026 held-out window)"),
-        "P1-09_Zhang_Cell2019": ("Excluded_Pre2020_Window", "Published 2019 (outside 2020-2026 held-out window)"),
+        "P0-05_Lambrechts_NatMed2018": (
+            "Excluded_Pre2020_Window",
+            "Published 2018 (outside 2020-2026 held-out window)",
+        ),
+        "P1-02_Costa_CancerCell2018": (
+            "Excluded_Pre2020_Window",
+            "Published 2018 (outside 2020-2026 held-out window)",
+        ),
+        "P1-09_Zhang_Cell2019": (
+            "Excluded_Pre2020_Window",
+            "Published 2019 (outside 2020-2026 held-out window)",
+        ),
     }
 
     dirs = sorted([d for d in base.iterdir() if d.is_dir() and not d.name.startswith(".")])
@@ -169,7 +208,9 @@ def run_heldout_prisma_audit():
         # inspect files inside directory
         supp_files = list((d / "supp_tables").glob("*")) if (d / "supp_tables").exists() else []
         all_files = [p.name for p in d.rglob("*") if p.is_file()]
-        has_excel_csv = any(f.lower().endswith((".xlsx", ".xls", ".csv", ".tsv", ".zip")) for f in all_files)
+        has_excel_csv = any(
+            f.lower().endswith((".xlsx", ".xls", ".csv", ".tsv", ".zip")) for f in all_files
+        )
         has_pdf = any(f.lower().endswith(".pdf") for f in all_files)
 
         if pid in inc_pids:
@@ -194,23 +235,30 @@ def run_heldout_prisma_audit():
                 reason = f"Archived files ({', '.join(p.name for p in supp_files[:3])}) did not yield discrete named TME cell-state gene lists matching pre-specified solid-tumor 6-compartment criteria"
             n_sigs = 0
 
-        audit_rows.append(dict(
-            paper_id=pid,
-            folder_name=dname,
-            n_local_files=len(all_files),
-            has_supp_table=has_excel_csv,
-            screening_status=status,
-            n_extracted_sigs=n_sigs,
-            rationale=reason,
-        ))
+        audit_rows.append(
+            dict(
+                paper_id=pid,
+                folder_name=dname,
+                n_local_files=len(all_files),
+                has_supp_table=has_excel_csv,
+                screening_status=status,
+                n_extracted_sigs=n_sigs,
+                rationale=reason,
+            )
+        )
 
     df_p = pd.DataFrame(audit_rows)
-    df_p.to_csv(T / "Supplementary_Table_S12k_HeldOut_39to13_Screening_Audit.tsv", sep="\t", index=False)
+    inventory = ROOT / "results" / "v8_audit" / "literature_inventory.tsv"
+    inventory.parent.mkdir(parents=True, exist_ok=True)
+    df_p.to_csv(inventory, sep="\t", index=False)
     print(f"Total candidate directories audited: {len(df_p)}")
     print("\nScreening status summary:")
     print(df_p["screening_status"].value_counts().to_string())
     print("\nNon-catalog, post-2020 excluded folders (to inspect closely):")
-    rem = df_p[df_p["screening_status"].str.startswith("Excluded_No") | df_p["screening_status"].str.startswith("Excluded_Scope")]
+    rem = df_p[
+        df_p["screening_status"].str.startswith("Excluded_No")
+        | df_p["screening_status"].str.startswith("Excluded_Scope")
+    ]
     print(rem[["paper_id", "folder_name", "has_supp_table", "rationale"]].to_string(index=False))
 
 

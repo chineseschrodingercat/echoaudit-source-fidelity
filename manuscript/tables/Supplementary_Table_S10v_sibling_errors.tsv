@@ -1,0 +1,5 @@
+organ	n	signatures	broad_eligible	broad_error	fine_eligible	fine_error	common	common_broad_error	common_fine_error	corrected	introduced
+all	1041	357	741	267	751	168	712	243	161	82	0
+Bladder	342	342	224	78	230	55	214	68	51	17	0
+Breast	342	342	239	85	240	47	229	77	44	33	0
+LUAD_Ext	357	357	278	104	281	66	269	98	66	32	0

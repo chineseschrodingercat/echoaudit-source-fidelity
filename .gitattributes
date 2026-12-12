@@ -1,6 +1,8 @@
-# Preserve analytical data and the original TSV conventions on checkout.
-manuscript/tables/*.tsv text eol=crlf
-manuscript/tables/*_S16*.tsv text eol=lf
-manuscript/tables/*_S17*.tsv text eol=lf
-manuscript/supplementary_data/*.xlsx binary
-manuscript/supplementary_code/*.zip binary
+# Biological identifiers and deposited hashes use UTF-8 with LF records.
+*.py text eol=lf
+*.R text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.xlsx binary
+*.zip binary
+*.gz binary

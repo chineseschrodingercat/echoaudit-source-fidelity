@@ -1,6 +1,8 @@
 # echoaudit
 
-Open-source Python package (`v1.3.0`) for source-fidelity auditing, searchable signature-catalog lookup, gene-level purification, discrete-threshold-free mass-action posterior weighting (`EchoAudit-Prob`) across both Coarse-6 compartments and Hierarchical Fine-12 sublineages (`P_broad × P_sibling`), gated NMF recovery, multi-lineage Shapley attribution, and vectorized Breslow stratified Cox re-attribution in bulk and spatial tumor transcriptomics.
+Use the library to look up source grades, inspect gene contributions or calculate a weighted score from a reference. The grade describes the reference mixture. To evaluate cell presence in a new assay, use blanks and positive controls from that assay.
+
+Input tables must have nonempty identifiers, one parent per signature and one reference row per gene. The weight command warns when all genes receive zero mass and falls back to uniform weights.
 
 ## Installation
 
@@ -42,7 +44,7 @@ echoaudit purify \
   --out purified_signatures.tsv
 ```
 
-Assign deterministic four-axis EchoAudit deployment grades (Grades A–D) to a metrics table:
+Assign source grades (Grades A–D) to a metrics table:
 
 ```bash
 echoaudit grade \
@@ -50,7 +52,7 @@ echoaudit grade \
   --out grade_card.tsv
 ```
 
-Compute discrete-threshold-free mass-action posterior gene weights (`EchoAudit-Prob`) for either Coarse-6 compartments (`T_NK`, `myeloid`, `stroma`, `B`, `Neutrophil`) or Hierarchical Fine-12 sublineages (`CD8_T`, `CD4_T`, `NK`, `Macrophage`, `DC`, `Mast`, `Fibroblast`, `Endothelial`, `B_cell`, `Plasma`):
+Compute reference-based gene weights (`EchoAudit-Prob`) for either Coarse-6 compartments (`T_NK`, `myeloid`, `stroma`, `B`, `Neutrophil`) or Hierarchical Fine-12 sublineages (`CD8_T`, `CD4_T`, `NK`, `Macrophage`, `DC`, `Mast`, `Fibroblast`, `Endothelial`, `B_cell`, `Plasma`):
 
 ```bash
 echoaudit weight \
@@ -60,7 +62,7 @@ echoaudit weight \
   --out posterior_weights.tsv
 ```
 
-In `strict=True` mode (the default), missing required columns raise `ValueError` and missing gene-level reference values are excluded (`dropped_missing_ref`) rather than imputed to zero. Rows missing required grading metrics are assigned `UNASSESSED_MISSING_METRICS`.
+In `strict=True` mode (the default), missing required columns raise `ValueError` and missing gene-level reference values are excluded (`dropped_missing_ref`). Rows missing required grading metrics are assigned `UNASSESSED_MISSING_METRICS`.
 
 ## Python API
 

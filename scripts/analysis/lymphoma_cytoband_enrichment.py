@@ -1,6 +1,7 @@
 """Screen Lymphoma EcoTyper cell-state signatures for chromosomal cytoband
 and sex-chromosome enrichment using HGNC coordinates.
 """
+
 from pathlib import Path
 import re
 import numpy as np
@@ -9,8 +10,10 @@ from scipy.stats import fisher_exact
 from statsmodels.stats.multitest import multipletests
 
 import sys
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paths import ROOT
+
 LYMPH_DIR = ROOT / "data" / "ecotyper_official" / "lymphoma"
 HGNC_PATH = ROOT / "data" / "reference" / "hgnc_complete_set.txt"
 OUT_DIR = ROOT / "results" / "verifications"
@@ -78,12 +81,20 @@ def main():
                     break
             rows.append(
                 dict(
-                    ID=sid, CellType=ct, State=st, Ecotype=eco_map.get(sid, "Unassigned"),
-                    Gene=g, chr=rec[1] if rec else None, arm=rec[2] if rec else None, band=rec[3] if rec else None
+                    ID=sid,
+                    CellType=ct,
+                    State=st,
+                    Ecotype=eco_map.get(sid, "Unassigned"),
+                    Gene=g,
+                    chr=rec[1] if rec else None,
+                    arm=rec[2] if rec else None,
+                    band=rec[3] if rec else None,
                 )
             )
     df_g = pd.DataFrame(rows)
-    print(f"Lymphoma EcoTyper genes mapped: {df_g['band'].notna().sum()}/{len(df_g)} ({100*df_g['band'].notna().mean():.1f}%)")
+    print(
+        f"Lymphoma EcoTyper genes mapped: {df_g['band'].notna().sum()}/{len(df_g)} ({100 * df_g['band'].notna().mean():.1f}%)"
+    )
 
     enr = []
     sex = []
@@ -100,21 +111,48 @@ def main():
                 continue
             M_eff = max(M, int(k))
             N_eff = max(N_pc, M_eff + n_st)
-            _, p = fisher_exact([[int(k), int(n_st - k)], [int(M_eff - k), int(N_eff - M_eff - (n_st - k))]], alternative="greater")
-            enr.append(dict(ID=sid, Ecotype=ce, band=b, k=int(k), n=n_st, pct=round(100*k/n_st, 1),
-                            bg=M, FE=round((k/n_st)/(M_eff/N_eff), 2), p=p,
-                            genes=", ".join(sorted(m.loc[m["band"]==b, "Gene"].unique())[:10])))
+            _, p = fisher_exact(
+                [[int(k), int(n_st - k)], [int(M_eff - k), int(N_eff - M_eff - (n_st - k))]],
+                alternative="greater",
+            )
+            enr.append(
+                dict(
+                    ID=sid,
+                    Ecotype=ce,
+                    band=b,
+                    k=int(k),
+                    n=n_st,
+                    pct=round(100 * k / n_st, 1),
+                    bg=M,
+                    FE=round((k / n_st) / (M_eff / N_eff), 2),
+                    p=p,
+                    genes=", ".join(sorted(m.loc[m["band"] == b, "Gene"].unique())[:10]),
+                )
+            )
         for sc in ["chrY", "chrX"]:
             k = int((m["chr"] == sc).sum())
             if k >= 2:
                 M = bg_chr.get(sc, 0)
                 M_eff = max(M, k)
                 N_eff = max(N_pc, M_eff + n_st)
-                _, p = fisher_exact([[k, n_st - k], [M_eff - k, N_eff - M_eff - (n_st - k)]], alternative="greater")
+                _, p = fisher_exact(
+                    [[k, n_st - k], [M_eff - k, N_eff - M_eff - (n_st - k)]], alternative="greater"
+                )
                 if p < 0.05:
-                    sex.append(dict(ID=sid, Ecotype=ce, chr=sc, k=k, n=n_st, pct=round(100*k/n_st, 1),
-                                    bg=M, FE=round((k/n_st)/(M_eff/N_eff), 2), p=p,
-                                    genes=", ".join(sorted(m.loc[m["chr"]==sc, "Gene"].unique())[:12])))
+                    sex.append(
+                        dict(
+                            ID=sid,
+                            Ecotype=ce,
+                            chr=sc,
+                            k=k,
+                            n=n_st,
+                            pct=round(100 * k / n_st, 1),
+                            bg=M,
+                            FE=round((k / n_st) / (M_eff / N_eff), 2),
+                            p=p,
+                            genes=", ".join(sorted(m.loc[m["chr"] == sc, "Gene"].unique())[:12]),
+                        )
+                    )
     df_e = pd.DataFrame(enr).sort_values("p")
     _, df_e["fdr"], _, _ = multipletests(df_e["p"].to_numpy(), method="fdr_bh")
     df_e.to_csv(OUT_DIR / "v3b_lymphoma_cytoband_enrichment.tsv", sep="\t", index=False)
@@ -122,9 +160,9 @@ def main():
     df_s.to_csv(OUT_DIR / "v3b_lymphoma_sex_chr_enrichment.tsv", sep="\t", index=False)
 
     pd.set_option("display.width", 240)
-    print("\n=== LYMPHOMA ECOTYPER TOP CYTOBAND ENRICHMENTS (FDR < 0.05) ===")
+    print("\nCytoband enrichments in lymphoma states")
     print(df_e[df_e["fdr"] < 0.05].head(25).to_string(index=False))
-    print("\n=== LYMPHOMA ECOTYPER SEX-CHROMOSOME ENRICHMENT (p < 0.05) ===")
+    print("\nSex-chromosome enrichment in lymphoma states")
     print(df_s.to_string(index=False) if len(df_s) else "None.")
 
 
