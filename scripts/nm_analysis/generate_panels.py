@@ -408,7 +408,7 @@ def build_fig2():
     ax.set_ylabel("Sensitivity (%)")
     ax.legend(loc="lower right", fontsize=5.0, handlelength=1.2)
 
-    save_fig(fig, "Fig2_Task1_Presence_and_Threshold_Transfer")
+    save_fig(fig, "Fig1_Task1_Presence_and_Threshold_Transfer")
 
 
 def build_fig4():
@@ -740,7 +740,7 @@ def build_fig4():
         columnspacing=0.55,
     )
 
-    save_fig(fig, "Fig4_Task2_vs_Task3_DREAM_Bladder_and_IFN")
+    save_fig(fig, "Fig2_Task2_vs_Task3_DREAM_Bladder_and_IFN")
 
 
 def read16(code):

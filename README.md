@@ -24,7 +24,7 @@ The demo uses synthetic data. `echoaudit test` evaluates any user-supplied gene 
 
 ## Work with the published tables
 
-Analysis 3.6 uses library 1.4.0 (retaining the locked v3.5 data and code SHA-256 manifest). The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
+Analysis 3.7 uses library 1.4.0 (retaining the locked v3.5 data and code SHA-256 manifest). The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
 
     python scripts/nm_analysis/verify_analysis.py
     python scripts/nm_analysis/verify_tables.py
@@ -47,14 +47,15 @@ Use a separate environment with Python 3.13.9 and the [pinned numerical librarie
 
 ## Draw the figures
 
-The four commands below use only the distributed tables. The reference render used Python 3.13.5, Matplotlib 3.10.0, Arial and the Agg backend. Each command writes PDF, 600 dpi PNG and editable SVG to `manuscript/figures`. Set `NM_FIG_OUT` to choose another directory.
+The five commands below use only the distributed tables. The reference render used Python 3.13.5, Matplotlib 3.10.0, Arial and the Agg backend. Each command writes PDF, 600 dpi PNG and editable SVG to `manuscript/figures`. Set `NM_FIG_OUT` to choose another directory.
 
-    python scripts/nm_analysis/generate_overview.py
     python scripts/nm_analysis/generate_panels.py
+    python scripts/nm_analysis/generate_synthesis.py
+    python scripts/nm_analysis/generate_overview.py
     python scripts/nm_analysis/generate_dream.py
     python scripts/nm_analysis/generate_extended.py
 
-The first two commands draw Figures 1, 3 and 5 and Figures 2 and 4, respectively. The third draws Extended Data Fig. 6 and the fourth draws the other nine extended figures. All share the plotting rules in [plot_details.py](scripts/nm_analysis/plot_details.py). Spacing within categories is graphical. The tabulated measurements retain their original precision.
+The first command draws Figures 1 and 2, the second draws Figures 3 and 4, the third draws Figure 5 and Supplementary Figure 1, the fourth draws Extended Data Fig. 6, and the fifth draws the other nine extended figures. All share the plotting rules in [plot_details.py](scripts/nm_analysis/plot_details.py). Spacing within categories is graphical. The tabulated measurements retain their original precision.
 
 ## Rebuild from external measurements
 

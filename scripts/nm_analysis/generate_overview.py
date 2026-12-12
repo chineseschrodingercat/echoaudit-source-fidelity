@@ -951,7 +951,7 @@ def build_fig3():
         columnspacing=0.9,
     )
 
-    save_fig(fig, "Fig3_All10Ecotypes_and_CE7_TCGA_CN")
+    save_fig(fig, "Supplementary_Fig1_All10Ecotypes_and_CE7_TCGA_CN")
 
 
 # MAIN FIGURE 4: TASK 2 vs TASK 3 — INDEPENDENT DONOR COHORTS A & B REPLICATION,
@@ -1295,6 +1295,5 @@ def build_fig5():
 
 
 if __name__ == "__main__":
-    build_fig1()
     build_fig3()
     build_fig5()
