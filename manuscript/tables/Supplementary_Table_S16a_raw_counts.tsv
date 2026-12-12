@@ -1,0 +1,16 @@
+type	method	target	comparisons	top1	target_up	all_up	both_up	abundance_mimic	T_wins	B_wins	M_wins
+primary	contrast10	B	13	13	13	13	12	0	0	13	0
+primary	contrast10	M	13	13	13	13	13	0	0	0	13
+primary	contrast10	T	13	12	9	0	0	10	12	1	0
+primary	frozen	B	39	19	25	25	27	19	18	19	2
+primary	frozen	M	13	12	13	13	13	3	0	1	12
+primary	frozen	T	39	25	28	30	37	27	25	2	12
+primary	raw	B	39	14	36	39	39	5	2	14	23
+primary	raw	M	13	12	13	13	13	1	0	1	12
+primary	raw	T	39	8	39	39	39	2	8	7	24
+primary	response10	B	13	0	13	13	13	0	0	0	13
+primary	response10	M	13	13	13	13	13	0	0	0	13
+primary	response10	T	13	1	13	13	13	0	1	0	12
+grade_gate	grade_gate	B	39	19	25	25	27	19	18	19	2
+grade_gate	grade_gate	M	13	12	13	13	13	1	0	1	12
+grade_gate	grade_gate	T	39	25	28	30	37	27	25	2	12

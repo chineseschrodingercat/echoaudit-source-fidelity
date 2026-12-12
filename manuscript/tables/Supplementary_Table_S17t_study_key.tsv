@@ -1,0 +1,9 @@
+study	accession	source	assay	unit	design
+bulk327	GSE327707	Wood et al.	Whole PBMC and sorted bulk RNA	6 donors, 150 libraries	48 h IFN-α and matched controls. Other stimuli used for localization.
+sc327	GSE327907	Wood et al.	Single-cell RNA	Same 6 donors for paired comparisons	Matched single-cell assay. No additional independent donors.
+sc226	GSE226572	de Cevins et al.	Single-cell RNA	3 donors, 24 libraries	Primary exposure duration 24 h. Common times 2, 4, 12, 24 and 36 h.
+PaMIX	GSE281204	Amblard et al.	Physical mixtures for pancreatic cancer	30 mixtures, 9 pure references	Cell fractions from Zenodo 15835454. RNA input per cell may vary.
+GeoMx	GSE174746	Danaher et al.	FFPE HEK293T and CCRF-CEM pellets	56 measurements in two identifier groups	PP02 and PP04 share cell lines. Input denotes the CCRF-CEM fraction.
+Kang	GSE96583	Kang et al.	PBMC single-cell RNA	8 donors	Common gene selection. No held-out evaluation of this study in S17i–m.
+HIRISA	GSE306664	Moss et al.	Paired IFN-β and control profiles	5 donors	All five donors have NK measurements.
+Parse	Parse10M	Parse Biosciences	Paired IFN-β and control profiles	8 donors, 7 with NK measurements	Three-source evaluation uses 8. Four-source models use 7. See Supplementary Note 5.

@@ -6,7 +6,7 @@ Part A (M5): Transcript-level verification of omitted lineages (Neutrophils, Mas
 Part B (M5): Constructive Task 1 Limit-of-Detection (LOD) analysis:
              Using concise lineage markers across both DREAM mixtures/purified zero-target controls AND
              46 lineage-ablated scRNA tumors with graded 0%->20% spike-ins, compute exact AUROC and
-             minimum detectable parent RNA fraction at 95% specificity against zero-parent controls.
+             sensitivity by input fraction at the empirical 95th percentile of non-target controls.
 Part C (M6): Independent Donor-Cohort Replication (Cohort A vs Cohort B, n=2 independent donor sets)
              for Task 2 (390 sigs), Task 3A (31 intra-CD4 + 14 Treg), and Task 3B (274 matched fine
              sublineages with FineGeneric6), plus exact gene-overlap cluster count among the 14 Treg sets.
@@ -102,7 +102,7 @@ def run_m5_omitted_expression_check(tpm: pd.DataFrame, props: pd.DataFrame):
 
 def run_m5_lod_curves(tpm: pd.DataFrame, props: pd.DataFrame):
     """Positive Task 1 Limit-of-Detection (LOD) using concise generic lineage markers."""
-    print("\n=== PART B (M5): CONSTRUCTIVE TASK 1 DETECTION LIMITS (LOD AT 95% SPECIFICITY) ===")
+    print("\n=== PART B (M5): TASK 1 SENSITIVITY AT THE NEGATIVE-CONTROL 95TH PERCENTILE ===")
     # 1) On 46 discovery tumors: exact lineage-ablated (0%) vs graded true-lineage spike-ins (0.25%, 0.5%, 1%, 2%, 5%, 10%, 20%)
     samples46 = load_46_tumors()
     keys46 = sorted(samples46.keys())
@@ -167,7 +167,7 @@ def run_m5_lod_curves(tpm: pd.DataFrame, props: pd.DataFrame):
                 "Null_q95_log2CPM": round(thr_95, 3),
                 "Pos_median_log2CPM": round(float(np.median(pos_scores)), 3),
                 "AUROC": round(auroc, 4),
-                "Sensitivity_at_95pct_Spec": round(sens95 * 100.0, 1),
+                "Sensitivity_at_null_q95_pct": round(sens95 * 100.0, 1),
             })
 
     # 2) Also check DREAM physical mixtures: non-parent purified populations (0%) vs mixtures stratified by true parent RNA %
@@ -209,7 +209,7 @@ def run_m5_lod_curves(tpm: pd.DataFrame, props: pd.DataFrame):
                 "Null_q95_log2TPM": round(thr_95, 3),
                 "Pos_median_log2TPM": round(float(np.median(pos_sc)), 3),
                 "AUROC": round(auroc, 4),
-                "Sensitivity_at_95pct_Spec": round(sens95, 1),
+                "Sensitivity_at_null_q95_pct": round(sens95, 1),
             })
 
     df_lod = pd.DataFrame(lod_rows)
@@ -217,10 +217,10 @@ def run_m5_lod_curves(tpm: pd.DataFrame, props: pd.DataFrame):
     df_lod.to_csv(OUT_DIR / "M5_Task1_LOD_46t_spikein.tsv", sep="\t", index=False)
     df_dlod.to_csv(OUT_DIR / "M5_Task1_LOD_DREAM_physical.tsv", sep="\t", index=False)
 
-    print("  [scRNA 46-tumor ablated vs spike-in: Sensitivity@95%Spec (AUROC)]")
-    piv = df_lod.pivot(index="Lineage", columns="Spike_pct", values="Sensitivity_at_95pct_Spec")
+    print("  [scRNA 46-tumor ablated vs spike-in: Sensitivity@null-q95 (AUROC)]")
+    piv = df_lod.pivot(index="Lineage", columns="Spike_pct", values="Sensitivity_at_null_q95_pct")
     print(piv.to_string())
-    print("\n  [DREAM physical mixtures vs zero-parent purified controls: Sensitivity@95%Spec]")
+    print("\n  [DREAM physical mixtures vs zero-parent purified controls: Sensitivity@null-q95]")
     print(df_dlod.to_string(index=False))
 
 

@@ -11,11 +11,11 @@
           and zero-retraining 13-study held-out CPTAC proteomics stratification (single unit, full boxplots).
   Fig. 2: Task 1 — Omitted-lineage cohort recovery QC in DREAM physical RNA mixtures (paired dot+CI, 0-100%)
           with transcript-level marker proof, four zero-TME controls vs Gaussian null, strictly non-circular
-          scRNA-only Gavish 36-MP audit (M8), and constructive 95%-specificity detection-limit (LOD) curves (M5).
+          scRNA-only Gavish 36-MP audit (M8), and sensitivity curves at the empirical negative-control q95 (M5).
   Fig. 3: All-10 Carcinoma Ecotypes (CE1-CE10) unified audit heatmap (validating flagship CE9/CE10/CE3 while
           isolating CE7), DepMap within-lineage cis-CN ranking (24 lineages, #1-#4), direct TCGA discovery-cohort
           within-cancer cis-CN (#1-#3) & focal amplicon CN (9,234 tumors, 28 cancers), and signed CPTAC proteomics.
-  Fig. 4: Task 2 vs Task 3 — Independent Donor Cohort A vs Cohort B replication (boxplots + IQRs),
+  Fig. 4: Task 2 vs Task 3 — DREAM panel A and B comparisons (boxplots + IQRs),
           Treg 14/14 dumbbell lift across Cohort A & B (8 independent clusters), Task 3B 3-method comparison
           showing 6-gene fine markers lead sublineage abundance, and cross-donor bladder titration boxplots.
   Fig. 5: Clinical proteomics (CPTAC n=770 boxplots + Wu24/CD8 IHC), Xenium 5K 0%-overlap same-slide coarsening
@@ -418,9 +418,9 @@ def build_fig2():
     ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_ylabel("5-fold CV $R^2$ explained by 36\nmalignant meta-programs (DepMap)")
 
-    # ---- Panel d: NEW M5 CONSTRUCTIVE Task 1 Limit-of-Detection (LOD @ 95% Specificity) ----
+    # ---- Panel d: NEW M5 CONSTRUCTIVE Task 1 Limit-of-Detection (LOD @ null q95) ----
     ax = axmm(fig, 105, 16, 71, 56)
-    phead(fig, 93, 80, "d", "Constructive Task 1 baseline: marker detection limits (95% spec.)")
+    phead(fig, 93, 80, "d", "Task 1 sensitivity at the empirical null q95")
 
     lin_styles = [
         ("T_NK", "T / NK (10g)", C["blue"], "o"),
@@ -431,7 +431,7 @@ def build_fig2():
     ]
     for ln, lbl, col, mk in lin_styles:
         sub = s15d[s15d["Lineage"] == ln].sort_values("Spike_pct")
-        ax.plot(sub["Spike_pct"], sub["Sensitivity_at_95pct_Spec"], f"{mk}-", color=col, lw=1.25, ms=4.0, label=lbl)
+        ax.plot(sub["Spike_pct"], sub["Sensitivity_at_null_q95_pct"], f"{mk}-", color=col, lw=1.25, ms=4.0, label=lbl)
     ax.axhline(80.0, color=C["grey"], ls="--", lw=0.75)
     ax.text(0.11, 82.0, "80% sensitivity", fontsize=4.8, color=C["mid"], va="bottom")
     ax.set_xscale("log")
@@ -441,7 +441,7 @@ def build_fig2():
     ax.set_ylim(-2, 106)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("True target-lineage RNA spike-in fraction (%)")
-    ax.set_ylabel("Sensitivity at 95% specificity (%)\n(46 ablated tumors, 0% null)")
+    ax.set_ylabel("Sensitivity at the null 95th percentile (%)\n(46 ablated tumors, 0% null)")
     ax.legend(loc="lower right", fontsize=5.0, handlelength=1.2)
 
     save_fig(fig, "Fig2_Task1_Presence_Controls_and_LOD")
@@ -594,7 +594,7 @@ def build_fig3():
 
 
 # =============================================================================
-# MAIN FIGURE 4: TASK 2 vs TASK 3 — INDEPENDENT DONOR COHORTS A & B REPLICATION,
+# MAIN FIGURE 4: TASK 2 vs TASK 3 — DREAM PANELS A AND B,
 #                TREG 14/14 DUMBBELLS, FINE-MARKER SUBLINEAGE & BLADDER TITRATION
 # =============================================================================
 def build_fig4():
@@ -607,7 +607,7 @@ def build_fig4():
 
     # ---- Panel a: Task 2 Parent Abundance (Cohort A vs Cohort B + 60-mix vs All-96 Residual Flip, Boxplots!) ----
     ax = axmm(fig, 14, 95, 72, 49)
-    phead(fig, 2, 160, "a", "Task 2 (abundance, n = 390): Cohorts A & B replicate")
+    phead(fig, 2, 160, "a", "Task 2 (abundance, n = 390): DREAM panels A and B")
 
     # Show 4 clean cohort blocks x 4 methods as slim boxplots (distributions + IQRs!)
     cohs_a = [("Cohort A\n(n=48)", "CohortA_48"), ("Cohort B\n(n=48)", "CohortB_48"),
@@ -640,7 +640,7 @@ def build_fig4():
     ]
     ax.legend(handles=leg_a, loc="lower center", bbox_to_anchor=(0.50, 1.02), ncol=2, fontsize=4.6, handlelength=0.9, columnspacing=0.9)
 
-    # ---- Panel b: Task 3A — Treg 14/14 Paired Dumbbell Lift in BOTH Independent Donor Cohorts A & B ----
+    # ---- Panel b: Task 3A — Treg 14/14 Paired Dumbbell Lift in BOTH DREAM panels A and B ----
     phead(fig, 94, 160, "b", "Task 3A (fixed CD4): 14/14 Treg lifted in Cohort A & B (8 clusters)")
     ax_bl = axmm(fig, 118, 95, 28, 49)
     ax_br = axmm(fig, 150, 95, 28, 49)
@@ -668,7 +668,7 @@ def build_fig4():
         return s.split("::")[-1][:18]
 
     yt = np.arange(len(trA))
-    for ax_sub, df_tr, ttl, show_y in [(ax_bl, trA, "Donor Cohort A", True), (ax_br, trB, "Donor Cohort B", False)]:
+    for ax_sub, df_tr, ttl, show_y in [(ax_bl, trA, "Panel A", True), (ax_br, trB, "Panel B", False)]:
         for yi, (_, r) in enumerate(df_tr.iterrows()):
             ax_sub.plot([r["part_Raw"], r["part_Prob_F12"]], [yi, yi], color=C["teal"], lw=1.2, zorder=2)
         ax_sub.scatter(df_tr["part_Raw"], yt, s=16, color=C["grey"], zorder=3, label="Raw")

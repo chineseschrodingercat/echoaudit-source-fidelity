@@ -1,0 +1,11 @@
+method	protocol	threshold	n_null	fp	TP	n_positive	TP_low	n_low
+raw	TotalRNA	1.413600543	9	0	95	96	52	53
+raw	mRNA	1.413600543	9	6	95	96	52	53
+shared_genes	TotalRNA	1.413600543	9	0	95	96	52	53
+shared_genes	mRNA	1.413600543	9	6	95	96	52	53
+omit_collagens	TotalRNA	1.607553784	9	0	61	96	20	53
+omit_collagens	mRNA	1.607553784	9	0	61	96	20	53
+z_mean	TotalRNA	-0.5680869735	9	0	90	96	47	53
+z_mean	mRNA	-0.5680869735	9	1	90	96	47	53
+Echo_Prob	TotalRNA	-0.9036196153	9	7	96	96	53	53
+Echo_Prob	mRNA	-0.9036196153	9	9	96	96	53	53

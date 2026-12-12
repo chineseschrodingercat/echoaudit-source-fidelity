@@ -1,4 +1,4 @@
-Domain	Lineage	n_markers	n_null	n_pos	Spike_pct	Null_q95_log2CPM	Pos_median_log2CPM	AUROC	Sensitivity_at_95pct_Spec
+Domain	Lineage	n_markers	n_null	n_pos	Spike_pct	Null_q95_log2CPM	Pos_median_log2CPM	AUROC	Sensitivity_at_null_q95_pct
 scRNA_46t_Ablated_vs_SpikeIn	Neutrophil	9	46	29	0.1	2.18	1.07	0.7481	13.8
 scRNA_46t_Ablated_vs_SpikeIn	Neutrophil	9	46	29	0.25	2.18	1.46	0.7751	17.2
 scRNA_46t_Ablated_vs_SpikeIn	Neutrophil	9	46	29	0.5	2.18	1.772	0.8321	24.1

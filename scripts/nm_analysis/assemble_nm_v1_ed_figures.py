@@ -600,7 +600,9 @@ def main():
 
     build_ed3_gavish_clean()
     build_ed5_clinical_and_xcell2_clean()
-    build_ed6_dream_deep()
+    import subprocess, os
+    subprocess.run([sys.executable, str(Path(__file__).with_name('generate_nm_v33_ed6.py'))],
+                   env=dict(os.environ, ECHOAUDIT_ROOT=str(ROOT), NM_FIG_OUT=str(NM_FIG)), check=True)
     build_ed10_brain_deep()
     print(f"[DONE] Total Main PNGs: {len(list(NM_FIG.glob('Fig*.png')))} | Total ED PNGs: {len(list(NM_FIG.glob('ExtendedData_*.png')))}")
 

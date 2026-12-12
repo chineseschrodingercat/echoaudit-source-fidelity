@@ -1,0 +1,561 @@
+study	condition	NK	person	target	signature	method	missing	up	all_up	others_up	winner3	hit3	strict3	winner4	hit4	abundance_mimic	AUROC
+original	IFNb	0.0	2616BW	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3283BW	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	3491BW	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3955BW	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	6811BW	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	Donor1	B	MaSci2024::B02.IFIT3+B	equal	0	0	1	1	M	0	0	M	0	1	0.375
+original	IFNb	0.0	Donor10	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor11	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor12	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	Donor2	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor6	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+original	IFNb	0.0	Donor8	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.75
+original	IFNb	0.0	Donor9	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	2616BW	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	3283BW	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3491BW	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	3955BW	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	6811BW	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	Donor1	B	MaSci2024::B02.IFIT3+B	weighted	0	0	0	1	M	0	0	M	0	1	0.125
+original	IFNb	0.0	Donor10	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	1	0.625
+original	IFNb	0.0	Donor11	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+original	IFNb	0.0	Donor12	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor2	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.6875
+original	IFNb	0.0	Donor6	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	1	0.6875
+original	IFNb	0.0	Donor8	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+original	IFNb	0.0	Donor9	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.875
+original	IFNb	0.0	2616BW	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3283BW	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	3491BW	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3955BW	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	6811BW	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	Donor1	B	YangCell2024::c03_Bn_IFN-response	equal	0	0	1	1	M	0	0	M	0	1	0.375
+original	IFNb	0.0	Donor10	B	YangCell2024::c03_Bn_IFN-response	equal	0	0	1	1	M	0	0	M	0	1	0.375
+original	IFNb	0.0	Donor11	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor12	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor2	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor6	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor8	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor9	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	2616BW	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	1	T	0	0	T	0	1	0
+original	IFNb	0.0	3283BW	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.25
+original	IFNb	0.0	3491BW	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.3125
+original	IFNb	0.0	3955BW	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.25
+original	IFNb	0.0	6811BW	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.25
+original	IFNb	0.0	Donor1	B	YangCell2024::c03_Bn_IFN-response	weighted	0	1	1	0	B	1	1	B	1	0	1
+original	IFNb	0.0	Donor10	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+original	IFNb	0.0	Donor11	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+original	IFNb	0.0	Donor12	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+original	IFNb	0.0	Donor2	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+original	IFNb	0.0	Donor6	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+original	IFNb	0.0	Donor8	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+original	IFNb	0.0	Donor9	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+original	IFNb	0.0	2616BW	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3283BW	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	3491BW	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	3955BW	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	6811BW	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+original	IFNb	0.0	Donor1	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	1	0.625
+original	IFNb	0.0	Donor10	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	1	0.625
+original	IFNb	0.0	Donor11	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor12	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.75
+original	IFNb	0.0	Donor2	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor6	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor8	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor9	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.75
+original	IFNb	0.0	2616BW	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	3283BW	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	3491BW	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	3955BW	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	6811BW	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	Donor1	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	Donor10	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	Donor11	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	1	T	0	0	T	0	1	0
+original	IFNb	0.0	Donor12	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	Donor2	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	Donor6	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	Donor8	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+original	IFNb	0.0	Donor9	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	0	1
+original	IFNb	0.0	2616BW	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+original	IFNb	0.0	3283BW	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	3491BW	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+original	IFNb	0.0	3955BW	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	B	0	0	B	0	1	0.6875
+original	IFNb	0.0	6811BW	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+original	IFNb	0.0	Donor1	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor10	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor11	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor12	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor2	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+original	IFNb	0.0	Donor6	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor8	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor9	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	2616BW	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	3283BW	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	3491BW	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	3955BW	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	B	0	0	B	0	1	0.6875
+original	IFNb	0.0	6811BW	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor1	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	1	1
+original	IFNb	0.0	Donor10	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	1	1
+original	IFNb	0.0	Donor11	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor12	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor2	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor6	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor8	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	Donor9	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+original	IFNb	0.0	2616BW	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.6875
+original	IFNb	0.0	3283BW	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	3491BW	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+original	IFNb	0.0	3955BW	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+original	IFNb	0.0	6811BW	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor1	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	1	0.75
+original	IFNb	0.0	Donor10	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	1	0.75
+original	IFNb	0.0	Donor11	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor12	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor2	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor6	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor8	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.75
+original	IFNb	0.0	Donor9	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	2616BW	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	B	0	0	B	0	1	0
+original	IFNb	0.0	3283BW	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	1	B	0	0	B	0	1	0.25
+original	IFNb	0.0	3491BW	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	3955BW	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	6811BW	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	Donor1	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	0	M	0	0	M	0	1	0.6875
+original	IFNb	0.0	Donor10	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor11	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor12	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor2	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor6	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor8	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor9	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	1	1	M	0	0	M	0	1	0.0625
+original	IFNb	0.0	2616BW	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.6875
+original	IFNb	0.0	3283BW	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	3491BW	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+original	IFNb	0.0	3955BW	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.75
+original	IFNb	0.0	6811BW	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+original	IFNb	0.0	Donor1	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	Donor10	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	Donor11	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor12	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.875
+original	IFNb	0.0	Donor2	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor6	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor8	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.875
+original	IFNb	0.0	Donor9	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	2616BW	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	3283BW	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	3491BW	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	3955BW	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	6811BW	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	Donor1	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	Donor10	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	1	0.9375
+original	IFNb	0.0	Donor11	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	Donor12	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor2	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor6	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	Donor8	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	Donor9	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	2616BW	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+original	IFNb	0.0	3283BW	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.75
+original	IFNb	0.0	3491BW	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	3955BW	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	6811BW	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor1	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor10	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor11	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor12	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor2	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor6	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+original	IFNb	0.0	Donor8	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	Donor9	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+original	IFNb	0.0	2616BW	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	3283BW	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	3491BW	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	3955BW	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	6811BW	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	0	1
+original	IFNb	0.0	Donor1	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	0	T	1	1	T	1	1	1
+original	IFNb	0.0	Donor10	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	Donor11	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor12	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	Donor2	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	M	0	0	M	0	1	0.75
+original	IFNb	0.0	Donor6	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+original	IFNb	0.0	Donor8	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+original	IFNb	0.0	Donor9	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	1	1	M	0	0	M	0	1	0.3125
+bulk327	IFNa	0.0	464	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	467	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.75
+bulk327	IFNa	0.0	470	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	474	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+bulk327	IFNa	0.0	477	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	479	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.875
+bulk327	IFNa	0.0	464	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+bulk327	IFNa	0.0	467	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.625
+bulk327	IFNa	0.0	470	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+bulk327	IFNa	0.0	474	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+bulk327	IFNa	0.0	477	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	479	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+bulk327	IFNa	0.0	464	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	467	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.75
+bulk327	IFNa	0.0	470	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.875
+bulk327	IFNa	0.0	474	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+bulk327	IFNa	0.0	477	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	479	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+bulk327	IFNa	0.0	464	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0
+bulk327	IFNa	0.0	467	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.375
+bulk327	IFNa	0.0	470	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+bulk327	IFNa	0.0	474	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+bulk327	IFNa	0.0	477	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0
+bulk327	IFNa	0.0	479	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.25
+bulk327	IFNa	0.0	464	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+bulk327	IFNa	0.0	467	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.75
+bulk327	IFNa	0.0	470	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.875
+bulk327	IFNa	0.0	474	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+bulk327	IFNa	0.0	477	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	479	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+bulk327	IFNa	0.0	464	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+bulk327	IFNa	0.0	467	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.25
+bulk327	IFNa	0.0	470	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+bulk327	IFNa	0.0	474	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	T	0	0	T	0	1	0.75
+bulk327	IFNa	0.0	477	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	0	M	0	0	M	0	1	0
+bulk327	IFNa	0.0	479	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+bulk327	IFNa	0.0	464	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+bulk327	IFNa	0.0	467	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	T	0	0	T	0	0	0.875
+bulk327	IFNa	0.0	470	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	474	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	477	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	479	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	464	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	467	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	470	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	474	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	477	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	479	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+bulk327	IFNa	0.0	464	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	467	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+bulk327	IFNa	0.0	470	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+bulk327	IFNa	0.0	474	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+bulk327	IFNa	0.0	477	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	479	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	464	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	0	0	M	0	0	M	0	1	0.375
+bulk327	IFNa	0.0	467	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+bulk327	IFNa	0.0	470	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	1	0
+bulk327	IFNa	0.0	474	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	1	T	1	1	T	1	1	1
+bulk327	IFNa	0.0	477	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	1	1	T	1	1	T	1	1	1
+bulk327	IFNa	0.0	479	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	B	0	0	B	0	1	0
+bulk327	IFNa	0.0	464	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.75
+bulk327	IFNa	0.0	467	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+bulk327	IFNa	0.0	470	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+bulk327	IFNa	0.0	474	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	477	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	479	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	464	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+bulk327	IFNa	0.0	467	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+bulk327	IFNa	0.0	470	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+bulk327	IFNa	0.0	474	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+bulk327	IFNa	0.0	477	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	B	0	0	B	0	0	0.8125
+bulk327	IFNa	0.0	479	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+bulk327	IFNa	0.0	464	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	467	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.875
+bulk327	IFNa	0.0	470	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	474	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.75
+bulk327	IFNa	0.0	477	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	479	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+bulk327	IFNa	0.0	464	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	0	0	T	1	1	T	1	1	0.75
+bulk327	IFNa	0.0	467	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	0	0
+bulk327	IFNa	0.0	470	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	0	B	0	0	B	0	1	0.0625
+bulk327	IFNa	0.0	474	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+bulk327	IFNa	0.0	477	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+bulk327	IFNa	0.0	479	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+sc327	IFNa	0.0	464	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+sc327	IFNa	0.0	467	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.875
+sc327	IFNa	0.0	470	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc327	IFNa	0.0	474	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+sc327	IFNa	0.0	477	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	479	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	464	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc327	IFNa	0.0	467	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.9375
+sc327	IFNa	0.0	470	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc327	IFNa	0.0	474	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.9375
+sc327	IFNa	0.0	477	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc327	IFNa	0.0	479	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc327	IFNa	0.0	464	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	467	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	470	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	474	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.875
+sc327	IFNa	0.0	477	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	479	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	464	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+sc327	IFNa	0.0	467	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+sc327	IFNa	0.0	470	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0
+sc327	IFNa	0.0	474	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc327	IFNa	0.0	477	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	1	M	0	0	M	0	0	0
+sc327	IFNa	0.0	479	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0.3125
+sc327	IFNa	0.0	464	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	467	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.75
+sc327	IFNa	0.0	470	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	474	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	477	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	479	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	464	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc327	IFNa	0.0	467	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+sc327	IFNa	0.0	470	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc327	IFNa	0.0	474	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc327	IFNa	0.0	477	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc327	IFNa	0.0	479	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+sc327	IFNa	0.0	464	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc327	IFNa	0.0	467	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	470	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	474	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	477	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	479	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	464	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	467	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	470	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	474	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	477	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	479	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc327	IFNa	0.0	464	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	467	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	470	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	474	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	477	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.6875
+sc327	IFNa	0.0	479	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	464	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	1	0.0625
+sc327	IFNa	0.0	467	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	0	0	T	1	1	T	1	1	0.875
+sc327	IFNa	0.0	470	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc327	IFNa	0.0	474	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	B	0	0	B	0	1	0
+sc327	IFNa	0.0	477	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	B	0	0	B	0	1	0
+sc327	IFNa	0.0	479	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	1	0	0	T	1	1	T	1	1	0.75
+sc327	IFNa	0.0	464	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	467	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	470	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	474	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	477	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	479	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	464	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc327	IFNa	0.0	467	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc327	IFNa	0.0	470	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc327	IFNa	0.0	474	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc327	IFNa	0.0	477	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc327	IFNa	0.0	479	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc327	IFNa	0.0	464	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	467	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	470	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	474	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.75
+sc327	IFNa	0.0	477	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	479	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc327	IFNa	0.0	464	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	T	1	1	T	1	1	1
+sc327	IFNa	0.0	467	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	B	0	0	B	0	1	0.5625
+sc327	IFNa	0.0	470	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc327	IFNa	0.0	474	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	B	0	0	B	0	1	0.75
+sc327	IFNa	0.0	477	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc327	IFNa	0.0	479	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	0	T	1	1	T	1	1	1
+sc226	12h	0.0	D34	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D38	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D39	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D34	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D38	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D39	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	12h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	12h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	12h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	12h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+sc226	12h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc226	12h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc226	12h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	12h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	12h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	12h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	12h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	12h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	12h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.75
+sc226	12h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	12h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	T	1	1	T	1	0	0.875
+sc226	12h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	12h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	12h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	B	0	0	B	0	1	0
+sc226	12h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	12h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	12h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	1	1	1	M	0	0	M	0	1	0.375
+sc226	12h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	24h	0.0	D34	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D38	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D39	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D34	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D38	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D39	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	24h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	24h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	24h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	24h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	24h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	24h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	24h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	24h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+sc226	24h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc226	24h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+sc226	24h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	24h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	24h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	24h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	24h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	24h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	24h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.75
+sc226	24h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	24h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	24h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	24h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc226	24h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	B	0	0	B	0	1	0
+sc226	24h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	24h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	24h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc226	24h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	B	0	0	B	0	1	0
+sc226	2h	0.0	D34	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+sc226	2h	0.0	D38	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D39	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+sc226	2h	0.0	D34	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+sc226	2h	0.0	D38	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+sc226	2h	0.0	D39	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	1
+sc226	2h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+sc226	2h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+sc226	2h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	1	M	0	0	M	0	0	0
+sc226	2h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	2h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	1	T	0	0	T	0	0	0
+sc226	2h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	1	T	0	0	T	0	0	0
+sc226	2h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0
+sc226	2h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	B	0	0	B	0	0	0.6875
+sc226	2h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	2h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	2h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	2h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	2h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	2h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	2h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	0	0
+sc226	2h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	0	0
+sc226	2h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	0	0
+sc226	2h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	2h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	2h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	2h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	2h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	B	0	0	B	0	0	0.8125
+sc226	2h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	B	0	0	B	0	0	0
+sc226	2h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	0	M	0	0	M	0	0	0
+sc226	2h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	0	0
+sc226	36h	0.0	D34	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D38	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D39	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D34	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	36h	0.0	D38	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D39	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	36h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	36h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	36h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	36h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.6875
+sc226	36h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	36h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc226	36h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	1	B	1	1	B	1	1	1
+sc226	36h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	weighted	0	1	1	0	B	1	1	B	1	1	1
+sc226	36h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	36h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	36h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	36h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	36h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	36h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	36h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.75
+sc226	36h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	36h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	36h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	36h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc226	36h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	B	0	0	B	0	1	0
+sc226	36h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	M	0	0	M	0	0	0.875
+sc226	36h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	36h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	36h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	36h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	36h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	36h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	36h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	36h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	M	0	0	M	0	0	0.8125
+sc226	36h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	36h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	0	M	0	0	M	0	1	0
+sc226	36h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	4h	0.0	D34	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+sc226	4h	0.0	D38	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	B	1	1	B	1	0	0.9375
+sc226	4h	0.0	D39	B	MaSci2024::B02.IFIT3+B	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D34	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.9375
+sc226	4h	0.0	D38	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	B	1	1	B	1	0	0.9375
+sc226	4h	0.0	D39	B	MaSci2024::B02.IFIT3+B	weighted	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D34	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0.25
+sc226	4h	0.0	D38	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+sc226	4h	0.0	D39	B	YangCell2024::c03_Bn_IFN-response	weighted	0	0	0	0	T	0	0	T	0	0	0
+sc226	4h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	equal	0	1	1	1	T	0	0	T	0	0	0.8125
+sc226	4h	0.0	D34	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	1	T	0	0	T	0	1	0
+sc226	4h	0.0	D38	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	1	M	0	0	M	0	1	0
+sc226	4h	0.0	D39	B	YangCell2024::c07_Bm_IFN-response	weighted	0	0	0	0	T	0	0	T	0	1	0
+sc226	4h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	4h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	M	1	1	M	1	0	0.9375
+sc226	4h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	equal	0	1	1	1	T	0	0	T	0	0	0.875
+sc226	4h	0.0	D34	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	4h	0.0	D38	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	4h	0.0	D39	M	MulderImm2021::MoMac_c04_ISG_Mo	weighted	0	1	1	1	M	1	1	M	1	0	1
+sc226	4h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	4h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	4h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	equal	0	1	1	1	B	0	0	B	0	0	0.75
+sc226	4h	0.0	D34	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	1	M	0	0	M	0	0	0
+sc226	4h	0.0	D38	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	M	0	0	M	0	0	0
+sc226	4h	0.0	D39	T	ChuNatMed2023::CD8_c5_Tisg	weighted	0	0	0	0	B	0	0	B	0	0	0
+sc226	4h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.875
+sc226	4h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.875
+sc226	4h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	4h	0.0	D34	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	4h	0.0	D38	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	4h	0.0	D39	T	ZhengSci2021::CD4+ ISG+ Th	weighted	0	1	1	1	T	1	1	T	1	0	1
+sc226	4h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.875
+sc226	4h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	4h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	equal	0	1	1	1	T	1	1	T	1	0	0.9375
+sc226	4h	0.0	D34	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	M	0	0	M	0	0	0
+sc226	4h	0.0	D38	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	0	M	0	0	M	0	0	0
+sc226	4h	0.0	D39	T	ZhengSci2021::ISG+ CD8+ T	weighted	0	0	0	1	B	0	0	B	0	0	0

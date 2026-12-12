@@ -1,0 +1,10 @@
+donor	signature	replicates	changed	changed_2_36	B_to_M	two_stable
+D34	ChuNatMed2023::CD8_c5_Tisg	500	1	1	1	True
+D34	ZhengSci2021::CD4+ ISG+ Th	500	1	1	0.596	True
+D34	ZhengSci2021::ISG+ CD8+ T	500	1	1	1	True
+D38	ChuNatMed2023::CD8_c5_Tisg	500	1	1	0.964	True
+D38	ZhengSci2021::CD4+ ISG+ Th	500	0.834	0.694	0	False
+D38	ZhengSci2021::ISG+ CD8+ T	500	0.222	0.154	0	False
+D39	ChuNatMed2023::CD8_c5_Tisg	500	1	1	1	True
+D39	ZhengSci2021::CD4+ ISG+ Th	500	0.918	0.918	0.028	False
+D39	ZhengSci2021::ISG+ CD8+ T	500	0.98	0.98	0.532	False

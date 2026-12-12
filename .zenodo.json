@@ -1,8 +1,8 @@
 {
-  "title": "EchoAudit: Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes",
-  "description": "Open-source Python package (echoaudit v1.3.0), bundled 522-signature graded catalog, 25,097-gene hierarchical 12-sublineage reference, 134 audited supplementary tables across 14 workbooks, and portable reproducible analysis and figure scripts accompanying the Nature Methods Analysis submission.",
+  "title": "EchoAudit analysis: Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes",
+  "description": "EchoAudit analysis v3.3 includes the echoaudit v1.3.0 Python library, its 522-signature reference catalog, 180 tables in 16 workbooks and two offline workflows for testing lineage presence, abundance and response attribution in mixed transcriptomes.",
   "upload_type": "software",
-  "version": "1.3.0",
+  "version": "3.3",
   "license": "MIT",
   "creators": [
     {

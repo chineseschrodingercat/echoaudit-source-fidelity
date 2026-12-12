@@ -1,4 +1,4 @@
-Domain	Lineage	n_markers	n_null	n_pos	True_RNA_Bin	Null_q95_log2TPM	Pos_median_log2TPM	AUROC	Sensitivity_at_95pct_Spec
+Domain	Lineage	n_markers	n_null	n_pos	True_RNA_Bin	Null_q95_log2TPM	Pos_median_log2TPM	AUROC	Sensitivity_at_null_q95_pct
 DREAM_PhysicalMix_vs_ZeroParentPure	T_NK	10	12	34	5-10%	1.22	3.22	1.0	100.0
 DREAM_PhysicalMix_vs_ZeroParentPure	T_NK	10	12	28	10-20%	1.22	3.947	1.0	100.0
 DREAM_PhysicalMix_vs_ZeroParentPure	T_NK	10	12	34	>=20%	1.22	5.333	1.0	100.0

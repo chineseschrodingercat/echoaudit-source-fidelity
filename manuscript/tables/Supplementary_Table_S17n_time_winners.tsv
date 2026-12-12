@@ -1,0 +1,10 @@
+person	signature	2h	4h	12h	24h	36h	n_winners
+D34	ChuNatMed2023::CD8_c5_Tisg	B	B	M	M	M	2
+D34	ZhengSci2021::CD4+ ISG+ Th	B	T	T	T	M	3
+D34	ZhengSci2021::ISG+ CD8+ T	B	T	T	T	M	3
+D38	ChuNatMed2023::CD8_c5_Tisg	B	B	M	M	M	2
+D38	ZhengSci2021::CD4+ ISG+ Th	B	T	T	T	T	2
+D38	ZhengSci2021::ISG+ CD8+ T	T	T	T	T	T	1
+D39	ChuNatMed2023::CD8_c5_Tisg	B	B	T	M	M	3
+D39	ZhengSci2021::CD4+ ISG+ Th	B	T	T	T	T	2
+D39	ZhengSci2021::ISG+ CD8+ T	B	T	T	T	M	3
