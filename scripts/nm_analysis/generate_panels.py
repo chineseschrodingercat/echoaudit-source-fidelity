@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 
 plt.rcParams["svg.fonttype"] = "none"
 plt.rcParams["pdf.fonttype"] = 42
-from matplotlib.patches import Patch
+from matplotlib.patches import Circle, FancyBboxPatch, Patch, Rectangle
 from matplotlib.lines import Line2D
 
 from recovery_counts import control_counts, dream_counts, load_table
@@ -21,7 +21,7 @@ from recovery_counts import control_counts, dream_counts, load_table
 import os
 
 ROOT = Path(os.environ.get("ECHOAUDIT_ROOT") or Path(__file__).resolve().parent)
-if not (ROOT / "manuscript").exists() and (ROOT.parents[1] / "manuscript").exists():
+if not (ROOT / "manuscript").exists() and not (ROOT / "manuscript_NM").exists() and len(ROOT.parents) > 1 and (ROOT.parents[1] / "manuscript").exists():
     ROOT = ROOT.parents[1]
 NM_DIR = (
     (ROOT / "manuscript_NM")
@@ -203,17 +203,123 @@ def styled_boxplot(ax, data_list, positions, colors, widths=0.52, pt_size=4.5, p
 
 
 def build_fig2():
+    """Draw Figure 1: Three-inference schematic (a) + Task 1 presence, recovery, and physical threshold controls (b-i)."""
     s15d = pd.read_table(T / "Supplementary_Table_S15d_Task1_LimitOfDetection_46t_SpikeIn.tsv")
     s4h = pd.read_table(T / "Supplementary_Table_S4h_Gavish2023_41MPs_460Strict_Decomposition.tsv")
     s6 = pd.read_table(
         T / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv"
     )
 
-    fig = new_fig(158)
+    h_mm = 232.0
+    fig = plt.figure(figsize=(W_MM * MM, h_mm * MM), dpi=450, facecolor="white")
+    fig._h_mm = h_mm
 
-    # Panel a: Paired dot + 95% Wilson CI (0-100%, zero >100% axis, zero legend overlap)
-    ax = axmm(fig, 28, 92, 56, 53)
-    phead(fig, 2, 154, "a", "Cohort recovery in DREAM RNA mixtures (Z > 1.65)")
+    def ax_abs(x, y, w, h):
+        return fig.add_axes([x / W_MM, y / h_mm, w / W_MM, h / h_mm])
+
+    def ph_abs(x, y, ch, label):
+        fig.text(x / W_MM, y / h_mm, ch, fontsize=8.5, fontweight="bold", ha="left", va="top", color=C["ink"])
+        fig.text((x + 4.3) / W_MM, (y - 0.3) / h_mm, label, fontsize=6.7, fontweight="bold", ha="left", va="top", color=C["ink"])
+
+    # ---------------- Row 1: Panel a — Three-inference schematic (full width) ----------------
+    ax = ax_abs(3, 187, 174, 37)
+    ax.set_xlim(0, 174)
+    ax.set_ylim(0, 37)
+    ax.axis("off")
+    ph_abs(2, 230, "a", "One signature score is read as three different claims")
+
+    lin_fc, oth_fc = C["ink"], C["grey_l"]
+    cols_s = [
+        (
+            0.0,
+            C["verm"],
+            "#FDF2EC",
+            "Task 1 · Presence",
+            "Is the named lineage present?",
+            "Ground truth: RNA mixtures and tumor models lacking the lineage",
+            {1, 6, 7, 12, 13},
+            set(),
+            False,
+            0.62,
+            0.55,
+        ),
+        (
+            59.0,
+            C["blue"],
+            "#EEF5FA",
+            "Task 2 · Abundance",
+            "Does the score track its amount?",
+            "Ground truth: known RNA shares, proteomes, bulk RNA, CD8 IHC",
+            {2, 7, 11},
+            {0, 1, 3, 5, 6, 8, 10, 12, 14},
+            False,
+            0.30,
+            0.85,
+        ),
+        (
+            118.0,
+            C["teal"],
+            "#EBF7F2",
+            "Task 3 · State or response",
+            "State change at fixed parent amount?",
+            "Ground truth: sublineage ratios, titrations, matched perturbations",
+            {0, 3, 6, 8, 11, 13},
+            {0, 3, 6, 8, 11, 13},
+            True,
+            0.35,
+            0.80,
+        ),
+    ]
+    ww = 56.0
+    for x0, acc, bg, t1, t2, t3, cells_a, cells_b, shifted, sc_a, sc_b in cols_s:
+        ax.add_patch(
+            FancyBboxPatch(
+                (x0 + 0.6, 5.2),
+                ww - 1.2,
+                30.8,
+                boxstyle="round,pad=0.5,rounding_size=1.8",
+                fc=bg,
+                ec=acc,
+                lw=0.85,
+            )
+        )
+        ax.add_patch(Rectangle((x0 + 0.6, 30.8), ww - 1.2, 5.2, fc=acc, ec="none", alpha=0.86))
+        ax.text(x0 + 2.6, 33.4, t1, fontsize=5.8, fontweight="bold", color="white", va="center")
+        ax.text(x0 + 2.6, 28.4, t2, fontsize=5.25, fontweight="bold", color=C["ink"], va="center")
+        for gx, lab, members, is_shift, score in [
+            (x0 + 8.5, "Sample 1", cells_a, False, sc_a),
+            (x0 + 32.5, "Sample 2", cells_b, shifted, sc_b),
+        ]:
+            ax.text(gx + 5.0, 25.3, lab, fontsize=5.0, color=C["mid"], ha="center", va="center")
+            for k in range(15):
+                cx, cy = gx + (k % 5) * 2.5, 22.5 - (k // 5) * 2.25
+                if k in members:
+                    ax.add_patch(
+                        Circle(
+                            (cx, cy),
+                            0.92,
+                            fc=lin_fc,
+                            ec=C["orange"] if is_shift else lin_fc,
+                            lw=0.95 if is_shift else 0.3,
+                        )
+                    )
+                else:
+                    ax.add_patch(Circle((cx, cy), 0.92, fc=oth_fc, ec=C["grey"], lw=0.3))
+            ax.add_patch(Rectangle((gx - 1.0, 14.0), 12.2, 1.5, fc="white", ec=C["grey"], lw=0.45))
+            ax.add_patch(Rectangle((gx - 1.0, 14.0), 12.2 * score, 1.5, fc=C["mid"], ec="none"))
+        ax.text(x0 + ww / 2, 12.1, "Signature score", fontsize=5.0, color=C["mid"], ha="center", va="center")
+        ax.text(x0 + 2.6, 8.2, t3, fontsize=4.85, color=C["mid"], va="center")
+    for lx, fc_, ec_, lw_, lab in [
+        (3.0, lin_fc, lin_fc, 0.3, "Named lineage"),
+        (33.0, oth_fc, C["grey"], 0.3, "Other cells"),
+        (60.0, lin_fc, C["orange"], 0.95, "Named lineage, altered state"),
+    ]:
+        ax.add_patch(Circle((lx, 1.9), 0.95, fc=fc_, ec=ec_, lw=lw_))
+        ax.text(lx + 2.0, 1.9, lab, fontsize=5.1, color=C["ink"], va="center")
+
+    # ---------------- Row 2: Panels b & c — DREAM recovery & biological controls ----------------
+    ax = ax_abs(28, 134, 56, 39)
+    ph_abs(2, 181, "b", "Cohort recovery in DREAM RNA mixtures (Z > 1.65)")
 
     recovery = dream_counts(load_table(T, "S14b"))
     pts = []
@@ -228,43 +334,22 @@ def build_fig2():
             marker = "^" if gate else ("o" if omitted else "s")
             color = ("orange" if omitted else "teal") if gate else ("verm" if omitted else "blue")
             label = f"{tag}\n{name} ({counts.finite} finite Z)"
-
             pts.append((label, counts.passed, counts.candidates, C[color], marker))
     yy = np.arange(len(pts))[::-1]
     for y0, (lbl, k, n, col, mk) in zip(yy, pts):
-        p, lo, hi = wilson(k, n)
-        ax.errorbar(
-            p,
-            y0,
-            xerr=[[p - lo], [hi - p]],
-            fmt=mk,
-            color=col,
-            ecolor=col,
-            ms=5.5,
-            lw=1.2,
-            capsize=2.5,
-            zorder=4,
-        )
-        ax.text(
-            min(hi + 6.0, 106),
-            y0,
-            f"{k}/{n} ({p:.0f}%)",
-            va="center",
-            ha="left",
-            fontsize=5.1,
-            color=C["ink"],
-        )
+        p_, lo, hi = wilson(k, n)
+        ax.errorbar(p_, y0, xerr=[[p_ - lo], [hi - p_]], fmt=mk, color=col, ecolor=col, ms=5.0, lw=1.15, capsize=2.3, zorder=4)
+        ax.text(min(hi + 5.5, 106), y0, f"{k}/{n} ({p_:.0f}%)", va="center", ha="left", fontsize=5.05, color=C["ink"])
     ax.axvline(5.0, color=C["grey"], ls=":", lw=0.75)
     ax.axhline(1.5, color=C["grey_l"], ls="--", lw=0.75)
     ax.set_yticks(yy)
-    ax.set_yticklabels([p[0] for p in pts], fontsize=5.0)
-    ax.set_xlim(0, 131)
+    ax.set_yticklabels([p_[0] for p_ in pts], fontsize=4.95)
+    ax.set_xlim(0, 132)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("EcoTyper states passing recovery QC (%)")
 
-    # Panel b: Four biological zero-TME controls vs Gaussian null at TOP (0-100% ticks)
-    ax = axmm(fig, 118, 92, 58, 53)
-    phead(fig, 89, 154, "b", "Recovery in biological controls and Gaussian noise")
+    ax = ax_abs(118, 134, 58, 39)
+    ph_abs(89, 181, "c", "Recovery in biological controls and Gaussian noise")
 
     controls = control_counts(T)
     ctrl_bars = []
@@ -284,36 +369,20 @@ def build_fig2():
         ctrl_bars.append((f"{label} (n={n})", k, n, C[color]))
     yy_b = np.arange(len(ctrl_bars))[::-1]
     for y0, (lbl, k, n, col) in zip(yy_b, ctrl_bars):
-        p, lo, hi = wilson(k, n)
-        ax.barh(y0, p, height=0.64, color=col, edgecolor="white", lw=0.4)
-        ax.errorbar(
-            p,
-            y0,
-            xerr=[[p - lo], [hi - p]],
-            fmt="none",
-            ecolor=C["ink"],
-            lw=0.75,
-            capsize=2.0,
-        )
-        ax.text(
-            hi + 3.8,
-            y0,
-            f"{k}/{n} ({p:.0f}%)",
-            va="center",
-            ha="left",
-            fontsize=5.05,
-            color=C["ink"],
-        )
+        p_, lo, hi = wilson(k, n)
+        ax.barh(y0, p_, height=0.64, color=col, edgecolor="white", lw=0.4)
+        ax.errorbar(p_, y0, xerr=[[p_ - lo], [hi - p_]], fmt="none", ecolor=C["ink"], lw=0.75, capsize=1.9)
+        ax.text(hi + 3.6, y0, f"{k}/{n} ({p_:.0f}%)", va="center", ha="left", fontsize=5.0, color=C["ink"])
     ax.axvline(5.0, color=C["grey"], ls=":", lw=0.75)
     ax.set_yticks(yy_b)
-    ax.set_yticklabels([b[0] for b in ctrl_bars], fontsize=5.0)
-    ax.set_xlim(0, 125)
+    ax.set_yticklabels([b[0] for b in ctrl_bars], fontsize=4.95)
+    ax.set_xlim(0, 126)
     ax.set_xticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("States passing Z > 1.65 (%)")
 
-    # Panel c: Program concordance by single-cell assignment
-    ax = axmm(fig, 15, 16, 68, 56)
-    phead(fig, 2, 80, "c", "Failing signatures follow malignant meta-programs")
+    # ---------------- Row 3: Panels d, e, f — Malignant MPs, Sensitivity, Lung mRNA vs total RNA ----------------
+    ax = ax_abs(13, 69, 44, 41)
+    ph_abs(2, 118, "d", "Malignant programs (899 lines)")
 
     m = s4h[s4h["is_non_epi"] == True].merge(
         s6[["sig_id", "library", "cross_lineage_dominated_in_46t"]],
@@ -321,50 +390,29 @@ def build_fig2():
         how="left",
         suffixes=("", "_s6"),
     )
-    sc_pass = (
-        m.loc[~m["cross_lineage_dominated_in_46t"].astype(bool), "dm899_r2_cv36"]
-        .dropna()
-        .to_numpy()
-    )
-    sc_fail = (
-        m.loc[m["cross_lineage_dominated_in_46t"].astype(bool), "dm899_r2_cv36"].dropna().to_numpy()
-    )
+    sc_pass = m.loc[~m["cross_lineage_dominated_in_46t"].astype(bool), "dm899_r2_cv36"].dropna().to_numpy()
+    sc_fail = m.loc[m["cross_lineage_dominated_in_46t"].astype(bool), "dm899_r2_cv36"].dropna().to_numpy()
     neg_sel = m.loc[m["library"].isin(NEG_LIBS), "dm899_r2_cv36"].dropna().to_numpy()
     unscr = m.loc[~m["library"].isin(NEG_LIBS), "dm899_r2_cv36"].dropna().to_numpy()
 
-    pos_c = [0, 1, 2.4, 3.4]
+    pos_c = [0, 1, 2.3, 3.3]
     data_c = [sc_pass, sc_fail, neg_sel, unscr]
     cols_c = [C["teal"], C["verm"], C["blue"], C["orange"]]
-    styled_boxplot(ax, data_c, pos_c, cols_c, widths=0.56, pt_size=4.2, pt_alpha=0.4)
-    ax.axvline(1.7, color=C["grey_l"], ls="--", lw=0.8)
+    styled_boxplot(ax, data_c, pos_c, cols_c, widths=0.55, pt_size=3.6, pt_alpha=0.4)
+    ax.axvline(1.65, color=C["grey_l"], ls="--", lw=0.75)
     for x0, arr in zip(pos_c, data_c):
-        ax.text(
-            x0,
-            1.02,
-            f"med {np.median(arr):.2f}",
-            ha="center",
-            va="bottom",
-            fontsize=5.0,
-            fontweight="bold",
-        )
-
+        ax.text(x0, 1.03, f"{np.median(arr):.2f}", ha="center", va="bottom", fontsize=5.0, fontweight="bold")
     ax.set_xticks(pos_c)
     ax.set_xticklabels(
-        [
-            f"scRNA-only\nPass (n={len(sc_pass)})",
-            f"scRNA-only\nFail (n={len(sc_fail)})",
-            f"Screened\n(n={len(neg_sel)})",
-            f"Other\n(n={len(unscr)})",
-        ],
-        fontsize=5.0,
+        [f"scRNA\nPass\n({len(sc_pass)})", f"scRNA\nFail\n({len(sc_fail)})", f"Screened\n({len(neg_sel)})", f"Other\n({len(unscr)})"],
+        fontsize=4.85,
     )
-    ax.set_ylim(-0.02, 1.17)
+    ax.set_ylim(-0.02, 1.18)
     ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
-    ax.set_ylabel("5-fold CV R² explained by 36\nmalignant meta-programs (DepMap)")
+    ax.set_ylabel("5-fold CV R² by 36\nmalignant meta-programs")
 
-    # Panel d: NEW M5 CONSTRUCTIVE Task 1 Limit-of-Detection (LOD @ 95% Specificity)
-    ax = axmm(fig, 105, 16, 71, 56)
-    phead(fig, 93, 80, "d", "Sensitivity at the calibration cutoff")
+    ax = ax_abs(73, 69, 44, 41)
+    ph_abs(61, 118, "e", "Sensitivity at calibration cutoff")
 
     lin_styles = [
         ("T_NK", "T / NK", C["blue"], "o"),
@@ -376,38 +424,55 @@ def build_fig2():
     for j, (ln, lbl, col, mk) in enumerate(lin_styles):
         sub = s15d[s15d["Lineage"] == ln].sort_values("Spike_pct")
         dose = sub.Spike_pct.to_numpy()
-        ax.plot(
-            dose * np.exp(0.078 * (j - 2)),
-            sub.Sensitivity_at_null_q95_pct,
-            lw=1.05,
-            c=col,
-            zorder=1,
-        )
+        ax.plot(dose * np.exp(0.078 * (j - 2)), sub.Sensitivity_at_null_q95_pct, lw=1.0, c=col, zorder=1)
         ax.plot(
             dose * np.exp(0.078 * (j - 2)),
             sub.Sensitivity_at_null_q95_pct,
             marker=mk,
             linestyle="none",
-            ms=2.96,
+            ms=2.8,
             color=col,
             mec="white",
-            mew=0.27,
+            mew=0.25,
             label=lbl,
             zorder=4,
         )
-
     ax.axhline(80.0, color=C["grey"], ls="--", lw=0.75)
-
     ax.set_xscale("log")
     ax.set_xlim(0.078, 26.0)
-    ax.set_xticks([0.1, 0.25, 0.5, 1, 2, 5, 10, 20])
-    ax.set_xticklabels(["0.1", "0.25", "0.5", "1", "2", "5", "10", "20"])
+    ax.set_xticks([0.1, 0.5, 2, 10])
+    ax.set_xticklabels(["0.1", "0.5", "2", "10"])
     ax.set_ylim(-2, 106)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
-    ax.set_xlabel("True target-lineage RNA spike-in fraction (%)")
+    ax.set_xlabel("Added target RNA (%)")
     ax.set_ylabel("Sensitivity (%)")
-    ax.legend(loc="lower right", fontsize=5.0, handlelength=1.2)
+    ax.legend(loc="lower right", fontsize=4.85, handlelength=1.0, labelspacing=0.22)
 
+    ax = ax_abs(133, 69, 43, 41)
+    ph_abs(121, 118, "f", "Stroma-free lung mixtures")
+    d = read16("s").query("method=='raw'")
+    ax.axhline(d.threshold.iloc[0], ls="--", lw=0.8, color=C["mid"], label="DREAM cutoff")
+    for prot, lab, k, marker in [
+        ("TotalRNA", "Total RNA", "blue", "s"),
+        ("mRNA", "mRNA", "verm", "o"),
+    ]:
+        b = d[d.protocol == prot]
+        a = b.groupby("pct").score.mean()
+        ax.plot(a.index, a, color=C[k], lw=1.0, label=lab)
+        for series, off in [("R1", -2.2), ("R2", 0), ("R3", 2.2)]:
+            r = b[b.series == series]
+            ax.scatter(r.pct + off, r.score, c=C[k], marker=marker, s=11, edgecolors="white", linewidths=0.35, zorder=3)
+    ax.set(
+        xlim=(14, 86),
+        xticks=[25, 50, 75],
+        ylim=(0.76, 1.88),
+        yticks=[0.8, 1.0, 1.2, 1.4, 1.6, 1.8],
+        xlabel="NCI-H1975 RNA (%)",
+        ylabel="Stromal marker score",
+    )
+    ax.legend(loc="upper left", fontsize=4.8, handlelength=1.1, labelspacing=0.22)
+
+    # Row 4 (g, h, i) added by add_external_panels inside save_fig
     save_fig(fig, "Fig1_Task1_Presence_and_Threshold_Transfer")
 
 
@@ -1068,15 +1133,19 @@ def add_external_panels(fig, n):
 
 
 def save_fig(fig, stem):
-    n = int(stem[3])
-    add_transfer_panels(fig, n)
-    add_external_panels(fig, n)
+    is_presence = "Task1_Presence" in stem
+    if is_presence:
+        add_external_panels(fig, 2)
+    else:
+        add_transfer_panels(fig, 4)
+        add_external_panels(fig, 4)
 
     from matplotlib.text import Text
 
     plt.rcParams["svg.fonttype"] = "none"
     plt.rcParams["pdf.fonttype"] = 42
     plt.rcParams["svg.hashsalt"] = "EchoAudit"
+    white_items = []
     for ax in fig.axes:
         if not ax.axison:
             continue
@@ -1095,6 +1164,8 @@ def save_fig(fig, stem):
         )
         ax.tick_params(which="minor", length=2.4, width=0.5, top=False, right=False)
     for tx in fig.findobj(Text):
+        if tx.get_color() in ("white", "#FFFFFF", "#ffffff"):
+            white_items.append(tx)
         tx.set_color("black")
         tx.set_alpha(1)
         tx.set_fontfamily("Arial")
@@ -1103,6 +1174,9 @@ def save_fig(fig, stem):
         if tx.get_fontsize() < 5.05:
             tx.set_fontsize(5.05)
     finish(fig)
+    for tx in white_items:
+        tx.set_color("white")
+    fig.canvas.draw()
     fig.savefig(OUT / (stem + ".png"), format="png", dpi=600, facecolor="white")
     fig.savefig(
         OUT / (stem + ".svg"),
