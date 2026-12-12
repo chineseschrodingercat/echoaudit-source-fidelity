@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "echoaudit"
-version = "1.3.2"
+version = "1.4.0"
 description = "Estimate lineage contributions to gene signatures and score bulk and spatial expression profiles"
 readme = "README.md"
 license = {text = "MIT"}

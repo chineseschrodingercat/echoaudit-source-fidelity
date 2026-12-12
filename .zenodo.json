@@ -1,8 +1,8 @@
 {
   "title": "EchoAudit analysis: Separating presence, abundance, and state when projecting cell-state signatures onto bulk and spatial transcriptomes",
-  "description": "EchoAudit analysis v3.5 includes the echoaudit v1.3.2 Python library, its 522-signature reference catalog, 223 tables in 16 workbooks and two offline workflows for testing lineage presence, abundance and response attribution in mixed transcriptomes.",
+  "description": "EchoAudit analysis v3.6 includes the echoaudit v1.4.0 Python library (with the echoaudit test three-task benchmark CLI and bundled published DREAM reference), its 522-signature oncology reference catalog, 223 tables covering 877 graded or exempted entries across 16 workbooks, and two offline workflows for testing lineage presence, abundance and response attribution in mixed transcriptomes.",
   "upload_type": "software",
-  "version": "3.5",
+  "version": "3.6",
   "license": "MIT",
   "creators": [
     {

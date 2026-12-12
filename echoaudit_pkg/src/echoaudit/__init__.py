@@ -1,7 +1,8 @@
 """EchoAudit: Source-fidelity auditing, hierarchical probabilistic weighting, purification, and searchable grading catalog for bulk and spatial TME signatures."""
 
-__version__ = "1.3.2"
+__version__ = "1.4.0"
 
+from . import benchmark  # three tests on physical RNA mixtures (echoaudit test)
 from .metrics import (
     DEFAULT_LINEAGES,
     molecular_majority_threshold,

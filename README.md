@@ -18,12 +18,13 @@ From a checkout in a virtual environment, install the library and run the exampl
     echoaudit lookup --summary
     echoaudit lookup S06 --library EcoTyper --grade D
     echoaudit demo
+    echoaudit test --genes FOXP3,IL2RA,CTLA4,TIGIT,IKZF2,TNFRSF4 --parent T_NK --sublineage Treg --dream-dir /path/to/dream_gse199324
 
-The demo uses synthetic data. The [library documentation](echoaudit_pkg/README.md) describes the reference format and weighting functions. When comparing patients, record the cohort used to standardize each gene. A cohort-standardized score can change when a sample is added.
+The demo uses synthetic data. `echoaudit test` evaluates any user-supplied gene set on downloaded DREAM physical RNA mixtures (`GSE199324` + `MOESM4` S7–S8 via `scripts/download/download_dream_gse199324.py`) for sample-level detection, parent-lineage abundance and parent-adjusted sublineage composition alongside concise marker baselines and the bundled published benchmark reference. The [library documentation](echoaudit_pkg/README.md) describes the reference format, benchmark command and weighting functions. When comparing patients, record the cohort used to standardize each gene. A cohort-standardized score can change when a sample is added.
 
 ## Work with the published tables
 
-Analysis 3.5 uses library 1.3.2. The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
+Analysis 3.6 uses library 1.4.0 (retaining the locked v3.5 data and code SHA-256 manifest). The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
 
     python scripts/nm_analysis/verify_analysis.py
     python scripts/nm_analysis/verify_tables.py

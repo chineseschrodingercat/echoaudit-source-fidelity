@@ -35,6 +35,19 @@ Verify the installation with the self-contained synthetic example:
 echoaudit demo
 ```
 
+Run the three-task benchmark (sample-level presence, parent-lineage abundance and parent-adjusted sublineage composition) on any user-supplied gene set against downloaded DREAM physical RNA mixtures (`--dream-dir`, prepared by `scripts/download/download_dream_gse199324.py`) alongside concise marker baselines and the bundled published benchmark reference:
+
+```bash
+echoaudit test \
+  --genes FOXP3,IL2RA,CTLA4,TIGIT,IKZF2,TNFRSF4 \
+  --parent T_NK \
+  --sublineage Treg \
+  --dream-dir /path/to/dream_gse199324 \
+  --out treg_three_tests.tsv
+```
+
+Use `--genes-file` in place of `--genes` to supply one gene symbol per line. Supported `--parent` targets are `T_NK`, `myeloid`, `stroma`, `B`, `Neutrophil`, `Mast` and `Plasma`.
+
 Purify a long-format signature TSV (`sig_id`, `gene`, `named_parent`) using the bundled leave-one-cancer-out reference table (`purify` and legacy alias `purge` are both supported):
 
 ```bash
@@ -76,11 +89,13 @@ Key entry points exported from `echoaudit`:
 - `load_fine12_sibling_posteriors()`, `compute_hierarchical_fine12_posterior(...)`, and `score_hierarchical_fine12_signature(...)` (unified default `gamma=2.0`) implement hierarchical factorized Bayesian Fine-12 weighting (`P_broad × P_sibling`) to suppress within-compartment sibling hijacking without losing broad-compartment specificity.
 - `floor_aware_nmf_recovery_qc(...)`, `lineage_presence_gate(...)`, and `gated_nmf_recovery(...)` (alias `dual_gated_nmf_recovery_qc`) implement cohort lineage-presence gating and expression-floor NMF recovery QC.
 - `stratified_breslow_cox(...)` and `non_parent_donor_cox_reattribution(...)` fit stratified Cox PH models adjusted on non-parent lineage anchors.
+- `echoaudit.benchmark` (`load_dream(...)`, `presence_test(...)`, `abundance_test(...)`, `sublineage_test(...)`, `run_three_tests(...)`, `published_reference()`) implements the three-task physical RNA mixture benchmark exposed via `echoaudit test`.
 
 ## Bundled reference data
 
 - `src/echoaudit/data/echoaudit_catalog_522.tsv.gz`: complete 522-signature graded catalog with 46-tumor Shapley ownership, parent enrichment, DepMap expression and cis DNA copy-number statistics, Visium HD metrics, and Grades A–D.
 - `src/echoaudit/data/gene_fine12_sibling_posteriors.tsv.gz`: multi-cancer Fine-12 within-compartment sibling conditional posterior table across 25,097 genes and 10 multi-sibling sublineages built from 45 primary tumors across 3 organs (Breast, LUAD, Bladder).
+- `src/echoaudit/data/dream_published_reference.tsv.gz`: published DREAM abundance and parent-adjusted sublineage benchmark reference table used by `echoaudit test` to contextualize user gene sets against published signatures and concise marker baselines.
 - `examples/echopurge_reference_table_loco.tsv.gz`: gene-level reference across six broad compartments (`Neutrophil`, `myeloid`, `epithelial`, `T_NK`, `B`, `stroma`).
 
 ## License

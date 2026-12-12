@@ -60,6 +60,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_weight.add_argument("--out", required=True, help="Output gene-level posterior weights TSV")
     p_weight.add_argument("--gamma", type=float, default=2.0, help="Posterior weighting exponent gamma (default: 2.0)")
     p_weight.add_argument("--depmap-col", default="DepMapTrain_q90_log2TPM", help="DepMap malignant envelope column (default: DepMapTrain_q90_log2TPM)")
+
+    p_test = sub.add_parser("test", help="Test a gene set for presence, abundance and sublineage on physical RNA mixtures with known inputs")
+    p_test.add_argument("--genes", default=None, help="Comma-separated gene symbols")
+    p_test.add_argument("--genes-file", default=None, help="Text file with one gene symbol per line")
+    p_test.add_argument("--parent", required=True, help="Parent lineage: T_NK, myeloid, stroma, B, or Neutrophil, Mast, Plasma (absent from every mixture)")
+    p_test.add_argument("--sublineage", default=None, help="Optional sublineage, e.g. Treg, CD8_T, NK, Macrophage, DC, Fibroblast, Endothelial")
+    p_test.add_argument("--dream-dir", required=True, help="Folder with GSE199324_symbol_tpm.csv.gz and dream_props_S7_S8_13ct.tsv")
+    p_test.add_argument("--out", default=None, help="Optional TSV path for the full result table")
     return p
 
 
@@ -171,6 +179,25 @@ def main(argv=None) -> int:
         out_df = pd.DataFrame(rows)
         out_df.to_csv(args.out, sep="\t", index=False)
         print(f"Computed posterior weights for {len(sig_genes)} signatures ({len(out_df)} gene entries) in {time.perf_counter() - t0:.2f}s -> {args.out}")
+        return 0
+
+    if args.command == "test":
+        from .benchmark import run_three_tests
+
+        if bool(args.genes) == bool(args.genes_file):
+            raise SystemExit("give exactly one of --genes and --genes-file")
+        if args.genes:
+            genes = args.genes.split(",")
+        else:
+            with open(args.genes_file, encoding="utf-8") as handle:
+                genes = [line.split()[0] for line in handle if line.strip() and not line.startswith("#")]
+        report = run_three_tests(genes, args.parent, dream_dir=args.dream_dir, sublineage=args.sublineage)
+        for line in report.summary():
+            print(line)
+        if args.out:
+            report.to_frame().to_csv(args.out, sep="\t", index=False)
+            print(f"Saved -> {args.out}")
+        print(f"Three tests completed in {time.perf_counter() - t0:.2f}s.")
         return 0
 
     return 1
