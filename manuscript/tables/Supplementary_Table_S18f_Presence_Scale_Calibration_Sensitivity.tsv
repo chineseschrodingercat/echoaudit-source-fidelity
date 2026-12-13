@@ -1,0 +1,16 @@
+study	method	four_lineage_sens_5_10_incl	four_lineage_sens_5_10_cli	neutrophil_FP_of96	neutrophil_spec	transferred_FP	transferred_TP	n_pos	spearman_rho	xplate_midpoint_FP	xplate_midpoint_TP
+DREAM_internal	z_refit	0.42768099109562524	0.40057899090157156	22.0	0.7708333333333334						
+DREAM_internal	z_frozen	0.9878048780487805	0.9871794871794872	2.0	0.9791666666666666						
+DREAM_internal	mean_expr	0.9817073170731707	0.9807692307692308	2.0	0.9791666666666666						
+DREAM_internal	singscore	0.9634146341463414	0.967948717948718	0.0	1.0						
+DREAM_internal	ssgsea	0.9512195121951219	0.9551282051282051	0.0	1.0						
+GeoMx_T_NK	z_refit					4.0	3.0	4.0	0.4744206773681484	2.0	2.0
+GeoMx_T_NK	z_frozen					8.0	4.0	4.0	0.6192409306106474	2.0	2.0
+GeoMx_T_NK	mean_expr					8.0	4.0	4.0	0.6098710188880119	2.0	2.0
+GeoMx_T_NK	singscore					0.0	0.0	4.0	0.9489264667060795	0.0	4.0
+GeoMx_T_NK	ssgsea					4.0	4.0	4.0	0.9185269344571819	4.0	2.0
+PaMIX_T_NK	z_refit						25.0	30.0	0.7423804226918799		
+PaMIX_T_NK	z_frozen						0.0	30.0	0.803337041156841		
+PaMIX_T_NK	mean_expr						0.0	30.0	0.8082313681868742		
+PaMIX_T_NK	singscore						0.0	30.0	0.40556173526140155		
+PaMIX_T_NK	ssgsea						0.0	30.0	0.40200222469410457		

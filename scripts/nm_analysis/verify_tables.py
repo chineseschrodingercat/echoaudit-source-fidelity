@@ -127,8 +127,33 @@ def verify(folder):
         tab("S4k").query("arm=='no_discovery_people' and CE=='CE7'")["rank"].to_list()
     ) == [1, 2, 4, 39]
     assert tab("S17aa").groupby(["target", "rule"]).donor.nunique().eq(6).all()
+    # Multi-method scoring benchmark checks (Analysis v4.0, S18a-S18h + S18c2)
+    s18a = tab("S18a").set_index("method")
+    assert len(s18a) == 17
+    assert s18a.loc["source_weighted_z", "vs_zscore_both_up"] == 100
+    assert s18a.loc["source_weighted_z", "vs_zscore_abund_up_sub_down"] == 57
+    assert s18a.loc["fine12_weighted_z", "vs_zscore_both_up"] == 101
+    assert s18a.loc["fine12_weighted_z", "vs_zscore_abund_up_sub_down"] == 39
+    s18b = tab("S18b")
+    assert len(s18b) == 274
+    m60 = s18b["min_abund_all6_bothPanels"] >= 0.60
+    assert int(m60.sum()) == 116 and int((m60 & (s18b["max_sub_all6_bothPanels"] <= 0)).sum()) == 13
+    s18c = tab("S18c")
+    ss_ab = s18c.query("method=='ssgsea' and direction=='A_to_B'").iloc[0]
+    assert np.allclose([ss_ab.select_by_abund, ss_ab.select_by_share], [0.567884, 0.742071], atol=1e-5)
+    assert len(tab("S18c2")) == 168
+    s18d = tab("S18d")
+    assert (s18d.query("parent != 'all'")["delta_AB_minus_CD"] > 0).sum() == 50
+    s18e = tab("S18e")
+    inter3 = s18e.query("dataset=='IFNb_Ext13' and method=='INTERSECTION_3M_sing_ssgsea_gsva'").iloc[0]
+    assert (inter3.T_mono1_count, inter3.Parse_mono1_of24, inter3.HIRISA_mono1_of15) == (24, 21, 3)
+    s18f = tab("S18f").query("study=='DREAM_internal'").set_index("method")
+    assert s18f.loc["z_frozen", "neutrophil_FP_of96"] == 2 and s18f.loc["z_refit", "neutrophil_FP_of96"] == 22
+    assert len(tab("S18g")) == 9
+    s18h = tab("S18h")
+    assert (s18h["status"] == "FAIL").sum() == 0 and (s18h["status"] == "PASS").sum() >= 50
     print(
-        "Verified signature counts, cohort recovery, copy-number ranks, source labels, grades, gate, paired changes and calibration."
+        "Verified signature counts, cohort recovery, copy-number ranks, source labels, grades, gate, paired changes, calibration and multi-method S18 benchmarks."
     )
 
 

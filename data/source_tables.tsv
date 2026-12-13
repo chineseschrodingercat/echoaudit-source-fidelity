@@ -222,3 +222,12 @@ S17ab	16	Supplementary_Table_S17ab_IFN_score_gaps.tsv	Offline replay	manuscript/
 S17t	16	Supplementary_Table_S17t_study_key.tsv	Source register	manuscript/supplementary_code/Supplementary_Code_2.zip	Source register checked separately from the calculated tables
 S17w	16	Supplementary_Table_S17w_threshold_loo.tsv	External inputs	scripts/analysis/physical_controls.py	PaMIX, GeoMx and DREAM source matrices
 S17x	16	Supplementary_Table_S17x_physical_scope.tsv	Combined results		Physical series inventory, including exploratory HEK/Jurkat and Sweetwater analyses
+S18a	17	Supplementary_Table_S18a_DREAM_MultiMethod_Summary.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	DREAM physical mixtures (GSE199324), locked S14c/S14d/S14j and GSEApy 1.3.2
+S18b	17	Supplementary_Table_S18b_DREAM_6Method_CommonFailure_274Sigs.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	DREAM physical mixtures (GSE199324) across 6 canonical scoring methods x 2 panels
+S18c	17	Supplementary_Table_S18c_DREAM_Pairwise_SignatureChoice_Summary.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	DREAM physical mixtures (GSE199324) and S6e overlap clusters
+S18c2	17	Supplementary_Table_S18c2_DREAM_Pairwise_SignatureChoice_ByTarget.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	DREAM physical mixtures (GSE199324) per-target breakdown of S18c
+S18d	17	Supplementary_Table_S18d_CPTAC6_10Method_Grade_Stratification.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	CPTAC 6 solid-carcinoma RNA/proteomics archives and locked S9i
+S18e	17	Supplementary_Table_S18e_IFN_MultiMethod_Overlap_and_StudyHeterogeneity.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	Supplementary Code 1/2 derived IFN profiles and locked S16ab
+S18f	17	Supplementary_Table_S18f_Presence_Scale_Calibration_Sensitivity.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	DREAM, PaMIX and GeoMx presence matrices (z_frozen vs z_refit)
+S18g	17	Supplementary_Table_S18g_RankTruncation_Sensitivity_UCell_AUCell.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	DREAM physical mixtures (GSE199324) UCell maxRank sweep and AUCell identity
+S18h	17	Supplementary_Table_S18h_Implementation_Sanity_and_Parity.tsv	External inputs	scripts/nm_analysis/scoring_methods_benchmark.py	Automated parity and implementation sanity checks across S18a-S18g

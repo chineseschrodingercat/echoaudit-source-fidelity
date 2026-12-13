@@ -4,9 +4,9 @@ EchoAudit estimates which compartments contribute to a signature score in a mixe
 
 | Question | Comparison | Tables |
 | --- | --- | --- |
-| Is the population detectable? | Omitted RNA inputs, local blanks and low positive inputs | S14b, S15c–e, S16m–z, S17a–c, S17w–x |
-| Does the score track abundance? | Physical mixtures, cell fractions and disjoint protein panels | S14c, S9i, S15p |
-| Can a change be assigned to a population? | Changes in sublineage share, fixed-composition titrations and substitutions of treated profiles | S10q,t–w, S14d–e,h–j, S16a–l, S16aa–af, S17d–v,y–ab |
+| Is the population detectable? | Omitted RNA inputs, local blanks, low positive inputs and scale calibration | S14b, S15c–e, S16m–z, S17a–c, S17w–x, S18f–g |
+| Does the score track abundance? | Physical mixtures, cell fractions and multi-method disjoint protein panels | S14c, S9i, S15p, S18a, S18d |
+| Can a change be assigned to a population? | Changes in sublineage share, pairwise selection, titrations and multi-method stimulus substitutions | S10q,t–w, S14d–e,h–j, S16a–l, S16aa–af, S17d–v,y–ab, S18a–c2, S18e |
 
 A source grade depends on the reference composition. Detection needs a cutoff evaluated in the relevant assay. The [marker membership table](manuscript/tables/Supplementary_Table_S2c_Gene_Set_Identity.tsv) identifies repeated sets. There are 866 distinct sets among 877 entries.
 
@@ -24,7 +24,7 @@ The demo uses synthetic data. `echoaudit test` evaluates any user-supplied gene 
 
 ## Work with the published tables
 
-Analysis 3.8 uses library 1.4.0 (retaining all locked v3.5 data tables and numerical replay outputs; Supplementary Code 1 updated only for v3.8 figure scripts). The [table index](data/source_tables.tsv) lists all 223 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
+Analysis 4.0 uses library 1.4.0 (retaining all 223 locked v3.5 data tables and numerical replay outputs byte-for-byte, and adding the 9 multi-method benchmark tables `S18a–S18h` + `S18c2` in `Supplementary_Data_17_MultiMethod_Scoring_Benchmark.xlsx`). The [table index](data/source_tables.tsv) lists all 232 tables, their workbook numbers, related code and external inputs. [S1](data/DATA_MANIFEST.tsv) describes the analysis files and the scope of individual hashes. Original data are subject to the terms of each provider.
 
     python scripts/nm_analysis/verify_analysis.py
     python scripts/nm_analysis/verify_tables.py
@@ -34,7 +34,7 @@ Analysis 3.8 uses library 1.4.0 (retaining all locked v3.5 data tables and numer
     python scripts/nm_analysis/cortex_ranks.py cortex_results
     python -m pytest echoaudit_pkg/tests tests
 
-The first command checks the [SHA-256 manifest](data/analysis_v3.5_sha256.json) for 223 tab-separated files, 16 workbooks and two archives. The next two check study quantities, eligibility and finite recovery statistics. The remaining analyses write to new directories. The DREAM comparisons join on signature and recipe subset. The two 48-mixture panels share four non-immune inputs. The cortex calculation averages protocol correlations before ranking and also centers global ranks within each parent.
+The first command checks the [SHA-256 manifest](data/analysis_v3.5_sha256.json) for 232 tab-separated files, 17 workbooks and two archives. The next two check study quantities, eligibility, finite recovery statistics and S18 multi-method benchmarks. The remaining analyses write to new directories. To regenerate `S18a–S18h`, `S18c2` and `Supplementary_Data_17` from the local DREAM, CPTAC and IFN caches (requires `gseapy>=1.3.2`), run `python scripts/nm_analysis/scoring_methods_benchmark.py`. The DREAM comparisons join on signature and recipe subset. The two 48-mixture panels share four non-immune inputs. The cortex calculation averages protocol correlations before ranking and also centers global ranks within each parent.
 
 ## Replay the two supplementary analyses
 

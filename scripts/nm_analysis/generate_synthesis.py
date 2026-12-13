@@ -201,197 +201,208 @@ def styled_boxplot(ax, data_list, positions, colors, widths=0.52, pt_size=4.5):
 
 
 def compute_strategy_matrix():
-    """Compute exact 7 strategies x 9 endpoints matrix directly from locked tables."""
-    s14c = pd.read_table(T / "Supplementary_Table_S14c_DREAM_GSE199324_Task2_ParentAbundance_390Sigs.tsv")
-    s14c_all = s14c[s14c["cohort"] == "ALL_96"]
+    """Compute exact 11-row (6 canonical published scoring methods + 5 reference comparators)
+    x 8-column multi-task matrix directly from locked S14, S9i, S16i, and S18 tables."""
+    s18a = pd.read_table(T / "Supplementary_Table_S18a_DREAM_MultiMethod_Summary.tsv").set_index("method")
+    s18d = pd.read_table(T / "Supplementary_Table_S18d_CPTAC6_10Method_Grade_Stratification.tsv")
+    s18d_all = s18d[s18d["parent"] == "all"].set_index("method")
+    s18e = pd.read_table(T / "Supplementary_Table_S18e_IFN_MultiMethod_Overlap_and_StudyHeterogeneity.tsv")
+    s18e_ext = s18e[s18e["dataset"] == "IFNb_Ext13"].set_index("method")
 
-    s9m = pd.read_table(T / "Supplementary_Table_S9m_GenericParent_Baseline_and_Neff_Collapse_Audit.tsv").set_index("Endpoint")
+    s6 = pd.read_table(T / "Supplementary_Table_S6_PanAtlas_522Sigs_46Tumors_DepMap_and_GradeCard.tsv").set_index("sig_id")
+    s9i = pd.read_table(T / "Supplementary_Table_S9i_CPTAC_7Cohorts_770Tumors_Proteomics_Audit.tsv")
+    s9i_c = s9i[~s9i["is_cns"].astype(bool)].groupby("sig_id")[["protPar_Raw", "protPar_Prob2"]].median()
+    ab_mask = s6.loc[s9i_c.index, "EchoAudit_Grade"].str.startswith(("GRADE_A", "GRADE_B"))
+    cd_mask = s6.loc[s9i_c.index, "EchoAudit_Grade"].str.startswith(("GRADE_C", "GRADE_D"))
+
+    s14c = pd.read_table(T / "Supplementary_Table_S14c_DREAM_GSE199324_Task2_ParentAbundance_390Sigs.tsv")
+    s14c_all = s14c[s14c["cohort"] == "ALL_96"].set_index("sig_id")
     s14d = pd.read_table(T / "Supplementary_Table_S14d_DREAM_GSE199324_Task3A_IntraCD4_31Sigs.tsv")
     s14d_treg = s14d[(s14d["cohort"] == "ALL_96") & (s14d["target"] == "Treg")]
-
     s14e = pd.read_table(T / "Supplementary_Table_S14e_DREAM_GSE199324_Task3B_FineSublineages_277Sigs.tsv")
-    s14e_all = s14e[(s14e["cohort"] == "ALL_96") & (s14e["part_FineGeneric6"].notna())]
-
-    s10q = pd.read_table(T / "Supplementary_Table_S10q_Bladder_DonorSplit_State_Titration_157Sigs.tsv")
+    s14e_all = s14e[(s14e["cohort"] == "ALL_96") & (s14e["part_FineGeneric6"].notna())].set_index("sig_id")
     s16i = pd.read_table(T / "Supplementary_Table_S16i_factorial_overall.tsv")
     s16_ext = s16i[s16i["study"] == "External"].set_index("method")
 
     rows = [
-        "Published (raw, unweighted)",
-        "Published (residualized)",
-        "Published (source-weighted)",
-        "Published (Fine-12 weighted)",
-        "Parent markers (10 genes)*",
-        "Sublineage markers (6 genes)*",
+        "Mean log-expr.",
+        "Gene z-score",
+        "singscore",
+        "ssGSEA",
+        "GSVA",
+        "PLAGE (PC1)",
+        "Source-weighted z",
+        "Fine-12 weighted z",
+        "Parent markers (10g)*",
+        "Sublineage markers (6g)*",
         "Response panel (margin10)*",
     ]
+    # (key, label, chance, group, invert_scale, fmt_mode)
     cols = [
-        ("mix", "DREAM\nmixtures\n(ρ, n=390)", 0.0, "abund"),
-        ("prot", "CPTAC\nproteomes\n(ρ, n=440)", 0.0, "abund"),
-        ("bulk", "Matched\nbulk breast\n(ρ, n=390)", 0.0, "abund"),
-        ("ihc", "CD8 IHC\nIMvigor210\n(AUC, n=40)", 0.5, "abund"),
-        ("treg", "Treg share\nof CD4\n(partial ρ, 14)", 0.0, "state"),
-        ("fine", "Seven\nsublineages\n(partial ρ, 274)", 0.0, "state"),
-        ("blad", "Bladder\ncell states\n(ρ, n=157)", 0.0, "state"),
-        ("src", "IFN source\nranked #1\n(frac, n=39)", 1.0 / 3.0, "resp"),
-        ("disc", "IFN treated\nvs ctrl\n(AUC, n=39)", 0.5, "resp"),
+        ("dream_ab", "DREAM\nparent ρ\n(n=274)", 0.0, "abund", False, "f2"),
+        ("cptac_ab", "CPTAC6\nGrade A/B\n(ρ, 156)", 0.0, "abund", False, "f2"),
+        ("cptac_cd", "CPTAC6\nGrade C/D\n(ρ, 284)", 0.0, "abund", False, "f2"),
+        ("dream_sub", "DREAM\nsublin. share\n(part. ρ, 274)", 0.0, "state", False, "f2"),
+        ("dream_treg", "DREAM\nTreg / CD4\n(part. ρ, 14)", 0.0, "state", False, "f2"),
+        ("ifn_top1", "IFN-β\nsource #1\n(13 donors)", 1.0 / 3.0, "resp", False, "f2"),
+        ("ifn_auc", "IFN-β\ntreated vs ctrl\n(AUC, 13)", 0.5, "resp", False, "f2"),
+        ("ifn_mono", "IFN-β T-sig.\nmono #1\n(of 39, ↓)", 0.0, "resp", True, "cnt39"),
     ]
     mat = np.full((len(rows), len(cols)), np.nan, dtype=float)
 
-    # Row 0: Published (unweighted)
-    mat[0, 0] = float(s14c_all["rho_Raw"].median())
-    mat[0, 1] = float(s9m.loc["CPTAC6_Carcinomas_AllStrict", "Raw"])
-    mat[0, 2] = float(s9m.loc["Wu24_RealBulk_Breast_AllStrict", "Raw"])
-    mat[0, 3] = float(s9m.loc["IMvigor210_CD8_IHC_All40_CD8Sets", "Raw"])
-    mat[0, 4] = float(s14d_treg["part_Raw"].median())
-    mat[0, 5] = float(s14e_all["part_Raw"].median())
-    mat[0, 6] = float(s10q["ds_Raw"].median())
-    mat[0, 7] = float(s16_ext.loc["raw", "top1"])
-    mat[0, 8] = float(s16_ext.loc["raw", "auroc"])
+    core_keys = ["mean_expr", "zscore", "singscore", "ssgsea", "gsva", "plage"]
+    for i, m in enumerate(core_keys):
+        ifn_m = "zscore_kang" if m == "zscore" else m
+        mat[i, 0] = float(s18a.loc[m, "abund274_all96"])
+        mat[i, 1] = float(s18d_all.loc[m, "median_AB"])
+        mat[i, 2] = float(s18d_all.loc[m, "median_CD"])
+        mat[i, 3] = float(s18a.loc[m, "sub274_all96"])
+        mat[i, 4] = float(s18a.loc[m, "treg14_all96"])
+        mat[i, 5] = float(s18e_ext.loc[ifn_m, "top1_equal_lineage"])
+        mat[i, 6] = float(s18e_ext.loc[ifn_m, "auroc_equal_lineage"])
+        mat[i, 7] = float(s18e_ext.loc[ifn_m, "T_mono1_count"])
 
-    # Row 1: Published (residualized)
-    mat[1, 0] = float(s14c_all["rho_Resid"].median())
-    mat[1, 1] = float(s9m.loc["CPTAC6_Carcinomas_AllStrict", "Resid"])
-    mat[1, 2] = float(s9m.loc["Wu24_RealBulk_Breast_AllStrict", "Resid"])
-    mat[1, 3] = float(s9m.loc["IMvigor210_CD8_IHC_All40_CD8Sets", "Resid"])
-    mat[1, 4] = float(s14d_treg["part_Resid"].median())
-    mat[1, 5] = float(s14e_all["part_Resid"].median())
-    mat[1, 6] = float(s10q["ds_Resid"].median())
+    # Row 6: Source-weighted z (official LOCO CPTAC from S9i!)
+    mat[6, 0] = float(s18a.loc["source_weighted_z", "abund274_all96"])
+    mat[6, 1] = float(s9i_c.loc[ab_mask, "protPar_Prob2"].median())
+    mat[6, 2] = float(s9i_c.loc[cd_mask, "protPar_Prob2"].median())
+    mat[6, 3] = float(s18a.loc["source_weighted_z", "sub274_all96"])
+    mat[6, 4] = float(s18a.loc["source_weighted_z", "treg14_all96"])
+    mat[6, 5] = float(s18e_ext.loc["source_weighted_z", "top1_equal_lineage"])
+    mat[6, 6] = float(s18e_ext.loc["source_weighted_z", "auroc_equal_lineage"])
+    mat[6, 7] = float(s18e_ext.loc["source_weighted_z", "T_mono1_count"])
 
-    # Row 2: Published (source-weighted)
-    mat[2, 0] = float(s14c_all["rho_Prob_C6"].median())
-    mat[2, 1] = float(s9m.loc["CPTAC6_Carcinomas_AllStrict", "EchoAudit_Prob2"])
-    mat[2, 2] = float(s9m.loc["Wu24_RealBulk_Breast_AllStrict", "EchoAudit_Prob2"])
-    mat[2, 3] = float(s9m.loc["IMvigor210_CD8_IHC_All40_CD8Sets", "EchoAudit_Prob2"])
-    mat[2, 4] = float(s14d_treg["part_Prob_C6"].median())
-    mat[2, 5] = float(s14e_all["part_Prob_C6"].median())
-    mat[2, 6] = float(s10q["ds_Prob2"].median())
-    mat[2, 7] = float(s16_ext.loc["frozen", "top1"])
-    mat[2, 8] = float(s16_ext.loc["frozen", "auroc"])
+    # Row 7: Fine-12 weighted z
+    mat[7, 0] = float(s18a.loc["fine12_weighted_z", "abund274_all96"])
+    mat[7, 3] = float(s18a.loc["fine12_weighted_z", "sub274_all96"])
+    mat[7, 4] = float(s18a.loc["fine12_weighted_z", "treg14_all96"])
 
-    # Row 3: Published (Fine-12 weighted)
-    mat[3, 0] = float(s14c_all["rho_Prob_F12"].median())
-    mat[3, 4] = float(s14d_treg["part_Prob_F12"].median())
-    mat[3, 5] = float(s14e_all["part_Prob_F12"].median())
+    # Row 8: Parent markers (10g)* — exact 274 DREAM denominator
+    mat[8, 0] = float(s14c_all.loc[s14e_all.index, "rho_Generic"].median())
+    mat[8, 3] = float(s14e_all["part_Generic"].median())
+    mat[8, 4] = float(s14d_treg["part_Generic"].median())
 
-    # Row 4: Parent markers (10 genes)*
-    mat[4, 0] = float(s14c_all["rho_Generic"].median())
-    mat[4, 1] = float(s9m.loc["CPTAC6_Carcinomas_AllStrict", "GenericParent_Top10"])
-    mat[4, 2] = float(s9m.loc["Wu24_RealBulk_Breast_AllStrict", "GenericParent_Top10"])
-    mat[4, 3] = float(s9m.loc["IMvigor210_CD8_IHC_All40_CD8Sets", "GenericParent_Top10"])
-    mat[4, 4] = float(s14d_treg["part_Generic"].median())
-    mat[4, 5] = float(s14e_all["part_Generic"].median())
-    mat[4, 6] = float(s10q["ds_GenericParent"].median())
+    # Row 9: Sublineage markers (6g)*
+    mat[9, 3] = float(s14e_all["part_FineGeneric6"].median())
+    mat[9, 4] = float(s14d_treg["part_TregGeneric6"].median())
 
-    # Row 5: Sublineage markers (6 genes)*
-    mat[5, 4] = float(s14d_treg["part_TregGeneric6"].median())
-    mat[5, 5] = float(s14e_all["part_FineGeneric6"].median())
-
-    # Row 6: Response panel (margin10)*
-    mat[6, 7] = float(s16_ext.loc["margin10", "top1"])
-    mat[6, 8] = float(s16_ext.loc["margin10", "auroc"])
+    # Row 10: Response panel (margin10)*
+    mat[10, 5] = float(s16_ext.loc["margin10", "top1"])
+    mat[10, 6] = float(s16_ext.loc["margin10", "auroc"])
 
     return rows, cols, mat
 
 
 def build_fig3():
-    """Build Figure 3: Strategy x 9-Endpoint Synthesis, DREAM paired trade-off, CE1-CE10, TCGA survival."""
+    """Build Figure 3: 6-Method + Comparator Synthesis Matrix, DREAM paired trade-off, CE1-CE10, TCGA survival."""
     rows, cols, mat = compute_strategy_matrix()
     s14i = pd.read_table(T / "Supplementary_Table_S14i_joint_directions.tsv")
     ce10 = pd.read_table(T / "Supplementary_Table_S15f_All10_Carcinoma_Ecotypes_CE1_to_CE10_Audit.tsv")
     ce10 = ce10[ce10["Ecotype"] != "Unassigned"].copy()
     s9a = pd.read_table(T / "Supplementary_Table_S9a_TCGA_Unified_CompleteCase_Cox_HR_95CI_527Sigs.tsv")
 
-    fig = new_fig(182)
+    fig = new_fig(196)
 
-    # ---------------- Panel a: Strategy x 9-Endpoint Matrix ----------------
-    phead(fig, 2, 179, "a", "Scoring strategies across nine matched endpoints (no tested strategy leads in more than one group)")
+    # ---------------- Panel a: 6 Canonical Scoring Methods + Reference Comparators ----------------
+    phead(fig, 2, 193, "a", "Six published scoring methods and reference comparators across three inference benchmarks")
 
-    # Group header bars above columns
-    ax = axmm(fig, 42, 102, 134, 58)
+    ax = axmm(fig, 47, 108, 129, 66)
     ax._frame = "none"
     n_r, n_c = mat.shape
     cmap_pos = LinearSegmentedColormap.from_list("pos", ["#F7FAFC", "#B8DFD4", "#3FA68A", "#007B63"])
     cmap_neg = LinearSegmentedColormap.from_list("neg", ["#FDECE5", "#F3B69C"])
+    cmap_bad = LinearSegmentedColormap.from_list("bad", ["#F7FAFC", "#F9D6C3", "#E48D63", "#C04317"])
 
     ax.set_xlim(-0.5, n_c - 0.5)
     ax.set_ylim(n_r - 0.5, -0.5)
 
     for j in range(n_c):
         chance = cols[j][2]
+        inv_bad = cols[j][4]
+        fmt_mode = cols[j][5]
         col_vals = mat[:, j]
         finite_vals = col_vals[np.isfinite(col_vals)]
-        col_max = float(np.max(finite_vals))
-        denom = max(col_max - chance, 1e-9)
+        col_best = float(np.min(finite_vals)) if inv_bad else float(np.max(finite_vals))
+        denom = max((39.0 if inv_bad else col_best - chance), 1e-9)
         for i in range(n_r):
             v = mat[i, j]
             if not np.isfinite(v):
-                ax.add_patch(Rectangle((j - 0.48, i - 0.46), 0.96, 0.92, fc="#F3F5F7", ec="white", lw=0.7))
-                ax.text(j, i, "—", ha="center", va="center", fontsize=5.6, color=C["grey"])
+                ax.add_patch(Rectangle((j - 0.48, i - 0.45), 0.96, 0.90, fc="#F3F5F7", ec="white", lw=0.6))
+                ax.text(j, i, "—", ha="center", va="center", fontsize=5.5, color=C["grey"])
                 continue
-            rel = (v - chance) / denom
-            if rel < 0:
-                fc = cmap_neg(min(1.0, abs(rel)))
-                tcol = C["ink"]
+            if inv_bad:
+                frac_bad = min(1.0, max(0.0, v / 39.0))
+                fc = cmap_bad(frac_bad)
+                tcol = "white" if frac_bad >= 0.68 else C["ink"]
+                is_best = abs(v - col_best) < 1e-6
             else:
-                fc = cmap_pos(min(1.0, max(0.0, rel)))
-                tcol = "white" if rel >= 0.72 else C["ink"]
-            is_best = abs(v - col_max) < 1e-6
+                rel = (v - chance) / denom
+                if rel < 0:
+                    fc = cmap_neg(min(1.0, abs(rel)))
+                    tcol = C["ink"]
+                else:
+                    fc = cmap_pos(min(1.0, max(0.0, rel)))
+                    tcol = "white" if rel >= 0.72 else C["ink"]
+                is_best = abs(v - col_best) < 1e-6
             ax.add_patch(
                 Rectangle(
-                    (j - 0.48, i - 0.46),
+                    (j - 0.48, i - 0.45),
                     0.96,
-                    0.92,
+                    0.90,
                     fc=fc,
                     ec=C["ink"] if is_best else "white",
-                    lw=1.25 if is_best else 0.7,
+                    lw=1.15 if is_best else 0.6,
                     zorder=3 if is_best else 2,
                 )
             )
-            lbl = f"{v:.2f}"
+            lbl = f"{int(round(v))}/39" if fmt_mode == "cnt39" else f"{v:.2f}"
             ax.text(
                 j,
                 i,
                 lbl,
                 ha="center",
                 va="center",
-                fontsize=5.65,
+                fontsize=5.5,
                 fontweight="bold" if is_best else "normal",
                 color=tcol,
                 zorder=4,
             )
 
-    # Vertical group separators between cols 3|4 and 6|7
-    for sep in (3.5, 6.5):
+    # Vertical separators between DREAM/CPTAC abundance (0-2), DREAM fixed-parent sublineage (3-4), IFN (5-7)
+    for sep in (2.5, 4.5):
         ax.axvline(sep, color=C["ink"], lw=1.1, zorder=5)
-    # Horizontal separator between published scoring rules (0-3) and purpose-built panels (4-6)
-    ax.axhline(3.5, color=C["ink"], lw=0.9, ls="--", zorder=5)
+    # Horizontal separators: 6 canonical published scoring methods (0-5) | source-weighted (6-7) | purpose-built markers (8-10)
+    ax.axhline(5.5, color=C["ink"], lw=1.1, zorder=5)
+    ax.axhline(7.5, color=C["mid"], lw=0.75, ls="--", zorder=5)
 
     ax.set_xticks(range(n_c))
-    ax.set_xticklabels([c[1] for c in cols], fontsize=5.15)
+    ax.set_xticklabels([c[1] for c in cols], fontsize=5.1)
     ax.set_yticks(range(n_r))
-    ax.set_yticklabels(rows, fontsize=5.4)
+    ax.set_yticklabels(rows, fontsize=5.35)
     ax.tick_params(axis="x", pad=2.5)
 
+    # Row-block bracket notes on far left
+    fig.text(3.8 / W_MM, 155 / fig._h_mm, "Published\nscorers", fontsize=5.1, fontweight="bold", color=C["mid"], ha="left", va="center", rotation=90)
+    fig.text(3.8 / W_MM, 122 / fig._h_mm, "Ref.\ncomp.", fontsize=5.1, fontweight="bold", color=C["mid"], ha="left", va="center", rotation=90)
+
     # Colored group headers directly above matrix
-    ax_hdr = axmm(fig, 42, 162.0, 134, 9.2)
+    ax_hdr = axmm(fig, 47, 175.8, 129, 9.2)
     ax_hdr.set_xlim(-0.5, n_c - 0.5)
     ax_hdr.set_ylim(0, 1)
     ax_hdr.axis("off")
     for x0, x1, col_bg, label in [
-        (-0.48, 3.44, C["blue"], "Parent abundance (Task 2)"),
-        (3.56, 6.44, C["teal"], "Sublineage & state, parent fixed (Task 3a)"),
-        (6.56, 8.48, C["wine"], "IFN response\n(parent fixed, Task 3b)"),
+        (-0.48, 2.44, C["blue"], "Parent abundance & CPTAC grades (Task 2)"),
+        (2.56, 4.44, C["teal"], "Fixed-parent sublineage\n(Task 3a, DREAM)"),
+        (4.56, 7.48, C["wine"], "Fixed-parent IFN-β response (Task 3b, 13 donors)"),
     ]:
         ax_hdr.add_patch(Rectangle((x0, 0.06), x1 - x0, 0.88, fc=col_bg, ec="none", alpha=0.90))
         ax_hdr.text((x0 + x1) / 2.0, 0.50, label, ha="center", va="center", fontsize=5.15, fontweight="bold", color="white", linespacing=1.12)
 
-    # Anti-circularity footnote & legend directly under Panel a
     fig.text(
-        42 / W_MM,
-        90.5 / fig._h_mm,
-        "*Purpose-built marker panels (rows 5–7) reflect construction for that inference; bold outline marks column leader; color scales linearly from chance to leader.",
-        fontsize=5.05,
+        47 / W_MM,
+        94.0 / fig._h_mm,
+        "Rows 1–6 evaluate identical published gene sets under six scoring methods (CPTAC6 rows 1–6 raw; row 7 LOCO weighted);\n*rows 9–11 are purpose-built marker panels. Col. 8 shades higher monocyte misattribution red (lower is better).",
+        fontsize=5.0,
         color=C["mid"],
         ha="left",
         va="top",
